@@ -27,4 +27,4 @@
 - `pnpm build` – build toàn bộ; `pnpm start` – chạy bản production (API phục vụ luôn web đã build)
 - `pnpm db:migrate`, `pnpm db:seed` – tạo bảng và nạp dữ liệu demo
 - `pnpm mock:validate` – kiểm tra toàn bộ dữ liệu mock theo schema
-- `pnpm test`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`
+- `pnpm test`, `pnpm coverage` (độ phủ `packages/core` ≥ 90%), `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`

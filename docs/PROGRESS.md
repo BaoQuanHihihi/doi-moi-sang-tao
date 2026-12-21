@@ -20,7 +20,7 @@
 | 0 | Chuẩn bị máy, cài skill frontend-design | (thủ công) | ⬜ |
 | 1 | Khởi tạo monorepo và công cụ | Sonnet · high | ✅ |
 | 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ✅ |
-| 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ⬜ |
+| 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ✅ |
 | 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ⬜ |
 | 5 | Lớp AI: Claude, Gemini, Mock + prompts | Opus · xhigh | ⬜ |
 | 6 | Dữ liệu mẫu (1): câu hỏi lớp 6 và 7 | Sonnet · high | ⬜ |
@@ -237,7 +237,29 @@ Kiểm tra: pnpm test (độ phủ packages/core ≥ 90% dòng, thêm script cov
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 3), commit "step-03: logic nghiệp vụ thuần và unit test".
 ```
 
-**Nhật ký bước 3:** _(Claude Code điền)_
+**Nhật ký bước 3** – hoàn thành ngày 2026-12-21 · model: Claude Sonnet 5.5 · effort: high
+- Đã làm: 9 nhóm hàm thuần trong `packages/core` (không I/O, không đổi dữ liệu đầu vào), mỗi nhóm có test Vitest đủ nhánh:
+  - `suggestMix` + `splitMix` + `estimateMinutes`: đúng bảng shift −2..+2, đề đầu vào 3/4/3, `mcq = round(n/2)`, hai đề liên tiếp cùng đánh giá thì dịch thêm một bậc, kẹp [−2, 2], lý do tiếng Việt có ngày dd/MM, thêm "Phân tích gần nhất: …".
+  - `examStats`, `normalizeAnswer`, `answersMatch` (F06), `examSignature` + `questionSignature`.
+  - `computeSkillMap`, `summarizeSkillMap`, `attemptsFromGradedExams` (F09).
+  - `historyDigest` (≤ 4500 ký tự, cắt theo dòng), `buildReportSummary` (F10), `needsAttention` (F02), `formatDayMonth`.
+- File/thư mục chính: `packages/core/src/{difficulty,stats,answers,signature,skill-map,history-digest,report-summary,attention,format,graded,types,index}.ts`, test cạnh từng file (`*.test.ts`), tiện ích test `testing.ts`, cấu hình coverage trong `vitest.config.ts`.
+- Phiên bản thư viện quan trọng: @vitest/coverage-v8@5.1.2 (devDependency ở gốc).
+- Kiểm tra đã chạy:
+  - `pnpm lint` ✔ · `pnpm typecheck` (7 package) ✔ · `pnpm test` → 14 file, 196 test ✔ (core: 9 file, 133 test).
+  - `pnpm coverage` (script mới, chỉ đo `packages/core`, ngưỡng dòng/câu lệnh/hàm 90%, nhánh 85%) → dòng 100%, câu lệnh 99,6%, hàm 100%, nhánh 98,1%.
+- Số liệu: 133 test cho core; 9 hàm nghiệp vụ chính + 6 hàm phụ trợ được export.
+- Khác với kế hoạch / quyết định quan trọng (đặc tả chưa nói rõ, cần biết khi dùng ở bước 4, 5, 9):
+  - **Kiểu đầu vào**: `GradedExam = { exam, grading, analysis? }` (kiểu `Pick` tối thiểu nên `Exam`/`Grading` đầy đủ truyền thẳng được). `fit` cho phép vắng mặt để còn nhánh "chưa đánh giá → dựa vào tỉ lệ đúng" của F04 dù schema chấm bài bắt buộc `fit`.
+  - **"Đề gần nhất"** = theo `grading.gradedAt` (không phải `createdAt`); ngày dd/MM trong lý do và `historyDigest` cũng là ngày chấm, tính theo **giờ Việt Nam (UTC+7)** để kết quả không phụ thuộc múi giờ máy chủ.
+  - **Bản đồ kỹ năng, đơn vị là đề**: nhiều câu cùng kỹ năng trong một đề gộp thành một kết quả (đúng khi mọi câu đúng). "Đã lấp" = đúng ở 2 đề gần nhất liên tiếp; "Vững" = đúng mọi đề và ≥ 2 đề. **F09 không nói rõ trường hợp kỹ năng mới đúng đúng 1 đề (chưa từng sai): tạm xếp "Đang lấp"** (chưa đủ bằng chứng để "Đã lấp"). Kỹ năng chưa có dữ liệu không có mặt trong Map (= chưa kiểm tra); `summarizeSkillMap(map, allSkillIds?)` đếm thêm "chưa kiểm tra" nếu truyền danh sách kỹ năng.
+  - **`buildReportSummary`**: nhận thêm tham số tùy chọn `analyses` (để lấy `plan` từ `nextSuggestion` mới nhất; chữ ký trong prompt không có analyses). Tỉ lệ đúng đầu/cuối kỳ cần ≥ 2 đề trong kỳ, không đủ thì cả hai là `null`. `skillMapBefore` phải tính từ các lần chấm `gradedAt < period.start`, `skillMapAfter` từ `gradedAt ≤ period.end`. `skillCounts.untested` luôn 0. Chỉ đề của đúng học sinh mới được tính.
+  - **`needsAttention`**: đề gần nhất "Quá khó" hoặc tỉ lệ đúng < 40%; học sinh đã lưu trữ hoặc chưa có đề thì không gắn cờ. Quy tắc "14 ngày chưa có đề mới" của F15 thuộc dashboard (bước 9), không nằm trong hàm này.
+  - **`examSignature` không phụ thuộc thứ tự câu** (đổi chỗ câu không làm kết quả kiểm tra chéo sai đi) và chỉ phụ thuộc text + choices + answer; băm cyrb53 thuần JS (53 bit, không phải băm mật mã).
+  - **`normalizeAnswer`** theo F06 nhưng `\left`/`\right` chỉ bị bỏ khi đứng riêng (không làm hỏng `\rightarrow`). `answersMatch` với trắc nghiệm lấy chữ cái A–D đứng riêng đầu tiên ("B.", "Đáp án: C"); đáp án rỗng không bao giờ khớp.
+  - Cấu hình coverage: glob `include` của Vitest tính theo thư mục project (`packages/core`), không theo gốc repo; chạy bằng `pnpm coverage`.
+- Tồn đọng: có 1 việc, ghi ở mục Vấn đề tồn đọng (tên gọi trong báo cáo, bước 4/13).
+- Commit: `step-03: logic nghiệp vụ thuần và unit test` (xem `git log`)
 
 ---
 
@@ -543,6 +565,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
   - Schema dùng trường tùy chọn (`undefined`), còn CSDL trả `null`: tầng repository phải đổi `null` → `undefined` trước khi `parse`.
   - Đặc tả CSDL đặt tên cột của CustomError là `example`, schema dùng `wrongExample`: hoặc đặt tên cột theo schema, hoặc ánh xạ ở repository.
 - [Bước 4] `Exam.customTopic` (chủ đề tự nhập khi soạn đề) cần một cột tương ứng trong bảng `exams`.
+- [Bước 4/13] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
 ```markdown
