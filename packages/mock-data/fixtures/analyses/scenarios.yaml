@@ -1,0 +1,41 @@
+# Kịch bản phân tích kết quả cho chế độ mock (docs/05 §5). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 24 kịch bản.
+# Mock chọn kịch bản có điều kiện `when` khớp và cụ thể nhất (nhiều điều kiện nhất); mẫu nào cần
+# biến không có dữ liệu (ví dụ {ky_nang_yeu_2} khi em chỉ yếu một kỹ năng) thì bị bỏ qua.
+# Biến: {ten} {lop} {ti_le} {so_dung} {tong_cau} {chu_de} {ky_nang_yeu_1} {ky_nang_yeu_2}
+#       {ky_nang_tot} {ghi_chu_noi_bat} {so_bo_trong} {thoi_gian}
+# Biến của nhận xét từng câu: {ten} {cau} {ky_nang} {muc} {ghi_chu} {loi}
+itemNotes:
+  withNote: "Câu {cau} ({ky_nang}): gia sư ghi «{ghi_chu}». Nên cho em làm lại một câu cùng dạng với số nhỏ hơn và nói to từng bước."
+  noNote: "Câu {cau} ({ky_nang}) sai nhưng chưa có ghi chú, nên chưa đủ thông tin để biết em sai ở bước nào."
+  skipped: "Câu {cau} ({ky_nang}) bị bỏ trống: có thể em chưa biết bắt đầu từ đâu hoặc không đủ thời gian."
+  correctWithNote: "Câu {cau} em làm đúng; ghi chú «{ghi_chu}» cho thấy vẫn nên luyện thêm vài câu cho chắc."
+scenarios:
+  - id: too-hard-low
+    when: { fit: hard, accuracyMax: 0.5 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Em làm được các câu áp dụng trực tiếp
+      nhưng còn lúng túng ở {ky_nang_yeu_1}; đề này nặng hơn sức em ở các câu nhiều bước.
+    patterns:
+      - "Sai lặp lại ở kỹ năng {ky_nang_yeu_1}"
+      - "Dễ bỏ dở khi bài có từ hai bước trở lên"
+    nextSuggestion: >-
+      Đề sau nên giảm câu khó, thêm câu dễ về {ky_nang_yeu_1}. Tách bài nhiều bước thành các ý nhỏ
+      a), b) để em lấy lại tự tin trước khi nâng độ khó.
+  - id: careless-good-student
+    when: { fit: easy, accuracyMin: 0.8 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này hơi nhẹ so với sức em. Em nắm chắc
+      {ky_nang_tot}; các lỗi còn lại chủ yếu do làm vội.
+    patterns:
+      - "Làm nhanh nhưng đôi khi bỏ qua bước kiểm tra lại"
+    nextSuggestion: >-
+      Có thể tăng thêm câu khó, kết hợp nhiều kiến thức của {chu_de}. Nhắc em dành một phút cuối để
+      soát lại phép tính.
+  - id: default
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) ở chủ đề {chu_de}. Kết quả này phản ánh khá sát
+      mức hiện tại của em.
+    patterns: []
+    nextSuggestion: >-
+      Giữ cơ cấu độ khó tương tự ở đề sau và thêm một, hai câu cùng dạng với các câu em còn sai để
+      kiểm tra lại.

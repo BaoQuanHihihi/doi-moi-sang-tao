@@ -48,14 +48,17 @@ export type GradingSource = z.infer<typeof GradingSourceSchema>
 export const AddressTermSchema = z.enum(['cô', 'thầy', 'anh', 'chị'])
 export type AddressTerm = z.infer<typeof AddressTermSchema>
 
-/** Mã lỗi khi gọi AI, ứng với thông báo chuẩn ở docs/01 §6. */
+/**
+ * Mã lỗi khi gọi AI, ứng với thông báo chuẩn ở docs/01 §6:
+ * hết hạn mức, key sai, kết quả sai định dạng, mạng, file đính kèm, người dùng dừng, lỗi khác.
+ */
 export const AiErrorCodeSchema = z.enum([
   'rate_limited',
   'auth',
-  'bad_format',
+  'invalid_output',
   'network',
   'attachment',
   'aborted',
-  'internal',
+  'unknown',
 ])
 export type AiErrorCode = z.infer<typeof AiErrorCodeSchema>

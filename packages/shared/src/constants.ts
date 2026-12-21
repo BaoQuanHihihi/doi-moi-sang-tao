@@ -78,9 +78,9 @@ export const AI_MODE_LABELS = {
 export const AI_ERROR_MESSAGES = {
   rate_limited: 'Đã dùng hết lượt AI trong lúc này. Chờ một lúc rồi thử lại.',
   auth: 'Không kết nối được dịch vụ AI. Kiểm tra lại API key trong file .env.',
-  bad_format: 'Kết quả AI trả về không đúng định dạng. Bấm lại để thử lần nữa.',
+  invalid_output: 'Kết quả AI trả về không đúng định dạng. Bấm lại để thử lần nữa.',
   network: 'Kết nối bị gián đoạn. Bấm lại để thử lần nữa.',
   attachment: 'Không gửi được file đính kèm. Thử bỏ bớt hoặc dùng file nhỏ hơn.',
   aborted: 'Đã dừng theo yêu cầu.',
-  internal: 'Có lỗi không mong muốn. Bấm lại để thử lần nữa.',
+  unknown: 'Có lỗi không mong muốn khi gọi AI. Bấm lại để thử lần nữa.',
 } as const satisfies Record<AiErrorCode, string>

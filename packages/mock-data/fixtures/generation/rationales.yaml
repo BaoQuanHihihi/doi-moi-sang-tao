@@ -1,0 +1,30 @@
+# Tiêu đề và lời giải thích "AI hiểu ghi chú thế nào, đã điều chỉnh ra sao" cho đề mock.
+# Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 15 câu. Mock lấy tối đa 3 câu khớp `when`, cụ thể nhất trước.
+# Biến: {chu_de} {lop} {so_cau} {tap_trung} {ky_nang_hong} {muc_ghi_chu} {loi_hay_mac}
+titles:
+  - id: diagnostic
+    when: { kind: diagnostic }
+    text: "Kiểm tra đầu vào: {chu_de}"
+  - id: practice
+    when: { kind: practice }
+    text: "Luyện tập: {chu_de}"
+  - id: default
+    text: "Đề luyện {chu_de}"
+rationales:
+  - id: diagnostic-spread
+    when: { kind: diagnostic }
+    text: "Đề đầu vào trải đều các kỹ năng của {chu_de}, không cài bẫy riêng để thấy rõ em mạnh, yếu ở đâu."
+  - id: easier
+    when: { kind: practice, direction: easier }
+    text: "Đề trước còn nặng so với em nên giảm câu khó, thêm câu dễ để em lấy lại đà."
+  - id: harder
+    when: { kind: practice, direction: harder }
+    text: "Em làm tốt đề trước nên tăng thêm câu khó để em thử sức."
+  - id: focus
+    when: { hasFocus: true }
+    text: "Có câu đặt đúng chỗ gia sư muốn tập trung: {tap_trung}."
+  - id: gaps
+    when: { hasGaps: true }
+    text: "Ưu tiên các kỹ năng em đang hổng: {ky_nang_hong}."
+  - id: default
+    text: "Đề gồm {so_cau} câu về {chu_de}, mỗi phần xếp từ dễ đến khó."

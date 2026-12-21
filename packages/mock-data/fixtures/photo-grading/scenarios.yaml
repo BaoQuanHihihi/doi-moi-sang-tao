@@ -1,0 +1,26 @@
+# Kịch bản chấm bài từ ảnh cho chế độ mock (docs/05 §7). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 6 kịch bản.
+# Mock chọn ngẫu nhiên (ổn định theo ảnh) một kịch bản phù hợp `when`, theo trọng số `weight`.
+# `default` áp cho mọi câu; `overrides` ghi đè cho câu được chọn (first, last, firstMcq, lastMcq,
+# firstEssay, lastEssay, hardest). Biến: {cau} {dap_an} {phuong_an} {loi} {ky_nang}.
+scenarios:
+  - id: all-correct
+    weight: 2
+    default: { status: correct, choose: answer, confidence: 0.92 }
+  - id: one-step-wrong
+    when: { needsEssay: true }
+    default: { status: correct, choose: answer, confidence: 0.88 }
+    overrides:
+      - select: lastEssay
+        status: wrong
+        wrongStep: "Câu {cau}: bước biến đổi cuối chưa đúng nên kết quả khác {dap_an}."
+        reason: "Có thể em mắc lỗi: {loi}."
+        confidence: 0.7
+  - id: chose-distractor
+    when: { needsMcq: true }
+    default: { status: correct, choose: answer, confidence: 0.9 }
+    overrides:
+      - select: firstMcq
+        status: wrong
+        choose: distractor
+        reason: "Em khoanh {phuong_an}, đúng với lỗi: {loi}."
+        confidence: 0.85

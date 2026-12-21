@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`parentMessagePrompt > chỉ có số liệu của ReportSummary, cấm bịa số 1`] = `
+"XƯNG HÔ: gia sư tự xưng là "cô", gọi phụ huynh là "anh chị"; gọi học sinh là "Gia Hân" hoặc "con".
+HỌC SINH: Gia Hân, lớp 7.
+
+SỐ LIỆU (nguồn duy nhất):
+- Kỳ báo cáo: từ 01/11 đến 01/12.
+- Số đề em đã làm và được chấm trong kỳ: 6.
+- Tỉ lệ làm đúng đầu kỳ: 45%; cuối kỳ: 72%.
+- Kỹ năng đã lấp hoặc đã vững trong kỳ (1): So sánh hai lũy thừa.
+- Kỹ năng đang luyện (0): (không có).
+- Kỹ năng còn hổng (0): (không có).
+- Kế hoạch tuần tới: Luyện thêm bài so sánh lũy thừa
+
+ĐỘ DÀI: bản ngắn, tối đa 450 ký tự.
+Bố cục gợi ý: chào → tiến bộ nổi bật → phần cần luyện thêm → kế hoạch tuần tới → cảm ơn."
+`;
+
+exports[`solvePrompt > không kèm đáp án, chỉ đề và phương án 1`] = `
+"Toán lớp 6. Có 1 bài:
+
+### Bài q1
+Giá trị của $2^3$ là:
+A. $6$
+B. $9$
+C. $8$
+D. $5$
+(Trắc nghiệm: chỉ trả về một chữ cái A, B, C hoặc D.)"
+`;

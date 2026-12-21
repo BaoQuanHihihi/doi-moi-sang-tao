@@ -10,7 +10,14 @@ export { ChoicesSchema, type Distractors, DistractorsSchema } from './question-s
  * Trắc nghiệm: đúng 4 phương án, đáp án A–D. Tự luận: không có phương án.
  */
 export const GeneratedQuestionSchema = z
-  .object(questionContentShape)
+  .object({
+    ...questionContentShape,
+    /**
+     * Mã câu gốc khi câu được lấy từ kho (dữ liệu mẫu, ngân hàng câu hỏi); AI thật không điền.
+     * API lưu vào `questions.sourceQuestionId` để lần sau tránh lặp và để mock kiểm tra chéo.
+     */
+    sourceId: IdSchema.optional(),
+  })
   .superRefine(checkQuestionShape)
 export type GeneratedQuestion = z.infer<typeof GeneratedQuestionSchema>
 

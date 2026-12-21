@@ -6,7 +6,8 @@ import { randomBytes } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { isAbsolute, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { type AiMode, AiModeSchema } from '@dvs/shared'
+import { resolveAiMode } from '@dvs/ai/mode'
+import type { AiMode } from '@dvs/shared'
 import { z } from 'zod'
 
 /** Thư mục gốc của repo (apps/api/src → lên 3 cấp). */
@@ -154,25 +155,8 @@ export function parseEnv(
   }
 }
 
-/** Phần của `Env` mà việc chọn chế độ AI cần đọc. */
-export type AiModeInput = Pick<
-  Env,
-  'aiForceMock' | 'anthropicApiKey' | 'geminiApiKey' | 'aiProvider'
->
-
-/**
- * Chọn chế độ AI (docs/02 §3):
- * ép mock → mock; có cả hai key → AI_PROVIDER (mặc định claude); có một key → provider đó; không có → mock.
- */
-export function resolveAiMode(env: AiModeInput): AiMode {
-  if (env.aiForceMock) return 'mock'
-  const hasClaude = env.anthropicApiKey !== undefined
-  const hasGemini = env.geminiApiKey !== undefined
-  if (hasClaude && hasGemini) return AiModeSchema.parse(env.aiProvider ?? 'claude')
-  if (hasClaude) return 'claude'
-  if (hasGemini) return 'gemini'
-  return 'mock'
-}
+/** Chọn chế độ AI (docs/02 §3): một nguồn duy nhất ở packages/ai, dùng lại ở đây. */
+export { type AiModeInput, resolveAiMode } from '@dvs/ai/mode'
 
 /** Thông tin chế độ AI để trả cho `/api/health` (không chứa key). */
 export interface AiInfo {

@@ -1,0 +1,31 @@
+# Mẫu tin nhắn gửi phụ huynh cho chế độ mock (docs/05 §6). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 12 mẫu.
+# KHÔNG ghi số trực tiếp: mọi số liệu phải đến từ biến (mock:validate báo lỗi nếu có chữ số ngoài biến).
+# Biến: {xung_ho} {Xung_ho} {ten_goi} {lop} {so_buoi} {ti_le_dau} {ti_le_cuoi} {ky_nang_da_lap}
+#       {so_ky_nang_da_lap} {ky_nang_dang_luyen} {ky_nang_con_hong} {ke_hoach}
+# Mẫu cần biến không có dữ liệu (ví dụ chưa đủ đề để so tỉ lệ đầu kỳ, cuối kỳ) thì bị bỏ qua.
+templates:
+  - id: up-full
+    when: { trend: up }
+    length: full
+    text: >-
+      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi} thời gian qua. Em đã làm
+      {so_buoi} đề luyện cùng {xung_ho}, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Những
+      phần em đã nắm chắc hơn: {ky_nang_da_lap}. Thời gian tới {xung_ho} sẽ tập trung vào: {ke_hoach}
+      Cảm ơn anh chị đã luôn đồng hành cùng em!
+  - id: up-short
+    when: { trend: up }
+    length: short
+    text: >-
+      Chào anh chị, {ten_goi} tiến bộ rõ: tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi} sau
+      {so_buoi} đề luyện. {Xung_ho} sẽ tiếp tục theo sát em. Cảm ơn anh chị!
+  - id: default-full
+    length: full
+    text: >-
+      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Trong kỳ này em đã làm
+      {so_buoi} đề luyện cùng {xung_ho}. {Xung_ho} sẽ tiếp tục theo dõi sát và báo anh chị khi có thêm
+      kết quả. Cảm ơn anh chị đã tin tưởng!
+  - id: default-short
+    length: short
+    text: >-
+      Chào anh chị, {ten_goi} đã làm {so_buoi} đề luyện Toán cùng {xung_ho} trong kỳ này. {Xung_ho}
+      sẽ báo thêm khi có kết quả mới. Cảm ơn anh chị!

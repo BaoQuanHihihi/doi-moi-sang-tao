@@ -71,6 +71,14 @@ export type Attachment = z.infer<typeof AttachmentSchema>
 
 // ---------- Soạn đề (F03) ----------
 
+/** Lỗi riêng gia sư đã ghi (F12), gợi ý thêm cho phương án nhiễu khi soạn đề. */
+export const AiCustomErrorSchema = z.object({
+  skillId: SkillIdSchema,
+  label: z.string().trim().min(1).max(160),
+  wrongExample: z.string().trim().min(1).max(300).optional(),
+})
+export type AiCustomError = z.infer<typeof AiCustomErrorSchema>
+
 /** Câu đã giao gần đây, gửi kèm để AI tránh lặp; `sourceId` giúp mock loại đúng câu. */
 export const RecentQuestionSchema = z.object({
   text: z.string().trim().min(1).max(4000),
@@ -94,11 +102,17 @@ export const GenerateExamInputSchema = z
     /** Kỹ năng đang hổng của em (ưu tiên nhắm tới). */
     gapSkillIds: z.array(SkillIdSchema).max(100).default([]),
     mix: ExamMixSchema,
+    /** Bậc điều chỉnh độ khó theo quy tắc F04 (−2…+2); không có với đề đầu vào. */
+    suggestionShift: z.number().int().min(-2).max(2).optional(),
+    /** Lý do gợi ý độ khó (F04), đưa vào câu lệnh để AI hiểu vì sao có cơ cấu này. */
+    suggestionReasons: z.array(z.string().trim().min(1).max(300)).max(10).default([]),
     focusText: z.string().trim().min(1).max(500).optional(),
     requestText: z.string().trim().min(1).max(2000).optional(),
     /** Tóm tắt 2 đề đã chấm gần nhất (historyDigest ở packages/core). */
     historyDigest: z.string().trim().min(1).max(HISTORY_DIGEST_MAX).optional(),
     recentQuestions: z.array(RecentQuestionSchema).max(RECENT_QUESTIONS_MAX).default([]),
+    /** Lỗi riêng của gia sư thuộc các kỹ năng trong đề (F12). */
+    customErrors: z.array(AiCustomErrorSchema).max(50).default([]),
     attachments: z.array(AttachmentSchema).max(ATTACHMENTS_MAX).default([]),
   })
   .refine((input) => input.topicIds.length > 0 || input.customTopic !== undefined, {
@@ -122,6 +136,8 @@ export type GeneratedExam = z.infer<typeof GeneratedExamSchema>
 export const SolveQuestionSchema = z
   .object({
     id: IdSchema,
+    /** Mã câu gốc (ngân hàng/dữ liệu mẫu) nếu có; chỉ mock dùng, không đưa vào câu lệnh. */
+    sourceId: IdSchema.optional(),
     type: questionContentShape.type,
     text: questionContentShape.text,
     choices: questionContentShape.choices,
@@ -203,6 +219,9 @@ export const PhotoGradeQuestionSchema = z
     id: IdSchema,
     position: z.number().int().nonnegative(),
     type: questionContentShape.type,
+    level: questionContentShape.level,
+    /** Kỹ năng của câu: giúp đối chiếu với lỗi thường gặp khi tìm nguyên nhân sai. */
+    skillId: questionContentShape.skillId,
     text: questionContentShape.text,
     choices: questionContentShape.choices,
     answer: questionContentShape.answer,

@@ -19,6 +19,8 @@
     "db:generate": "pnpm --filter @dvs/api db:generate",
     "db:migrate": "pnpm --filter @dvs/api db:migrate",
     "db:seed": "pnpm --filter @dvs/api db:seed",
+    "mock:validate": "pnpm --filter @dvs/mock-data validate",
+    "ai:smoke": "pnpm --filter @dvs/api ai:smoke",
     "gen:secret": "node apps/api/scripts/gen-secret.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,164 @@
+# Lũy thừa với số mũ tự nhiên – lớp 6 (bản tạm của bước 5: 12 câu, 2 câu cho mỗi loại × mức).
+# Bước 6 hoàn thiện lên ≥ 20 câu và phủ đủ mọi kỹ năng.
+# Quy ước: LaTeX trong $...$ (chuỗi nháy đơn giữ nguyên dấu \), số thập phân viết 2{,}5,
+# lời giải ≤ 4 dòng, mỗi phương án sai của trắc nghiệm gắn mã lỗi trong packages/curriculum (hoặc null).
+topicId: g6.luy-thua
+grade: 6
+questions:
+  # ---------- Trắc nghiệm · Dễ ----------
+  - id: g6-lt-001
+    skillId: g6.luy-thua.tinh-gia-tri
+    level: easy
+    type: mcq
+    target: null
+    text: "Giá trị của $2^5$ là:"
+    choices: ["$10$", "$25$", "$32$", "$7$"]
+    answer: C
+    solution: '$2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$.'
+    distractors:
+      A: g6.luy-thua.err.nham-voi-phep-nhan
+      B: g6.luy-thua.err.dao-co-so-so-mu
+      D: g6.luy-thua.err.cong-co-so-va-so-mu
+
+  - id: g6-lt-002
+    skillId: g6.luy-thua.viet-luy-thua
+    level: easy
+    type: mcq
+    target: đếm số dấu nhân thay vì số thừa số
+    text: 'Tích $7 \cdot 7 \cdot 7 \cdot 7 \cdot 7$ viết dưới dạng lũy thừa là:'
+    choices: ["$7^4$", "$5^7$", "$7^5$", '$7 \cdot 5$']
+    answer: C
+    solution: "Có năm thừa số $7$ nên tích bằng $7^5$."
+    distractors:
+      A: g6.luy-thua.err.dem-sai-thua-so
+      B: g6.luy-thua.err.doi-cho-co-so-so-mu
+      D: g6.luy-thua.err.viet-thanh-phep-nhan
+
+  # ---------- Trắc nghiệm · Trung bình ----------
+  - id: g6-lt-003
+    skillId: g6.luy-thua.nhan-cung-co-so
+    level: medium
+    type: mcq
+    target: cộng hoặc nhân cả cơ số khi nhân hai lũy thừa
+    text: 'Kết quả của phép tính $3^4 \cdot 3^2$ viết dưới dạng một lũy thừa là:'
+    choices: ["$9^6$", "$3^8$", "$3^6$", "$6^6$"]
+    answer: C
+    solution: 'Giữ nguyên cơ số, cộng số mũ: $3^4 \cdot 3^2 = 3^{4+2} = 3^6$.'
+    distractors:
+      A: g6.luy-thua.err.cong-ca-co-so
+      B: g6.luy-thua.err.nhan-so-mu
+      D: g6.luy-thua.err.cong-ca-co-so
+
+  - id: g6-lt-004
+    skillId: g6.luy-thua.chia-cung-co-so
+    level: medium
+    type: mcq
+    target: null
+    text: "Thương $5^9 : 5^3$ viết dưới dạng một lũy thừa là:"
+    choices: ["$5^{12}$", "$5^3$", "$1^6$", "$5^6$"]
+    answer: D
+    solution: "Giữ nguyên cơ số, trừ số mũ: $5^9 : 5^3 = 5^{9-3} = 5^6$."
+    distractors:
+      A: g6.luy-thua.err.cong-so-mu-khi-chia
+      B: g6.luy-thua.err.chia-so-mu
+      C: g6.luy-thua.err.chia-ca-co-so
+
+  # ---------- Trắc nghiệm · Khó ----------
+  - id: g6-lt-020
+    skillId: g6.luy-thua.so-sanh
+    level: hard
+    type: mcq
+    target: so sánh lũy thừa khác cơ số chỉ dựa vào số mũ
+    text: "So sánh $2^{30}$ và $3^{20}$."
+    choices: ["$2^{30} > 3^{20}$", "$2^{30} < 3^{20}$", "$2^{30} = 3^{20}$", "Không so sánh được"]
+    answer: B
+    solution: "$2^{30} = (2^3)^{10} = 8^{10}$, $3^{20} = (3^2)^{10} = 9^{10}$ và $8 < 9$ nên $2^{30} < 3^{20}$."
+    distractors: { A: g6.luy-thua.err.so-sanh-theo-so-mu, C: null, D: null }
+
+  - id: g6-lt-006
+    skillId: g6.luy-thua.tim-so-mu
+    level: hard
+    type: mcq
+    target: quên trừ phần cộng thêm ở số mũ
+    text: "Số tự nhiên $n$ thỏa mãn $3^{n+1} = 81$ là:"
+    choices: ["$n = 4$", "$n = 3$", "$n = 27$", "$n = 80$"]
+    answer: B
+    solution: "$81 = 3^4$ nên $n + 1 = 4$, suy ra $n = 3$."
+    distractors:
+      A: g6.luy-thua.err.quen-tru-phan-cong-them
+      C: g6.luy-thua.err.chia-cho-co-so
+      D: null
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" ra n = 4 như lỗi quên trừ 1.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: A
+
+  # ---------- Tự luận · Dễ ----------
+  - id: g6-lt-007
+    skillId: g6.luy-thua.tinh-gia-tri
+    level: easy
+    type: essay
+    target: quên quy ước lũy thừa bậc 0 bằng 1
+    text: "Tính: a) $10^3$; b) $4^2$; c) $9^1$; d) $7^0$."
+    answer: "a) $1000$; b) $16$; c) $9$; d) $1$"
+    solution: '$10^3 = 1000$; $4^2 = 4 \cdot 4 = 16$; $9^1 = 9$; $7^0 = 1$ (quy ước $a^0 = 1$ với $a \neq 0$).'
+
+  - id: g6-lt-008
+    skillId: g6.luy-thua.viet-luy-thua
+    level: easy
+    type: essay
+    target: đổi chỗ cơ số và số mũ khi viết một số thành lũy thừa
+    text: |
+      Viết mỗi số sau dưới dạng lũy thừa với cơ số đã cho:
+      a) $8$, cơ số $2$; b) $81$, cơ số $3$; c) $1000$, cơ số $10$.
+    answer: "a) $2^3$; b) $3^4$; c) $10^3$"
+    solution: '$8 = 2 \cdot 2 \cdot 2 = 2^3$; $81 = 3 \cdot 3 \cdot 3 \cdot 3 = 3^4$; $1000 = 10 \cdot 10 \cdot 10 = 10^3$.'
+
+  # ---------- Tự luận · Trung bình ----------
+  - id: g6-lt-014
+    skillId: g6.luy-thua.nhan-cung-co-so
+    level: medium
+    type: essay
+    target: cộng cả cơ số khi nhân hai lũy thừa
+    text: |
+      Viết kết quả phép tính sau dưới dạng một lũy thừa:
+      a) $3^4 \cdot 3^2$
+      b) $5 \cdot 5^3 \cdot 5^2$
+    answer: "a) $3^6$; b) $5^6$"
+    solution: |
+      a) Giữ nguyên cơ số, cộng số mũ: $3^{4+2} = 3^6$.
+      b) $5 = 5^1$ nên $5^{1+3+2} = 5^6$.
+
+  - id: g6-lt-010
+    skillId: g6.luy-thua.thu-tu-phep-tinh
+    level: medium
+    type: essay
+    target: nhân trước rồi mới tính lũy thừa
+    text: 'Tính giá trị của biểu thức $5 \cdot 2^3 - 18 : 3^2$.'
+    answer: "$38$"
+    solution: '$2^3 = 8$ và $3^2 = 9$ nên $5 \cdot 8 - 18 : 9 = 40 - 2 = 38$.'
+
+  # ---------- Tự luận · Khó ----------
+  - id: g6-lt-011
+    skillId: g6.luy-thua.bai-toan-thuc-te
+    level: hard
+    type: essay
+    target: nhân với số giờ thay vì nâng lên lũy thừa
+    text: "Một loại vi khuẩn cứ sau $1$ giờ thì số lượng tăng gấp đôi. Lúc đầu có $3$ con. Hỏi sau $6$ giờ có bao nhiêu con vi khuẩn? Viết số vi khuẩn dưới dạng tích có lũy thừa rồi tính."
+    answer: '$3 \cdot 2^6 = 192$ con'
+    solution: |
+      Mỗi giờ số vi khuẩn nhân thêm $2$, nên sau $6$ giờ tăng $2^6 = 64$ lần.
+      Số vi khuẩn: $3 \cdot 2^6 = 3 \cdot 64 = 192$ (con).
+
+  - id: g6-lt-012
+    skillId: g6.luy-thua.tim-so-mu
+    level: hard
+    type: essay
+    target: null
+    text: "Tìm số tự nhiên $n$, biết: a) $2^n = 64$; b) $5^{n-1} = 125$."
+    answer: "a) $n = 6$; b) $n = 4$"
+    solution: |
+      a) $64 = 2^6$ nên $n = 6$.
+      b) $125 = 5^3$ nên $n - 1 = 3$, suy ra $n = 4$.
+    # Demo cảnh báo kiểm tra chéo (F06): ý b) mock "giải" ra n = 3 (quên cộng lại 1).
+    mockVerifyMismatch: true
+    mockVerifyAnswer: "a) $n = 6$; b) $n = 3$"

@@ -10,7 +10,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
-    "gen:secret": "node scripts/gen-secret.mjs"
+    "gen:secret": "node scripts/gen-secret.mjs",
+    "ai:smoke": "tsx scripts/ai-smoke.ts"
   },
   "dependencies": {
     "@dvs/ai": "workspace:*",
