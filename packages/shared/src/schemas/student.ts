@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { STUDENT_NAME_MAX, STUDENT_NOTE_MAX } from '../constants'
-import { GradeSchema, IdSchema, TimestampSchema } from './common'
+import { GradeSchema, IdSchema, RatioSchema, TimestampSchema } from './common'
 
 const NoteFieldSchema = z.string().trim().max(STUDENT_NOTE_MAX)
 
@@ -41,3 +41,28 @@ export const StudentInputSchema = z.object({
   notes: StudentNotesSchema.default({}),
 })
 export type StudentInput = z.infer<typeof StudentInputSchema>
+
+/** Dữ liệu sửa hồ sơ: gửi trường nào sửa trường đó; `archived` lưu trữ (true) hoặc bỏ lưu trữ (false). */
+export const StudentPatchSchema = z
+  .object({
+    name: StudentInputSchema.shape.name.optional(),
+    grade: StudentInputSchema.shape.grade.optional(),
+    /** Thay toàn bộ ghi chú bằng giá trị gửi lên. */
+    notes: StudentNotesSchema.optional(),
+    archived: z.boolean().optional(),
+  })
+  .refine((patch) => Object.values(patch).some((value) => value !== undefined), {
+    message: 'Cần ít nhất một trường để sửa.',
+  })
+export type StudentPatch = z.infer<typeof StudentPatchSchema>
+
+/** Học sinh kèm số liệu hiển thị ở danh sách (F02). */
+export const StudentSummarySchema = StudentSchema.extend({
+  /** Số đề đã soạn cho em (mọi loại). */
+  examCount: z.number().int().nonnegative(),
+  /** Tỉ lệ đúng của đề đã chấm gần nhất; `null` nếu chưa chấm đề nào. */
+  lastAccuracy: RatioSchema.nullable(),
+  /** Đề gần nhất bị đánh giá Quá khó hoặc tỉ lệ đúng < 40%. */
+  needsAttention: z.boolean(),
+})
+export type StudentSummary = z.infer<typeof StudentSummarySchema>

@@ -21,7 +21,7 @@
 | 1 | Khởi tạo monorepo và công cụ | Sonnet · high | ✅ |
 | 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ✅ |
 | 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ✅ |
-| 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ⬜ |
+| 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ✅ |
 | 5 | Lớp AI: Claude, Gemini, Mock + prompts | Opus · xhigh | ⬜ |
 | 6 | Dữ liệu mẫu (1): câu hỏi lớp 6 và 7 | Sonnet · high | ⬜ |
 | 7 | Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG | Sonnet · high | ⬜ |
@@ -287,7 +287,30 @@ Kiểm tra: pnpm db:migrate, pnpm test, pnpm typecheck, pnpm lint; chạy pnpm d
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 4), commit "step-04: backend nền, CSDL, xác thực, học sinh".
 ```
 
-**Nhật ký bước 4:** _(Claude Code điền)_
+**Nhật ký bước 4** – hoàn thành ngày 2026-12-21 · model: Claude Sonnet 5.5 · effort: high
+- Đã làm:
+  - `env.ts`: đọc `.env` ở gốc repo bằng `process.loadEnvFile` (biến có sẵn trong môi trường được ưu tiên), kiểm tra bằng Zod (ô trống = chưa đặt), `resolveAiMode` đúng docs/02 §3, `describeAi`, `formatAiModeLog` (không bao giờ có key). Thiếu `BETTER_AUTH_SECRET` ở dev thì sinh khóa tạm và cảnh báo khi máy chủ khởi động; ở production thì dừng với thông báo. `pnpm gen:secret` in chuỗi ngẫu nhiên 43 ký tự.
+  - Drizzle + libSQL: `src/db/schema.ts` có 4 bảng Better Auth và 10 bảng nghiệp vụ (JSON dạng text, timestamp integer ms, đủ chỉ mục), khóa ngoại xóa dây chuyền. Migration `drizzle/0000_*.sql` gộp cả bảng Better Auth. `db:generate`, `db:migrate` (tự tạo thư mục `data`), `db:seed` (chỉ tài khoản demo, chạy lại được).
+  - Better Auth: email + mật khẩu (≥ 8 ký tự), adapter Drizzle, mount ở `/api/auth/*`, cookie httpOnly + SameSite=Lax, CORS chỉ cho `WEB_ORIGIN` kèm credentials, kiểm tra Origin/CSRF bật tường minh. Lỗi của Better Auth được Việt hóa. Middleware `requireAuth` đặt `user` vào context.
+  - Routes: `GET /api/health`, `GET /api/curriculum` (Cache-Control + ETag), CRUD `/api/students` (lọc theo tutorId, có `PATCH` với `archived`, danh sách kèm `examCount`, `lastAccuracy`, `needsAttention` tính bằng `@dvs/core` qua 3 truy vấn), `POST /api/demo/login`.
+  - Lỗi thống nhất `{ error: { code, message } }` tiếng Việt; lỗi kiểm tra dữ liệu trả 400 kèm `fields[{path,message}]` (Zod dùng locale `vi`). `AppType` export từ `src/app.ts`.
+- File/thư mục chính: `apps/api/src/{env,app,auth,runtime,index,testing}.ts`, `apps/api/src/db/{schema,client,migrate,seed}.ts`, `apps/api/src/routes/{public,students}.ts`, `apps/api/src/services/{demo,studentStats}.ts`, `apps/api/src/lib/{errors,validate,authErrors}.ts`, `apps/api/src/middleware/auth.ts`, `apps/api/drizzle/`, `apps/api/drizzle.config.ts`, `apps/api/scripts/gen-secret.mjs`; thêm `StudentPatchSchema`, `StudentSummarySchema` vào `packages/shared`.
+- Phiên bản thư viện quan trọng: better-auth@1.7.31 · drizzle-orm@0.45.4 · drizzle-kit@0.31.11 · @libsql/client@0.18.0 · @hono/zod-validator@0.9.2. (drizzle-orm bản `latest` vẫn là 0.45; v1 mới ở dạng beta nên không dùng.)
+- Kiểm tra đã chạy: `pnpm db:migrate` ✔ · `pnpm db:seed` (2 lần, idempotent) ✔ · `pnpm lint` ✔ · `pnpm typecheck` (7 package) ✔ · `pnpm test` → 15 file, 231 test ✔ (api: 34). `pnpm dev` + curl qua proxy `:5173`: đăng ký → đăng nhập (cookie HttpOnly) → tạo học sinh → danh sách; gia sư khác nhận 404; dữ liệu sai nhận 400 tiếng Việt; chưa đăng nhập nhận 401; `/api/demo/login` đặt cookie và đọc được `/api/students`. Đã dừng server và xóa `.env` tạm.
+- Số liệu: 34 test API (17 env, 17 luồng đăng ký/học sinh/R5/demo/lỗi/CORS/CSRF/kiểu `hc`), 14 bảng.
+- Khác với kế hoạch / quyết định quan trọng:
+  - `env.ts` không đọc `.env` lúc import mà qua `getEnv()` (chạy một lần) để test không đụng `.env` thật; `index.ts`, `db:migrate`, `db:seed` gọi hàm này. Cảnh báo khóa tạm chỉ in khi máy chủ khởi động.
+  - `DATABASE_URL` dạng `file:./…` được tính **theo gốc repo** (không theo thư mục chạy), nên chạy từ `apps/api` hay gốc đều dùng cùng một file DB.
+  - `createApp(runtime)` nhận env/DB/auth làm tham số (test dùng DB SQLite tạm, không có biến toàn cục); `AppType = ReturnType<typeof createApp>`. `src/testing.ts` là tiện ích test, bước sau dùng lại.
+  - Tài khoản demo **không có mật khẩu công khai**: mật khẩu suy ra bằng HMAC từ `BETTER_AUTH_SECRET`; nếu khóa đổi (hoặc dùng khóa tạm của dev) thì `demo/login` tự đặt lại mật khẩu rồi đăng nhập. Lưu ý Better Auth với `asResponse` trả phản hồi 401 chứ không ném lỗi.
+  - Better Auth tự tắt kiểm tra Origin khi `NODE_ENV=test`; đã đặt `disableOriginCheck/disableCSRFCheck: false` tường minh để test phản ánh đúng production. Better Auth chỉ kiểm tra Origin khi yêu cầu có cookie.
+  - Lỗi của `/api/auth/*` giữ `{ code, message }` ở gốc (client Better Auth đọc ở đó) và thêm `error: { code, message }` để khớp định dạng chung.
+  - Học sinh của người khác trả **404** (không phải 403) để không lộ sự tồn tại (R5).
+  - Cột `custom_errors.wrong_example` (docs/02 §4 ghi `example`) và `exams.custom_topic` (mới) đã xử lý hai việc tồn đọng của bước 2. Thêm chỉ mục `exams(tutorId)`, `analyses(examId, createdAt)`, `verifications(examId)`, `reports(studentId)`, unique `question_results(gradingId, questionId)`.
+  - `/api/health` ở chế độ mock trả `model: "mock"`, `fastModel: "mock"`.
+  - Chưa làm (đúng phạm vi): ghi log yêu cầu HTTP, phục vụ `apps/web/dist` ở production (bước 15), `POST /api/demo/reset` (bước 8), trường "xưng hô mặc định" của gia sư (F16, bước 9/10).
+- Tồn đọng: không có việc mới; cập nhật mục Vấn đề tồn đọng bên dưới.
+- Commit: `step-04: backend nền, CSDL, xác thực, học sinh` (xem `git log`)
 
 ---
 
@@ -561,10 +584,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 
 ## Vấn đề tồn đọng (Claude Code cập nhật khi phát hiện)
 - [Bước 5] Structured output của Claude hoặc Gemini có thể không hỗ trợ một số ràng buộc trong JSON Schema: `items: Record<questionId, string>` (sinh ra `additionalProperties`), `maxLength`/`maxItems` và `oneOf` (dùng cho Question mcq/essay). Bước 5 cần kiểm tra trên SDK đã cài. Nếu không được, dùng một schema "dây" riêng cho AI, ví dụ `items` thành mảng `{questionId, note}` và `skillId` thành enum. Sau đó `transform` về schema chuẩn và vẫn kiểm tra lại bằng schema trong `packages/shared`.
-- [Bước 4] Hai chỗ lệch giữa CSDL và schema:
-  - Schema dùng trường tùy chọn (`undefined`), còn CSDL trả `null`: tầng repository phải đổi `null` → `undefined` trước khi `parse`.
-  - Đặc tả CSDL đặt tên cột của CustomError là `example`, schema dùng `wrongExample`: hoặc đặt tên cột theo schema, hoặc ánh xạ ở repository.
-- [Bước 4] `Exam.customTopic` (chủ đề tự nhập khi soạn đề) cần một cột tương ứng trong bảng `exams`.
+- [Bước 9] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
 - [Bước 4/13] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)

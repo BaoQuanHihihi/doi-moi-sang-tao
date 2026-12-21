@@ -15,7 +15,11 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
-    "coverage": "vitest run --coverage --project @dvs/core"
+    "coverage": "vitest run --coverage --project @dvs/core",
+    "db:generate": "pnpm --filter @dvs/api db:generate",
+    "db:migrate": "pnpm --filter @dvs/api db:migrate",
+    "db:seed": "pnpm --filter @dvs/api db:seed",
+    "gen:secret": "node apps/api/scripts/gen-secret.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

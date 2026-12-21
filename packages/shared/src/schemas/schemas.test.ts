@@ -12,7 +12,9 @@ import {
   PhotoGradeOutputSchema,
   ReportSummarySchema,
   StudentInputSchema,
+  StudentPatchSchema,
   StudentSchema,
+  StudentSummarySchema,
 } from '../index'
 import { mixTotal } from './mix'
 
@@ -86,6 +88,34 @@ describe('Student schemas', () => {
     }
 
     expect(StudentSchema.safeParse(student).success).toBe(true)
+  })
+})
+
+describe('StudentPatchSchema / StudentSummarySchema', () => {
+  test('patch cần ít nhất một trường và chấp nhận từng phần', () => {
+    expect(StudentPatchSchema.safeParse({}).success).toBe(false)
+    expect(StudentPatchSchema.safeParse({ archived: undefined }).success).toBe(false)
+    expect(StudentPatchSchema.parse({ archived: true })).toEqual({ archived: true })
+    expect(StudentPatchSchema.parse({ name: ' An ', grade: 8 })).toEqual({ name: 'An', grade: 8 })
+    expect(StudentPatchSchema.safeParse({ grade: 5 }).success).toBe(false)
+  })
+
+  test('summary kẹp tỉ lệ trong [0, 1] và cho phép chưa có đề', () => {
+    const base = {
+      id: 's1',
+      name: 'An',
+      grade: 6,
+      notes: {},
+      avatarColor: 'oklch(0.72 0.11 20)',
+      archivedAt: null,
+      createdAt: 1,
+      updatedAt: 1,
+      examCount: 0,
+      lastAccuracy: null,
+      needsAttention: false,
+    }
+    expect(StudentSummarySchema.safeParse(base).success).toBe(true)
+    expect(StudentSummarySchema.safeParse({ ...base, lastAccuracy: 1.2 }).success).toBe(false)
   })
 })
 

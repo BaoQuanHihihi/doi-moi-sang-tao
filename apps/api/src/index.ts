@@ -1,19 +1,23 @@
 import { serve } from '@hono/node-server'
-import { app } from './app'
+import { createApp } from './app'
+import { formatAiModeLog, getEnv, warnIfTemporarySecret } from './env'
+import { createRuntime } from './runtime'
 
-const DEFAULT_PORT = 8787
-const MAX_PORT = 65535
+const env = getEnv()
+const runtime = createRuntime(env)
+const app = createApp(runtime)
 
-/** Đọc cổng từ biến PORT; thiếu thì dùng mặc định, sai định dạng thì dừng ngay. */
-function resolvePort(raw: string | undefined): number {
-  if (raw === undefined || raw === '') return DEFAULT_PORT
-  const port = Number(raw)
-  if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
-    throw new Error(`PORT không hợp lệ: "${raw}" (cần số nguyên từ 1 đến ${MAX_PORT})`)
-  }
-  return port
-}
+warnIfTemporarySecret(env)
+console.log(formatAiModeLog(env))
 
-serve({ fetch: app.fetch, port: resolvePort(process.env.PORT) }, (info) => {
+const server = serve({ fetch: app.fetch, port: env.port }, (info) => {
   console.log(`API đang chạy tại http://localhost:${info.port}`)
 })
+
+function shutdown(): void {
+  server.close()
+  runtime.close()
+  process.exit(0)
+}
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)
