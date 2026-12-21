@@ -19,7 +19,7 @@
 |---|---|---|---|
 | 0 | Chuẩn bị máy, cài skill frontend-design | (thủ công) | ⬜ |
 | 1 | Khởi tạo monorepo và công cụ | Sonnet · high | ✅ |
-| 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ⬜ |
+| 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ✅ |
 | 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ⬜ |
 | 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ⬜ |
 | 5 | Lớp AI: Claude, Gemini, Mock + prompts | Opus · xhigh | ⬜ |
@@ -143,7 +143,76 @@ Khi xong: cập nhật docs/PROGRESS.md (trạng thái ✅, Nhật ký bước 2
 
 **Tiêu chí hoàn thành:** test của `curriculum` xanh; khoảng 150+ kỹ năng và 300+ lỗi.
 
-**Nhật ký bước 2:** _(Claude Code điền)_
+**Nhật ký bước 2** – hoàn thành ngày 2026-12-21 · model: Claude Opus 5.5 · effort: xhigh (theo kế hoạch)
+- Đã làm:
+  - `packages/shared`: schema Zod 4 kèm type và JSDoc tiếng Việt cho:
+    - enum (Level, QuestionType, Fit, ResultStatus, ExamKind, AiMode, SkillStatus);
+    - Mix, Student/StudentInput/StudentNotes;
+    - Question: mcq có đúng 4 lựa chọn và đáp án A–D, essay không có choices;
+    - Exam, Grading, QuestionResult, Analysis, Report/ReportSummary, CustomError;
+    - toàn bộ đầu vào/đầu ra của AI;
+    - sự kiện SSE `progress | question | done | error`.
+  - `toJsonSchema(schema)` dựa trên `z.toJSONSchema`: io `output`, `reused: 'inline'`, bỏ khóa `$schema`, có thể chọn `target`. Dùng làm structured output cho provider AI ở bước 5.
+  - `constants.ts`: giới hạn (độ dài, số câu…), nhãn tiếng Việt cho enum, `AI_ERROR_MESSAGES`.
+  - `packages/curriculum`: khai báo `TopicDef → SkillDef → ErrorDef` bằng slug. `buildCurriculum` tự sinh các trường sau và đóng băng (freeze) mọi đối tượng:
+    - mã `g{lớp}.{chủ-đề}.{kỹ-năng}` và `g{lớp}.{chủ-đề}.err.{slug}`;
+    - thứ tự `order`.
+  - Nội dung đủ 4 lớp theo các chương của sách Kết nối tri thức. Tận dụng các lỗi kèm "cách nhắc" trong TOPICS của bản thử cho các chủ đề tương ứng (lũy thừa, hằng đẳng thức, phương trình bậc nhất, hệ phương trình, đường tròn…).
+  - Export: `getCurriculum`, `getTopic`, `getSkill`, `getSkillsByTopic`, `getErrorsBySkill`, `getErrorsByTopic`, `isValidSkillId`, `getError`, `getTopicsByGrade`, cùng danh sách phẳng `TOPICS`, `SKILLS`, `COMMON_ERRORS`.
+  - Test của curriculum gồm:
+    - mã duy nhất, quan hệ cha–con hợp lệ, mỗi chủ đề 4–8 kỹ năng, mỗi kỹ năng ≥ 2 lỗi;
+    - mọi dữ liệu qua được schema Zod;
+    - kiểm tra vệ sinh nội dung: `wrongExample` có `$…$`, label không chứa LaTeX, đoạn toán chỉ dùng ASCII, lệnh LaTeX không mất dấu `\`, không có ký tự điều khiển;
+    - in thống kê ra log.
+- File/thư mục chính:
+  - `packages/shared/src/{index,constants,json-schema}.ts`
+  - `packages/shared/src/schemas/*.ts`
+  - `packages/curriculum/src/{index,types,build}.ts`
+  - `packages/curriculum/src/grades/grade{6..9}.ts`
+  - `packages/curriculum/src/grades/g{6..9}/*.ts` (mỗi chủ đề một file)
+  - `packages/curriculum/src/curriculum.test.ts`
+- Phiên bản thư viện quan trọng: zod@4.6.7.
+- Kiểm tra đã chạy:
+  - `pnpm lint` → sạch (113 file);
+  - `pnpm typecheck` → 7/7 task ✔;
+  - `pnpm test` → 5 file, 63 test ✔ (curriculum 20, shared 42, api 1).
+- Số liệu: **55 chủ đề · 322 kỹ năng · 677 lỗi thường gặp**.
+
+  | Lớp | Chủ đề | Kỹ năng | Lỗi |
+  |---|---|---|---|
+  | 6 | 12 | 78 | 173 |
+  | 7 | 15 | 84 | 178 |
+  | 8 | 13 | 75 | 153 |
+  | 9 | 15 | 85 | 173 |
+- Khác với kế hoạch / quyết định quan trọng:
+  - Một số mục lớn trong CURR được tách thành nhiều chủ đề để mỗi chủ đề vẫn có 4–8 kỹ năng kiểm tra được:
+    - 7/Tam giác → `tam-giac-bang-nhau`, `tam-giac-can`, `quan-he-tam-giac`;
+    - 8/Đa thức → `da-thuc`, `hang-dang-thuc`, `phan-tich-nhan-tu`;
+    - 8/Tam giác đồng dạng → `tam-giac-dong-dang`, `pythagore`;
+    - 9/Bất đẳng thức → `bat-dang-thuc`, `phuong-trinh-quy-ve-bac-nhat`;
+    - 9/Đường tròn → `cung-va-day`, `duong-tron`.
+  - Thêm `g6.hinh-hoc-co-ban` (điểm, đường thẳng, đoạn thẳng, tia, góc) theo sách Kết nối tri thức lớp 6.
+  - Chỉnh phạm vi theo sách Kết nối tri thức (sách là căn cứ, CURR chỉ là mục lục tham khảo):
+    - Hình chóp đều đặt ở lớp 8.
+    - Định lí Pythagore ở lớp 8 (chương IX); chương tứ giác không dùng định lí này.
+    - Phương trình tích và phương trình chứa ẩn ở mẫu chuyển sang lớp 9; lớp 8 chỉ có phương trình bậc nhất một ẩn.
+    - Lớp 7 không dùng công thức "số kết quả thuận lợi / tổng số kết quả".
+    - Xác suất lớp 9 dừng ở không gian mẫu và xác suất cổ điển, **không có xác suất có điều kiện** (CURR ghi có nhưng chương trình GDPT 2018 không có).
+    - Hệ thức lượng lớp 9 chỉ gồm tỉ số lượng giác và hệ thức cạnh–góc.
+    - Không có hình nón cụt, không tính số trung bình của mẫu ghép nhóm.
+  - Lỗi thường gặp nằm cùng file với chủ đề (`grades/gN/<chủ-đề>.ts`), không tách sang thư mục `errors/` riêng, để kỹ năng và lỗi của nó luôn ở cạnh nhau.
+  - Schema Zod của Topic/Skill/CommonError đặt ở `shared/src/schemas/curriculum.ts`; `curriculum` dùng lại và re-export type. Thêm hai hàm `getError`, `getTopicsByGrade`.
+  - Bổ sung ngoài yêu cầu:
+    - `CustomError` dùng trường `wrongExample`, cùng tên với lỗi trong chương trình;
+    - `Exam.customTopic` cho đề có chủ đề tự nhập;
+    - `GradingInputSchema`;
+    - hằng số và `AI_ERROR_MESSAGES` trong `constants.ts`.
+  - Test của curriculum thêm `/// <reference types="node" />` để in thống kê bằng `console.log`. Các file mã nguồn vẫn chỉ dùng lib ES2023.
+- Tồn đọng: có 3 việc, chi tiết ở mục Vấn đề tồn đọng:
+  - giới hạn structured output của AI (bước 5);
+  - ánh xạ `null`/`undefined` và tên cột `example` ↔ `wrongExample` (bước 4);
+  - cột cho `Exam.customTopic` (bước 4).
+- Commit: `step-02: schema dùng chung và chương trình Toán 6–9` (xem `git log`)
 
 ---
 
@@ -469,7 +538,11 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 ---
 
 ## Vấn đề tồn đọng (Claude Code cập nhật khi phát hiện)
-- _(trống)_
+- [Bước 5] Structured output của Claude hoặc Gemini có thể không hỗ trợ một số ràng buộc trong JSON Schema: `items: Record<questionId, string>` (sinh ra `additionalProperties`), `maxLength`/`maxItems` và `oneOf` (dùng cho Question mcq/essay). Bước 5 cần kiểm tra trên SDK đã cài. Nếu không được, dùng một schema "dây" riêng cho AI, ví dụ `items` thành mảng `{questionId, note}` và `skillId` thành enum. Sau đó `transform` về schema chuẩn và vẫn kiểm tra lại bằng schema trong `packages/shared`.
+- [Bước 4] Hai chỗ lệch giữa CSDL và schema:
+  - Schema dùng trường tùy chọn (`undefined`), còn CSDL trả `null`: tầng repository phải đổi `null` → `undefined` trước khi `parse`.
+  - Đặc tả CSDL đặt tên cột của CustomError là `example`, schema dùng `wrongExample`: hoặc đặt tên cột theo schema, hoặc ánh xạ ở repository.
+- [Bước 4] `Exam.customTopic` (chủ đề tự nhập khi soạn đề) cần một cột tương ứng trong bảng `exams`.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
 ```markdown
