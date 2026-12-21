@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Chỉ cho phép các gói đã biết chạy script cài đặt.
+onlyBuiltDependencies:
+  - esbuild

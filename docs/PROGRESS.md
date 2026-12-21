@@ -1,0 +1,485 @@
+# PROGRESS – Kế hoạch triển khai và nhật ký
+
+> File này vừa là **kịch bản prompt** để dán vào Claude Code, vừa là **nhật ký tiến độ**. Sau mỗi bước, Claude Code tự cập nhật mục "Nhật ký" của bước đó và bảng trạng thái.
+
+## Cách dùng
+1. Mở Terminal tại thư mục dự án, chạy `claude`.
+2. Mỗi bước nên chạy trong **một phiên sạch**: gõ `/clear` trước khi dán prompt mới (bộ nhớ dài hạn nằm ở `CLAUDE.md` và file này, nên không mất ngữ cảnh).
+3. Chọn model và mức suy luận theo từng bước:
+   - `/model opus` hoặc `/model sonnet` (Opus 5.5 / Sonnet 5.5 tại thời điểm viết)
+   - `/effort high` hoặc `/effort xhigh` (các mức: low, medium, high, xhigh, max)
+   - Nếu tài khoản không có Opus: dùng Sonnet và **tăng effort lên một bậc**.
+4. Dán nguyên khối prompt của bước. Khi Claude hỏi quyền chạy lệnh (cài gói, chạy test…), đọc rồi đồng ý.
+5. Khi xong, xem nhanh phần "Nhật ký" Claude đã ghi, chạy thử `pnpm dev` nếu bước có giao diện, rồi sang bước tiếp theo.
+6. Nếu một bước lỗi giữa chừng: dán lại prompt kèm câu "Tiếp tục bước N từ chỗ dang dở, xem nhật ký và git status để biết đã làm gì."
+
+## Bảng trạng thái
+
+| Bước | Nội dung | Model · Effort | Trạng thái |
+|---|---|---|---|
+| 0 | Chuẩn bị máy, cài skill frontend-design | (thủ công) | ⬜ |
+| 1 | Khởi tạo monorepo và công cụ | Sonnet · high | ✅ |
+| 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ⬜ |
+| 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ⬜ |
+| 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ⬜ |
+| 5 | Lớp AI: Claude, Gemini, Mock + prompts | Opus · xhigh | ⬜ |
+| 6 | Dữ liệu mẫu (1): câu hỏi lớp 6 và 7 | Sonnet · high | ⬜ |
+| 7 | Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG | Sonnet · high | ⬜ |
+| 8 | Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán | Opus · high | ⬜ |
+| 9 | API nghiệp vụ đầy đủ | Opus · high | ⬜ |
+| 10 | Frontend nền + design system + xác thực + tổng quan | Opus · high | ⬜ |
+| 11 | UI học sinh + soạn đề | Opus · high | ⬜ |
+| 12 | UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả | Opus · high | ⬜ |
+| 13 | UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai | Opus · high | ⬜ |
+| 14 | UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh | Opus · high | ⬜ |
+| 15 | Kiểm thử E2E, hoàn thiện, production build, README | Sonnet · high | ⬜ |
+| 16 | Rà soát cuối theo đặc tả | Opus · xhigh | ⬜ |
+
+Ký hiệu: ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong nhưng còn tồn đọng
+
+---
+
+## Bước 0 – Chuẩn bị (làm tay, không cần Claude)
+
+1. Cài **Node.js LTS** (≥ 24) từ nodejs.org hoặc `brew install node`. Kiểm tra: `node -v`.
+2. Bật pnpm: `corepack enable` → `pnpm -v`.
+3. Cài/cập nhật **Claude Code**: `claude update` (hoặc theo hướng dẫn tại code.claude.com). Kiểm tra `claude --version`.
+4. Tại thư mục dự án, tải skill thiết kế vào repo:
+   ```bash
+   mkdir -p .claude/skills/frontend-design
+   curl -fsSL https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md \
+     -o .claude/skills/frontend-design/SKILL.md
+   ```
+   Mở file vừa tải và đọc qua. Các cách cài khác xem `docs/03-thiet-ke-giao-dien.md` §6.
+5. (Tùy chọn) Lấy API key: Claude tại console.anthropic.com (trả phí riêng, không đi kèm gói Claude Pro), Gemini tại aistudio.google.com (có gói miễn phí, giới hạn lượt/phút; ở gói miễn phí Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm → chỉ dùng dữ liệu giả). **Không có key vẫn làm và chạy được toàn bộ.**
+6. `git init` (nếu chưa) – Claude sẽ commit sau mỗi bước.
+
+**Nhật ký bước 0:** _(tự điền: ngày làm, phiên bản Node/pnpm/Claude Code)_
+
+---
+
+## Bước 1 – Khởi tạo monorepo và công cụ
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 1 trong docs/PROGRESS.md của dự án "Đề Vừa Sức".
+Trước tiên hãy đọc CLAUDE.md, docs/02-kien-truc-ky-thuat.md (§1, §2, §3, §9) và lướt docs/01-dac-ta-san-pham.md.
+
+Mục tiêu: dựng khung monorepo chạy được, chưa có tính năng.
+
+Yêu cầu:
+1. Kiểm tra phiên bản Node (≥ 24) và pnpm. Tạo package.json gốc (private, "packageManager" ghi đúng phiên bản pnpm đang dùng), pnpm-workspace.yaml (apps/*, packages/*), turbo.json (pipeline: dev [persistent, không cache], build, typecheck, lint, test), tsconfig.base.json (strict, moduleResolution bundler, target ES2023), biome.json (lint + format, 2 spaces, single quotes, không semicolon thừa), .gitignore (node_modules, dist, .turbo, .env, apps/api/data/*.db*, apps/api/data/uploads, playwright-report…), .editorconfig, .nvmrc.
+2. Tạo các package rỗng nhưng build/typecheck được, mỗi package có package.json, tsconfig.json kế thừa base, src/index.ts:
+   - packages/shared, packages/curriculum, packages/core, packages/ai, packages/mock-data (tên @dvs/<tên>, dùng "exports" trỏ thẳng tới src/index.ts cho dev; dùng workspace:* khi phụ thuộc lẫn nhau).
+   - apps/api: Hono (cài bản mới nhất; nếu là Hono v5 thì dùng adapter Node tương ứng theo tài liệu v5, nếu v4 dùng @hono/node-server), tsx cho dev, route GET /api/health trả {ok:true}. Cổng từ env PORT (mặc định 8787).
+   - apps/web: React 19 + Vite (bản mới nhất) + @vitejs/plugin-react + React Compiler (babel-plugin-react-compiler, theo hướng dẫn chính thức hiện hành), Tailwind CSS v4 qua @tailwindcss/vite với app.css chỉ gồm `@import "tailwindcss";`, trang tạm hiển thị "Đề Vừa Sức" và kết quả gọi /api/health. Vite proxy /api → http://localhost:8787.
+3. Script gốc: dev, build, start, typecheck, lint (biome check), format, test (vitest ở các package có test). `pnpm dev` phải chạy song song api và web.
+4. Tạo .env.example đúng nội dung docs/02 §3 (giá trị trống cho key) và README.md ngắn (cách chạy, trỏ tới docs/).
+5. Cài Vitest ở gốc (workspace/projects) để các package sau chỉ cần thêm file *.test.ts.
+
+Kiểm tra: pnpm install, pnpm typecheck, pnpm lint, pnpm build đều thành công; chạy pnpm dev, dùng curl gọi http://localhost:8787/api/health và http://localhost:5173/api/health (qua proxy) đều trả ok, rồi dừng server.
+
+Khi xong:
+- Cập nhật docs/PROGRESS.md: đổi trạng thái bước 1 thành ✅ trong bảng, điền "Nhật ký bước 1" theo MẪU NHẬT KÝ ở cuối file (phiên bản thực tế của các thư viện chính, file chính đã tạo, lệnh kiểm tra, vấn đề tồn đọng).
+- git add -A && git commit -m "step-01: khởi tạo monorepo".
+```
+
+**Tiêu chí hoàn thành:** `pnpm dev` chạy cả hai app; health check qua proxy trả `ok`.
+
+**Nhật ký bước 1** – hoàn thành ngày 2026-12-21 · model: Claude Sonnet 5.5 · effort: high
+- Đã làm:
+  - Dựng monorepo pnpm + Turborepo; `git init` (nhánh `main`) vì thư mục chưa phải repo.
+  - 5 package rỗng `@dvs/shared|curriculum|core|ai|mock-data` (`exports` trỏ thẳng `src/index.ts`, phụ thuộc lẫn nhau bằng `workspace:*`).
+  - `apps/api`: Hono v5 + `@hono/node-server` v2, `GET /api/health` → `{ ok: true }`, cổng từ `PORT` (mặc định 8787), có 1 test Vitest.
+  - `apps/web`: React 19 + Vite 8 + React Compiler (Babel preset) + Tailwind v4; trang tạm "Đề Vừa Sức" gọi `/api/health`; Vite proxy `/api` → `http://localhost:8787`.
+  - Vitest ở gốc với `test.projects: ['apps/*', 'packages/*']` — package sau chỉ cần thêm `*.test.ts`.
+  - `.env.example` theo docs/02 §3 và `README.md` ngắn.
+- File/thư mục chính: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts`, `.gitignore`, `.editorconfig`, `.nvmrc`, `.env.example`, `README.md`, `apps/api/src/{app,index}.ts`, `apps/web/{vite.config.ts,src/App.tsx,src/styles/app.css}`, `packages/*/`.
+- Phiên bản thư viện quan trọng: node v25.8.1 (`.nvmrc` = 24, `engines` ≥ 24) · pnpm 10.33.0 · hono@5.0.3 · @hono/node-server@2.1.13 · tsx@4.23.16 · react/react-dom@19.3.1 · vite@8.4.4 · @vitejs/plugin-react@6.3.1 · @rolldown/plugin-babel@0.3.2 · babel-plugin-react-compiler@1.0.0 · @babel/core@8.1.9 · tailwindcss/@tailwindcss/vite@4.3.5 · typescript@7.1.2 · turbo@2.11.17 · @biomejs/biome@2.6.11 · vitest@5.1.2 · @types/node@24.19.5.
+- Kiểm tra đã chạy: `pnpm install` ✔ · `pnpm typecheck` (7 package) ✔ · `pnpm lint` ✔ · `pnpm test` (1 test) ✔ · `pnpm build` ✔ (web: 220 kB JS, 69 kB gzip) · `pnpm dev` + `curl localhost:8787/api/health` và `curl localhost:5173/api/health` (qua proxy) đều trả `{"ok":true}`; đã dừng server sau khi kiểm tra. Đã xác nhận mã đã biên dịch của `App.tsx` có `compiler-runtime` (React Compiler chạy thật).
+- Số liệu: 7 package workspace, 1 file test.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Hono mới nhất là **v5**; theo docs v5 của adapter, dùng `serve({ fetch, port }, cb)` từ `@hono/node-server` v2 (peer `hono ^4 || ^5`).
+  - React Compiler theo hướng dẫn hiện hành của `@vitejs/plugin-react` v6: `babel({ presets: [reactCompilerPreset()] })` từ `@rolldown/plugin-babel` (cần peer `@babel/core`). Không dùng tùy chọn `compiler` bằng Rust vì tài liệu ghi còn thử nghiệm.
+  - TypeScript 7 (bản native) vẫn dùng lệnh `tsc` bình thường.
+  - `@types/node` ghim `^24` (khớp mức Node tối thiểu) thay vì bản mới nhất 26, để không vô tình dùng API chưa có ở Node 24.
+  - Chỉ các package có việc để build mới có script `build` (hiện chỉ `apps/web`); package dùng chung chạy thẳng từ `src` nên chỉ có `typecheck`. `apps/api` chạy production bằng `tsx` (không đóng gói); bước 15 quyết định lại nếu cần Dockerfile.
+  - `pnpm test` gọi thẳng `vitest run` ở gốc (không qua Turbo) để `projects` gom kết quả một chỗ; `turbo.json` vẫn khai báo task `test` như yêu cầu.
+  - `pnpm format` = `biome check --write .` (cả định dạng lẫn sửa lint an toàn). `biome.json` dùng `"preset": "recommended"` vì `recommended` đã bị đánh dấu deprecated ở Biome 2.6.
+  - `pnpm-workspace.yaml` thêm `onlyBuiltDependencies: [esbuild]` (pnpm 10 chặn script cài đặt mặc định).
+  - `.env.example`: chép nguyên docs/02 §3, chỉ sửa chú thích của `BETTER_AUTH_SECRET` (đưa lên dòng riêng vì chú thích cùng dòng với giá trị rỗng dễ bị parse thành giá trị; ghi đúng là bước 4 với lệnh `pnpm gen:secret`, docs/02 ghi "bước 3").
+  - Chưa đọc `PORT` qua `env.ts`/Zod vì `env.ts` thuộc bước 4; tạm kiểm tra thủ công trong `apps/api/src/index.ts`.
+- Tồn đọng: không.
+- Commit: `step-01: khởi tạo monorepo` (xem `git log`)
+
+---
+
+## Bước 2 – Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi
+**Model:** Opus · **Effort:** xhigh
+
+```text
+Bạn đang làm BƯỚC 2 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (toàn bộ), docs/02-kien-truc-ky-thuat.md (§4, §5, §7), docs/05-du-lieu-mau.md (§3), và trong docs/reference/de-vua-suc-ban-thu.html hãy đọc các hằng CURR (mục lục chủ đề theo lớp) và TOPICS (dạng bài + lỗi thường gặp có "cách nhắc").
+
+Phần A – packages/shared (Zod 4):
+Định nghĩa và export schema + type (kèm JSDoc tiếng Việt ngắn) cho:
+- Level ('easy'|'medium'|'hard'), QuestionType ('mcq'|'essay'), Fit ('easy'|'ok'|'hard'), ResultStatus ('correct'|'wrong'|'skipped'), ExamKind ('diagnostic'|'practice'|'composed'), AiMode ('claude'|'gemini'|'mock'), SkillStatus ('untested'|'gap'|'filling'|'filled'|'solid').
+- Mix (mcq/essay × easy/medium/hard, số nguyên ≥ 0), StudentNotes, Student, StudentInput.
+- Question (đúng các trường ở docs/01 F03: id, position, type, level, skillId, target, text, choices?, answer, solution, distractors?, figureSvg?, verifyStatus, verifyAiAnswer?). Ràng buộc: mcq có đúng 4 choices và answer ∈ A–D; essay không có choices.
+- Exam, Grading, QuestionResult, Analysis, Report, ReportSummary, CustomError.
+- Đầu vào/đầu ra của AI: GenerateExamInput, GeneratedExam (title, rationale[≤3], questions[]), SolveInput/SolveOutput, AnalyzeInput/AnalysisOutput (overview, patterns[≤4], nextSuggestion, items: Record<questionId,string>), ReportInput/ParentMessageOutput, PhotoGradeInput/PhotoGradeOutput (theo câu: status, wrongStep?, reason?, confidence 0–1), FigureInput/FigureOutput.
+- Hàm tiện ích toJsonSchema(schema) dùng z.toJSONSchema để provider AI dùng làm structured output.
+- Các kiểu sự kiện SSE: progress, question, done, error.
+
+Phần B – packages/curriculum:
+- Kiểu Topic, Skill, CommonError như docs/02 §5. Mã ổn định kebab-case không dấu, dạng g6.luy-thua.nhan-cung-co-so; lỗi dạng g6.luy-thua.err.<slug>.
+- Nội dung: TẤT CẢ chủ đề Toán lớp 6, 7, 8, 9 theo CURR (chương trình GDPT 2018, sách Kết nối tri thức). Mỗi chủ đề 4–8 kỹ năng cụ thể, kiểm tra được bằng một câu hỏi (ví dụ "Nhân hai lũy thừa cùng cơ số", không phải "Hiểu lũy thừa"), có description và examplePattern. Mỗi kỹ năng ≥ 2 lỗi thường gặp với label, wrongExample (có LaTeX) và tip (cách nhắc ngắn, giọng gia sư). Tận dụng TOPICS của bản thử cho các chủ đề đã có.
+- Viết chính xác về chuyên môn Toán và đúng phạm vi từng lớp (không đưa kiến thức lớp trên xuống lớp dưới).
+- Export: getCurriculum(), getTopic(id), getSkill(id), getSkillsByTopic(id), getErrorsBySkill(id), getErrorsByTopic(id), isValidSkillId(id), và danh sách phẳng.
+- Test: mọi id duy nhất, mọi skill thuộc topic tồn tại, mọi error thuộc skill tồn tại, mỗi topic có 4–8 skill, mỗi skill ≥ 2 error, in ra thống kê (số chủ đề, kỹ năng, lỗi) trong test log.
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm test.
+Khi xong: cập nhật docs/PROGRESS.md (trạng thái ✅, Nhật ký bước 2 theo MẪU NHẬT KÝ, ghi rõ số chủ đề/kỹ năng/lỗi), commit "step-02: schema dùng chung và chương trình Toán 6–9".
+```
+
+**Tiêu chí hoàn thành:** test của `curriculum` xanh; khoảng 150+ kỹ năng và 300+ lỗi.
+
+**Nhật ký bước 2:** _(Claude Code điền)_
+
+---
+
+## Bước 3 – Logic thuần (`packages/core`) + unit test
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 3 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (F03 bước 3, F04, F06, F09, F10, §5), docs/02 §8, và các hàm suggest, splitMix, historyDigest, normAns, stats trong docs/reference/de-vua-suc-ban-thu.html.
+
+Viết trong packages/core các hàm thuần (không I/O), dùng type từ @dvs/shared, mỗi hàm có test Vitest đầy đủ nhánh:
+1. suggestMix({ kind, gradedExams }) → { mix, shift, reasons[] } đúng quy tắc F04 (bảng shift −2..+2, mặc định đầu vào 3/4/3, tách mcq = round(n/2), hai đề liên tiếp cùng đánh giá → tăng một bậc, kẹp [−2,2], lý do tiếng Việt kèm ngày dd/MM, thêm "Phân tích gần nhất: …" nếu có patterns).
+2. estimateMinutes(mix) (Dễ 2, TB 4, Khó 7 phút/câu).
+3. examStats(exam, grading) → { total, correct, wrong, skipped, accuracy }.
+4. normalizeAnswer(s) và answersMatch(a, b, isMcq) đúng F06.
+5. examSignature(questions) (chuỗi băm ổn định từ text+choices+answer) để biết đề đã đổi chưa.
+6. computeSkillMap(attempts[]) → Map<skillId, { status, history[] }> đúng 5 trạng thái F09 (attempt gồm examId, gradedAt, skillId, status). Thêm summarizeSkillMap → số lượng theo trạng thái.
+7. historyDigest(exams) – tóm tắt 2 đề đã chấm gần nhất thành văn bản tiếng Việt (≤ 4500 ký tự) để đưa vào prompt AI.
+8. buildReportSummary({ student, exams, gradings, skillMapBefore, skillMapAfter, period }) → ReportSummary (số đề, tỉ lệ đúng đầu kỳ/cuối kỳ, kỹ năng mới đã lấp/vững, kỹ năng còn hổng, kế hoạch từ nextSuggestion gần nhất). Đây là nguồn số liệu DUY NHẤT cho tin nhắn phụ huynh.
+9. needsAttention(student, latestExam) theo F02.
+
+Kiểm tra: pnpm test (độ phủ packages/core ≥ 90% dòng, thêm script coverage), pnpm typecheck, pnpm lint.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 3), commit "step-03: logic nghiệp vụ thuần và unit test".
+```
+
+**Nhật ký bước 3:** _(Claude Code điền)_
+
+---
+
+## Bước 4 – Backend nền: env, CSDL, xác thực, học sinh
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 4 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F01, F02, F16, §5, §7), docs/02 (§1, §3, §4, §6, §9).
+
+Yêu cầu trong apps/api:
+1. src/env.ts: đọc .env ở gốc repo (dùng cơ chế có sẵn của Node như process.loadEnvFile hoặc dotenv), kiểm tra bằng Zod, export env đã chuẩn hóa và hàm resolveAiMode(env) đúng quy tắc docs/02 §3 (có test 5 trường hợp + AI_FORCE_MOCK). Log một dòng chế độ AI khi khởi động, không bao giờ in key. Nếu thiếu BETTER_AUTH_SECRET ở dev thì tự sinh tạm và cảnh báo; thêm script `pnpm gen:secret` in chuỗi ngẫu nhiên.
+2. Drizzle ORM + libSQL (@libsql/client), file DB theo DATABASE_URL. Viết src/db/schema.ts cho tất cả bảng nghiệp vụ ở docs/02 §4 (JSON lưu dạng text với mode json, timestamp dạng integer ms), chỉ mục như mô tả. drizzle.config.ts, script db:generate, db:migrate (tạo thư mục data nếu chưa có).
+3. Better Auth (bản mới nhất, adapter Drizzle, email + mật khẩu), mount ở /api/auth/*, cookie httpOnly, CORS chỉ cho WEB_ORIGIN với credentials. Middleware requireAuth đặt user vào context. Tạo các bảng của Better Auth bằng công cụ của nó (hoặc schema Drizzle tương ứng) và gộp vào migration.
+4. Routes (Hono, @hono/zod-validator, schema từ @dvs/shared):
+   - GET /api/health → { ok, ai: { mode, model, fastModel } } (đọc từ env, chưa cần gọi AI).
+   - GET /api/curriculum (từ @dvs/curriculum, có Cache-Control).
+   - CRUD /api/students và /api/students/:id đúng F02 (lọc theo tutorId; danh sách kèm examCount, lastAccuracy, needsAttention dùng @dvs/core – hiện chưa có đề thì trả giá trị rỗng hợp lý; xóa 2 bước làm ở UI, API chỉ cần DELETE; có PATCH archived).
+   - POST /api/demo/login: đăng nhập tài khoản demo@devuasuc.vn (tạo nếu chưa có) và đặt cookie phiên.
+5. Xử lý lỗi thống nhất: mọi lỗi trả { error: { code, message } } với message tiếng Việt; lỗi validation trả 400 kèm chi tiết trường.
+6. Export type AppType từ src/app.ts để web dùng hc<AppType>.
+7. Script db:seed tạm thời chỉ tạo tài khoản demo (bước 8 sẽ nạp dữ liệu đầy đủ).
+
+Test (Vitest, DB SQLite trong bộ nhớ hoặc file tạm): resolveAiMode; đăng ký → đăng nhập → tạo học sinh → không đọc được học sinh của người khác (R5).
+Kiểm tra: pnpm db:migrate, pnpm test, pnpm typecheck, pnpm lint; chạy pnpm dev và dùng curl thử đăng ký/đăng nhập/tạo học sinh với cookie.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 4), commit "step-04: backend nền, CSDL, xác thực, học sinh".
+```
+
+**Nhật ký bước 4:** _(Claude Code điền)_
+
+---
+
+## Bước 5 – Lớp AI: Claude, Gemini, Mock + prompts
+**Model:** Opus · **Effort:** xhigh
+
+```text
+Bạn đang làm BƯỚC 5 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F03, F06, F08, F10, F13, F14, §5 R7–R8, §6), docs/02 §3 và §7, docs/05 (toàn bộ), và các hàm buildPrompt, buildAnalysisPrompt, generate, verify, analyze, sampleErrorText trong docs/reference/de-vua-suc-ban-thu.html.
+
+Mục tiêu: hoàn thiện packages/ai với interface AiProvider (docs/02 §7) và 3 provider. Dữ liệu mock thật sẽ được tạo ở bước 6–8; ở bước này tạo khung packages/mock-data và một file mẫu nhỏ để chạy test.
+
+1. packages/ai/src/types.ts: interface AiProvider, AiEnv, lỗi chuẩn AiError có code: 'rate_limited' | 'auth' | 'invalid_output' | 'network' | 'attachment' | 'aborted' | 'unknown' (map sang thông báo tiếng Việt ở docs/01 §6).
+2. prompts/ (tiếng Việt, mỗi tác vụ một file, hàm thuần trả { system, user }): generateExam, fillMissing (chỉ xin bổ sung câu thiếu, kèm danh sách câu đã có), solveIndependently, analyzeResults, writeParentMessage (chỉ dùng số liệu trong ReportSummary, cấm bịa số), gradeFromPhotos, drawFigure. Port ý tưởng từ bản thử nhưng bỏ định dạng @@ vì dùng structured output. Đưa vào prompt: ghi chú hồ sơ, lý do độ khó, historyDigest, danh sách kỹ năng hợp lệ của chủ đề (id + tên), lỗi thường gặp của chủ đề, các câu đã giao gần đây, yêu cầu viết LaTeX trong $...$ chỉ dùng lệnh KaTeX cơ bản, số thập phân dùng {,}, lời giải ≤ 4 dòng, phương án nhiễu là lỗi thường gặp và gắn errorId.
+3. providers/claude.ts với @anthropic-ai/sdk (bản mới nhất): đọc kiểu trong node_modules để dùng đúng API structured output hiện hành của Messages API; nếu không có thì dùng tool use bắt buộc với input_schema = JSON Schema của output. Dùng streaming để phát onProgress (đếm số câu đã hoàn chỉnh). Model: CLAUDE_MODEL (deep/soạn đề), CLAUDE_MODEL_FAST (kiểm tra chéo, tin nhắn phụ huynh). Ảnh base64, PDF dạng document. Hỗ trợ AbortSignal. Map lỗi SDK → AiError.
+4. providers/gemini.ts với @google/genai (KHÔNG dùng @google/generative-ai): đọc kiểu trong node_modules để dùng đúng trường cấu hình JSON output + schema của phiên bản đã cài; streaming với generateContentStream để phát onProgress. Model GEMINI_MODEL / GEMINI_MODEL_FAST. Ảnh/PDF qua inlineData. Map lỗi.
+5. retry.ts: parse bằng Zod; sai → gọi lại 1 lần kèm lời nhắc lỗi định dạng; kiểm tra skillId hợp lệ (isValidSkillId), số câu đúng mix (cắt thừa; thiếu → fillMissing tối đa 2 lần); answer của mcq ∈ A–D.
+6. providers/mock.ts: dùng packages/mock-data (loader + pick + render theo docs/05 §5, §9), giả lập độ trễ MOCK_LATENCY_MS chia đều cho từng câu và gọi onProgress, tôn trọng AbortSignal. Kiểm tra chéo: trả đúng đáp án, trừ câu mockVerifyMismatch → trả đáp án khác. Phân tích/báo cáo/chấm ảnh: chọn kịch bản khớp điều kiện và thay biến bằng dữ liệu thật.
+7. index.ts: createAiProvider(env) theo resolveAiMode.
+8. packages/mock-data: tạo khung loader.ts (đọc YAML bằng thư viện yaml, cache trong bộ nhớ), validate.ts (Zod + kiểm tra skillId tồn tại + kiểm tra độ phủ có thể bật/tắt), pick.ts, render.ts (thay biến {ten}…), script `pnpm mock:validate` ở gốc. Tạo tạm 1 file fixtures/exams/g6/luy-thua.yaml (khoảng 12 câu đúng định dạng docs/05 §3) và 1–2 kịch bản phân tích/báo cáo/chấm ảnh để test chạy được.
+9. Ghi lại token sử dụng trả về từ SDK (inputTokens, outputTokens) trong kết quả trả về để API lưu ai_usage.
+
+Test: prompts là hàm thuần (snapshot ngắn), retry (giả lập output sai rồi đúng), mock provider với 20 tổ hợp yêu cầu ngẫu nhiên (đúng cơ cấu, đúng skill, không trùng câu), createAiProvider chọn đúng provider. Viết thêm script `pnpm ai:smoke` (apps/api/scripts) gọi thử generateExam với 3 câu bằng provider hiện hành và in kết quả – nếu chưa có key thì chạy mock.
+Kiểm tra: pnpm test, pnpm typecheck, pnpm lint, pnpm mock:validate, pnpm ai:smoke.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 5, ghi rõ cách SDK Claude/Gemini làm structured output ở phiên bản đã cài), commit "step-05: lớp AI Claude/Gemini/Mock".
+```
+
+**Nhật ký bước 5:** _(Claude Code điền)_
+
+---
+
+## Bước 6 – Dữ liệu mẫu (1): câu hỏi lớp 6 và lớp 7
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 6 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/05-du-lieu-mau.md (toàn bộ, đặc biệt §3, §4), packages/curriculum (chủ đề và kỹ năng lớp 6, 7) và file mẫu packages/mock-data/fixtures/exams/g6/luy-thua.yaml.
+
+Nhiệm vụ: viết bộ câu hỏi YAML cho MỌI chủ đề lớp 6 và lớp 7 trong packages/curriculum, mỗi chủ đề một file trong fixtures/exams/g6/ và g7/ (hoàn thiện lại cả luy-thua.yaml).
+Yêu cầu bắt buộc:
+- Mỗi chủ đề ≥ 12 câu, có ≥ 2 câu cho mỗi tổ hợp {easy, medium, hard} × {mcq, essay}; chủ đề trọng tâm (lũy thừa, phân số, số nguyên, tính chia hết, tam giác bằng nhau, biểu thức đại số/đa thức một biến, số hữu tỉ) ≥ 20 câu.
+- Mọi kỹ năng của chủ đề có ≥ 2 câu. skillId và errorId phải tồn tại trong packages/curriculum.
+- Đa dạng dạng bài: tính toán, điền khuyết, so sánh, tìm x, chứng minh ngắn, câu nhiều ý a/b/c, toán thực tế gần gũi với học sinh Việt Nam (tiền điện, mua sắm giảm giá, chia kẹo, diện tích vườn, nhiệt độ âm, độ cao so với mực nước biển, quãng đường…). Không lặp khuôn câu.
+- ≥ 30% số câu có target; trắc nghiệm có distractors gắn errorId cho từng phương án sai (nếu không có lỗi phù hợp thì null).
+- Văn phong đề chuẩn sách giáo khoa Việt Nam, đúng phạm vi kiến thức từng lớp. LaTeX trong $...$, chỉ lệnh KaTeX cơ bản, số thập phân viết 2{,}5. Lời giải ≤ 4 dòng.
+- Đánh dấu mockVerifyMismatch: true cho đúng 2 câu ở lớp 6 và 2 câu ở lớp 7 (ghi chú # lý do).
+- TỰ KIỂM TRA: sau khi viết mỗi file, tự giải lại từng câu một cách độc lập và so với answer; sửa mọi sai sót. Ghi số câu đã sửa vào nhật ký.
+
+Kiểm tra: pnpm mock:validate (bật kiểm tra độ phủ cho lớp 6, 7), pnpm test.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 6 với bảng số câu theo chủ đề), commit "step-06: dữ liệu mẫu lớp 6–7".
+```
+
+**Nhật ký bước 6:** _(Claude Code điền)_
+
+---
+
+## Bước 7 – Dữ liệu mẫu (2): câu hỏi lớp 8 và lớp 9 + hình SVG
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 7 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/05-du-lieu-mau.md, packages/curriculum (lớp 8, 9) và các file đã làm ở fixtures/exams/g6, g7 để giữ thống nhất phong cách.
+
+Nhiệm vụ: làm giống hệt bước 6 cho MỌI chủ đề lớp 8 và lớp 9 (fixtures/exams/g8/, g9/). Chủ đề trọng tâm ≥ 20 câu: hằng đẳng thức, phân thức, phương trình bậc nhất một ẩn, tam giác đồng dạng, căn thức, hệ hai phương trình bậc nhất hai ẩn, phương trình bậc hai và hệ thức Vi-ét, đường tròn và góc với đường tròn. Lớp 9 thêm các bài toán thực tế kiểu đề thi vào lớp 10 (lập phương trình/hệ phương trình, hình học thực tế).
+Thêm hình minh họa:
+- fixtures/figures/*.yaml: ≥ 10 hình SVG cho các câu hình học (lớp 7–9), mỗi hình có id, questionId, svg. SVG tối giản: viewBox, line/circle/path/polygon/text, stroke màu tối, không script, không href ngoài, có aria-label tiếng Việt. Câu tương ứng thêm trường figureId.
+- Đánh dấu mockVerifyMismatch: true cho 2 câu lớp 8 và 2 câu lớp 9.
+- TỰ KIỂM TRA toán học như bước 6.
+
+Kiểm tra: pnpm mock:validate (bật kiểm tra độ phủ cho cả 4 lớp, tổng ≥ 400 câu), pnpm test.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 7, bảng số câu theo chủ đề và tổng), commit "step-07: dữ liệu mẫu lớp 8–9 và hình minh họa".
+```
+
+**Nhật ký bước 7:** _(Claude Code điền)_
+
+---
+
+## Bước 8 – Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 8 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/04-san-pham-hoan-thien.md §3–§4, docs/05-du-lieu-mau.md §5–§9, packages/ai/src/providers/mock.ts và packages/core.
+
+Phần A – Kịch bản AI giả lập:
+1. fixtures/analyses/scenarios.yaml: ≥ 24 kịch bản theo docs/05 §5, điều kiện `when` rõ ràng, có kịch bản mặc định. Văn phong như một giáo viên Toán giàu kinh nghiệm, cụ thể, không chung chung.
+2. fixtures/reports/templates.yaml: ≥ 12 mẫu theo docs/05 §6 (tình huống × xưng hô × độ dài), mỗi tin ≤ 900 ký tự khi đã thay biến, lịch sự, phù hợp gửi qua Zalo. Không có số liệu nằm ngoài biến.
+3. fixtures/photo-grading/scenarios.yaml: ≥ 6 kịch bản theo docs/05 §7.
+4. fixtures/generation/rationales.yaml: ≥ 15 câu giải thích "AI hiểu ghi chú thế nào/đã điều chỉnh ra sao" theo loại đề và hướng điều chỉnh độ khó.
+
+Phần B – Seed demo (seed/demo-students.yaml + apps/api/src/db/seed.ts):
+- 3 học sinh Minh An (lớp 6), Gia Hân (lớp 7), Quốc Bảo (lớp 9) đúng tình huống ở docs/04 §3, ghi chú hồ sơ tự nhiên. Các đề tham chiếu id câu có thật trong fixtures, kết quả chấm có ghi chú tự nhiên ("Em cộng cả cơ số", "làm 6 phút"…), độ vừa sức, phân tích (lấy từ kịch bản phù hợp), Gia Hân có 1 báo cáo đã chia sẻ (token cố định "demo-gia-han"). Ngày tương đối (daysAgo).
+- `pnpm db:seed` xóa và tạo lại dữ liệu của tài khoản demo (idempotent), không đụng tài khoản khác. Thêm POST /api/demo/reset (chỉ tài khoản demo) dùng chung logic.
+- Sau khi seed, kiểm tra bằng code: bản đồ lỗ hổng của Minh An có ≥ 1 kỹ năng gap và ≥ 1 filling; Gia Hân có ≥ 1 filled; Quốc Bảo có 1 đề chưa chấm và 1 câu mismatch.
+
+Phần C – Rà soát toán học toàn bộ:
+- Viết script packages/mock-data/scripts/review-report.ts xuất danh sách mọi câu (id, lớp, kỹ năng, đề, đáp án) ra file tạm, rồi bạn tự rà soát theo từng chủ đề: giải độc lập, đối chiếu đáp án, kiểm tra phương án nhiễu thực sự sai và gắn đúng lỗi, kiểm tra không vượt chương trình. Sửa mọi sai sót. Ghi số câu đã sửa theo lớp vào nhật ký.
+
+Kiểm tra: pnpm mock:validate, pnpm db:migrate && pnpm db:seed, pnpm test, pnpm ai:smoke (chế độ mock) cho mỗi học sinh demo.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 8, thống kê toàn bộ dữ liệu mẫu), commit "step-08: kịch bản mock, seed demo, rà soát toán".
+```
+
+**Nhật ký bước 8:** _(Claude Code điền)_
+
+---
+
+## Bước 9 – API nghiệp vụ đầy đủ
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 9 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (toàn bộ), docs/02 §4, §6, §7, mã hiện có trong apps/api, packages/core, packages/ai.
+
+Hiện thực mọi endpoint còn lại ở docs/02 §6 (đã có health, auth, curriculum, students, demo):
+1. GET /api/students/:id/suggestion?kind= (core.suggestMix), /skill-map (core.computeSkillMap + tên kỹ năng/chủ đề), /progress (chuỗi tỉ lệ đúng theo đề + số kỹ năng filled/solid tích lũy).
+2. POST /api/exams/generate – SSE (dùng streamSSE của Hono): kiểm tra input (R1), lấy hồ sơ, đề đã chấm, câu đã giao, kỹ năng/lỗi của chủ đề, file đính kèm; gọi provider.generateExam với onProgress → gửi sự kiện progress và question; lưu exam + questions trong transaction; gửi done {examId}. Lỗi → sự kiện error {code,message} tiếng Việt. Hủy khi client ngắt kết nối (AbortSignal).
+3. GET /api/exams?studentId= ; GET/PATCH/DELETE /api/exams/:id (chi tiết gồm questions, grading + results, analysis mới nhất, verification); PUT /api/exams/:id/questions (thay toàn bộ, kiểm tra schema, đánh dấu verifyStatus=stale nếu nội dung đổi – R3).
+4. POST /api/exams/:id/verify (F06; dùng examSignature để bỏ qua nếu không đổi) ; POST /api/exams/:id/figure/:questionId (P2: làm sạch SVG bằng danh sách trắng thẻ/thuộc tính, mock lấy từ fixtures/figures).
+5. PUT /api/exams/:id/grading (R2, lưu results + fit + durationSec; với mcq tự tính correct/wrong từ chosenOption và gợi ý errorId từ distractors) → tự gọi analyzeResults và lưu analyses (R4). POST /api/exams/:id/analyze chạy lại.
+6. POST /api/exams/:id/photo-grade (multipart 1–4 ảnh ≤ 5 MB) → PhotoGradeOutput (không lưu kết quả chấm, chỉ trả đề xuất).
+7. POST /api/uploads (ảnh/PDF/docx theo F13; docx trích văn bản bằng mammoth; lưu vào apps/api/data/uploads theo tutorId; trả fileId) – generate nhận danh sách fileId.
+8. GET /api/bank (tìm theo q trong text + lọc grade/level/skillId/type; tài khoản demo thấy thêm câu từ mock-data) ; POST /api/exams/compose (kind=composed, sao chép câu, sourceQuestionId).
+9. GET/POST/DELETE /api/errors (lỗi chuẩn từ curriculum + custom_errors của gia sư).
+10. GET/POST /api/students/:id/reports (core.buildReportSummary → provider.writeParentMessage; lưu) ; PATCH /api/reports/:id (sửa message, share → tạo token ngẫu nhiên 24 ký tự, revoke) ; GET /api/public/reports/:token (không cần đăng nhập, chỉ trả dữ liệu theo R6).
+11. GET /api/dashboard (F15) ; GET /api/usage.
+12. Rate limit R7 theo tutorId cho mọi endpoint gọi AI (đếm trong bảng ai_usage hoặc bộ nhớ, trả lỗi rate_limited); ghi ai_usage sau mỗi lần gọi.
+13. Mọi truy vấn lọc theo tutorId (R5). Export AppType cập nhật.
+
+Test API (Vitest, chế độ mock, DB tạm): luồng đầy đủ đăng nhập demo → tạo học sinh → generate (đọc SSE tới done) → verify → grading → có analysis → skill-map đổi trạng thái → tạo report → share → public đọc được và không lộ email/ghi chú (R6) → revoke → public 404; R2, R3, R5 có test riêng.
+Kiểm tra: pnpm test, pnpm typecheck, pnpm lint. Nếu có API key trong .env, chạy thêm pnpm ai:smoke với provider thật và ghi kết quả vào nhật ký (không ghi key).
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 9, danh sách endpoint đã xong), commit "step-09: API nghiệp vụ đầy đủ".
+```
+
+**Nhật ký bước 9:** _(Claude Code điền)_
+
+---
+
+## Bước 10 – Frontend nền + design system + xác thực + tổng quan
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 10 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/03-thiet-ke-giao-dien.md (toàn bộ), docs/01 (F01, F15, F16, §7), docs/02 §1–§2, §6. 
+Dùng skill frontend-design trong .claude/skills/frontend-design cho toàn bộ phần giao diện của bước này. KHÔNG sao chép giao diện của docs/reference/de-vua-suc-ban-thu.html.
+
+1. Cài và cấu hình trong apps/web: TanStack Router (định tuyến theo file, plugin Vite), TanStack Query, shadcn/ui (khởi tạo cho Tailwind v4, chỉ thêm thành phần cần dùng), lucide-react, motion, KaTeX, Recharts (hoặc visx), dnd-kit, thư viện form (TanStack Form hoặc React Hook Form + Zod). Font Be Vietnam Pro và Source Serif 4 (tự host qua @fontsource hoặc fontsource-variable, không gọi CDN lúc chạy).
+2. Design system "Vở ô li của gia sư" trong src/styles/app.css bằng @theme (màu, font, bán kính, bóng, khoảng cách, lưới ô li dạng utility `bg-grid-paper`, dải dạ quang `highlight-stroke`), chế độ tối theo data-theme + nút chuyển, prefers-reduced-motion. Tùy biến lại các thành phần shadcn theo token. Ghi quyết định thiết kế cuối cùng vào src/styles/DESIGN.md.
+3. Thư viện thành phần dùng chung trong src/components: AppShell (sidebar máy tính, bottom nav điện thoại), PageHeader, StatCard, EmptyState (có minh họa SVG tự vẽ đơn giản theo phong cách vở), ErrorState, Skeleton theo hình dạng, Toast, ConfirmDialog 2 bước, AiModeBadge (đọc /api/health), Math (render KaTeX an toàn từ chuỗi có $...$ và $$...$$), LevelPill, StatusStamp (dấu mộc trạng thái kỹ năng).
+4. src/lib/api.ts dùng hc<AppType> với credentials 'include'; hàm readSSE(url, body, handlers) dùng fetch + ReadableStream; xử lý lỗi chuẩn hiển thị thông báo tiếng Việt.
+5. Trang: /dang-nhap, /dang-ky (Better Auth client), nút lớn "Dùng thử với dữ liệu mẫu" (POST /api/demo/login), bảo vệ route cần đăng nhập; / (Tổng quan F15 từ /api/dashboard); /cai-dat (F16: hồ sơ, xưng hô báo cáo, chế độ AI chỉ đọc, khôi phục dữ liệu demo). Các route còn lại tạo trang tạm có PageHeader để điều hướng chạy được.
+6. Đủ trạng thái tải/rỗng/lỗi; responsive 360 px → 1440 px; điều hướng bằng bàn phím và nhãn ARIA.
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chạy pnpm dev, mở trình duyệt (nếu có công cụ Playwright thì chụp ảnh màn hình /dang-nhap và / ở 390 px và 1280 px, cả chế độ sáng/tối, lưu docs/screenshots/step10-*.png) và tự xem lại ảnh để chỉnh giao diện cho đẹp, đúng hướng thiết kế.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 10 kèm tóm tắt design system), commit "step-10: frontend nền và design system".
+```
+
+**Nhật ký bước 10:** _(Claude Code điền)_
+
+---
+
+## Bước 11 – UI học sinh + soạn đề
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 11 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F02, F03, F04, F13), docs/03 §3–§5, src/styles/DESIGN.md và các thành phần đã có trong apps/web. Dùng skill frontend-design.
+
+1. /hoc-sinh: lưới thẻ học sinh (tên, lớp, chấm tròn màu, sparkline tỉ lệ đúng, nhãn "cần chú ý", số đề), tìm kiếm, lọc lớp, hiện/ẩn đã lưu trữ; ngăn kéo "Thêm học sinh" với 4 ô ghi chú có placeholder gợi ý; sửa/lưu trữ/xóa (xác nhận 2 bước).
+2. /hoc-sinh/$id: tiêu đề + tab (Tổng quan · Soạn đề · Lịch sử đề · Bản đồ lỗ hổng · Báo cáo phụ huynh). Tab Tổng quan: ghi chú sửa tại chỗ, phân tích gần nhất, biểu đồ tiến độ (/progress), 3 kỹ năng hổng nhất, nút "Soạn đề lấp lỗ hổng". Tab Lịch sử: danh sách đề (ngày, chủ đề, số câu, đúng x/y, độ vừa sức, loại).
+3. /hoc-sinh/$id/soan-de: trình hướng dẫn 4 bước theo F03 ở cột trái + cột phải "bản xem trước sống" (thanh cơ cấu Dễ/TB/Khó, thời gian ước tính, khung "Vì sao đề này?" từ /suggestion). Chọn chủ đề theo mục lục lớp (accordion chủ đề → kỹ năng có ô chọn), "Nội dung khác", bộ đếm số câu mcq/essay × mức (tổng 3–20), "Gia sư muốn tập trung", "Yêu cầu/mẫu đề", tải file đính kèm (kéo thả, xem trước tên/loại/kích thước, gọi /api/uploads), công tắc "Soạn kỹ". Hỗ trợ query ?skills=… để mở sẵn kỹ năng (từ nút "Soạn đề lấp lỗ hổng").
+4. Màn hình chờ khi soạn: đọc SSE, hiển thị "Đã xong n/m câu", các thẻ câu xuất hiện dần với hiệu ứng nhẹ, nút Dừng (hủy fetch), xử lý lỗi bằng thông báo chuẩn + Thử lại; xong → chuyển sang /de/$id.
+5. Cập nhật cache TanStack Query hợp lý (invalidate danh sách học sinh/đề).
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chạy pnpm dev ở chế độ mock, đăng nhập demo, tạo học sinh mới, soạn 1 đề đầu vào và 1 đề luyện cho Minh An; chụp ảnh màn hình các trang mới (390 px và 1280 px) vào docs/screenshots/step11-*.png, tự xem lại và chỉnh.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 11), commit "step-11: UI học sinh và soạn đề".
+```
+
+**Nhật ký bước 11:** _(Claude Code điền)_
+
+---
+
+## Bước 12 – UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 12 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F05, F06, F07, F08, §5 R2–R4), docs/03 §4–§5, src/styles/DESIGN.md. Dùng skill frontend-design.
+
+1. /de/$id: trang giấy A4 (font có chân, Math KaTeX, hình SVG nếu có) ; thanh công cụ: bật/tắt đáp án, 1/2 cột trắc nghiệm, In đề, In đáp án, Kiểm tra đáp án, Chấm bài/Sửa kết quả chấm. Trạng thái kiểm tra chéo trên từng câu (✓ / ⚠ kèm đáp án AI / "đã cũ").
+2. Chế độ sửa: bấm câu → ngăn bên với các trường (nội dung, 4 phương án, đáp án, lời giải, mức, kỹ năng chọn từ danh sách của chủ đề), xem trước trực tiếp, thanh chèn công thức (theo danh sách FORMULAS trong bản thử), thêm/xóa câu, kéo thả đổi thứ tự (dnd-kit), Lưu (PUT /questions) – cảnh báo kết quả kiểm tra chéo sẽ cũ (R3). Nút "Tạo hình minh họa" cho câu hình học (P2).
+3. In: CSS @media print khổ A4, lề 2 cm, phần đầu Họ tên/Lớp/Ngày, ẩn mọi thành phần giao diện; bản "đáp án" in kèm lời giải. Kiểm tra 10 câu vừa 2 trang.
+4. /de/$id/cham: tối ưu điện thoại; mỗi câu một thẻ: nội dung tóm tắt, với mcq có hàng nút A/B/C/D "học sinh chọn" (tự xác định đúng/sai và gợi ý nguyên nhân từ distractors), nút dấu chấm Đúng/Sai/Bỏ trống, ô ghi chú + "Không ghi chú", chip lỗi gợi ý theo kỹ năng (GET /api/errors?skillId=); phím tắt 1/2/3/N/↓; độ vừa sức (bắt buộc); đồng hồ chấm; nút Lưu chỉ bật khi đủ điều kiện R2 → PUT /grading → chuyển /de/$id/ket-qua. Nút "Chấm từ ảnh" để trống (làm ở bước 14).
+5. /de/$id/ket-qua: điểm lớn, danh sách câu đúng/sai, khối phân tích AI (overview, patterns, gợi ý đề kế tiếp, nhận xét từng câu), nút Phân tích lại, nút "Soạn đề tiếp theo" (mở soạn đề với gợi ý mới).
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: mở đề của Quốc Bảo, kiểm tra đáp án (thấy 1 cảnh báo), sửa 1 câu, in thử (dùng Playwright page.pdf để xuất docs/screenshots/step12-print.pdf và tự kiểm tra không vỡ công thức), chấm đề chưa chấm, xem kết quả; chụp ảnh màn hình (390 px, 1280 px) vào docs/screenshots/step12-*.png, tự xem lại và chỉnh.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 12), commit "step-12: UI đề, chấm bài và kết quả".
+```
+
+**Nhật ký bước 12:** _(Claude Code điền)_
+
+---
+
+## Bước 13 – UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 13 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F09, F10, §5 R6), docs/03 §1, §4, src/styles/DESIGN.md. Dùng skill frontend-design – đây là hai màn hình "trưng bày" quan trọng nhất khi thuyết trình, hãy làm thật đẹp và có cá tính.
+
+1. /hoc-sinh/$id/ban-do: lưới chủ đề × kỹ năng, mỗi ô là một StatusStamp tô màu theo 5 trạng thái (nhãn trực tiếp, không dùng chú giải tách rời), hiệu ứng "tô dạ quang" khi trạng thái đổi; dòng tóm tắt số lượng theo trạng thái; lọc lớp/chủ đề; bấm ô → ngăn bên lịch sử (ngày, đề, đúng/sai, ghi chú) và nút "Luyện kỹ năng này". Biểu đồ tiến độ: tỉ lệ đúng theo đề (đường) + số kỹ năng đã lấp/vững tích lũy (cột). Nút "Soạn đề lấp lỗ hổng" (mở soạn đề với ?skills= các kỹ năng gap).
+2. /hoc-sinh/$id/bao-cao: chọn khoảng thời gian (mặc định 4 tuần), Tạo báo cáo, khung xem trước tin nhắn (sửa được, đếm ký tự ≤ 900), Sao chép (navigator.clipboard, có thông báo), Tạo liên kết chia sẻ / Sao chép liên kết / Thu hồi; khối số liệu tổng hợp (ReportSummary) bên cạnh để gia sư đối chiếu; lịch sử báo cáo.
+3. /bao-cao/$token (công khai, không cần đăng nhập, không có AppShell): thiết kế như "phiếu liên lạc" in trên giấy vở: lời nhắn của gia sư, số liệu lớn (số buổi, tỉ lệ đúng đầu → cuối kỳ có mũi tên), các kỹ năng đã lấp (dấu mộc xanh), đang luyện, kế hoạch tuần tới; đẹp trên điện thoại (phụ huynh mở từ Zalo); thẻ meta Open Graph cơ bản; trang 404 thân thiện khi token sai/đã thu hồi. Tuân thủ R6.
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: xem bản đồ của Minh An và Gia Hân, tạo báo cáo cho Gia Hân, mở liên kết công khai trong ngữ cảnh trình duyệt không đăng nhập; chụp ảnh màn hình (390 px và 1280 px, sáng/tối) vào docs/screenshots/step13-*.png, tự xem lại và tinh chỉnh tới khi hài lòng.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 13), commit "step-13: bản đồ lỗ hổng và báo cáo phụ huynh".
+```
+
+**Nhật ký bước 13:** _(Claude Code điền)_
+
+---
+
+## Bước 14 – UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh
+**Model:** Opus · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 14 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F11, F12, F14), docs/03 §4, src/styles/DESIGN.md. Dùng skill frontend-design.
+
+1. /ngan-hang: cột trái bộ lọc (ô tìm, lớp, mức, loại, kỹ năng) + danh sách câu (Math, thẻ tự động, nút "+ Thêm"), cuộn ảo nếu nhiều; cột phải "Đề tự ghép" dạng trang giấy: kéo thả từ danh sách sang (dnd-kit, có hỗ trợ bàn phím), đổi thứ tự, xóa, đặt tên đề, chọn học sinh, Lưu đề (POST /api/exams/compose) → mở /de/$id. Trên điện thoại: khung đề tự ghép là ngăn kéo dưới.
+2. /kho-loi: cây chủ đề → kỹ năng → lỗi (label, ví dụ sai có Math, cách nhắc), tìm kiếm, lọc lớp; thêm/xóa lỗi riêng (custom) có nhãn "Của bạn".
+3. Chấm từ ảnh trong /de/$id/cham: nút "Chấm từ ảnh" mở hộp thoại tải 1–4 ảnh (kéo thả/chọn file, xem trước, nén ảnh phía client nếu > 2 MB), gọi /photo-grade, điền sẵn kết quả vào các thẻ với nhãn "AI đề xuất" và mức tin cậy; câu tin cậy < 0,6 được làm nổi bật cần xem lại; gia sư vẫn phải bấm Lưu (source=photo).
+
+Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: ghép đề 5 câu từ ngân hàng cho Gia Hân, thêm 1 lỗi riêng rồi thấy nó xuất hiện ở chip gợi ý khi chấm, chạy chấm từ ảnh với 1 ảnh bất kỳ; chụp ảnh màn hình vào docs/screenshots/step14-*.png, tự xem lại và chỉnh.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 14), commit "step-14: ngân hàng câu hỏi, kho lỗi, chấm từ ảnh".
+```
+
+**Nhật ký bước 14:** _(Claude Code điền)_
+
+---
+
+## Bước 15 – Kiểm thử E2E, hoàn thiện, production build, README
+**Model:** Sonnet · **Effort:** high
+
+```text
+Bạn đang làm BƯỚC 15 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/04-san-pham-hoan-thien.md (toàn bộ), docs/01 §7, docs/02 §8–§9.
+
+1. Playwright (thư mục e2e/, chạy ở chế độ mock với AI_FORCE_MOCK=true, DB tạm, tự khởi động server): kịch bản demo 5 phút ở docs/04 §4 thành test; thêm test điện thoại (viewport 390×844) cho luồng chấm bài; test trang công khai không lộ dữ liệu (R6). Script pnpm test:e2e.
+2. Khả dụng: chạy kiểm tra a11y tự động (@axe-core/playwright) trên các trang chính, sửa mọi lỗi mức serious/critical.
+3. Hiệu năng: tách code theo route (lazy), kiểm tra kích thước bundle, preload font; trang đầu tải nhanh.
+4. Production: apps/api phục vụ apps/web/dist (SPA fallback trừ /api), pnpm build && pnpm start chạy trên một cổng; (tùy chọn) Dockerfile nhiều tầng + .dockerignore + hướng dẫn volume data/.
+5. Rà lại mọi thông báo lỗi tiếng Việt, trạng thái rỗng/tải/lỗi ở mọi trang.
+6. README.md đầy đủ: giới thiệu, ảnh chụp màn hình (chụp lại các trang chính ở trạng thái đẹp nhất vào docs/screenshots/final-*.png), tính năng, cách chạy (có/không có API key, chọn provider), lệnh, cấu trúc repo, công nghệ, liên kết docs/.
+7. Chạy toàn bộ: pnpm lint, pnpm typecheck, pnpm test, pnpm test:e2e, pnpm build; thử lại từ máy "sạch": xóa node_modules và DB, cài lại theo README.
+Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 15), commit "step-15: kiểm thử e2e, hoàn thiện, production".
+```
+
+**Nhật ký bước 15:** _(Claude Code điền)_
+
+---
+
+## Bước 16 – Rà soát cuối theo đặc tả
+**Model:** Opus · **Effort:** xhigh
+
+```text
+Bạn đang làm BƯỚC 16 (bước cuối) trong docs/PROGRESS.md. Đọc CLAUDE.md, toàn bộ docs/ và nhật ký các bước trước.
+
+Thực hiện rà soát độc lập như một reviewer khó tính:
+1. Đối chiếu từng tính năng F01–F16, từng quy tắc R1–R8, từng yêu cầu phi chức năng (docs/01 §7) và checklist "Định nghĩa hoàn thành" (docs/04 §6) với mã nguồn và ứng dụng đang chạy. Lập bảng: mục – đạt/chưa đạt – bằng chứng (file, test, ảnh chụp).
+2. Bảo mật: tìm mọi chỗ có thể lộ API key, thiếu kiểm tra tutorId, SVG/HTML chưa làm sạch, upload không giới hạn kích thước/kiểu, trang công khai lộ dữ liệu.
+3. Chất lượng dữ liệu mẫu: lấy ngẫu nhiên 40 câu trong mock-data, giải độc lập, báo cáo và sửa câu sai.
+4. Trải nghiệm: chạy kịch bản demo docs/04 §4 ở 390 px và 1280 px, chụp ảnh, ghi các điểm còn thô và sửa những điểm sửa được trong phạm vi nhỏ.
+5. Nếu có API key trong .env: chạy thử soạn đề, kiểm tra chéo, phân tích, báo cáo với provider thật; ghi nhận chất lượng và thời gian (không ghi key).
+6. Sửa mọi lỗi tìm được (ưu tiên lỗi nghiêm trọng), chạy lại toàn bộ kiểm tra.
+7. Ghi kết quả rà soát vào docs/REVIEW.md (bảng đối chiếu, lỗi đã sửa, hạn chế còn lại, hướng phát triển).
+Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các bước còn tồn đọng thành ⚠️ nếu có), commit "step-16: rà soát cuối".
+```
+
+**Nhật ký bước 16:** _(Claude Code điền)_
+
+---
+
+## Vấn đề tồn đọng (Claude Code cập nhật khi phát hiện)
+- _(trống)_
+
+## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
+```markdown
+**Nhật ký bước N** – hoàn thành ngày YYYY-MM-DD · model: <tên model thực tế> · effort: <mức>
+- Đã làm: <3–8 gạch đầu dòng ngắn>
+- File/thư mục chính: <đường dẫn>
+- Phiên bản thư viện quan trọng (nếu mới cài): <tên@phiên bản>
+- Kiểm tra đã chạy: <lệnh> → <kết quả>
+- Số liệu: <ví dụ số test, số câu mock, số kỹ năng…>
+- Khác với kế hoạch / quyết định quan trọng: <nếu có>
+- Tồn đọng: <nếu có, đồng thời thêm vào mục Vấn đề tồn đọng>
+- Commit: <hash ngắn> step-NN: …
+```

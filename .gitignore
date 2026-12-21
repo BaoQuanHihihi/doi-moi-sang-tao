@@ -1,0 +1,27 @@
+# Phụ thuộc và bản dựng
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+coverage
+
+# Biến môi trường (giữ lại .env.example)
+.env
+.env.*
+!.env.example
+
+# Dữ liệu chạy của API
+apps/api/data/*.db*
+apps/api/data/uploads
+
+# Kiểm thử E2E
+playwright-report
+test-results
+blob-report
+
+# Hệ điều hành, trình soạn thảo, Claude Code cục bộ
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+.claude/settings.local.json
