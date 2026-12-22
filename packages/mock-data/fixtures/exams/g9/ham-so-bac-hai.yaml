@@ -1,0 +1,146 @@
+# Hàm số y = ax² và đồ thị – lớp 9.
+topicId: g9.ham-so-bac-hai
+grade: 9
+questions:
+  - id: g9-hs2-001
+    skillId: g9.ham-so-bac-hai.tinh-gia-tri
+    level: easy
+    type: mcq
+    target: bình phương cả hệ số a
+    text: "Cho $y = 3x^2$. Giá trị của $y$ tại $x = 2$ là:"
+    choices: ["$6$", "$36$", "$12$", "$18$"]
+    answer: C
+    solution: '$y = 3 \cdot 4 = 12$.'
+    distractors: { A: null, B: g9.ham-so-bac-hai.err.binh-phuong-ca-he-so, D: null }
+
+  - id: g9-hs2-002
+    skillId: g9.ham-so-bac-hai.diem-thuoc-do-thi
+    level: easy
+    type: mcq
+    target: quên bình phương hoành độ
+    text: "Đồ thị hàm số $y = -2x^2$ đi qua điểm:"
+    choices: ["$(-2; 1)$", "$(1; -2)$", "$(2; -4)$", "$(1; 2)$"]
+    answer: B
+    solution: "$x = 1$ thì $y = -2$."
+    distractors:
+      {
+        A: g9.ham-so-bac-hai.err.thay-nguoc-toa-do,
+        C: g9.ham-so-bac-hai.err.quen-binh-phuong-x,
+        D: null,
+      }
+
+  - id: g9-hs2-003
+    skillId: g9.ham-so-bac-hai.tinh-chat-do-thi
+    level: medium
+    type: mcq
+    target: cho đồ thị a âm nằm phía trên trục hoành
+    text: 'Đồ thị hàm số $y = -\frac{1}{2}x^2$:'
+    choices:
+      [
+        "Là đường thẳng đi qua gốc tọa độ",
+        "Nằm phía trên trục hoành",
+        "Đối xứng qua trục hoành",
+        "Nằm phía dưới trục hoành, nhận $Oy$ làm trục đối xứng",
+      ]
+    answer: D
+    solution: "$a < 0$ nên parabol quay bề lõm xuống, đối xứng qua $Oy$."
+    distractors:
+      {
+        A: null,
+        B: g9.ham-so-bac-hai.err.a-am-nam-tren,
+        C: g9.ham-so-bac-hai.err.doi-xung-truc-hoanh,
+      }
+
+  - id: g9-hs2-004
+    skillId: g9.ham-so-bac-hai.ve-do-thi
+    level: medium
+    type: mcq
+    target: bình phương số âm ra số âm khi lập bảng
+    text: "Với $y = 2x^2$, giá trị tại $x = -3$ để điền vào bảng là:"
+    choices: ["$18$", "$-18$", "$36$", "$-12$"]
+    answer: A
+    solution: '$2 \cdot (-3)^2 = 18$.'
+    distractors: { B: g9.ham-so-bac-hai.err.binh-phuong-so-am-am, C: null, D: null }
+
+  - id: g9-hs2-005
+    skillId: g9.ham-so-bac-hai.tinh-gia-tri
+    level: hard
+    type: mcq
+    target: bỏ sót giá trị âm của x
+    text: "Với $y = 4x^2$, $y = 36$ khi:"
+    choices: ["$x = 9$", "$x = 3$", "$x = 3$ hoặc $x = -3$", "$x = -9$"]
+    answer: C
+    solution: '$x^2 = 9$ nên $x = \pm 3$.'
+    distractors: { A: null, B: g9.ham-so-bac-hai.err.thieu-gia-tri-am, D: null }
+
+  - id: g9-hs2-006
+    skillId: g9.ham-so-bac-hai.diem-thuoc-do-thi
+    level: hard
+    type: mcq
+    target: thay ngược hoành độ và tung độ
+    text: "Parabol $y = ax^2$ đi qua $M(-2; 6)$. Hệ số $a$ là:"
+    choices: ['$-\frac{3}{2}$', '$\frac{3}{2}$', "$3$", '$-\frac{1}{18}$']
+    answer: B
+    solution: '$6 = a \cdot 4$ nên $a = \frac{3}{2}$.'
+    distractors:
+      {
+        A: null,
+        C: g9.ham-so-bac-hai.err.quen-binh-phuong-x,
+        D: g9.ham-so-bac-hai.err.thay-nguoc-toa-do,
+      }
+
+  - id: g9-hs2-007
+    skillId: g9.ham-so-bac-hai.tinh-gia-tri
+    level: easy
+    type: essay
+    target: bỏ sót giá trị âm
+    text: 'Cho $y = \frac{1}{2}x^2$. Tính $y$ khi $x = -4$ và tìm $x$ khi $y = 2$.'
+    answer: '$y = 8$; $x = \pm 2$'
+    solution: '$\frac{1}{2} \cdot 16 = 8$; $x^2 = 4$ nên $x = \pm 2$.'
+
+  - id: g9-hs2-008
+    skillId: g9.ham-so-bac-hai.tinh-chat-do-thi
+    level: easy
+    type: essay
+    target: cho đồ thị đối xứng qua trục hoành
+    text: "Đồ thị $y = 5x^2$ nằm phía nào so với trục hoành và đối xứng qua đường nào?"
+    answer: "Phía trên trục hoành, đối xứng qua trục tung"
+    solution: '$a = 5 > 0$ nên $y \ge 0$; thay $x$ bởi $-x$ không đổi $y$.'
+
+  - id: g9-hs2-009
+    skillId: g9.ham-so-bac-hai.ve-do-thi
+    level: medium
+    type: essay
+    target: nối các điểm bằng đoạn thẳng gấp khúc
+    text: "Lập bảng giá trị của $y = x^2$ tại $x = -2, -1, 0, 1, 2$ và nêu cách vẽ đồ thị."
+    answer: "$y = 4, 1, 0, 1, 4$; nối bằng đường cong parabol"
+    solution: |
+      Đánh dấu các điểm $(-2; 4)$, $(-1; 1)$, $(0; 0)$, $(1; 1)$, $(2; 4)$.
+      Vẽ đường cong trơn qua các điểm, không nối gấp khúc.
+
+  - id: g9-hs2-010
+    skillId: g9.ham-so-bac-hai.diem-thuoc-do-thi
+    level: medium
+    type: essay
+    target: quên bình phương hoành độ
+    text: "Điểm $A(3; 9)$ và $B(-3; -9)$ có thuộc đồ thị $y = x^2$ không?"
+    answer: "$A$ thuộc, $B$ không thuộc"
+    solution: '$3^2 = 9$ đúng; $(-3)^2 = 9 \ne -9$.'
+
+  - id: g9-hs2-011
+    skillId: g9.ham-so-bac-hai.tinh-chat-do-thi
+    level: hard
+    type: essay
+    target: cho a âm nằm phía trên
+    text: "Tìm $m$ để đồ thị $y = (m - 2)x^2$ nằm phía dưới trục hoành (trừ gốc $O$)."
+    answer: "$m < 2$"
+    solution: "Cần $m - 2 < 0$."
+
+  - id: g9-hs2-012
+    skillId: g9.ham-so-bac-hai.ve-do-thi
+    level: hard
+    type: essay
+    target: lấy cả giá trị âm cho thời gian
+    text: "Quãng đường rơi tự do $s = 5t^2$ (m). Tính $s$ khi $t = 3$ giây và tìm $t$ khi vật rơi được $125$ m."
+    answer: "$45$ m; $t = 5$ giây"
+    solution: "$s = 45$; $5t^2 = 125$ nên $t^2 = 25$, $t = 5$ ($t > 0$)."

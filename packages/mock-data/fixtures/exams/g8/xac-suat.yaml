@@ -1,0 +1,143 @@
+# Mở đầu về tính xác suất của biến cố – lớp 8.
+topicId: g8.xac-suat
+grade: 8
+questions:
+  - id: g8-xs-001
+    skillId: g8.xac-suat.ket-qua-thuan-loi
+    level: easy
+    type: mcq
+    target: tính cả số 1 là số nguyên tố
+    text: 'Gieo một con xúc xắc. Số kết quả thuận lợi cho biến cố "mặt xuất hiện là số nguyên tố" là:'
+    choices: ["$3$", "$4$", "$2$", "$6$"]
+    answer: A
+    solution: "Số nguyên tố: $2$, $3$, $5$."
+    distractors:
+      { B: g8.xac-suat.err.tinh-1-la-so-nguyen-to, C: g8.xac-suat.err.liet-ke-thieu, D: null }
+
+  - id: g8-xs-002
+    skillId: g8.xac-suat.xac-suat-ti-so
+    level: easy
+    type: mcq
+    target: chia cho số kết quả không thuận lợi
+    text: "Hộp có $3$ bi đỏ, $5$ bi xanh. Lấy ngẫu nhiên một viên, xác suất lấy được bi đỏ là:"
+    choices: ['$\frac{5}{8}$', '$\frac{3}{5}$', '$\frac{1}{2}$', '$\frac{3}{8}$']
+    answer: D
+    solution: "Có $3$ kết quả thuận lợi trên $8$ kết quả."
+    distractors:
+      {
+        A: null,
+        B: g8.xac-suat.err.chia-cho-so-khong-thuan-loi,
+        C: g8.xac-suat.err.dem-mau-thay-vi-vien,
+      }
+
+  - id: g8-xs-003
+    skillId: g8.xac-suat.xac-suat-thuc-nghiem
+    level: medium
+    type: mcq
+    target: dùng xác suất lí thuyết thay cho thực nghiệm
+    text: 'Tung đồng xu $40$ lần được $24$ lần ngửa. Xác suất thực nghiệm của biến cố "mặt ngửa" là:'
+    choices: ['$\frac{5}{3}$', "$0{,}5$", "$0{,}6$", "$0{,}4$"]
+    answer: C
+    solution: "$24 : 40 = 0{,}6$."
+    distractors:
+      { A: g8.xac-suat.err.chia-nguoc, B: g8.xac-suat.err.dung-xac-suat-ly-thuyet, D: null }
+
+  - id: g8-xs-004
+    skillId: g8.xac-suat.uoc-luong
+    level: medium
+    type: mcq
+    target: lấy số lần xảy ra làm số lượng phần tử
+    text: "Trong hộp có $100$ viên bi xanh và trắng. Lấy có hoàn lại $50$ lần, được bi xanh $35$ lần. Ước lượng số bi xanh trong hộp là:"
+    choices: ["$70$", "$35$", "$50$", "$65$"]
+    answer: A
+    solution: '$\frac{35}{50} = 0{,}7$ nên khoảng $0{,}7 \cdot 100 = 70$ viên.'
+    distractors: { B: g8.xac-suat.err.lay-so-lan-lam-so-luong, C: null, D: null }
+
+  - id: g8-xs-005
+    skillId: g8.xac-suat.xac-suat-ti-so
+    level: hard
+    type: mcq
+    target: đếm theo màu thay vì theo viên
+    text: "Vòng quay chia $8$ ô bằng nhau: $4$ ô đỏ, $3$ ô vàng, $1$ ô xanh. Xác suất kim dừng ở ô không phải màu đỏ là:"
+    choices: ['$\frac{2}{3}$', '$\frac{1}{2}$', '$\frac{1}{4}$', '$\frac{3}{8}$']
+    answer: B
+    solution: 'Ô không đỏ: $3 + 1 = 4$, xác suất $\frac{4}{8}$.'
+    distractors: { A: g8.xac-suat.err.dem-mau-thay-vi-vien, C: null, D: null }
+
+  - id: g8-xs-006
+    skillId: g8.xac-suat.xac-suat-thuc-nghiem
+    level: hard
+    type: mcq
+    target: chia tổng số lần thử cho số lần xảy ra
+    text: "Theo dõi $200$ ngày thấy xe buýt đến trễ $14$ ngày. Xác suất thực nghiệm để xe đến đúng giờ là:"
+    choices: ["$0{,}93$", "$0{,}07$", '$\frac{200}{14}$', "$0{,}14$"]
+    answer: A
+    solution: "$(200 - 14) : 200 = 0{,}93$."
+    distractors: { B: null, C: g8.xac-suat.err.chia-nguoc, D: null }
+
+  - id: g8-xs-007
+    skillId: g8.xac-suat.ket-qua-thuan-loi
+    level: medium
+    type: essay
+    target: liệt kê thiếu kết quả thuận lợi
+    text: 'Rút ngẫu nhiên một thẻ trong các thẻ đánh số từ $1$ đến $20$. Liệt kê các kết quả thuận lợi cho biến cố "số trên thẻ chia hết cho $4$".'
+    answer: "$4$, $8$, $12$, $16$, $20$"
+    solution: "Các bội của $4$ không vượt quá $20$."
+
+  - id: g8-xs-008
+    skillId: g8.xac-suat.xac-suat-ti-so
+    level: medium
+    type: essay
+    target: chia cho số kết quả không thuận lợi
+    text: "Lớp có $18$ nữ và $22$ nam. Chọn ngẫu nhiên một bạn làm trực nhật. Tính xác suất chọn được bạn nữ."
+    answer: '$\frac{9}{20}$'
+    solution: '$\frac{18}{40} = \frac{9}{20}$.'
+
+  - id: g8-xs-009
+    skillId: g8.xac-suat.xac-suat-thuc-nghiem
+    level: easy
+    type: essay
+    target: dùng xác suất lí thuyết thay cho thực nghiệm
+    text: "Gieo xúc xắc $60$ lần, mặt $6$ chấm xuất hiện $15$ lần. Tính xác suất thực nghiệm của biến cố đó."
+    answer: '$\frac{1}{4}$'
+    solution: '$15 : 60 = \frac{1}{4}$.'
+
+  - id: g8-xs-010
+    skillId: g8.xac-suat.uoc-luong
+    level: hard
+    type: essay
+    target: khẳng định kết quả ước lượng là chính xác
+    text: "Bắt $40$ con cá trong ao, đánh dấu rồi thả lại. Sau đó bắt $50$ con thì có $4$ con có dấu. Ước lượng số cá trong ao."
+    answer: "Khoảng $500$ con"
+    solution: |
+      Tỉ lệ cá có dấu trong lần bắt sau là $\frac{4}{50}$.
+      $\frac{40}{N} \approx \frac{4}{50}$ nên $N \approx 500$ (chỉ là ước lượng).
+
+  - id: g8-xs-011
+    skillId: g8.xac-suat.ket-qua-thuan-loi
+    level: easy
+    type: essay
+    target: liệt kê thiếu kết quả
+    text: 'Gieo một con xúc xắc. Nêu các kết quả thuận lợi cho biến cố "số chấm lớn hơn $4$".'
+    answer: "$5$ và $6$"
+    solution: "Các số lớn hơn $4$ trong $1$–$6$ là $5$, $6$."
+
+  - id: g8-xs-012
+    skillId: g8.xac-suat.uoc-luong
+    level: easy
+    type: essay
+    target: lấy số lần xảy ra làm số lượng
+    text: "Một máy sản xuất bóng đèn: kiểm tra $500$ bóng thấy $5$ bóng hỏng. Ước lượng trong $2000$ bóng có bao nhiêu bóng hỏng."
+    answer: "Khoảng $20$ bóng"
+    solution: '$\frac{5}{500} = 0{,}01$, $0{,}01 \cdot 2000 = 20$.'
+
+  - id: g8-xs-013
+    skillId: g8.xac-suat.xac-suat-ti-so
+    level: hard
+    type: essay
+    target: đếm theo màu thay vì theo viên
+    text: 'Hộp có bi đỏ và $12$ bi xanh. Xác suất lấy được bi đỏ là $\frac{2}{5}$. Hỏi có bao nhiêu bi đỏ?'
+    answer: "$8$ viên"
+    solution: |
+      Gọi số bi đỏ là $x$: $\frac{x}{x + 12} = \frac{2}{5}$.
+      $5x = 2x + 24$ nên $x = 8$.

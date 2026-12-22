@@ -1,0 +1,144 @@
+# Hình trụ – lớp 9.
+topicId: g9.hinh-tru
+grade: 9
+questions:
+  - id: g9-htru-001
+    skillId: g9.hinh-tru.yeu-to
+    level: easy
+    type: mcq
+    target: nhầm đường kính với bán kính
+    text: "Quay hình chữ nhật $ABCD$ quanh cạnh $AB$ ($AB = 8$, $AD = 3$) được hình trụ có bán kính đáy:"
+    choices: ["$3$", "$6$", "$8$", "$1{,}5$"]
+    answer: A
+    solution: "Cạnh $AD$ quét thành đáy nên $r = 3$, chiều cao $8$."
+    distractors:
+      {
+        B: g9.hinh-tru.err.nham-duong-kinh-ban-kinh,
+        C: g9.hinh-tru.err.duong-sinh-khac-chieu-cao,
+        D: g9.hinh-tru.err.nham-duong-kinh-ban-kinh,
+      }
+
+  - id: g9-htru-002
+    skillId: g9.hinh-tru.dien-tich
+    level: easy
+    type: mcq
+    target: dùng công thức thể tích cho diện tích xung quanh
+    text: "Hình trụ bán kính $4$ cm, cao $5$ cm có diện tích xung quanh:"
+    choices:
+      [
+        '$72\pi\ \text{cm}^2$',
+        '$80\pi\ \text{cm}^2$',
+        '$20\pi\ \text{cm}^2$',
+        '$40\pi\ \text{cm}^2$',
+      ]
+    answer: D
+    solution: '$S_{xq} = 2\pi r h = 40\pi$.'
+    distractors: { A: null, B: g9.hinh-tru.err.dung-cong-thuc-the-tich, C: null }
+
+  - id: g9-htru-003
+    skillId: g9.hinh-tru.the-tich
+    level: medium
+    type: mcq
+    target: dùng đường kính thay cho bán kính
+    text: "Hình trụ đường kính đáy $6$ cm, cao $10$ cm có thể tích:"
+    choices:
+      [
+        '$360\pi\ \text{cm}^3$',
+        '$90\pi\ \text{cm}^3$',
+        '$30\pi\ \text{cm}^3$',
+        '$60\pi\ \text{cm}^3$',
+      ]
+    answer: B
+    solution: '$r = 3$, $V = \pi \cdot 9 \cdot 10 = 90\pi$.'
+    distractors:
+      { A: g9.hinh-tru.err.dung-duong-kinh, C: g9.hinh-tru.err.quen-binh-phuong, D: null }
+
+  - id: g9-htru-004
+    skillId: g9.hinh-tru.bai-toan-thuc-te
+    level: medium
+    type: mcq
+    target: đổi mét khối sang lít sai
+    text: 'Bồn nước hình trụ có thể tích $1{,}5\ \text{m}^3$. Bồn chứa được:'
+    choices: ["$15000$ lít", "$150$ lít", "$1500$ lít", "$15$ lít"]
+    answer: C
+    solution: '$1\ \text{m}^3 = 1000$ lít.'
+    distractors: { A: g9.hinh-tru.err.doi-don-vi-sai, B: g9.hinh-tru.err.doi-don-vi-sai, D: null }
+
+  - id: g9-htru-005
+    skillId: g9.hinh-tru.dien-tich
+    level: hard
+    type: mcq
+    target: chỉ cộng một mặt đáy
+    text: "Diện tích toàn phần của hình trụ bán kính $3$, chiều cao $7$ là:"
+    choices: ['$60\pi$', '$51\pi$', '$42\pi$', '$63\pi$']
+    answer: A
+    solution: '$2\pi \cdot 3 \cdot 7 + 2 \cdot 9\pi = 60\pi$.'
+    distractors:
+      { B: g9.hinh-tru.err.mot-mat-day, C: null, D: g9.hinh-tru.err.dung-cong-thuc-the-tich }
+
+  - id: g9-htru-006
+    skillId: g9.hinh-tru.the-tich
+    level: hard
+    type: mcq
+    target: quên bình phương bán kính
+    text: 'Hình trụ có thể tích $96\pi\ \text{cm}^3$, chiều cao $6$ cm. Bán kính đáy là:'
+    choices: ["$2$ cm", "$16$ cm", "$8$ cm", "$4$ cm"]
+    answer: D
+    solution: "$r^2 = 96 : 6 = 16$ nên $r = 4$."
+    distractors: { A: null, B: g9.hinh-tru.err.quen-binh-phuong, C: null }
+
+  - id: g9-htru-007
+    skillId: g9.hinh-tru.yeu-to
+    level: easy
+    type: essay
+    target: cho đường sinh khác chiều cao
+    text: "Một lon sữa hình trụ cao $12$ cm, đường kính đáy $7$ cm. Đường sinh và bán kính đáy dài bao nhiêu?"
+    answer: "Đường sinh $12$ cm; bán kính $3{,}5$ cm"
+    solution: "Đường sinh bằng chiều cao; bán kính bằng nửa đường kính."
+
+  - id: g9-htru-008
+    skillId: g9.hinh-tru.dien-tich
+    level: easy
+    type: essay
+    target: dùng công thức thể tích
+    text: "Tính diện tích xung quanh hình trụ có bán kính $5$, chiều cao $8$."
+    answer: '$80\pi$'
+    solution: '$2\pi \cdot 5 \cdot 8 = 80\pi$.'
+
+  - id: g9-htru-009
+    skillId: g9.hinh-tru.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: tính diện tích xung quanh khi đề hỏi lượng chứa
+    text: 'Một cốc hình trụ đường kính trong $8$ cm, cao $10$ cm. Cốc chứa được tối đa bao nhiêu mi-li-lít (lấy $\pi \approx 3{,}14$)?'
+    answer: "$502{,}4$ ml"
+    solution: '$V = 3{,}14 \cdot 4^2 \cdot 10 = 502{,}4\ \text{cm}^3$.'
+
+  - id: g9-htru-010
+    skillId: g9.hinh-tru.the-tich
+    level: medium
+    type: essay
+    target: dùng đường kính làm bán kính
+    text: 'Một khúc gỗ hình trụ đường kính $20$ cm, dài $1{,}5$ m. Tính thể tích theo đề-xi-mét khối (lấy $\pi \approx 3{,}14$).'
+    answer: '$47{,}1\ \text{dm}^3$'
+    solution: '$r = 1$ dm, $h = 15$ dm, $V = 3{,}14 \cdot 1 \cdot 15 = 47{,}1$.'
+
+  - id: g9-htru-011
+    skillId: g9.hinh-tru.dien-tich
+    level: hard
+    type: essay
+    target: chỉ cộng một mặt đáy
+    text: 'Cần bao nhiêu tôn để làm một thùng hình trụ không nắp, bán kính đáy $0{,}5$ m, cao $1{,}2$ m (lấy $\pi \approx 3{,}14$)?'
+    answer: '$4{,}553\ \text{m}^2$'
+    solution: '$2 \cdot 3{,}14 \cdot 0{,}5 \cdot 1{,}2 + 3{,}14 \cdot 0{,}25 = 3{,}768 + 0{,}785 = 4{,}553$.'
+
+  - id: g9-htru-012
+    skillId: g9.hinh-tru.bai-toan-thuc-te
+    level: hard
+    type: essay
+    target: đổi đơn vị sai
+    text: 'Một bể hình trụ bán kính đáy $1$ m, cao $1{,}5$ m đang chứa nước đầy $\frac{4}{5}$. Bơm ra $20$ lít mỗi phút thì bao lâu hết (lấy $\pi \approx 3{,}14$)?'
+    answer: "Khoảng $188{,}4$ phút"
+    solution: |
+      $V = 3{,}14 \cdot 1 \cdot 1{,}5 = 4{,}71\ \text{m}^3$, nước $\frac{4}{5} \cdot 4{,}71 = 3{,}768\ \text{m}^3 = 3768$ lít.
+      $3768 : 20 = 188{,}4$ phút.

@@ -1,0 +1,141 @@
+# Hình nón – lớp 9.
+topicId: g9.hinh-non
+grade: 9
+questions:
+  - id: g9-hnon-001
+    skillId: g9.hinh-non.duong-sinh
+    level: easy
+    type: mcq
+    target: cộng độ dài mà không bình phương
+    text: "Hình nón bán kính đáy $6$, chiều cao $8$ có đường sinh:"
+    choices: ["$14$", "$10$", "$8$", '$\sqrt{28}$']
+    answer: B
+    solution: '$l = \sqrt{36 + 64} = 10$.'
+    distractors:
+      {
+        A: g9.hinh-non.err.cong-khong-binh-phuong,
+        C: g9.hinh-non.err.duong-sinh-bang-chieu-cao,
+        D: null,
+      }
+
+  - id: g9-hnon-002
+    skillId: g9.hinh-non.dien-tich
+    level: easy
+    type: mcq
+    target: dùng chiều cao thay đường sinh
+    text: "Hình nón bán kính $5$, đường sinh $13$ có diện tích xung quanh:"
+    choices: ['$90\pi$', '$60\pi$', '$130\pi$', '$65\pi$']
+    answer: D
+    solution: '$S_{xq} = \pi r l = 65\pi$.'
+    distractors:
+      { A: null, B: g9.hinh-non.err.dung-chieu-cao, C: g9.hinh-non.err.nhan-2-nhu-hinh-tru }
+
+  - id: g9-hnon-003
+    skillId: g9.hinh-non.the-tich
+    level: medium
+    type: mcq
+    target: quên nhân một phần ba
+    text: "Thể tích hình nón bán kính $3$, chiều cao $7$ là:"
+    choices: ['$21\pi$', '$63\pi$', '$42\pi$', '$7\pi$']
+    answer: A
+    solution: '$V = \frac{1}{3}\pi \cdot 9 \cdot 7 = 21\pi$.'
+    distractors: { B: g9.hinh-non.err.quen-mot-phan-ba, C: null, D: null }
+
+  - id: g9-hnon-004
+    skillId: g9.hinh-non.bai-toan-thuc-te
+    level: medium
+    type: mcq
+    target: dùng đường kính vành nón làm bán kính
+    text: "Nón lá có đường kính vành $40$ cm, đường sinh $30$ cm. Diện tích xung quanh là:"
+    choices:
+      [
+        '$1200\pi\ \text{cm}^2$',
+        '$600\pi\ \text{cm}^2$',
+        '$1000\pi\ \text{cm}^2$',
+        '$400\pi\ \text{cm}^2$',
+      ]
+    answer: B
+    solution: '$r = 20$, $S = \pi \cdot 20 \cdot 30 = 600\pi$.'
+    distractors: { A: g9.hinh-non.err.dung-duong-kinh, C: g9.hinh-non.err.cong-mat-day, D: null }
+
+  - id: g9-hnon-005
+    skillId: g9.hinh-non.the-tich
+    level: hard
+    type: mcq
+    target: dùng đường sinh làm chiều cao
+    text: "Hình nón bán kính $9$, đường sinh $15$. Thể tích là:"
+    choices: ['$972\pi$', '$405\pi$', '$324\pi$', '$135\pi$']
+    answer: C
+    solution: '$h = \sqrt{225 - 81} = 12$, $V = \frac{1}{3}\pi \cdot 81 \cdot 12 = 324\pi$.'
+    distractors:
+      { A: g9.hinh-non.err.quen-mot-phan-ba, B: g9.hinh-non.err.dung-duong-sinh, D: null }
+
+  - id: g9-hnon-006
+    skillId: g9.hinh-non.duong-sinh
+    level: hard
+    type: mcq
+    target: cho đường sinh bằng chiều cao
+    text: "Hình nón đường sinh $17$, bán kính $8$ có chiều cao:"
+    choices: ['$\sqrt{353}$', "$17$", "$9$", "$15$"]
+    answer: D
+    solution: '$h = \sqrt{289 - 64} = 15$.'
+    distractors:
+      {
+        A: null,
+        B: g9.hinh-non.err.duong-sinh-bang-chieu-cao,
+        C: g9.hinh-non.err.cong-khong-binh-phuong,
+      }
+
+  - id: g9-hnon-007
+    skillId: g9.hinh-non.duong-sinh
+    level: easy
+    type: essay
+    target: cộng độ dài không bình phương
+    text: "Hình nón chiều cao $12$, bán kính đáy $5$. Tính đường sinh."
+    answer: "$13$"
+    solution: '$l = \sqrt{144 + 25} = 13$.'
+
+  - id: g9-hnon-008
+    skillId: g9.hinh-non.dien-tich
+    level: medium
+    type: essay
+    target: cộng mặt đáy khi không có đáy
+    text: "Tính diện tích xung quanh và diện tích toàn phần hình nón bán kính $3$, đường sinh $7$."
+    answer: '$S_{xq} = 21\pi$; $S_{tp} = 30\pi$'
+    solution: '$\pi \cdot 3 \cdot 7 = 21\pi$; cộng đáy $9\pi$.'
+
+  - id: g9-hnon-009
+    skillId: g9.hinh-non.the-tich
+    level: easy
+    type: essay
+    target: quên một phần ba
+    text: "Hình nón bán kính $6$, chiều cao $10$. Tính thể tích."
+    answer: '$120\pi$'
+    solution: '$V = \frac{1}{3}\pi \cdot 36 \cdot 10 = 120\pi$.'
+
+  - id: g9-hnon-010
+    skillId: g9.hinh-non.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: cộng diện tích đáy khi không có mặt đáy
+    text: 'Một chiếc mũ sinh nhật hình nón bán kính $8$ cm, đường sinh $25$ cm. Cần bao nhiêu giấy (không kể mép dán, lấy $\pi \approx 3{,}14$)?'
+    answer: '$628\ \text{cm}^2$'
+    solution: '$S_{xq} = 3{,}14 \cdot 8 \cdot 25 = 628$.'
+
+  - id: g9-hnon-011
+    skillId: g9.hinh-non.bai-toan-thuc-te
+    level: hard
+    type: essay
+    target: dùng đường sinh làm chiều cao
+    text: 'Đống cát hình nón có đường kính đáy $4$ m, cao $1{,}2$ m. Tính thể tích cát (lấy $\pi \approx 3{,}14$).'
+    answer: '$5{,}024\ \text{m}^3$'
+    solution: '$r = 2$, $V = \frac{1}{3} \cdot 3{,}14 \cdot 4 \cdot 1{,}2 = 5{,}024$.'
+
+  - id: g9-hnon-012
+    skillId: g9.hinh-non.dien-tich
+    level: hard
+    type: essay
+    target: nhân 2 như hình trụ
+    text: 'Hình nón có chu vi đáy $12\pi$, chiều cao $8$. Tính diện tích xung quanh.'
+    answer: '$60\pi$'
+    solution: '$r = 6$, $l = \sqrt{36 + 64} = 10$, $S = \pi \cdot 6 \cdot 10 = 60\pi$.'

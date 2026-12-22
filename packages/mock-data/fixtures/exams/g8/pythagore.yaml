@@ -1,0 +1,143 @@
+# Định lí Pythagore và ứng dụng – lớp 8.
+topicId: g8.pythagore
+grade: 8
+questions:
+  - id: g8-pyt-001
+    skillId: g8.pythagore.tinh-canh-huyen
+    level: easy
+    type: mcq
+    target: cộng hai cạnh góc vuông mà không bình phương
+    text: "Tam giác vuông có hai cạnh góc vuông $9$ cm và $12$ cm. Cạnh huyền dài:"
+    choices: ["$15$ cm", "$21$ cm", "$225$ cm", "$3$ cm"]
+    answer: A
+    solution: '$\sqrt{81 + 144} = \sqrt{225} = 15$.'
+    distractors:
+      {
+        B: g8.pythagore.err.cong-canh-khong-binh-phuong,
+        C: g8.pythagore.err.quen-khai-can,
+        D: null,
+      }
+
+  - id: g8-pyt-002
+    skillId: g8.pythagore.tinh-canh-goc-vuong
+    level: easy
+    type: mcq
+    target: cộng bình phương thay vì trừ
+    text: "Tam giác vuông có cạnh huyền $13$ cm, một cạnh góc vuông $5$ cm. Cạnh còn lại là:"
+    choices: ["$18$ cm", '$\sqrt{194}$ cm', "$8$ cm", "$12$ cm"]
+    answer: D
+    solution: "$13^2 - 5^2 = 144$ nên cạnh còn lại $12$."
+    distractors: { A: null, B: g8.pythagore.err.cong-thay-vi-tru, C: null }
+
+  - id: g8-pyt-003
+    skillId: g8.pythagore.dinh-li-dao
+    level: medium
+    type: mcq
+    target: không so cạnh lớn nhất với hai cạnh còn lại
+    text: "Bộ ba nào là độ dài ba cạnh của một tam giác vuông?"
+    choices: ["$6$, $8$, $12$", "$4$, $5$, $6$", "$7$, $24$, $25$", "$5$, $11$, $12$"]
+    answer: C
+    solution: "$7^2 + 24^2 = 49 + 576 = 625 = 25^2$."
+    distractors:
+      { A: g8.pythagore.err.kiem-tra-sai-canh, B: null, D: g8.pythagore.err.kiem-tra-sai-canh }
+
+  - id: g8-pyt-004
+    skillId: g8.pythagore.duong-cheo
+    level: medium
+    type: mcq
+    target: khai căn từng số hạng
+    text: "Hình chữ nhật có hai cạnh $5$ dm và $12$ dm. Đường chéo dài:"
+    choices: ['$\sqrt{17}$ dm', "$17$ dm", "$13$ dm", "$7$ dm"]
+    answer: C
+    solution: '$\sqrt{25 + 144} = 13$.'
+    distractors: { A: null, B: g8.pythagore.err.can-cua-tong, D: null }
+
+  - id: g8-pyt-005
+    skillId: g8.pythagore.ung-dung-thuc-te
+    figureId: fig-g8-thang-dua-tuong
+    level: hard
+    type: mcq
+    target: coi chiếc thang là cạnh góc vuông
+    text: "Một chiếc thang dài $5$ m dựa vào tường, chân thang cách tường $1{,}4$ m. Đỉnh thang cao khoảng:"
+    choices: ["$6{,}4$ m", "$5{,}2$ m", "$3{,}6$ m", "$4{,}8$ m"]
+    answer: D
+    solution: '$h = \sqrt{25 - 1{,}96} = \sqrt{23{,}04} = 4{,}8$.'
+    distractors: { A: null, B: g8.pythagore.err.thang-la-canh-goc-vuong, C: null }
+
+  - id: g8-pyt-006
+    skillId: g8.pythagore.duong-cheo
+    level: hard
+    type: mcq
+    target: cho đường chéo hình vuông gấp đôi cạnh
+    text: "Đường chéo hình vuông cạnh $a$ có độ dài:"
+    choices: ["$2a$", '$a\sqrt{2}$', "$a^2$", '$\frac{a}{2}$']
+    answer: B
+    solution: "$d^2 = a^2 + a^2 = 2a^2$."
+    distractors: { A: g8.pythagore.err.cheo-gap-doi-canh, C: null, D: null }
+
+  - id: g8-pyt-007
+    skillId: g8.pythagore.tinh-canh-huyen
+    level: easy
+    type: essay
+    target: quên lấy căn ở bước cuối
+    text: "Tam giác $ABC$ vuông tại $A$ có $AB = 8$, $AC = 15$. Tính $BC$."
+    answer: "$BC = 17$"
+    solution: "$BC^2 = 64 + 225 = 289$ nên $BC = 17$."
+
+  - id: g8-pyt-008
+    skillId: g8.pythagore.tinh-canh-goc-vuong
+    level: medium
+    type: essay
+    target: nhầm cạnh huyền
+    text: "Tam giác $DEF$ vuông tại $D$ có $EF = 26$ cm, $DE = 10$ cm. Tính $DF$ và diện tích tam giác."
+    answer: '$DF = 24$ cm; diện tích $120\ \text{cm}^2$'
+    solution: |
+      $DF^2 = 26^2 - 10^2 = 576$, $DF = 24$.
+      $S = \frac{1}{2} \cdot 10 \cdot 24 = 120$.
+
+  - id: g8-pyt-009
+    skillId: g8.pythagore.dinh-li-dao
+    level: easy
+    type: essay
+    target: xác định sai đỉnh góc vuông
+    text: "Tam giác $MNP$ có $MN = 20$, $NP = 29$, $MP = 21$. Tam giác vuông tại đâu?"
+    answer: "Vuông tại $M$"
+    solution: "$20^2 + 21^2 = 841 = 29^2$, góc vuông đối diện cạnh $NP$."
+
+  - id: g8-pyt-010
+    skillId: g8.pythagore.ung-dung-thuc-te
+    level: medium
+    type: essay
+    target: bình phương số thập phân bằng cách nhân với 2
+    text: "Màn hình tivi hình chữ nhật có chiều rộng $1{,}2$ m, chiều cao $0{,}9$ m. Đường chéo dài bao nhiêu?"
+    answer: "$1{,}5$ m"
+    solution: "$d^2 = 1{,}44 + 0{,}81 = 2{,}25$ nên $d = 1{,}5$."
+
+  - id: g8-pyt-011
+    skillId: g8.pythagore.ung-dung-thuc-te
+    level: hard
+    type: essay
+    target: coi chiếc thang là cạnh góc vuông
+    text: "Một cây bị gãy ngang, ngọn chạm đất cách gốc $8$ m, phần còn đứng cao $6$ m. Trước khi gãy cây cao bao nhiêu mét?"
+    answer: "$16$ m"
+    solution: 'Phần gãy dài $\sqrt{6^2 + 8^2} = 10$; cây cao $6 + 10 = 16$ m.'
+
+  - id: g8-pyt-012
+    skillId: g8.pythagore.duong-cheo
+    level: easy
+    type: essay
+    target: khai căn từng số hạng
+    text: "Sân trường hình chữ nhật dài $40$ m, rộng $30$ m. Học sinh đi thẳng theo đường chéo thay vì đi dọc hai cạnh thì ngắn hơn bao nhiêu mét?"
+    answer: "$20$ m"
+    solution: "Chéo $50$ m, đi theo cạnh $70$ m, chênh $20$ m."
+
+  - id: g8-pyt-013
+    skillId: g8.pythagore.tinh-canh-goc-vuong
+    level: hard
+    type: essay
+    target: cộng bình phương thay vì trừ
+    text: "Tam giác $ABC$ cân tại $A$ có $AB = AC = 10$, $BC = 12$. Tính đường cao $AH$ và diện tích tam giác."
+    answer: "$AH = 8$; diện tích $48$"
+    solution: |
+      $H$ là trung điểm $BC$ nên $BH = 6$.
+      $AH^2 = 10^2 - 6^2 = 64$, $S = \frac{1}{2} \cdot 12 \cdot 8 = 48$.

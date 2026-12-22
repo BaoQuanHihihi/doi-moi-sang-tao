@@ -1,0 +1,155 @@
+# Hình chóp tam giác đều, hình chóp tứ giác đều – lớp 8.
+topicId: g8.hinh-chop-deu
+grade: 8
+questions:
+  - id: g8-hcd-001
+    skillId: g8.hinh-chop-deu.yeu-to-hinh-chop
+    level: easy
+    type: mcq
+    target: nhầm trung đoạn với cạnh bên
+    text: "Trong hình chóp tứ giác đều, trung đoạn là:"
+    choices:
+      [
+        "Đoạn nối đỉnh chóp với trung điểm một cạnh đáy",
+        "Đoạn nối đỉnh chóp với một đỉnh đáy",
+        "Đoạn nối đỉnh chóp với tâm đáy",
+        "Một cạnh của đáy",
+      ]
+    answer: A
+    solution: "Trung đoạn là chiều cao của mặt bên kẻ từ đỉnh chóp."
+    distractors:
+      {
+        B: g8.hinh-chop-deu.err.trung-doan-la-canh-ben,
+        C: g8.hinh-chop-deu.err.trung-doan-la-chieu-cao,
+        D: null,
+      }
+
+  - id: g8-hcd-002
+    skillId: g8.hinh-chop-deu.dien-tich-xung-quanh
+    level: easy
+    type: mcq
+    target: dùng cả chu vi đáy thay cho nửa chu vi
+    text: "Hình chóp tứ giác đều cạnh đáy $6$ cm, trung đoạn $5$ cm có diện tích xung quanh:"
+    choices: ['$30\ \text{cm}^2$', '$120\ \text{cm}^2$', '$60\ \text{cm}^2$', '$96\ \text{cm}^2$']
+    answer: C
+    solution: '$S_{xq} = \frac{4 \cdot 6}{2} \cdot 5 = 60$.'
+    distractors: { A: null, B: g8.hinh-chop-deu.err.dung-chu-vi, D: null }
+
+  - id: g8-hcd-003
+    skillId: g8.hinh-chop-deu.the-tich
+    level: medium
+    type: mcq
+    target: quên nhân một phần ba
+    text: "Hình chóp tứ giác đều cạnh đáy $4$ cm, chiều cao $9$ cm có thể tích:"
+    choices: ['$144\ \text{cm}^3$', '$48\ \text{cm}^3$', '$72\ \text{cm}^3$', '$12\ \text{cm}^3$']
+    answer: B
+    solution: '$V = \frac{1}{3} \cdot 16 \cdot 9 = 48$.'
+    distractors: { A: g8.hinh-chop-deu.err.quen-mot-phan-ba, C: null, D: null }
+
+  - id: g8-hcd-004
+    skillId: g8.hinh-chop-deu.tinh-trung-doan
+    level: medium
+    type: mcq
+    target: lấy cả cạnh đáy thay cho nửa cạnh đáy
+    text: "Hình chóp tứ giác đều cạnh đáy $10$ cm, chiều cao $12$ cm có trung đoạn:"
+    choices: ["$13$ cm", '$\sqrt{244}$ cm', "$17$ cm", "$7$ cm"]
+    answer: A
+    solution: '$d = \sqrt{12^2 + 5^2} = 13$.'
+    distractors:
+      {
+        B: g8.hinh-chop-deu.err.lay-ca-canh-day,
+        C: g8.hinh-chop-deu.err.cong-khong-binh-phuong,
+        D: null,
+      }
+
+  - id: g8-hcd-005
+    skillId: g8.hinh-chop-deu.bai-toan-thuc-te
+    level: hard
+    type: mcq
+    target: tính cả mặt đáy khi chỉ cần mặt bên
+    text: "Mái lều hình chóp tứ giác đều cạnh đáy $3$ m, trung đoạn $2$ m. Cần bao nhiêu mét vuông vải lợp mái?"
+    choices: ['$24\ \text{m}^2$', '$21\ \text{m}^2$', '$3\ \text{m}^2$', '$12\ \text{m}^2$']
+    answer: D
+    solution: '$S_{xq} = \frac{4 \cdot 3}{2} \cdot 2 = 12$.'
+    distractors:
+      { A: null, B: g8.hinh-chop-deu.err.tinh-ca-mat-day, C: g8.hinh-chop-deu.err.chi-tinh-mot-mat }
+
+  - id: g8-hcd-006
+    skillId: g8.hinh-chop-deu.the-tich
+    level: hard
+    type: mcq
+    target: dùng trung đoạn làm chiều cao
+    text: "Hình chóp tứ giác đều cạnh đáy $6$ cm, trung đoạn $5$ cm. Thể tích bằng:"
+    choices: ['$60\ \text{cm}^3$', '$48\ \text{cm}^3$', '$144\ \text{cm}^3$', '$180\ \text{cm}^3$']
+    answer: B
+    solution: 'Chiều cao $\sqrt{25 - 9} = 4$, $V = \frac{1}{3} \cdot 36 \cdot 4 = 48$.'
+    distractors: { A: g8.hinh-chop-deu.err.dung-trung-doan-lam-chieu-cao, C: null, D: null }
+
+  - id: g8-hcd-007
+    skillId: g8.hinh-chop-deu.yeu-to-hinh-chop
+    level: easy
+    type: essay
+    target: nhầm trung đoạn với chiều cao
+    text: "Hình chóp tam giác đều có bao nhiêu mặt, bao nhiêu cạnh? Các mặt bên là hình gì?"
+    answer: "$4$ mặt, $6$ cạnh; mặt bên là các tam giác cân bằng nhau"
+    solution: "Gồm $1$ mặt đáy (tam giác đều) và $3$ mặt bên; $3$ cạnh đáy và $3$ cạnh bên."
+
+  - id: g8-hcd-008
+    skillId: g8.hinh-chop-deu.dien-tich-xung-quanh
+    level: medium
+    type: essay
+    target: dùng cạnh bên thay cho trung đoạn
+    text: "Hình chóp tam giác đều cạnh đáy $8$ cm, trung đoạn $6$ cm. Tính diện tích xung quanh."
+    answer: '$72\ \text{cm}^2$'
+    solution: '$S_{xq} = \frac{3 \cdot 8}{2} \cdot 6 = 72$.'
+
+  - id: g8-hcd-009
+    skillId: g8.hinh-chop-deu.the-tich
+    level: easy
+    type: essay
+    target: quên nhân một phần ba
+    text: 'Khối chóp có diện tích đáy $45\ \text{cm}^2$ và chiều cao $10$ cm. Tính thể tích.'
+    answer: '$150\ \text{cm}^3$'
+    solution: '$V = \frac{1}{3} \cdot 45 \cdot 10 = 150$.'
+
+  - id: g8-hcd-010
+    skillId: g8.hinh-chop-deu.tinh-trung-doan
+    level: hard
+    type: essay
+    target: cộng độ dài mà không bình phương
+    text: "Hình chóp tứ giác đều cạnh đáy $16$ cm, trung đoạn $17$ cm. Tính chiều cao và thể tích."
+    answer: 'Chiều cao $15$ cm; thể tích $1280\ \text{cm}^3$'
+    solution: |
+      $h = \sqrt{17^2 - 8^2} = 15$.
+      $V = \frac{1}{3} \cdot 256 \cdot 15 = 1280$.
+
+  - id: g8-hcd-011
+    skillId: g8.hinh-chop-deu.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: chỉ tính diện tích một mặt bên
+    text: "Một hộp quà hình chóp tứ giác đều cạnh đáy $20$ cm, trung đoạn $15$ cm, được dán giấy cả bốn mặt bên và đáy. Cần bao nhiêu xăng-ti-mét vuông giấy?"
+    answer: '$1000\ \text{cm}^2$'
+    solution: |
+      $S_{xq} = \frac{4 \cdot 20}{2} \cdot 15 = 600$, đáy $400$.
+      Tổng $1000\ \text{cm}^2$.
+
+  - id: g8-hcd-012
+    skillId: g8.hinh-chop-deu.bai-toan-thuc-te
+    level: easy
+    type: essay
+    target: quên nhân một phần ba khi tính lượng chứa
+    text: "Một cái phễu hình chóp tứ giác đều (lật ngược) cạnh đáy $30$ cm, sâu $20$ cm. Phễu chứa được tối đa bao nhiêu lít?"
+    answer: "$6$ lít"
+    solution: '$V = \frac{1}{3} \cdot 900 \cdot 20 = 6000\ \text{cm}^3 = 6$ lít.'
+
+  - id: g8-hcd-013
+    skillId: g8.hinh-chop-deu.the-tich
+    level: hard
+    type: essay
+    target: dùng trung đoạn làm chiều cao
+    text: "Một kim tự tháp mô hình hình chóp tứ giác đều có cạnh đáy $24$ cm và trung đoạn $20$ cm. Tính thể tích mô hình."
+    answer: '$3072\ \text{cm}^3$'
+    solution: |
+      Chiều cao $\sqrt{20^2 - 12^2} = 16$.
+      $V = \frac{1}{3} \cdot 24^2 \cdot 16 = 3072$.

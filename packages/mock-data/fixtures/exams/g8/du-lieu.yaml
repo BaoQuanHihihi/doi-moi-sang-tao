@@ -1,0 +1,176 @@
+# Thu thập, biểu diễn và phân tích dữ liệu – lớp 8.
+topicId: g8.du-lieu
+grade: 8
+questions:
+  - id: g8-dl-001
+    skillId: g8.du-lieu.phan-loai-du-lieu
+    level: easy
+    type: mcq
+    target: nhầm dữ liệu liên tục với rời rạc
+    text: "Dữ liệu nào là dữ liệu định lượng liên tục?"
+    choices:
+      [
+        "Màu sắc yêu thích",
+        "Số anh chị em trong mỗi gia đình",
+        "Xếp loại học lực (giỏi, khá, đạt)",
+        "Chiều cao của học sinh trong lớp",
+      ]
+    answer: D
+    solution: "Chiều cao nhận được mọi giá trị trong một khoảng."
+    distractors:
+      { A: null, B: g8.du-lieu.err.nham-roi-rac-lien-tuc, C: g8.du-lieu.err.thu-tu-la-dinh-luong }
+
+  - id: g8-dl-002
+    skillId: g8.du-lieu.tinh-hop-li
+    level: easy
+    type: mcq
+    target: không kiểm tra tổng tỉ lệ phần trăm
+    text: 'Bảng khảo sát: thích bóng đá $45\%$, cầu lông $35\%$, bơi $30\%$ (mỗi bạn chọn một môn). Nhận xét đúng là:'
+    choices:
+      [
+        'Số liệu không hợp lí vì tổng vượt $100\%$',
+        "Số liệu hợp lí",
+        "Bóng đá chiếm hơn một nửa",
+        'Còn lại $10\%$ chọn môn khác',
+      ]
+    answer: A
+    solution: "$45 + 35 + 30 = 110 > 100$."
+    distractors:
+      { B: g8.du-lieu.err.tong-ti-le-khac-100, C: null, D: g8.du-lieu.err.tong-ti-le-khac-100 }
+
+  - id: g8-dl-003
+    skillId: g8.du-lieu.chuyen-doi-bieu-dien
+    level: medium
+    type: mcq
+    target: chọn biểu đồ không phù hợp
+    text: "Muốn biểu diễn sự thay đổi nhiệt độ trung bình qua $12$ tháng, biểu đồ thích hợp nhất là:"
+    choices:
+      [
+        "Biểu đồ tranh",
+        "Biểu đồ hình quạt tròn",
+        "Biểu đồ đoạn thẳng",
+        "Bảng liệt kê không có thứ tự",
+      ]
+    answer: C
+    solution: "Biểu đồ đoạn thẳng cho thấy xu hướng theo thời gian."
+    distractors: { A: g8.du-lieu.err.chon-sai-bieu-do, B: g8.du-lieu.err.chon-sai-bieu-do, D: null }
+
+  - id: g8-dl-004
+    skillId: g8.du-lieu.bieu-do-gay-hieu-lam
+    level: medium
+    type: mcq
+    target: so sánh theo chiều cao cột thay vì số liệu
+    text: "Biểu đồ cột có trục đứng bắt đầu từ $95$. Cột A ghi $100$, cột B ghi $105$, cột B cao gấp đôi cột A. Kết luận đúng là:"
+    choices: ["B gấp đôi A", "B hơn A $5$ đơn vị, không gấp đôi", "B gấp ba A", "A và B bằng nhau"]
+    answer: B
+    solution: "Trục không bắt đầu từ $0$ nên chiều cao cột gây hiểu lầm."
+    distractors: { A: g8.du-lieu.err.so-chieu-cao-cot, C: null, D: null }
+
+  - id: g8-dl-005
+    skillId: g8.du-lieu.phan-tich-ket-luan
+    level: hard
+    type: mcq
+    target: tính phần trăm tăng so với giá trị sau
+    text: "Doanh thu quán trà sữa tháng 3 là $40$ triệu, tháng 4 là $50$ triệu. Tỉ lệ tăng là:"
+    choices: ['$80\%$', '$20\%$', '$10\%$', '$25\%$']
+    answer: D
+    solution: '$(50 - 40) : 40 = 25\%$.'
+    distractors: { A: null, B: g8.du-lieu.err.phan-tram-sai-goc, C: null }
+
+  - id: g8-dl-006
+    skillId: g8.du-lieu.phan-tich-ket-luan
+    level: easy
+    type: mcq
+    target: kết luận vượt quá phạm vi dữ liệu
+    text: "Khảo sát $30$ học sinh lớp 8A thấy $18$ bạn thích đọc sách. Kết luận nào hợp lệ?"
+    choices:
+      [
+        '$60\%$ học sinh toàn trường thích đọc sách',
+        "Mọi học sinh cả nước đều thích đọc sách",
+        'Trong lớp 8A, $60\%$ số bạn được hỏi thích đọc sách',
+        "Học sinh lớp 9 ít đọc sách hơn",
+      ]
+    answer: C
+    solution: "Dữ liệu chỉ nói về nhóm được khảo sát."
+    distractors:
+      {
+        A: g8.du-lieu.err.ket-luan-vuot-du-lieu,
+        B: g8.du-lieu.err.ket-luan-vuot-du-lieu,
+        D: g8.du-lieu.err.ket-luan-vuot-du-lieu,
+      }
+
+  - id: g8-dl-007
+    skillId: g8.du-lieu.phan-loai-du-lieu
+    level: hard
+    type: essay
+    target: cho dữ liệu định tính có thứ tự là định lượng
+    text: "Phân loại các dữ liệu sau: a) Mức độ hài lòng (rất hài lòng, hài lòng, chưa hài lòng); b) Số sách mỗi bạn đọc trong tháng; c) Cân nặng của các bạn."
+    answer: "a) định tính; b) định lượng rời rạc; c) định lượng liên tục"
+    solution: |
+      Mức hài lòng là chữ, có thứ tự nhưng vẫn là định tính.
+      Số sách đếm được; cân nặng đo được và liên tục.
+
+  - id: g8-dl-008
+    skillId: g8.du-lieu.tinh-hop-li
+    level: medium
+    type: essay
+    target: tính toán với cả giá trị vô lí
+    text: "Bảng ghi chiều cao (cm) của 5 học sinh lớp 8: $152$, $158$, $1600$, $155$, $150$. Giá trị nào không hợp lí? Tính chiều cao trung bình của các giá trị còn lại."
+    answer: "$1600$ không hợp lí; trung bình $153{,}75$ cm"
+    solution: "$(152 + 158 + 155 + 150) : 4 = 615 : 4 = 153{,}75$."
+
+  - id: g8-dl-009
+    skillId: g8.du-lieu.chuyen-doi-bieu-dien
+    level: easy
+    type: essay
+    target: đọc nhầm cột trong biểu đồ cột kép
+    text: "Số cây trồng của hai lớp: lớp 8A: đợt 1 $20$ cây, đợt 2 $35$ cây; lớp 8B: đợt 1 $25$ cây, đợt 2 $30$ cây. Lớp nào trồng nhiều hơn tổng cộng và hơn bao nhiêu cây?"
+    answer: "Hai lớp bằng nhau ($55$ cây)"
+    solution: "8A: $20 + 35 = 55$; 8B: $25 + 30 = 55$."
+
+  - id: g8-dl-010
+    skillId: g8.du-lieu.bieu-do-gay-hieu-lam
+    level: hard
+    type: essay
+    target: so sánh hai số liệu khác đơn vị
+    text: 'Một quảng cáo vẽ cột "sản phẩm A: $2$ tấn" cao hơn cột "sản phẩm B: $5000$ kg". Hãy chỉ ra điểm gây hiểu lầm và so sánh đúng.'
+    answer: "Khác đơn vị; $5000$ kg $= 5$ tấn nên B nhiều hơn A $3$ tấn"
+    solution: "Phải đổi cùng đơn vị trước khi so sánh."
+
+  - id: g8-dl-011
+    skillId: g8.du-lieu.phan-tich-ket-luan
+    level: medium
+    type: essay
+    target: tính tỉ lệ so với giá trị sau
+    text: "Số khách của một thư viện: thứ Hai $80$ lượt, thứ Bảy $120$ lượt. Thứ Bảy đông hơn thứ Hai bao nhiêu phần trăm?"
+    answer: '$50\%$'
+    solution: '$(120 - 80) : 80 = 50\%$.'
+
+  - id: g8-dl-012
+    skillId: g8.du-lieu.tinh-hop-li
+    level: hard
+    type: essay
+    target: không kiểm tra tổng tỉ lệ
+    text: 'Biểu đồ quạt cho biết: đi xe đạp $40\%$, đi bộ $25\%$, được đưa đón $20\%$, đi xe buýt $x\%$. Tìm $x$ và cho biết với $200$ học sinh thì có bao nhiêu bạn đi xe buýt.'
+    answer: "$x = 15$; $30$ bạn"
+    solution: '$x = 100 - 85 = 15$; $15\% \cdot 200 = 30$.'
+
+  - id: g8-dl-013
+    skillId: g8.du-lieu.phan-tich-ket-luan
+    level: hard
+    type: mcq
+    target: tính phần trăm tăng so với giá trị sau
+    text: "Giá một món hàng tăng từ $60000$ đồng lên $75000$ đồng rồi giảm lại còn $60000$ đồng. Lần giảm là bao nhiêu phần trăm?"
+    choices: ['$25\%$', '$15\%$', '$20\%$', '$80\%$']
+    answer: "C"
+    solution: 'Giá trước khi giảm là $75000$ đồng, giảm $15000$ đồng: $15000 : 75000 = 20\%$.'
+    distractors: { A: g8.du-lieu.err.phan-tram-sai-goc, B: null, D: null }
+
+  - id: g8-dl-014
+    skillId: g8.du-lieu.phan-loai-du-lieu
+    level: easy
+    type: essay
+    target: nhầm dữ liệu liên tục với rời rạc
+    text: "Cho biết dữ liệu nào là rời rạc, dữ liệu nào là liên tục: a) số bạn vắng mỗi ngày; b) nhiệt độ ngoài trời."
+    answer: "a) rời rạc; b) liên tục"
+    solution: "Số bạn vắng đếm được; nhiệt độ nhận mọi giá trị trong một khoảng."

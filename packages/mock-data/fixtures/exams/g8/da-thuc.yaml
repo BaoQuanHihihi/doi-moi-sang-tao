@@ -1,0 +1,178 @@
+# Đơn thức và đa thức nhiều biến – lớp 8.
+topicId: g8.da-thuc
+grade: 8
+questions:
+  - id: g8-dt-001
+    skillId: g8.da-thuc.don-thuc
+    level: easy
+    type: mcq
+    target: không cộng số mũ khi nhân lũy thừa cùng biến
+    text: 'Thu gọn đơn thức $3x^2 y \cdot 2x^3 y$ được:'
+    choices: ["$5x^5 y^2$", "$6x^6 y$", "$6x^5 y^2$", "$6x^5 y$"]
+    answer: C
+    solution: '$3 \cdot 2 = 6$, $x^{2+3} = x^5$, $y^{1+1} = y^2$.'
+    distractors: { A: null, B: g8.da-thuc.err.khong-cong-so-mu, D: g8.da-thuc.err.khong-cong-so-mu }
+
+  - id: g8-dt-002
+    skillId: g8.da-thuc.don-thuc-dong-dang
+    level: easy
+    type: mcq
+    target: gộp hai đơn thức không đồng dạng
+    text: "Đơn thức nào đồng dạng với $5x^2 y$?"
+    choices: ["$-2x^2 y$", "$5xy^2$", "$5x^2$", "$2xy$"]
+    answer: A
+    solution: "Đồng dạng khi cùng phần biến $x^2 y$."
+    distractors: { B: g8.da-thuc.err.nham-dong-dang, C: g8.da-thuc.err.nham-dong-dang, D: null }
+
+  - id: g8-dt-003
+    skillId: g8.da-thuc.bac-da-thuc
+    level: medium
+    type: mcq
+    target: cộng bậc của các hạng tử với nhau
+    text: "Bậc của đa thức $x^3 y - 4x^2 + 7xy^2$ là:"
+    choices: ["$9$", "$4$", "$3$", "$2$"]
+    answer: B
+    solution: "Bậc các hạng tử là $4$, $2$, $3$; bậc đa thức là bậc cao nhất."
+    distractors:
+      { A: g8.da-thuc.err.cong-bac-cac-hang-tu, C: g8.da-thuc.err.bac-hang-tu-dau, D: null }
+
+  - id: g8-dt-004
+    skillId: g8.da-thuc.cong-tru
+    level: medium
+    type: mcq
+    target: không đổi dấu hết hạng tử của đa thức bị trừ
+    text: "Kết quả của $(2x^2 - xy) - (x^2 - 3xy)$ là:"
+    choices: ["$x^2 - 2xy$", "$x^2 - 4xy$", "$3x^2 - 4xy$", "$x^2 + 2xy$"]
+    answer: D
+    solution: "$2x^2 - xy - x^2 + 3xy = x^2 + 2xy$."
+    distractors: { A: null, B: g8.da-thuc.err.khong-doi-dau-ngoac, C: null }
+
+  - id: g8-dt-005
+    skillId: g8.da-thuc.nhan-da-thuc
+    level: hard
+    type: mcq
+    target: bỏ sót tích của một cặp hạng tử
+    text: "Kết quả của $(2x - y)(x + 3y)$ là:"
+    choices: ["$2x^2 - 3y^2$", "$2x^2 + 5xy - 3y^2$", "$2x^2 + 6xy - 3y^2$", "$2x^2 + 5xy + 3y^2$"]
+    answer: B
+    solution: "$2x^2 + 6xy - xy - 3y^2 = 2x^2 + 5xy - 3y^2$."
+    distractors:
+      {
+        A: g8.da-thuc.err.bo-sot-tich,
+        C: g8.da-thuc.err.bo-sot-tich,
+        D: g8.da-thuc.err.sai-dau-tich,
+      }
+
+  - id: g8-dt-006
+    skillId: g8.da-thuc.chia-cho-don-thuc
+    level: hard
+    type: mcq
+    target: bỏ mất hạng tử có thương bằng 1
+    text: "Kết quả của $(6x^3 y - 9x^2 y^2 + 3x^2 y) : 3x^2 y$ là:"
+    choices: ["$2x^2 - 3y + 1$", "$2x - 3y$", "$2x - 3y + 1$", "$18x^5 y^2$"]
+    answer: C
+    solution: "Chia từng hạng tử: $2x - 3y + 1$."
+    distractors: { A: g8.da-thuc.err.chia-so-mu, B: g8.da-thuc.err.quen-thuong-bang-1, D: null }
+
+  - id: g8-dt-007
+    skillId: g8.da-thuc.gia-tri-da-thuc
+    level: easy
+    type: mcq
+    target: bình phương số âm ra số âm
+    text: "Giá trị của $x^2 - 2xy$ tại $x = -3$, $y = 1$ là:"
+    choices: ["$15$", "$-3$", "$3$", "$-15$"]
+    answer: A
+    solution: '$(-3)^2 - 2 \cdot (-3) \cdot 1 = 9 + 6 = 15$.'
+    distractors:
+      {
+        B: g8.da-thuc.err.binh-phuong-so-am,
+        C: g8.da-thuc.err.sai-dau-tich-so-am,
+        D: g8.da-thuc.err.binh-phuong-so-am,
+      }
+
+  - id: g8-dt-008
+    skillId: g8.da-thuc.don-thuc
+    level: medium
+    type: essay
+    target: lấy số mũ lớn nhất làm bậc đơn thức
+    text: 'Thu gọn đơn thức $\frac{1}{2}xy^2 \cdot (-4x^3 y)$, rồi cho biết hệ số và bậc.'
+    answer: "$-2x^4 y^3$; hệ số $-2$, bậc $7$"
+    solution: '$\frac{1}{2} \cdot (-4) = -2$, $x^4 y^3$; bậc $= 4 + 3 = 7$.'
+
+  - id: g8-dt-009
+    skillId: g8.da-thuc.don-thuc-dong-dang
+    level: medium
+    type: essay
+    target: cộng cả số mũ khi cộng đơn thức đồng dạng
+    text: "Tính $4x^2 y - 7x^2 y + x^2 y$."
+    answer: "$-2x^2 y$"
+    solution: "$(4 - 7 + 1)x^2 y = -2x^2 y$."
+
+  - id: g8-dt-010
+    skillId: g8.da-thuc.bac-da-thuc
+    level: easy
+    type: essay
+    target: lấy bậc hạng tử viết đầu tiên
+    text: "Thu gọn rồi tìm bậc của đa thức $A = 5xy - x^2 y + 2xy + x^2 y + 4$."
+    answer: "$A = 7xy + 4$, bậc $2$"
+    solution: "$-x^2 y + x^2 y = 0$, $5xy + 2xy = 7xy$."
+
+  - id: g8-dt-011
+    skillId: g8.da-thuc.cong-tru
+    level: easy
+    type: essay
+    target: gộp các hạng tử khác phần biến
+    text: "Cho $M = x^2 + 2xy$ và $N = 3x^2 - xy + y^2$. Tính $M + N$."
+    answer: "$4x^2 + xy + y^2$"
+    solution: "$x^2 + 3x^2 = 4x^2$, $2xy - xy = xy$."
+
+  - id: g8-dt-012
+    skillId: g8.da-thuc.nhan-da-thuc
+    level: medium
+    type: essay
+    target: sai dấu khi nhân hai hạng tử âm
+    text: "Tính: a) $-2x(x^2 - 3y)$; b) $(x - y)(x - 2y)$."
+    answer: "a) $-2x^3 + 6xy$; b) $x^2 - 3xy + 2y^2$"
+    solution: |
+      a) $-2x \cdot x^2 = -2x^3$, $-2x \cdot (-3y) = 6xy$.
+      b) $x^2 - 2xy - xy + 2y^2$.
+
+  - id: g8-dt-013
+    skillId: g8.da-thuc.chia-cho-don-thuc
+    level: easy
+    type: essay
+    target: chia số mũ thay vì trừ số mũ
+    text: "Tính $12x^6 y^4 : 4x^2 y^2$."
+    answer: "$3x^4 y^2$"
+    solution: "$12 : 4 = 3$, $x^{6-2} = x^4$, $y^{4-2} = y^2$."
+
+  - id: g8-dt-014
+    skillId: g8.da-thuc.gia-tri-da-thuc
+    level: hard
+    type: essay
+    target: quên trừ diện tích phần bị cắt đi
+    text: "Một tấm bìa hình chữ nhật có chiều dài $2x + y$ (cm), chiều rộng $x$ (cm), bị cắt đi một hình vuông cạnh $y$ (cm). Viết đa thức biểu thị diện tích còn lại và tính khi $x = 8$, $y = 3$."
+    answer: '$2x^2 + xy - y^2$; bằng $143\ \text{cm}^2$'
+    solution: |
+      $S = x(2x+y) - y^2 = 2x^2 + xy - y^2$.
+      Thay số: $128 + 24 - 9 = 143$.
+
+  - id: g8-dt-015
+    skillId: g8.da-thuc.nhan-da-thuc
+    level: easy
+    type: mcq
+    target: sai dấu khi nhân hai số âm
+    text: "Kết quả của $-3x(2x - 5)$ là:"
+    choices: ["$6x^2 - 15x$", "$-6x^2 - 15x$", "$-6x^2 - 5$", "$-6x^2 + 15x$"]
+    answer: D
+    solution: '$-3x \cdot 2x = -6x^2$, $-3x \cdot (-5) = 15x$.'
+    distractors: { A: null, B: g8.da-thuc.err.sai-dau-tich, C: g8.da-thuc.err.bo-sot-tich }
+
+  - id: g8-dt-016
+    skillId: g8.da-thuc.don-thuc
+    level: hard
+    type: essay
+    target: không cộng số mũ khi nhân lũy thừa cùng biến
+    text: 'Tìm đơn thức $P$ biết $P \cdot 2x^2 y = -10x^5 y^3$.'
+    answer: "$P = -5x^3 y^2$"
+    solution: "$P = -10x^5 y^3 : 2x^2 y = -5x^3 y^2$."

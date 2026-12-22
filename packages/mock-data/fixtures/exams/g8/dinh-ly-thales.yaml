@@ -1,0 +1,165 @@
+# Định lí Thales, đường trung bình, tính chất đường phân giác – lớp 8.
+topicId: g8.dinh-ly-thales
+grade: 8
+questions:
+  - id: g8-tl-001
+    skillId: g8.dinh-ly-thales.thales-thuan
+    figureId: fig-g8-thales
+    level: easy
+    type: mcq
+    target: lập tỉ số với đoạn không tương ứng
+    text: 'Cho $\triangle ABC$, $MN \parallel BC$ ($M \in AB$, $N \in AC$). Biết $AM = 4$, $MB = 6$, $AN = 6$. Độ dài $NC$ là:'
+    choices: ["$8$", "$4$", "$9$", "$15$"]
+    answer: C
+    solution: '$\frac{AM}{MB} = \frac{AN}{NC}$ nên $\frac{4}{6} = \frac{6}{NC}$, $NC = 9$.'
+    distractors:
+      { A: null, B: g8.dinh-ly-thales.err.lap-ti-so-lech, D: g8.dinh-ly-thales.err.lap-ti-so-lech }
+
+  - id: g8-tl-002
+    skillId: g8.dinh-ly-thales.duong-trung-binh
+    level: easy
+    type: mcq
+    target: cho đường trung bình bằng cạnh thứ ba
+    text: "$M$, $N$ là trung điểm của $AB$, $AC$; $BC = 14$ cm. Độ dài $MN$ là:"
+    choices: ["$14$ cm", "$7$ cm", "$28$ cm", "$10$ cm"]
+    answer: B
+    solution: "Đường trung bình bằng nửa cạnh thứ ba."
+    distractors: { A: g8.dinh-ly-thales.err.bang-canh-thu-ba, C: null, D: null }
+
+  - id: g8-tl-003
+    skillId: g8.dinh-ly-thales.tinh-chat-phan-giac
+    level: medium
+    type: mcq
+    target: ghép đoạn với cạnh không kề
+    text: '$\triangle ABC$ có $AB = 6$, $AC = 9$, $AD$ là phân giác ($D \in BC$), $BD = 4$. Độ dài $DC$ là:'
+    choices: ["$5$", '$\frac{8}{3}$', "$4$", "$6$"]
+    answer: D
+    solution: '$\frac{BD}{DC} = \frac{AB}{AC} = \frac{2}{3}$ nên $DC = 6$.'
+    distractors:
+      {
+        A: null,
+        B: g8.dinh-ly-thales.err.ti-le-nguoc,
+        C: g8.dinh-ly-thales.err.phan-giac-qua-trung-diem,
+      }
+
+  - id: g8-tl-004
+    skillId: g8.dinh-ly-thales.thales-dao
+    level: medium
+    type: mcq
+    target: kết luận song song khi hai tỉ số chỉ gần bằng nhau
+    text: 'Trên $AB$, $AC$ của $\triangle ABC$ lấy $D$, $E$. Trường hợp nào có $DE \parallel BC$?'
+    choices:
+      [
+        "$AD = 2$, $DB = 3$, $AE = 5$, $EC = 7$",
+        "$AD = 2$, $DB = 3$, $AE = 4$, $EC = 6$",
+        "$AD = 3$, $DB = 2$, $AE = 4$, $EC = 6$",
+        "$AD = 2$, $DB = 4$, $AE = 3$, $EC = 5$",
+      ]
+    answer: B
+    solution: '$\frac{2}{3} = \frac{4}{6}$ nên theo Thales đảo, $DE \parallel BC$.'
+    distractors:
+      {
+        A: g8.dinh-ly-thales.err.ket-luan-khi-gan-bang,
+        C: null,
+        D: g8.dinh-ly-thales.err.ket-luan-khi-gan-bang,
+      }
+
+  - id: g8-tl-005
+    skillId: g8.dinh-ly-thales.ung-dung-thuc-te
+    level: hard
+    type: mcq
+    target: ghép chiều cao vật này với bóng vật kia
+    text: "Người cao $1{,}7$ m có bóng $2{,}5$ m, cùng lúc tháp có bóng $50$ m. Tháp cao:"
+    choices: ["$34$ m", "$73{,}5$ m", "$42{,}5$ m", "$47{,}8$ m"]
+    answer: A
+    solution: '$\frac{h}{50} = \frac{1{,}7}{2{,}5}$ nên $h = 34$.'
+    distractors: { B: g8.dinh-ly-thales.err.ghep-sai-doi-tuong, C: null, D: null }
+
+  - id: g8-tl-006
+    skillId: g8.dinh-ly-thales.thales-thuan
+    level: hard
+    type: mcq
+    target: dùng đoạn MB khi lập tỉ số với cạnh song song
+    text: 'Cho $MN \parallel BC$ trong $\triangle ABC$ ($M \in AB$, $N \in AC$), $AM = 3$, $MB = 5$, $MN = 6$. Độ dài $BC$ là:'
+    choices: ['$\frac{18}{5}$', "$10$", "$16$", "$22$"]
+    answer: C
+    solution: '$\frac{MN}{BC} = \frac{AM}{AB} = \frac{3}{8}$ nên $BC = 16$.'
+    distractors:
+      {
+        A: g8.dinh-ly-thales.err.ti-so-canh-song-song,
+        B: g8.dinh-ly-thales.err.ti-so-canh-song-song,
+        D: null,
+      }
+
+  - id: g8-tl-007
+    skillId: g8.dinh-ly-thales.duong-trung-binh
+    level: medium
+    type: essay
+    target: gọi là đường trung bình khi mới có một trung điểm
+    text: 'Cho $\triangle ABC$ có $M$ là trung điểm $AB$. Qua $M$ kẻ đường thẳng song song với $BC$, cắt $AC$ tại $N$. Chứng minh $N$ là trung điểm của $AC$.'
+    answer: "$N$ là trung điểm của $AC$"
+    solution: |
+      Theo Thales: $\frac{AN}{NC} = \frac{AM}{MB} = 1$.
+      Nên $AN = NC$.
+
+  - id: g8-tl-008
+    skillId: g8.dinh-ly-thales.thales-dao
+    level: easy
+    type: essay
+    target: viện dẫn định lí thuận khi đang chứng minh song song
+    text: 'Cho $\triangle ABC$, $D \in AB$, $E \in AC$ với $AD = 4$, $AB = 12$, $AE = 5$, $AC = 15$. Chứng minh $DE \parallel BC$.'
+    answer: '$DE \parallel BC$'
+    solution: '$\frac{AD}{AB} = \frac{1}{3} = \frac{AE}{AC}$; theo định lí Thales đảo, $DE \parallel BC$.'
+
+  - id: g8-tl-009
+    skillId: g8.dinh-ly-thales.tinh-chat-phan-giac
+    level: hard
+    type: essay
+    target: cho đường phân giác đi qua trung điểm
+    text: '$\triangle ABC$ có $AB = 8$, $AC = 12$, $BC = 15$, $AD$ là phân giác. Tính $BD$ và $DC$.'
+    answer: "$BD = 6$; $DC = 9$"
+    solution: |
+      $\frac{BD}{DC} = \frac{8}{12} = \frac{2}{3}$, $BD + DC = 15$.
+      Nên $BD = 6$, $DC = 9$.
+
+  - id: g8-tl-010
+    skillId: g8.dinh-ly-thales.ung-dung-thuc-te
+    level: medium
+    type: essay
+    target: lập tỉ số khi các độ dài chưa cùng đơn vị
+    text: "Bạn Hà đặt gương trên đất cách chân cột $12$ m, đứng cách gương $1{,}5$ m thì nhìn thấy đỉnh cột trong gương. Mắt Hà cao $150$ cm. Cột cao bao nhiêu mét?"
+    answer: "$12$ m"
+    solution: |
+      Đổi $150$ cm $= 1{,}5$ m. Hai tam giác vuông đồng dạng.
+      $\frac{h}{1{,}5} = \frac{12}{1{,}5}$ nên $h = 12$.
+
+  - id: g8-tl-011
+    skillId: g8.dinh-ly-thales.thales-thuan
+    level: medium
+    type: essay
+    target: lập tỉ số không tương ứng
+    text: 'Cho $DE \parallel BC$ trong $\triangle ABC$, $AD = 6$ cm, $DB = 4$ cm, $AC = 15$ cm. Tính $AE$ và $EC$.'
+    answer: "$AE = 9$ cm; $EC = 6$ cm"
+    solution: |
+      $\frac{AE}{AC} = \frac{AD}{AB} = \frac{6}{10}$ nên $AE = 9$.
+      $EC = 15 - 9 = 6$.
+
+  - id: g8-tl-012
+    skillId: g8.dinh-ly-thales.duong-trung-binh
+    level: easy
+    type: essay
+    target: cho đường trung bình bằng cạnh thứ ba
+    text: "Một khung hình tam giác có ba cạnh $20$ cm, $26$ cm, $30$ cm. Tính chu vi tam giác có đỉnh là trung điểm ba cạnh."
+    answer: "$38$ cm"
+    solution: "Mỗi cạnh tam giác mới bằng nửa một cạnh: $10 + 13 + 15 = 38$."
+
+  - id: g8-tl-013
+    skillId: g8.dinh-ly-thales.tinh-chat-phan-giac
+    level: hard
+    type: essay
+    target: ghép đoạn với cạnh không kề
+    text: '$\triangle ABC$ vuông tại $A$ có $AB = 9$, $AC = 12$, $AD$ là phân giác ($D \in BC$). Tính $BD$ và $DC$.'
+    answer: '$BD = \frac{45}{7}$; $DC = \frac{60}{7}$'
+    solution: |
+      $BC = 15$. $\frac{BD}{DC} = \frac{9}{12} = \frac{3}{4}$, mà $BD + DC = 15$.
+      Nên $BD = \frac{45}{7}$, $DC = \frac{60}{7}$.

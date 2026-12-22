@@ -1,0 +1,144 @@
+# Đường tròn, cung và dây, độ dài cung, diện tích hình quạt – lớp 9.
+topicId: g9.cung-va-day
+grade: 9
+questions:
+  - id: g9-cvd-001
+    skillId: g9.cung-va-day.vi-tri-diem
+    level: easy
+    type: mcq
+    target: so khoảng cách với đường kính
+    text: 'Cho $(O; 4\ \text{cm})$ và $OM = 5$ cm. Điểm $M$:'
+    choices: ["Nằm ngoài đường tròn", "Nằm trong đường tròn", "Nằm trên đường tròn", "Trùng tâm"]
+    answer: A
+    solution: "$OM > R$ nên $M$ ở ngoài."
+    distractors: { B: g9.cung-va-day.err.so-voi-duong-kinh, C: null, D: null }
+
+  - id: g9-cvd-002
+    skillId: g9.cung-va-day.day-va-duong-kinh
+    level: easy
+    type: mcq
+    target: cho dây dài hơn đường kính
+    text: "Đường tròn bán kính $6$ cm. Độ dài lớn nhất của một dây là:"
+    choices: ["$18$ cm", "$6$ cm", "$12$ cm", "$36$ cm"]
+    answer: C
+    solution: "Dây lớn nhất là đường kính."
+    distractors:
+      {
+        A: g9.cung-va-day.err.day-dai-hon-duong-kinh,
+        B: g9.cung-va-day.err.day-qua-tam-bang-ban-kinh,
+        D: null,
+      }
+
+  - id: g9-cvd-003
+    skillId: g9.cung-va-day.goc-o-tam
+    level: medium
+    type: mcq
+    target: lấy 180 độ trừ cung nhỏ để ra cung lớn
+    text: 'Góc ở tâm $\widehat{AOB} = 110^\circ$. Số đo cung lớn $AB$ là:'
+    choices: ['$70^\circ$', '$250^\circ$', '$110^\circ$', '$55^\circ$']
+    answer: B
+    solution: '$360^\circ - 110^\circ = 250^\circ$.'
+    distractors:
+      { A: g9.cung-va-day.err.cung-lon-tru-180, C: null, D: g9.cung-va-day.err.cung-bang-nua-goc }
+
+  - id: g9-cvd-004
+    skillId: g9.cung-va-day.do-dai-cung
+    level: medium
+    type: mcq
+    target: dùng công thức diện tích quạt
+    text: 'Độ dài cung $60^\circ$ của đường tròn bán kính $9$ cm là:'
+    choices: ['$\frac{3\pi}{2}$ cm', '$\frac{27\pi}{2}$ cm', '$3\pi$ cm', '$6\pi$ cm']
+    answer: C
+    solution: '$l = \frac{\pi \cdot 9 \cdot 60}{180} = 3\pi$.'
+    distractors:
+      { A: g9.cung-va-day.err.chia-360, B: g9.cung-va-day.err.dung-cong-thuc-dien-tich, D: null }
+
+  - id: g9-cvd-005
+    skillId: g9.cung-va-day.dien-tich-quat
+    level: hard
+    type: mcq
+    target: quên bình phương bán kính
+    text: 'Diện tích hình quạt tròn bán kính $6$ cm, cung $90^\circ$ là:'
+    choices:
+      [
+        '$\frac{3\pi}{2}\ \text{cm}^2$',
+        '$9\pi\ \text{cm}^2$',
+        '$18\pi\ \text{cm}^2$',
+        '$36\pi\ \text{cm}^2$',
+      ]
+    answer: B
+    solution: '$S = \frac{\pi \cdot 36 \cdot 90}{360} = 9\pi$.'
+    distractors: { A: g9.cung-va-day.err.quen-binh-phuong, C: g9.cung-va-day.err.chia-180, D: null }
+
+  - id: g9-cvd-006
+    skillId: g9.cung-va-day.vanh-khuyen
+    level: hard
+    type: mcq
+    target: bình phương hiệu hai bán kính
+    text: "Hai đường tròn đồng tâm bán kính $10$ cm và $8$ cm. Diện tích hình vành khuyên là:"
+    choices:
+      [
+        '$36\pi\ \text{cm}^2$',
+        '$4\pi\ \text{cm}^2$',
+        '$164\pi\ \text{cm}^2$',
+        '$18\pi\ \text{cm}^2$',
+      ]
+    answer: A
+    solution: '$S = \pi(10^2 - 8^2) = 36\pi$.'
+    distractors:
+      { B: g9.cung-va-day.err.binh-phuong-hieu, C: g9.cung-va-day.err.cong-hai-hinh-tron, D: null }
+
+  - id: g9-cvd-007
+    skillId: g9.cung-va-day.vi-tri-diem
+    level: easy
+    type: essay
+    target: kết luận ngược vị trí
+    text: "Cho $(O; 3)$, các điểm $A$, $B$, $C$ có $OA = 2$, $OB = 3$, $OC = 4$. Xác định vị trí mỗi điểm."
+    answer: "$A$ trong, $B$ trên, $C$ ngoài đường tròn"
+    solution: "So $OA$, $OB$, $OC$ với $R = 3$."
+
+  - id: g9-cvd-008
+    skillId: g9.cung-va-day.day-va-duong-kinh
+    level: medium
+    type: essay
+    target: cho dây qua tâm bằng bán kính
+    text: "Đường tròn $(O)$ có dây $AB$ đi qua $O$ dài $14$ cm. Tính bán kính. Một dây $CD$ khác không qua tâm có thể dài $15$ cm không?"
+    answer: "$R = 7$ cm; không thể"
+    solution: "$AB$ là đường kính nên $R = 7$. Dây không qua tâm ngắn hơn đường kính $14$ cm."
+
+  - id: g9-cvd-009
+    skillId: g9.cung-va-day.goc-o-tam
+    level: easy
+    type: essay
+    target: cho cung bằng nửa góc ở tâm
+    text: 'Cho góc ở tâm $\widehat{AOB} = 80^\circ$. Tính số đo cung nhỏ và cung lớn $AB$.'
+    answer: 'Cung nhỏ $80^\circ$; cung lớn $280^\circ$'
+    solution: 'Cung nhỏ bằng góc ở tâm; cung lớn $360^\circ - 80^\circ$.'
+
+  - id: g9-cvd-010
+    skillId: g9.cung-va-day.do-dai-cung
+    level: medium
+    type: essay
+    target: chia cho 360 khi đã dùng công thức πR
+    text: "Đầu kim phút dài $10$ cm quét một cung trong $20$ phút. Tính độ dài cung đó."
+    answer: '$\frac{20\pi}{3}$ cm'
+    solution: '$20$ phút ứng cung $120^\circ$; $l = \frac{\pi \cdot 10 \cdot 120}{180} = \frac{20\pi}{3}$.'
+
+  - id: g9-cvd-011
+    skillId: g9.cung-va-day.dien-tich-quat
+    level: hard
+    type: essay
+    target: dùng công thức độ dài cung
+    text: 'Vòi tưới cây quay góc $150^\circ$, tầm xa $6$ m. Tính diện tích được tưới.'
+    answer: '$15\pi\ \text{m}^2$'
+    solution: '$S = \frac{\pi \cdot 6^2 \cdot 150}{360} = 15\pi$.'
+
+  - id: g9-cvd-012
+    skillId: g9.cung-va-day.vanh-khuyen
+    figureId: fig-g9-loi-di-quanh-bon-hoa
+    level: hard
+    type: essay
+    target: cộng diện tích hai hình tròn
+    text: "Một lối đi rộng $2$ m bao quanh bồn hoa hình tròn bán kính $5$ m. Tính diện tích lối đi."
+    answer: '$24\pi\ \text{m}^2$'
+    solution: '$S = \pi(7^2 - 5^2) = 24\pi$.'

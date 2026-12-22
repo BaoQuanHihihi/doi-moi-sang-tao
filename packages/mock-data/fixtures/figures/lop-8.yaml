@@ -1,0 +1,81 @@
+# Hình minh họa SVG cho câu hình học lớp 8.
+figures:
+  - id: fig-g8-thales
+    questionId: g8-tl-001
+    alt: "Tam giác ABC có đường thẳng MN song song với BC, M thuộc AB, N thuộc AC"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 228" role="img" aria-label="Tam giác ABC có đường thẳng MN song song với BC, M thuộc AB, N thuộc AC">
+      <polygon points="114.0,34.0 34.0,194.0 274.0,194.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="82.0" y1="98.0" x2="178.0" y2="98.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="114.0" y="26.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="24.0" y="206.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="284.0" y="206.0" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="68.0" y="102.0" font-size="14" text-anchor="middle" fill="#1f2937">M</text>
+      <text x="192.0" y="102.0" font-size="14" text-anchor="middle" fill="#1f2937">N</text>
+      </svg>
+
+  - id: fig-g8-thang-dua-tuong
+    questionId: g8-pyt-005
+    alt: "Chiếc thang dài 5 mét dựa vào tường thẳng đứng, chân thang cách tường 1,4 mét"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 248" role="img" aria-label="Chiếc thang dài 5 mét dựa vào tường thẳng đứng, chân thang cách tường 1,4 mét">
+      <line x1="53.3" y1="214.0" x2="53.3" y2="34.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="214.0" x2="149.7" y2="214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="53.3" y1="59.7" x2="98.3" y2="214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 53.3 204.0 L 63.3 204.0 L 63.3 214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="95.8" y="136.9" font-size="14" text-anchor="middle" fill="#1f2937">5 m</text>
+      <text x="75.8" y="232.0" font-size="14" text-anchor="middle" fill="#1f2937">1,4 m</text>
+      </svg>
+
+  - id: fig-g8-duong-cao-tam-giac-vuong
+    questionId: g8-tgdd-016
+    alt: "Tam giác ABC vuông tại A với AB bằng 6, AC bằng 8, đường cao AH"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 203 248" role="img" aria-label="Tam giác ABC vuông tại A với AB bằng 6, AC bằng 8, đường cao AH">
+      <polygon points="34.0,214.0 169.0,214.0 34.0,34.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="214.0" x2="120.4" y2="149.2" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 44.0 214.0 L 44.0 204.0 L 34.0 204.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 112.4 155.2 L 106.4 147.2 L 114.4 141.2" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="24.0" y="228.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="179.0" y="228.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="24.0" y="30.0" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="132.4" y="145.2" font-size="14" text-anchor="middle" fill="#1f2937">H</text>
+      <text x="101.5" y="232.0" font-size="14" text-anchor="middle" fill="#1f2937">6</text>
+      <text x="22.0" y="124.0" font-size="14" text-anchor="middle" fill="#1f2937">8</text>
+      </svg>
+
+  - id: fig-g8-hinh-thang-can
+    questionId: g8-tg-009
+    alt: "Hình thang cân ABCD có đáy nhỏ AB, hai đường cao AH và BK"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 119" role="img" aria-label="Hình thang cân ABCD có đáy nhỏ AB, hai đường cao AH và BK">
+      <polygon points="34.0,85.4 274.0,85.4 205.4,34.0 102.6,34.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="102.6" y1="34.0" x2="102.6" y2="85.4" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="205.4" y1="34.0" x2="205.4" y2="85.4" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <path d="M 102.6 75.4 L 112.6 75.4 L 112.6 85.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 205.4 75.4 L 215.4 75.4 L 215.4 85.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="96.6" y="26.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="211.4" y="26.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="284.0" y="97.4" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="24.0" y="97.4" font-size="14" text-anchor="middle" fill="#1f2937">D</text>
+      <text x="102.6" y="103.4" font-size="14" text-anchor="middle" fill="#1f2937">H</text>
+      <text x="205.4" y="103.4" font-size="14" text-anchor="middle" fill="#1f2937">K</text>
+      <text x="154.0" y="26.0" font-size="14" text-anchor="middle" fill="#1f2937">6</text>
+      <text x="58.3" y="55.7" font-size="14" text-anchor="middle" fill="#1f2937">5</text>
+      </svg>
+
+  - id: fig-g8-do-chieu-rong-song
+    questionId: g8-tgdd-017
+    alt: "Sơ đồ đo chiều rộng sông: tam giác CAB vuông tại A, đoạn DE song song với AB"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 248" role="img" aria-label="Sơ đồ đo chiều rộng sông: tam giác CAB vuông tại A, đoạn DE song song với AB">
+      <polygon points="34.0,214.0 184.0,214.0 184.0,34.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="71.5" y1="214.0" x2="71.5" y2="169.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 174.0 214.0 L 174.0 204.0 L 184.0 204.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 61.5 214.0 L 61.5 204.0 L 71.5 204.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="24.0" y="226.0" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="194.0" y="226.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="194.0" y="30.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="71.5" y="232.0" font-size="14" text-anchor="middle" fill="#1f2937">D</text>
+      <text x="67.5" y="159.0" font-size="14" text-anchor="middle" fill="#1f2937">E</text>
+      </svg>

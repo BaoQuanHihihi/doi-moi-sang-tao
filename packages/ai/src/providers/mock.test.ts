@@ -142,7 +142,7 @@ describe('mock: soạn đề', () => {
 
   it('chủ đề không có trong kho mẫu → lỗi tiếng Việt dễ hiểu', async () => {
     const error = await caught(
-      ai.generateExam(
+      smallAi.generateExam(
         examRequest({
           student: { displayName: 'Minh', grade: 8, notes: {} },
           gradeOfContent: 8,

@@ -181,6 +181,7 @@ function checkQuestions(data: MockData, sink: Sink): void {
     }
   }
   for (const figure of data.figures) {
+    checkFigureSvg(figure, sink)
     const question = data.questionById.get(figure.questionId)
     if (!question) sink.error('figures', figure.id, `Không có câu ${figure.questionId}.`)
     else if (question.figureId !== figure.id) {
@@ -191,6 +192,21 @@ function checkQuestions(data: MockData, sink: Sink): void {
       )
     }
   }
+}
+
+/** Hình mẫu chỉ được dùng các thẻ vẽ cơ bản (không script, không tham chiếu ra ngoài). */
+const SVG_TAGS: ReadonlySet<string> = new Set(['svg', 'line', 'circle', 'path', 'polygon', 'text'])
+const SVG_UNSAFE_ATTRIBUTE = /\s(on\w+|(xlink:)?href|style)\s*=|url\s*\(/i
+
+function checkFigureSvg(figure: MockData['figures'][number], sink: Sink): void {
+  const { id, svg } = figure
+  const report = (message: string) => sink.error('figures', id, message)
+  const tags = [...svg.matchAll(/<\s*\/?\s*([a-zA-Z][\w:-]*)/g)].map((match) => match[1] ?? '')
+  const forbidden = [...new Set(tags.filter((tag) => !SVG_TAGS.has(tag)))]
+  if (forbidden.length > 0) report(`Thẻ không được phép: ${forbidden.join(', ')}.`)
+  if (SVG_UNSAFE_ATTRIBUTE.test(svg)) report('Không được có sự kiện, style hay liên kết ngoài.')
+  if (!/<svg\b[^>]*\sviewBox=/.test(svg)) report('Thiếu viewBox.')
+  if (!/<svg\b[^>]*\saria-label="[^"]+"/.test(svg)) report('Thiếu aria-label mô tả hình.')
 }
 
 function checkVariables(

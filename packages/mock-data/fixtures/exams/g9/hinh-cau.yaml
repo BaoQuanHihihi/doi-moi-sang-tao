@@ -1,0 +1,138 @@
+# Hình cầu – lớp 9.
+topicId: g9.hinh-cau
+grade: 9
+questions:
+  - id: g9-hcau-001
+    skillId: g9.hinh-cau.dien-tich-mat-cau
+    level: easy
+    type: mcq
+    target: dùng đường kính trong công thức mặt cầu
+    text: "Mặt cầu bán kính $3$ cm có diện tích:"
+    choices:
+      [
+        '$144\pi\ \text{cm}^2$',
+        '$9\pi\ \text{cm}^2$',
+        '$36\pi\ \text{cm}^2$',
+        '$12\pi\ \text{cm}^2$',
+      ]
+    answer: C
+    solution: '$S = 4\pi \cdot 3^2 = 36\pi$.'
+    distractors:
+      {
+        A: g9.hinh-cau.err.dung-duong-kinh-voi-4pi,
+        B: g9.hinh-cau.err.nham-dien-tich-hinh-tron,
+        D: null,
+      }
+
+  - id: g9-hcau-002
+    skillId: g9.hinh-cau.the-tich
+    level: easy
+    type: mcq
+    target: quên hệ số bốn phần ba
+    text: "Thể tích hình cầu bán kính $3$ là:"
+    choices: ['$27\pi$', '$36\pi$', '$12\pi$', '$108\pi$']
+    answer: B
+    solution: '$V = \frac{4}{3}\pi \cdot 27 = 36\pi$.'
+    distractors:
+      { A: g9.hinh-cau.err.quen-he-so, C: g9.hinh-cau.err.binh-phuong-thay-lap-phuong, D: null }
+
+  - id: g9-hcau-003
+    skillId: g9.hinh-cau.tim-ban-kinh
+    level: medium
+    type: mcq
+    target: quên khai căn ở bước cuối
+    text: 'Mặt cầu có diện tích $100\pi$. Bán kính là:'
+    choices: ["$5$", "$25$", "$10$", "$50$"]
+    answer: A
+    solution: "$4r^2 = 100$ nên $r = 5$."
+    distractors: { B: g9.hinh-cau.err.quen-khai-can, C: null, D: g9.hinh-cau.err.nhan-thay-chia }
+
+  - id: g9-hcau-004
+    skillId: g9.hinh-cau.bai-toan-thuc-te
+    level: medium
+    type: mcq
+    target: quên chia đôi với nửa hình cầu
+    text: "Cái bát hình nửa mặt cầu bán kính $6$ cm chứa được bao nhiêu (cm$^3$)?"
+    choices: ['$48\pi$', '$288\pi$', '$72\pi$', '$144\pi$']
+    answer: D
+    solution: '$V = \frac{1}{2} \cdot \frac{4}{3}\pi \cdot 216 = 144\pi$.'
+    distractors: { A: null, B: g9.hinh-cau.err.quen-chia-doi, C: null }
+
+  - id: g9-hcau-005
+    skillId: g9.hinh-cau.the-tich
+    level: hard
+    type: mcq
+    target: dùng R bình phương thay cho R lập phương
+    text: "Bán kính hình cầu tăng gấp đôi thì thể tích tăng:"
+    choices: ["$8$ lần", "$4$ lần", "$2$ lần", "$6$ lần"]
+    answer: A
+    solution: "$V$ tỉ lệ với $r^3$."
+    distractors: { B: g9.hinh-cau.err.binh-phuong-thay-lap-phuong, C: null, D: null }
+
+  - id: g9-hcau-006
+    skillId: g9.hinh-cau.tim-ban-kinh
+    level: hard
+    type: mcq
+    target: nhân thay vì chia khi tìm bán kính
+    text: 'Hình cầu có thể tích $288\pi$. Bán kính là:'
+    choices: ["$12$", "$216$", "$6$", "$72$"]
+    answer: C
+    solution: '$r^3 = 288 \cdot \frac{3}{4} = 216$ nên $r = 6$.'
+    distractors: { A: null, B: g9.hinh-cau.err.quen-khai-can, D: g9.hinh-cau.err.nhan-thay-chia }
+
+  - id: g9-hcau-007
+    skillId: g9.hinh-cau.dien-tich-mat-cau
+    level: easy
+    type: essay
+    target: nhầm diện tích hình tròn
+    text: "Tính diện tích mặt cầu đường kính $10$."
+    answer: '$100\pi$'
+    solution: '$r = 5$, $S = 4\pi \cdot 25 = 100\pi$.'
+
+  - id: g9-hcau-008
+    skillId: g9.hinh-cau.the-tich
+    level: easy
+    type: essay
+    target: quên hệ số bốn phần ba
+    text: "Tính thể tích hình cầu bán kính $6$."
+    answer: '$288\pi$'
+    solution: '$V = \frac{4}{3}\pi \cdot 216 = 288\pi$.'
+
+  - id: g9-hcau-009
+    skillId: g9.hinh-cau.tim-ban-kinh
+    level: medium
+    type: essay
+    target: quên khai căn
+    text: 'Một quả bóng có diện tích bề mặt $1256\ \text{cm}^2$. Tính bán kính (lấy $\pi \approx 3{,}14$).'
+    answer: "$10$ cm"
+    solution: '$4 \cdot 3{,}14 \cdot r^2 = 1256$ nên $r^2 = 100$, $r = 10$.'
+
+  - id: g9-hcau-010
+    skillId: g9.hinh-cau.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: tính lập phương bằng cách nhân với 3
+    text: 'Một viên bi sắt bán kính $1{,}5$ cm. Tính thể tích (lấy $\pi \approx 3{,}14$).'
+    answer: '$14{,}13\ \text{cm}^3$'
+    solution: '$V = \frac{4}{3} \cdot 3{,}14 \cdot 3{,}375 = 14{,}13$.'
+
+  - id: g9-hcau-011
+    skillId: g9.hinh-cau.dien-tich-mat-cau
+    level: hard
+    type: essay
+    target: dùng đường kính trong công thức
+    text: 'Một quả địa cầu đường kính $40$ cm. Tính diện tích phần bề mặt ở bán cầu Bắc (lấy $\pi \approx 3{,}14$).'
+    answer: '$2512\ \text{cm}^2$'
+    solution: '$r = 20$; nửa mặt cầu: $2 \cdot 3{,}14 \cdot 400 = 2512$.'
+
+  - id: g9-hcau-012
+    skillId: g9.hinh-cau.bai-toan-thuc-te
+    figureId: fig-g9-tru-va-nua-cau
+    level: hard
+    type: essay
+    target: quên chia đôi nửa cầu
+    text: "Một đồ chơi gồm một hình trụ bán kính $3$ cm cao $5$ cm, phía trên gắn nửa hình cầu cùng bán kính. Tính thể tích đồ chơi."
+    answer: '$63\pi\ \text{cm}^3$'
+    solution: |
+      Trụ: $\pi \cdot 9 \cdot 5 = 45\pi$. Nửa cầu: $\frac{2}{3}\pi \cdot 27 = 18\pi$.
+      Tổng $63\pi$.

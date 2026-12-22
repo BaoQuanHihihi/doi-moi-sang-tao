@@ -24,7 +24,7 @@
 | 4 | [Backend nền: env, CSDL, xác thực, học sinh](#buoc-4) | Sonnet · high | ✅ |
 | 5 | [Lớp AI: Claude, Gemini, Mock + prompts](#buoc-5) | Opus · xhigh | ✅ |
 | 6 | [Dữ liệu mẫu (1): câu hỏi lớp 6 và 7](#buoc-6) | Sonnet · high | ✅ |
-| 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ⬜ |
+| 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ✅ |
 | 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ⬜ |
 | 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ⬜ |
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ⬜ |
@@ -469,7 +469,63 @@ Kiểm tra: pnpm mock:validate (bật kiểm tra độ phủ cho cả 4 lớp, t
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 7, bảng số câu theo chủ đề và tổng), commit "step-07: dữ liệu mẫu lớp 8–9 và hình minh họa".
 ```
 
-**Nhật ký bước 7:** _(Claude Code điền)_
+**Nhật ký bước 7** – hoàn thành ngày 2026-12-22 · model: Claude Sonnet 5.6 · effort: high
+
+- Đã làm:
+  - Viết câu hỏi YAML cho đủ 13 chủ đề lớp 8 và 15 chủ đề lớp 9 (`fixtures/exams/g8/`, `g9/`), 9 chủ đề trọng tâm đều ≥ 20 câu; lớp 9 có các bài thực tế kiểu thi vào lớp 10 (lập phương trình/hệ phương trình, hình học thực tế).
+  - 15 hình SVG trong `fixtures/figures/` (lớp 7: 3, lớp 8: 5, lớp 9: 7); câu tương ứng có `figureId`, gồm 3 câu cũ `g7-tgbn-007`, `009`, `013`.
+  - `mock:validate` bật độ phủ cả 4 lớp và kiểm SVG: chỉ cho thẻ `svg/line/circle/path/polygon/text`, cấm sự kiện `on*`, `href`, `style`, `url()`, bắt buộc `viewBox` và `aria-label`.
+  - Sửa phần của bước 6: đổi đề trùng nhau "Khẳng định nào sau đây đúng?" ở `g6-hh-001`, `g7-goc-002`, `g7-sht-001` (chống trùng và `drawFigure` dò theo nội dung đề).
+  - Sửa test cũ: `providers/mock.test.ts` dùng kho nhỏ cố định cho ca "chủ đề không có trong kho mẫu"; `validate.test.ts` kiểm đạt độ phủ cả 4 lớp và thêm test SVG không an toàn.
+- Tự kiểm tra: giải lại 212 câu trắc nghiệm mới khi đã ẩn đáp án → không lệch; đọc lại đề và đáp án các câu tự luận (không ẩn đáp án); 97 phép tính đối chiếu độc lập bằng script; xem hình đã dựng so với dữ kiện. Đã sửa khoảng 14 chỗ (đề toán sai hoặc vô lí, phương án và lời giải lỗi, `target` lệch, diễn đạt, điều kiện ẩn) và bổ sung 10 câu cho đủ tổ hợp độ khó × dạng. Người giải lại cũng là model đã viết câu hỏi, chưa có người hoặc model khác kiểm độc lập.
+- Số câu theo chủ đề:
+
+| Lớp | Chủ đề | Tổng | Trắc nghiệm | Tự luận | Có `target` |
+|---|---|---|---|---|---|
+| 8 | Đơn thức và đa thức nhiều biến | 16 | 8 | 8 | 16 |
+| 8 | Hằng đẳng thức đáng nhớ | 20 | 10 | 10 | 20 |
+| 8 | Phân tích đa thức thành nhân tử | 13 | 6 | 7 | 13 |
+| 8 | Tứ giác và các tứ giác đặc biệt | 14 | 7 | 7 | 14 |
+| 8 | Định lí Thales, đường trung bình, đường phân giác | 13 | 6 | 7 | 13 |
+| 8 | Thu thập, biểu diễn và phân tích dữ liệu | 14 | 7 | 7 | 14 |
+| 8 | Phân thức đại số | 20 | 10 | 10 | 20 |
+| 8 | Phương trình bậc nhất một ẩn | 20 | 10 | 10 | 20 |
+| 8 | Hàm số và đồ thị, hàm số bậc nhất | 14 | 6 | 8 | 14 |
+| 8 | Mở đầu về tính xác suất của biến cố | 13 | 6 | 7 | 13 |
+| 8 | Tam giác đồng dạng | 20 | 10 | 10 | 20 |
+| 8 | Định lí Pythagore và ứng dụng | 13 | 6 | 7 | 13 |
+| 8 | Hình chóp tam giác đều, tứ giác đều | 13 | 6 | 7 | 13 |
+| 9 | Phương trình và hệ hai phương trình bậc nhất hai ẩn | 22 | 10 | 12 | 22 |
+| 9 | Phương trình quy về phương trình bậc nhất một ẩn | 13 | 6 | 7 | 13 |
+| 9 | Bất đẳng thức và bất phương trình bậc nhất một ẩn | 13 | 6 | 7 | 13 |
+| 9 | Căn bậc hai và căn bậc ba | 21 | 11 | 10 | 21 |
+| 9 | Hệ thức lượng trong tam giác vuông | 15 | 7 | 8 | 15 |
+| 9 | Đường tròn, cung và dây, độ dài cung, hình quạt | 12 | 6 | 6 | 12 |
+| 9 | Đường thẳng và đường tròn, tiếp tuyến, hai đường tròn | 20 | 10 | 10 | 20 |
+| 9 | Hàm số y = ax² và đồ thị | 12 | 6 | 6 | 12 |
+| 9 | Phương trình bậc hai một ẩn và định lí Viète | 22 | 11 | 11 | 22 |
+| 9 | Tần số, tần số tương đối và dữ liệu ghép nhóm | 12 | 6 | 6 | 12 |
+| 9 | Phép thử ngẫu nhiên và xác suất | 12 | 6 | 6 | 12 |
+| 9 | Góc nội tiếp, tứ giác nội tiếp, đa giác đều | 20 | 11 | 9 | 20 |
+| 9 | Hình trụ | 12 | 6 | 6 | 12 |
+| 9 | Hình nón | 12 | 6 | 6 | 12 |
+| 9 | Hình cầu | 12 | 6 | 6 | 12 |
+
+| Lớp | Số chủ đề | Tổng câu | Trắc nghiệm | Tự luận | Có `target` |
+|---|---|---|---|---|---|
+| 8 (bước 7) | 13 | 203 | 98 | 105 | 203 |
+| 9 (bước 7) | 15 | 230 | 114 | 116 | 230 |
+| 6–7 (bước 6) | 27 | 414 | – | – | 387 |
+| **Cả kho** | **55** | **847** | – | – | **820** |
+
+- File/thư mục chính: `packages/mock-data/fixtures/exams/g8/`, `g9/`, `fixtures/figures/`, `packages/mock-data/src/validate.ts`.
+- Kiểm tra đã chạy: `pnpm mock:validate` (độ phủ lớp 6–9) ✔ · `pnpm test` → 31 file, 379 test ✔ · `pnpm lint` ✔ · `pnpm typecheck` ✔ · `pnpm build` ✔ · kiểm 6446 công thức bằng KaTeX ở chế độ strict (script tạm, không đưa vào repo) → không lỗi.
+- Số liệu: 8 câu `mockVerifyMismatch` (mới: `g8-hdt-007`, `g8-ptbn-003`, `g9-ct-003`, `g9-pt2-016`) · 15 hình.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Chỉ một phần câu hình học có hình; các câu còn lại vẫn mô tả bằng lời.
+  - `FigureFixture` có thêm trường `alt` (theo schema có từ bước 5) ngoài `aria-label` trong SVG.
+- Tồn đọng: xem mục Vấn đề tồn đọng (API cần tra hình cho câu có `figureId`; kiểm toán độc lập).
+- Commit: `step-07: dữ liệu mẫu lớp 8–9 và hình minh họa` (xem `git log`)
 
 ---
 
@@ -693,7 +749,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 5 → khi có key] Chưa chạy thử với API thật (máy chưa có key). Cần chạy `pnpm ai:smoke` với `ANTHROPIC_API_KEY` và với `GEMINI_API_KEY` để xác nhận: structured output đi cùng `thinking: adaptive` (soạn kỹ), Gemini nhận được `responseJsonSchema` có `anyOf`/`enum`. `thinkingLevel` chỉ có ở Gemini 3; nếu đặt `GEMINI_MODEL` là dòng 2.5 thì "soạn kỹ" có thể bị từ chối.
 - [Bước 7] `GeneratedQuestion` chưa có trường hình. Câu mẫu có `figureId` thì API cần tra hình theo `sourceId` (hoặc thêm `figureSvg` vào kết quả mock) khi lưu đề. `drawFigure` ở mock tìm hình theo nội dung đề.
 - [Bước 6 – đã xử lý] Cả `g7.bieu-thuc-dai-so` và `g7.da-thuc-mot-bien` trong `FOCUS_TOPIC_IDS` đều đã có 20 câu.
-- [Bước 8] Đáp án lớp 6–7 mới được chính model viết câu hỏi tự giải lại; cần kiểm toán độc lập.
+- [Bước 8] Đáp án lớp 6–9 và hình minh họa mới được chính model viết câu hỏi tự kiểm lại; cần kiểm toán độc lập.
 - [Bước 9] `recentQuestions` nhận tối đa `RECENT_QUESTIONS_MAX` = 30 câu; API phải cắt danh sách trước khi gọi lớp AI, nếu không đầu vào bị từ chối.
 - [Bước 8] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề ở bước 5 là bản tạm, bước 8 bổ sung đủ số lượng (≥ 24 / ≥ 12 / ≥ 6 / ≥ 15). Biến `{buoc}` trong ví dụ docs/05 §5 chưa có trong danh sách biến.
 - [Bước 9] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.

@@ -1,0 +1,236 @@
+# Phương trình bậc nhất một ẩn – lớp 8 (chủ đề trọng tâm).
+topicId: g8.phuong-trinh-bac-nhat
+grade: 8
+questions:
+  - id: g8-ptbn-001
+    skillId: g8.phuong-trinh-bac-nhat.nhan-biet-nghiem
+    level: easy
+    type: mcq
+    target: coi phương trình có hệ số a bằng 0 là phương trình bậc nhất
+    text: "Phương trình nào sau đây là phương trình bậc nhất một ẩn?"
+    choices: ["$2x - 7 = 0$", "$0x + 3 = 0$", "$x^2 - 1 = 0$", '$\frac{1}{x} + 2 = 0$']
+    answer: A
+    solution: 'Dạng $ax + b = 0$ với $a \ne 0$, ở đây $a = 2$.'
+    distractors: { B: g8.phuong-trinh-bac-nhat.err.he-so-a-bang-0, C: null, D: null }
+
+  - id: g8-ptbn-002
+    skillId: g8.phuong-trinh-bac-nhat.giai-ax-b
+    level: easy
+    type: mcq
+    target: quên đổi dấu khi chuyển vế
+    text: "Nghiệm của phương trình $3x + 12 = 0$ là:"
+    choices: ["$x = -9$", "$x = 4$", "$x = -4$", "$x = -36$"]
+    answer: C
+    solution: "$3x = -12$ nên $x = -4$."
+    distractors: { A: null, B: g8.phuong-trinh-bac-nhat.err.quen-doi-dau-chuyen-ve, D: null }
+
+  - id: g8-ptbn-003
+    skillId: g8.phuong-trinh-bac-nhat.pt-co-ngoac
+    level: medium
+    type: mcq
+    target: bỏ ngoặc có dấu trừ mà không đổi dấu
+    text: "Nghiệm của phương trình $5 - (x - 3) = 2$ là:"
+    choices: ["$x = 6$", "$x = 0$", "$x = -6$", "$x = 4$"]
+    answer: A
+    solution: "$5 - x + 3 = 2$ nên $x = 6$."
+    distractors: { B: g8.phuong-trinh-bac-nhat.err.bo-ngoac-sai-dau, C: null, D: null }
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" mắc lỗi bỏ ngoặc không đổi dấu.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: B
+
+  - id: g8-ptbn-004
+    skillId: g8.phuong-trinh-bac-nhat.an-o-hai-ve
+    level: medium
+    type: mcq
+    target: chuyển hạng tử chứa ẩn mà không đổi dấu
+    text: "Phương trình $7x - 4 = 3x + 8$ có nghiệm là:"
+    choices: ["$x = -3$", '$x = \frac{2}{5}$', "$x = 1$", "$x = 3$"]
+    answer: D
+    solution: "$7x - 3x = 8 + 4$ nên $4x = 12$, $x = 3$."
+    distractors:
+      {
+        A: null,
+        B: g8.phuong-trinh-bac-nhat.err.chuyen-ve-khong-doi-dau,
+        C: g8.phuong-trinh-bac-nhat.err.chuyen-ve-khong-doi-dau,
+      }
+
+  - id: g8-ptbn-005
+    skillId: g8.phuong-trinh-bac-nhat.khu-mau
+    level: hard
+    type: mcq
+    target: khử mẫu mà quên nhân hạng tử không có mẫu
+    text: 'Nghiệm của phương trình $\frac{x}{2} - \frac{x}{3} = 4$ là:'
+    choices: ['$x = \frac{2}{3}$', "$x = 4$", "$x = 24$", "$x = 12$"]
+    answer: C
+    solution: "Nhân hai vế với $6$: $3x - 2x = 24$, nên $x = 24$."
+    distractors: { A: null, B: g8.phuong-trinh-bac-nhat.err.quen-nhan-hang-tu-khong-mau, D: null }
+
+  - id: g8-ptbn-006
+    skillId: g8.phuong-trinh-bac-nhat.lap-phuong-trinh
+    level: easy
+    type: mcq
+    target: gọi ẩn không kèm đơn vị và điều kiện
+    text: "Mẹ hơn con $28$ tuổi, tổng số tuổi hai mẹ con là $44$. Gọi tuổi con là $x$. Phương trình đúng là:"
+    choices: ["$x + 28 = 44$", "$x + (x + 28) = 44$", "$x + (x - 28) = 44$", "$28x = 44$"]
+    answer: B
+    solution: "Tuổi mẹ là $x + 28$, tổng hai tuổi bằng $44$."
+    distractors: { A: null, C: null, D: null }
+
+  - id: g8-ptbn-007
+    skillId: g8.phuong-trinh-bac-nhat.nhan-biet-nghiem
+    level: hard
+    type: mcq
+    target: lấy vế phải làm nghiệm
+    text: "Phương trình nào nhận $x = -2$ làm nghiệm?"
+    choices: ["$2x - 4 = 0$", "$3x + 2 = -2$", "$x^2 + x = 2$", "$x + 5 = -2$"]
+    answer: C
+    solution: "Thay $x = -2$: $4 - 2 = 2$ đúng."
+    distractors:
+      {
+        A: null,
+        B: g8.phuong-trinh-bac-nhat.err.nghiem-la-ve-phai,
+        D: g8.phuong-trinh-bac-nhat.err.nghiem-la-ve-phai,
+      }
+
+  - id: g8-ptbn-008
+    skillId: g8.phuong-trinh-bac-nhat.giai-ax-b
+    level: medium
+    type: mcq
+    target: chia hai vế mà quên dấu âm của hệ số
+    text: "Nghiệm của phương trình $-4x + 10 = 0$ là:"
+    choices: ["$x = 14$", '$x = -\frac{5}{2}$', '$x = \frac{2}{5}$', '$x = \frac{5}{2}$']
+    answer: D
+    solution: '$-4x = -10$ nên $x = \frac{10}{4} = \frac{5}{2}$.'
+    distractors: { A: null, B: g8.phuong-trinh-bac-nhat.err.chia-sai-dau, C: null }
+
+  - id: g8-ptbn-009
+    skillId: g8.phuong-trinh-bac-nhat.pt-co-ngoac
+    level: hard
+    type: mcq
+    target: nhân phân phối thiếu hạng tử
+    text: "Nghiệm của phương trình $3(2x - 1) - 2(x + 4) = 1$ là:"
+    choices: ["$x = 3$", "$x = -1$", '$x = \frac{5}{2}$', '$x = -\frac{1}{2}$']
+    answer: A
+    solution: "$6x - 3 - 2x - 8 = 1$ nên $4x = 12$."
+    distractors:
+      {
+        B: g8.phuong-trinh-bac-nhat.err.bo-ngoac-sai-dau,
+        C: g8.phuong-trinh-bac-nhat.err.nhan-phan-phoi-thieu,
+        D: null,
+      }
+
+  - id: g8-ptbn-010
+    skillId: g8.phuong-trinh-bac-nhat.khu-mau
+    level: easy
+    type: mcq
+    target: quên tử là một khối khi phía trước có dấu trừ
+    text: 'Khử mẫu phương trình $1 - \frac{x - 3}{4} = \frac{x}{2}$ ta được:'
+    choices: ["$4 - x - 3 = 2x$", "$4 - (x - 3) = 2x$", "$1 - (x - 3) = 2x$", "$4 - (x - 3) = x$"]
+    answer: B
+    solution: "Nhân mọi hạng tử với $4$ và giữ ngoặc cho tử."
+    distractors:
+      {
+        A: g8.phuong-trinh-bac-nhat.err.tu-khong-ngoac,
+        C: g8.phuong-trinh-bac-nhat.err.quen-nhan-hang-tu-khong-mau,
+        D: null,
+      }
+
+  - id: g8-ptbn-011
+    skillId: g8.phuong-trinh-bac-nhat.giai-ax-b
+    level: easy
+    type: essay
+    target: chia hai vế sai dấu
+    text: "Giải các phương trình: a) $5x - 20 = 0$; b) $-2x - 7 = 0$."
+    answer: 'a) $x = 4$; b) $x = -\frac{7}{2}$'
+    solution: |
+      a) $5x = 20$ nên $x = 4$.
+      b) $-2x = 7$ nên $x = -\frac{7}{2}$.
+
+  - id: g8-ptbn-012
+    skillId: g8.phuong-trinh-bac-nhat.nhan-biet-nghiem
+    level: easy
+    type: essay
+    target: không thử lại và kết luận
+    text: "Kiểm tra xem $x = 2$ và $x = -1$ có là nghiệm của phương trình $4x - 3 = 2x + 1$ hay không."
+    answer: "$x = 2$ là nghiệm, $x = -1$ không là nghiệm"
+    solution: |
+      $x = 2$: $5 = 5$, đúng.
+      $x = -1$: $-7 \ne -1$, sai.
+
+  - id: g8-ptbn-013
+    skillId: g8.phuong-trinh-bac-nhat.pt-co-ngoac
+    level: easy
+    type: essay
+    target: nhân phân phối thiếu hạng tử
+    text: "Giải phương trình $2(x + 5) = 18$."
+    answer: "$x = 4$"
+    solution: "$2x + 10 = 18$ nên $2x = 8$, vậy $x = 4$."
+
+  - id: g8-ptbn-014
+    skillId: g8.phuong-trinh-bac-nhat.an-o-hai-ve
+    level: medium
+    type: essay
+    target: chuyển vế không đổi dấu
+    text: "Giải phương trình $5x + 3 = 2x - 9$."
+    answer: "$x = -4$"
+    solution: "$5x - 2x = -9 - 3$ nên $3x = -12$, $x = -4$."
+
+  - id: g8-ptbn-015
+    skillId: g8.phuong-trinh-bac-nhat.khu-mau
+    level: medium
+    type: essay
+    target: quên tử là một khối sau dấu trừ
+    text: 'Giải phương trình $\frac{2x + 1}{3} - \frac{x - 2}{2} = 2$.'
+    answer: "$x = 4$"
+    solution: "Nhân $6$: $2(2x+1) - 3(x-2) = 12$, được $x + 8 = 12$."
+
+  - id: g8-ptbn-016
+    skillId: g8.phuong-trinh-bac-nhat.lap-phuong-trinh
+    level: medium
+    type: essay
+    target: gọi ẩn không kèm đơn vị và điều kiện
+    text: "Lan mua $x$ quyển vở giá $8000$ đồng mỗi quyển và một hộp bút giá $25000$ đồng, hết tất cả $89000$ đồng. Lập phương trình và tìm số vở Lan đã mua."
+    answer: "$8$ quyển"
+    solution: |
+      Gọi $x$ là số vở ($x$ nguyên dương).
+      $8000x + 25000 = 89000$ nên $x = 8$.
+
+  - id: g8-ptbn-017
+    skillId: g8.phuong-trinh-bac-nhat.lap-phuong-trinh
+    level: hard
+    type: essay
+    target: lập phương trình khi đơn vị thời gian chưa thống nhất
+    text: "Một người đi xe máy từ A đến B với vận tốc $40$ km/h, lúc về đi với vận tốc $30$ km/h. Thời gian về nhiều hơn thời gian đi $30$ phút. Tính quãng đường AB."
+    answer: "$60$ km"
+    solution: |
+      Gọi $AB = x$ (km), $x > 0$. Đổi $30$ phút $= \frac{1}{2}$ giờ.
+      $\frac{x}{30} - \frac{x}{40} = \frac{1}{2}$ nên $\frac{x}{120} = \frac{1}{2}$, $x = 60$.
+
+  - id: g8-ptbn-018
+    skillId: g8.phuong-trinh-bac-nhat.an-o-hai-ve
+    level: hard
+    type: essay
+    target: không kết luận nghiệm
+    text: "Giải phương trình $(x + 2)^2 - (x - 1)^2 = 3x + 15$."
+    answer: "$x = 4$"
+    solution: |
+      Vế trái $= (x^2 + 4x + 4) - (x^2 - 2x + 1) = 6x + 3$.
+      $6x + 3 = 3x + 15$ nên $x = 4$.
+
+  - id: g8-ptbn-019
+    skillId: g8.phuong-trinh-bac-nhat.khu-mau
+    level: hard
+    type: essay
+    target: quên nhân hạng tử không có mẫu
+    text: 'Giải phương trình $\frac{x - 1}{4} + 2 = \frac{3x + 1}{5}$.'
+    answer: '$x = \frac{31}{7}$'
+    solution: 'Nhân $20$: $5(x-1) + 40 = 4(3x+1)$, được $5x + 35 = 12x + 4$, $x = \frac{31}{7}$.'
+
+  - id: g8-ptbn-020
+    skillId: g8.phuong-trinh-bac-nhat.nhan-biet-nghiem
+    level: medium
+    type: essay
+    target: coi phương trình có hệ số a bằng 0 là phương trình bậc nhất
+    text: "Tìm $m$ để phương trình $(m - 3)x + 5 = 0$ là phương trình bậc nhất một ẩn $x$."
+    answer: '$m \ne 3$'
+    solution: 'Cần hệ số của $x$ khác $0$, tức $m - 3 \ne 0$.'

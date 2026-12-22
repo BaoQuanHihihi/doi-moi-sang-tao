@@ -1,0 +1,164 @@
+# Hàm số và đồ thị, hàm số bậc nhất – lớp 8.
+topicId: g8.ham-so-bac-nhat
+grade: 8
+questions:
+  - id: g8-hsbn-001
+    skillId: g8.ham-so-bac-nhat.toa-do-diem
+    level: easy
+    type: mcq
+    target: đảo hoành độ với tung độ
+    text: "Điểm $M$ có hoành độ $-3$ và tung độ $5$ được viết là:"
+    choices: ["$M(-5; 3)$", "$M(5; -3)$", "$M(3; 5)$", "$M(-3; 5)$"]
+    answer: D
+    solution: "Viết hoành độ trước, tung độ sau."
+    distractors:
+      {
+        A: g8.ham-so-bac-nhat.err.dao-hoanh-tung,
+        B: g8.ham-so-bac-nhat.err.dao-hoanh-tung,
+        C: null,
+      }
+
+  - id: g8-hsbn-002
+    skillId: g8.ham-so-bac-nhat.gia-tri-ham-so
+    level: easy
+    type: mcq
+    target: hiểu f(a) là f nhân với a
+    text: "Cho $y = f(x) = 3x - 1$. Giá trị $f(2)$ là:"
+    choices: ["$31$", "$6$", "$5$", "$1$"]
+    answer: C
+    solution: '$f(2) = 3 \cdot 2 - 1 = 5$.'
+    distractors: { A: null, B: g8.ham-so-bac-nhat.err.hieu-f-la-thua-so, D: null }
+
+  - id: g8-hsbn-003
+    skillId: g8.ham-so-bac-nhat.nhan-biet-ham-bac-nhat
+    level: medium
+    type: mcq
+    target: coi hàm số có biến ở mẫu là hàm bậc nhất
+    text: "Hàm số nào là hàm số bậc nhất?"
+    choices: ['$y = \frac{2}{x} + 1$', "$y = 4 - 2x$", "$y = x^2 - 1$", "$y = 0x + 7$"]
+    answer: B
+    solution: '$y = -2x + 4$ có $a = -2 \ne 0$.'
+    distractors: { A: g8.ham-so-bac-nhat.err.bien-o-mau, C: null, D: null }
+
+  - id: g8-hsbn-004
+    skillId: g8.ham-so-bac-nhat.diem-thuoc-do-thi
+    level: medium
+    type: mcq
+    target: thay hoành độ vào y và tung độ vào x
+    text: "Điểm nào thuộc đồ thị hàm số $y = 2x + 1$?"
+    choices: ["$(2; 5)$", "$(5; 2)$", "$(1; 2)$", "$(0; 2)$"]
+    answer: A
+    solution: '$x = 2$ thì $y = 2 \cdot 2 + 1 = 5$.'
+    distractors: { B: g8.ham-so-bac-nhat.err.thay-nguoc-toa-do, C: null, D: null }
+
+  - id: g8-hsbn-005
+    skillId: g8.ham-so-bac-nhat.ve-do-thi
+    level: hard
+    type: mcq
+    target: tìm sai giao điểm với trục hoành
+    text: "Đồ thị hàm số $y = -2x + 6$ cắt trục hoành tại điểm:"
+    choices: ["$(3; 0)$", "$(0; 3)$", "$(6; 0)$", "$(0; 6)$"]
+    answer: A
+    solution: "Cho $y = 0$: $-2x + 6 = 0$ nên $x = 3$."
+    distractors:
+      {
+        B: g8.ham-so-bac-nhat.err.dao-toa-do-giao-diem,
+        C: g8.ham-so-bac-nhat.err.giao-truc-hoanh-sai,
+        D: g8.ham-so-bac-nhat.err.giao-truc-hoanh-sai,
+      }
+
+  - id: g8-hsbn-006
+    skillId: g8.ham-so-bac-nhat.he-so-goc
+    level: hard
+    type: mcq
+    target: quên điều kiện b khác b' khi xét song song
+    text: "Đường thẳng nào song song với $y = 3x - 2$?"
+    choices: ["$y = 2x + 3$", "$y = 3x - 2$", "$y = -3x + 2$", "$y = 3x + 5$"]
+    answer: D
+    solution: "Cần cùng hệ số góc $3$ và tung độ gốc khác $-2$."
+    distractors:
+      {
+        A: g8.ham-so-bac-nhat.err.he-so-goc-la-b,
+        B: g8.ham-so-bac-nhat.err.quen-dieu-kien-b,
+        C: null,
+      }
+
+  - id: g8-hsbn-007
+    skillId: g8.ham-so-bac-nhat.toa-do-diem
+    level: medium
+    type: essay
+    target: nhầm điểm có tung độ 0 nằm trên trục tung
+    text: "Trên mặt phẳng tọa độ cho $A(4; 0)$, $B(0; -3)$. Điểm nào nằm trên trục hoành, điểm nào nằm trên trục tung? Tính độ dài $AB$."
+    answer: "$A$ trên trục hoành, $B$ trên trục tung; $AB = 5$"
+    solution: |
+      Tung độ $A$ bằng $0$, hoành độ $B$ bằng $0$.
+      $OA = 4$, $OB = 3$ nên $AB = 5$.
+
+  - id: g8-hsbn-008
+    skillId: g8.ham-so-bac-nhat.gia-tri-ham-so
+    level: hard
+    type: essay
+    target: thay số âm không có ngoặc
+    text: "Cho $f(x) = x^2 - 2x$. Tính $f(-3)$ và $f(0)$."
+    answer: "$f(-3) = 15$; $f(0) = 0$"
+    solution: '$f(-3) = (-3)^2 - 2 \cdot (-3) = 9 + 6 = 15$.'
+
+  - id: g8-hsbn-009
+    skillId: g8.ham-so-bac-nhat.nhan-biet-ham-bac-nhat
+    level: easy
+    type: essay
+    target: lấy số đứng đầu làm hệ số a
+    text: "Hàm số $y = 7 - 5x$ có hệ số $a$ và $b$ bằng bao nhiêu?"
+    answer: "$a = -5$, $b = 7$"
+    solution: "Viết lại $y = -5x + 7$."
+
+  - id: g8-hsbn-010
+    skillId: g8.ham-so-bac-nhat.diem-thuoc-do-thi
+    level: easy
+    type: essay
+    target: sai dấu khi giải tìm tham số
+    text: "Tìm $m$ để điểm $A(1; 4)$ thuộc đồ thị hàm số $y = mx - 2$."
+    answer: "$m = 6$"
+    solution: '$4 = m \cdot 1 - 2$ nên $m = 6$.'
+
+  - id: g8-hsbn-011
+    skillId: g8.ham-so-bac-nhat.ve-do-thi
+    level: medium
+    type: essay
+    target: viết ngược tọa độ giao điểm với trục tung
+    text: "Tìm tọa độ hai giao điểm của đồ thị $y = x - 4$ với hai trục tọa độ và nêu cách vẽ."
+    answer: "$(0; -4)$ và $(4; 0)$"
+    solution: |
+      $x = 0$ thì $y = -4$; $y = 0$ thì $x = 4$.
+      Vẽ đường thẳng đi qua hai điểm đó.
+
+  - id: g8-hsbn-012
+    skillId: g8.ham-so-bac-nhat.he-so-goc
+    level: easy
+    type: essay
+    target: lấy hệ số tự do làm hệ số góc
+    text: "Cho hai đường thẳng $y = -x + 2$ và $y = 2x - 1$. Chúng song song hay cắt nhau? Vì sao?"
+    answer: "Cắt nhau vì hệ số góc khác nhau"
+    solution: '$-1 \ne 2$ nên hai đường thẳng cắt nhau.'
+
+  - id: g8-hsbn-013
+    skillId: g8.ham-so-bac-nhat.gia-tri-ham-so
+    level: medium
+    type: essay
+    target: quên phần cố định của hàm số
+    text: "Giá cước taxi được tính $y = 15000x + 10000$ (đồng), với $x$ là số ki-lô-mét. Đi $8$ km phải trả bao nhiêu? Trả $175000$ đồng thì đi được bao xa?"
+    answer: "$130000$ đồng; $11$ km"
+    solution: |
+      $x = 8$: $y = 130000$.
+      $15000x + 10000 = 175000$ nên $x = 11$.
+
+  - id: g8-hsbn-014
+    skillId: g8.ham-so-bac-nhat.he-so-goc
+    level: hard
+    type: essay
+    target: quên điều kiện b khác khi xét song song
+    text: "Tìm $m$ để đường thẳng $y = (m - 1)x + 3$ song song với đường thẳng $y = 2x + m$."
+    answer: "Không có giá trị nào của $m$"
+    solution: |
+      Song song khi $m - 1 = 2$ và $3 \ne m$.
+      $m = 3$ làm hai đường thẳng trùng nhau, nên không có $m$.

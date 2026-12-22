@@ -7,7 +7,7 @@ questions:
     level: easy
     type: mcq
     target: không nhận ra số nguyên, số thập phân cũng là số hữu tỉ
-    text: "Khẳng định nào sau đây đúng?"
+    text: "Khẳng định nào sau đây về số hữu tỉ là đúng?"
     choices:
       - "Mọi số nguyên đều là số hữu tỉ."
       - "$0{,}5$ không phải là số hữu tỉ."

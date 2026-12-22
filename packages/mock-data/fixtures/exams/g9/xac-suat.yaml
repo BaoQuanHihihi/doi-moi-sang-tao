@@ -1,0 +1,138 @@
+# Phép thử ngẫu nhiên, không gian mẫu và xác suất – lớp 9.
+topicId: g9.xac-suat
+grade: 9
+questions:
+  - id: g9-xs-001
+    skillId: g9.xac-suat.khong-gian-mau
+    level: easy
+    type: mcq
+    target: gộp các kết quả khác thứ tự thành một
+    text: "Tung đồng xu hai lần liên tiếp. Số phần tử của không gian mẫu là:"
+    choices: ["$2$", "$3$", "$4$", "$6$"]
+    answer: C
+    solution: "SS, SN, NS, NN."
+    distractors:
+      {
+        A: g9.xac-suat.err.nham-bien-co-voi-khong-gian-mau,
+        B: g9.xac-suat.err.khong-phan-biet-thu-tu,
+        D: null,
+      }
+
+  - id: g9-xs-002
+    skillId: g9.xac-suat.phep-thu-hai-buoc
+    level: easy
+    type: mcq
+    target: cộng thay vì nhân số kết quả hai bước
+    text: "Có $3$ áo và $4$ quần. Số cách chọn một bộ quần áo là:"
+    choices: ["$7$", "$12$", "$4$", "$3$"]
+    answer: B
+    solution: '$3 \cdot 4 = 12$.'
+    distractors: { A: g9.xac-suat.err.cong-thay-vi-nhan, C: null, D: null }
+
+  - id: g9-xs-003
+    skillId: g9.xac-suat.tinh-xac-suat
+    level: medium
+    type: mcq
+    target: dùng các kết quả không đồng khả năng làm mẫu
+    text: "Gieo hai con xúc xắc cân đối. Xác suất tổng số chấm bằng $7$ là:"
+    choices: ['$\frac{1}{6}$', '$\frac{1}{11}$', '$\frac{1}{12}$', '$\frac{7}{36}$']
+    answer: A
+    solution: "Có $6$ kết quả thuận lợi trên $36$."
+    distractors:
+      {
+        B: g9.xac-suat.err.mau-khong-dong-kha-nang,
+        C: g9.xac-suat.err.dem-thuan-loi-thieu,
+        D: null,
+      }
+
+  - id: g9-xs-004
+    skillId: g9.xac-suat.rut-khong-hoan-lai
+    level: medium
+    type: mcq
+    target: lập không gian mẫu như có hoàn lại
+    text: "Hộp có $2$ bi đỏ, $2$ bi xanh. Lấy lần lượt hai viên không hoàn lại. Xác suất cả hai viên đỏ là:"
+    choices: ['$\frac{1}{2}$', '$\frac{1}{4}$', '$\frac{1}{3}$', '$\frac{1}{6}$']
+    answer: D
+    solution: 'Có $4 \cdot 3 = 12$ kết quả, thuận lợi $2 \cdot 1 = 2$.'
+    distractors:
+      {
+        A: g9.xac-suat.err.khong-phan-biet-bi-cung-mau,
+        B: g9.xac-suat.err.tinh-nhu-co-hoan-lai,
+        C: null,
+      }
+
+  - id: g9-xs-005
+    skillId: g9.xac-suat.tinh-xac-suat
+    level: hard
+    type: mcq
+    target: đếm thiếu kết quả thuận lợi
+    text: "Gieo hai con xúc xắc. Xác suất tích hai số chấm là số lẻ bằng:"
+    choices: ['$\frac{1}{6}$', '$\frac{1}{2}$', '$\frac{1}{4}$', '$\frac{3}{4}$']
+    answer: C
+    solution: 'Cả hai số lẻ: $3 \cdot 3 = 9$ trên $36$.'
+    distractors: { A: g9.xac-suat.err.dem-thuan-loi-thieu, B: null, D: null }
+
+  - id: g9-xs-006
+    skillId: g9.xac-suat.rut-khong-hoan-lai
+    level: hard
+    type: mcq
+    target: không phân biệt các bi cùng màu
+    text: "Túi có $3$ bi trắng, $1$ bi đen. Lấy ngẫu nhiên cùng lúc $2$ viên. Xác suất lấy được một trắng một đen là:"
+    choices: ['$\frac{2}{3}$', '$\frac{1}{3}$', '$\frac{3}{4}$', '$\frac{1}{2}$']
+    answer: D
+    solution: "Có $6$ cặp, trong đó $3$ cặp trắng–đen."
+    distractors: { A: null, B: g9.xac-suat.err.khong-phan-biet-bi-cung-mau, C: null }
+
+  - id: g9-xs-007
+    skillId: g9.xac-suat.khong-gian-mau
+    level: easy
+    type: essay
+    target: nhầm một biến cố với không gian mẫu
+    text: "Gieo một con xúc xắc rồi tung một đồng xu. Mô tả không gian mẫu và đếm số phần tử."
+    answer: '$\{(1;S), (1;N), \ldots, (6;S), (6;N)\}$, $12$ phần tử'
+    solution: "Mỗi trong $6$ mặt ghép với $2$ mặt đồng xu."
+
+  - id: g9-xs-008
+    skillId: g9.xac-suat.phep-thu-hai-buoc
+    level: easy
+    type: essay
+    target: bỏ sót các cặp đảo thứ tự
+    text: "Chọn ngẫu nhiên lần lượt lớp trưởng rồi lớp phó từ $3$ bạn An, Bình, Chi. Liệt kê các kết quả."
+    answer: "$6$ kết quả: (An,Bình), (An,Chi), (Bình,An), (Bình,Chi), (Chi,An), (Chi,Bình)"
+    solution: "Thứ tự khác nhau cho kết quả khác nhau."
+
+  - id: g9-xs-009
+    skillId: g9.xac-suat.tinh-xac-suat
+    level: medium
+    type: essay
+    target: đếm thiếu kết quả thuận lợi
+    text: "Gieo hai con xúc xắc. Tính xác suất để hai mặt xuất hiện có số chấm bằng nhau."
+    answer: '$\frac{1}{6}$'
+    solution: "Có $6$ cặp bằng nhau trên $36$."
+
+  - id: g9-xs-010
+    skillId: g9.xac-suat.rut-khong-hoan-lai
+    level: medium
+    type: essay
+    target: lập không gian mẫu như có hoàn lại
+    text: "Có $4$ thẻ ghi $1$, $2$, $3$, $4$. Rút lần lượt hai thẻ không hoàn lại và lập số có hai chữ số. Tính xác suất được số chẵn."
+    answer: '$\frac{1}{2}$'
+    solution: "$12$ số; chẵn khi hàng đơn vị là $2$ hoặc $4$: $6$ số."
+
+  - id: g9-xs-011
+    skillId: g9.xac-suat.phep-thu-hai-buoc
+    level: hard
+    type: essay
+    target: cộng thay vì nhân
+    text: "Mật khẩu gồm một chữ cái trong $A$, $B$ rồi hai chữ số, mỗi chữ số chọn từ $0$, $1$, $2$ (được lặp). Có bao nhiêu mật khẩu?"
+    answer: "$18$"
+    solution: '$2 \cdot 3 \cdot 3 = 18$.'
+
+  - id: g9-xs-012
+    skillId: g9.xac-suat.khong-gian-mau
+    level: hard
+    type: essay
+    target: gộp kết quả khác thứ tự
+    text: 'Gieo hai con xúc xắc và quan tâm đến tổng số chấm. Vì sao không nên lấy $\{2, 3, \ldots, 12\}$ làm không gian mẫu đồng khả năng?'
+    answer: "Các tổng không đồng khả năng, ví dụ tổng $2$ có $1$ cách còn tổng $7$ có $6$ cách"
+    solution: "Không gian mẫu đồng khả năng gồm $36$ cặp $(a; b)$."

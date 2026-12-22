@@ -1,0 +1,143 @@
+# Bất đẳng thức và bất phương trình bậc nhất một ẩn – lớp 9.
+topicId: g9.bat-dang-thuc
+grade: 9
+questions:
+  - id: g9-bdt-001
+    skillId: g9.bat-dang-thuc.tinh-chat-cong-bac-cau
+    level: easy
+    type: mcq
+    target: đổi chiều khi trừ hai vế
+    text: "Cho $a > b$. Khẳng định đúng là:"
+    choices: ["$a - 7 > b - 7$", "$a - 7 < b - 7$", "$a + 2 < b + 2$", "$a - 7 = b - 7$"]
+    answer: A
+    solution: "Trừ hai vế cho cùng một số giữ nguyên chiều."
+    distractors: { B: g9.bat-dang-thuc.err.doi-chieu-khi-tru, C: null, D: null }
+
+  - id: g9-bdt-002
+    skillId: g9.bat-dang-thuc.tinh-chat-nhan
+    level: easy
+    type: mcq
+    target: nhân số âm mà không đổi chiều
+    text: "Cho $a < b$. Khẳng định đúng là:"
+    choices: ['$\frac{a}{-2} < \frac{b}{-2}$', "$-3a < -3b$", "$2a > 2b$", "$-3a > -3b$"]
+    answer: D
+    solution: "Nhân với số âm thì đổi chiều."
+    distractors:
+      {
+        A: g9.bat-dang-thuc.err.nhan-so-am-giu-chieu,
+        B: g9.bat-dang-thuc.err.nhan-so-am-giu-chieu,
+        C: null,
+      }
+
+  - id: g9-bdt-003
+    skillId: g9.bat-dang-thuc.giai-bat-phuong-trinh
+    level: medium
+    type: mcq
+    target: chia cho số âm mà không đổi chiều
+    text: "Tập nghiệm của $-2x + 6 > 0$ là:"
+    choices: ["$x < -3$", "$x > 3$", "$x < 3$", "$x > -3$"]
+    answer: C
+    solution: "$-2x > -6$ nên $x < 3$."
+    distractors:
+      {
+        A: g9.bat-dang-thuc.err.chuyen-ve-khong-doi-dau,
+        B: g9.bat-dang-thuc.err.chia-so-am-khong-doi-chieu,
+        D: null,
+      }
+
+  - id: g9-bdt-004
+    skillId: g9.bat-dang-thuc.bat-phuong-trinh-dua-ve
+    level: medium
+    type: mcq
+    target: khử mẫu mà quên vế không có mẫu
+    text: 'Nghiệm của bất phương trình $\frac{x}{3} + 1 < 4$ là:'
+    choices: ["$x < 3$", "$x < 11$", "$x < 9$", "$x > 9$"]
+    answer: C
+    solution: '$\frac{x}{3} < 3$ nên $x < 9$.'
+    distractors: { A: null, B: g9.bat-dang-thuc.err.khu-mau-thieu, D: null }
+
+  - id: g9-bdt-005
+    skillId: g9.bat-dang-thuc.chung-minh-bat-dang-thuc
+    level: hard
+    type: mcq
+    target: thử vài giá trị rồi kết luận
+    text: "Cho $a$, $b$ bất kì. Bất đẳng thức nào luôn đúng?"
+    choices: ['$a^2 + b^2 \ge 2ab$', "$a^2 + b^2 > 2ab$", '$a + b \ge 2ab$', "$a^2 > a$"]
+    answer: A
+    solution: '$(a - b)^2 \ge 0$ nên $a^2 + b^2 \ge 2ab$.'
+    distractors: { B: null, C: g9.bat-dang-thuc.err.thu-vai-so, D: g9.bat-dang-thuc.err.thu-vai-so }
+
+  - id: g9-bdt-006
+    skillId: g9.bat-dang-thuc.bat-phuong-trinh-thuc-te
+    level: hard
+    type: mcq
+    target: làm tròn lên khi ẩn là số tự nhiên
+    text: "Bạn có $200000$ đồng, mỗi quyển sách giá $37000$ đồng. Mua được nhiều nhất bao nhiêu quyển?"
+    choices: ["$7$", "$6$", "$4$", "$5$"]
+    answer: D
+    solution: '$37000x \le 200000$ nên $x \le 5{,}4$; $x$ tự nhiên nên $x = 5$.'
+    distractors:
+      { A: g9.bat-dang-thuc.err.chon-sai-chieu, B: g9.bat-dang-thuc.err.lam-tron-len, C: null }
+
+  - id: g9-bdt-007
+    skillId: g9.bat-dang-thuc.tinh-chat-cong-bac-cau
+    level: easy
+    type: essay
+    target: bắc cầu hai bất đẳng thức ngược chiều
+    text: "Cho $x > 5$ và $y < 2$. So sánh $x$ với $y$."
+    answer: "$x > y$"
+    solution: "$x > 5 > 2 > y$ nên $x > y$."
+
+  - id: g9-bdt-008
+    skillId: g9.bat-dang-thuc.tinh-chat-nhan
+    level: medium
+    type: essay
+    target: nhân biểu thức chưa rõ dấu
+    text: "Cho $a > b$. So sánh $4 - 5a$ với $4 - 5b$."
+    answer: "$4 - 5a < 4 - 5b$"
+    solution: "$-5a < -5b$ rồi cộng $4$ vào hai vế."
+
+  - id: g9-bdt-009
+    skillId: g9.bat-dang-thuc.chung-minh-bat-dang-thuc
+    level: medium
+    type: essay
+    target: suy ra từ điều cần chứng minh một chiều
+    text: 'Chứng minh $x^2 + 4 \ge 4x$ với mọi $x$.'
+    answer: '$x^2 + 4 \ge 4x$'
+    solution: '$x^2 - 4x + 4 = (x - 2)^2 \ge 0$ nên $x^2 + 4 \ge 4x$.'
+
+  - id: g9-bdt-010
+    skillId: g9.bat-dang-thuc.giai-bat-phuong-trinh
+    level: easy
+    type: essay
+    target: chuyển vế mà không đổi dấu
+    text: 'Giải bất phương trình $3x - 4 \le 11$.'
+    answer: '$x \le 5$'
+    solution: '$3x \le 15$ nên $x \le 5$.'
+
+  - id: g9-bdt-011
+    skillId: g9.bat-dang-thuc.bat-phuong-trinh-dua-ve
+    level: hard
+    type: essay
+    target: bỏ ngoặc sai
+    text: 'Giải bất phương trình $3(x - 2) - (x + 4) \ge 2$.'
+    answer: '$x \ge 6$'
+    solution: '$3x - 6 - x - 4 \ge 2$ nên $2x \ge 12$, $x \ge 6$.'
+
+  - id: g9-bdt-012
+    skillId: g9.bat-dang-thuc.bat-phuong-trinh-thuc-te
+    level: medium
+    type: essay
+    target: chọn sai chiều bất đẳng thức
+    text: "Một bạn cần điểm trung bình $4$ bài kiểm tra ít nhất là $8$. Ba bài đầu đạt $7$, $8$, $7{,}5$. Bài thứ tư cần ít nhất bao nhiêu điểm?"
+    answer: "$9{,}5$ điểm"
+    solution: '$\frac{7 + 8 + 7{,}5 + x}{4} \ge 8$ nên $x \ge 9{,}5$.'
+
+  - id: g9-bdt-013
+    skillId: g9.bat-dang-thuc.chung-minh-bat-dang-thuc
+    level: hard
+    type: essay
+    target: suy ra từ điều cần chứng minh một chiều
+    text: 'Cho $a > 0$, $b > 0$. Chứng minh $\frac{a}{b} + \frac{b}{a} \ge 2$.'
+    answer: '$\frac{a}{b} + \frac{b}{a} \ge 2$'
+    solution: 'Hiệu $\frac{a}{b} + \frac{b}{a} - 2 = \frac{(a - b)^2}{ab} \ge 0$ vì $ab > 0$.'

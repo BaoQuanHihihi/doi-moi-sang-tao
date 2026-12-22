@@ -1,0 +1,177 @@
+# Tứ giác và các tứ giác đặc biệt – lớp 8.
+topicId: g8.tu-giac
+grade: 8
+questions:
+  - id: g8-tg-001
+    skillId: g8.tu-giac.tong-goc-tu-giac
+    level: easy
+    type: mcq
+    target: dùng tổng 180 độ như tam giác
+    text: 'Tứ giác $ABCD$ có $\widehat{A} = 80^\circ$, $\widehat{B} = 90^\circ$, $\widehat{C} = 110^\circ$. Số đo $\widehat{D}$ là:'
+    choices: ['$90^\circ$', '$100^\circ$', '$80^\circ$', '$70^\circ$']
+    answer: C
+    solution: '$360^\circ - (80^\circ + 90^\circ + 110^\circ) = 80^\circ$.'
+    distractors: { A: null, B: null, D: g8.tu-giac.err.bo-sot-goc }
+
+  - id: g8-tg-002
+    skillId: g8.tu-giac.hinh-thang-can
+    level: easy
+    type: mcq
+    target: cho hai góc đối của hình thang cân bằng nhau
+    text: 'Hình thang cân $ABCD$ ($AB \parallel CD$) có $\widehat{D} = 65^\circ$. Số đo $\widehat{B}$ là:'
+    choices: ['$65^\circ$', '$115^\circ$', '$125^\circ$', '$25^\circ$']
+    answer: B
+    solution: '$\widehat{C} = \widehat{D} = 65^\circ$ và $\widehat{B} + \widehat{C} = 180^\circ$.'
+    distractors: { A: g8.tu-giac.err.goc-doi-bang-nhau, C: null, D: null }
+
+  - id: g8-tg-003
+    skillId: g8.tu-giac.hinh-binh-hanh
+    level: medium
+    type: mcq
+    target: cho hai góc kề một cạnh bằng nhau
+    text: 'Hình bình hành $ABCD$ có $\widehat{A} = 3\widehat{B}$. Số đo $\widehat{C}$ là:'
+    choices: ['$135^\circ$', '$45^\circ$', '$90^\circ$', '$120^\circ$']
+    answer: A
+    solution: '$\widehat{A} + \widehat{B} = 180^\circ$ nên $\widehat{B} = 45^\circ$, $\widehat{C} = \widehat{A} = 135^\circ$.'
+    distractors: { B: null, C: g8.tu-giac.err.goc-ke-bang-nhau, D: null }
+
+  - id: g8-tg-004
+    skillId: g8.tu-giac.dau-hieu-hinh-binh-hanh
+    level: medium
+    type: mcq
+    target: kết luận khi mới có một cặp cạnh song song
+    text: "Điều kiện nào đủ để tứ giác $ABCD$ là hình bình hành?"
+    choices:
+      [
+        "$AB = BC$ và $CD = DA$",
+        '$AB \parallel CD$ và $AD = BC$',
+        '$AB \parallel CD$',
+        '$AB \parallel CD$ và $AB = CD$',
+      ]
+    answer: D
+    solution: "Một cặp cạnh đối vừa song song vừa bằng nhau."
+    distractors:
+      { A: null, B: g8.tu-giac.err.song-song-va-bang-khac-cap, C: g8.tu-giac.err.mot-cap-song-song }
+
+  - id: g8-tg-005
+    skillId: g8.tu-giac.hinh-chu-nhat
+    level: hard
+    type: mcq
+    target: cho đường trung tuyến bằng cả cạnh huyền
+    text: "Tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm, $AC = 8$ cm, $M$ là trung điểm $BC$. Độ dài $AM$ là:"
+    choices: ["$7$ cm", "$10$ cm", "$5$ cm", "$4{,}8$ cm"]
+    answer: C
+    solution: "$BC = 10$ cm, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền."
+    distractors: { A: null, B: g8.tu-giac.err.trung-tuyen-bang-canh-huyen, D: null }
+
+  - id: g8-tg-006
+    skillId: g8.tu-giac.hinh-thoi
+    level: hard
+    type: mcq
+    target: cho rằng tứ giác bất kì có hai đường chéo vuông góc là hình thoi
+    text: "Khẳng định nào sau đây về hình thoi là đúng?"
+    choices:
+      [
+        "Tứ giác có hai đường chéo vuông góc là hình thoi",
+        "Hình bình hành có hai đường chéo vuông góc là hình thoi",
+        "Hình thoi có hai đường chéo bằng nhau",
+        "Tứ giác có hai cạnh bằng nhau là hình thoi",
+      ]
+    answer: B
+    solution: "Dấu hiệu nhận biết đòi hỏi phải là hình bình hành trước."
+    distractors:
+      { A: g8.tu-giac.err.tu-giac-cheo-vuong-goc, C: g8.tu-giac.err.cheo-thoi-bang-nhau, D: null }
+
+  - id: g8-tg-007
+    skillId: g8.tu-giac.hinh-vuong
+    level: easy
+    type: mcq
+    target: cho rằng tứ giác có bốn cạnh bằng nhau là hình vuông
+    text: "Tứ giác nào chắc chắn là hình vuông?"
+    choices:
+      [
+        "Hình chữ nhật có hai cạnh kề bằng nhau",
+        "Tứ giác có bốn cạnh bằng nhau",
+        "Hình thoi có hai đường chéo vuông góc",
+        "Tứ giác có hai đường chéo bằng nhau",
+      ]
+    answer: A
+    solution: "Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông."
+    distractors:
+      {
+        B: g8.tu-giac.err.bon-canh-bang-la-vuong,
+        C: null,
+        D: g8.tu-giac.err.thieu-dieu-kien-hinh-binh-hanh,
+      }
+
+  - id: g8-tg-008
+    skillId: g8.tu-giac.tong-goc-tu-giac
+    level: medium
+    type: essay
+    target: bỏ sót một góc khi trừ
+    text: 'Tứ giác $ABCD$ có $\widehat{A} = \widehat{B} = 2x$, $\widehat{C} = \widehat{D} = x$. Tính các góc của tứ giác.'
+    answer: '$\widehat{A} = \widehat{B} = 120^\circ$; $\widehat{C} = \widehat{D} = 60^\circ$'
+    solution: '$2x + 2x + x + x = 360^\circ$ nên $x = 60^\circ$.'
+
+  - id: g8-tg-009
+    skillId: g8.tu-giac.hinh-thang-can
+    figureId: fig-g8-hinh-thang-can
+    level: hard
+    type: essay
+    target: lấy cả hiệu hai đáy thay cho nửa hiệu
+    text: 'Cho hình thang cân $ABCD$ ($AB \parallel CD$, $AB < CD$), kẻ $AH \perp CD$, $BK \perp CD$. Biết $AB = 6$ cm, $CD = 14$ cm, $AD = 5$ cm. Tính chiều cao $AH$.'
+    answer: "$AH = 3$ cm"
+    solution: |
+      $DH = KC = (14 - 6) : 2 = 4$ (cm).
+      Tam giác $ADH$ vuông tại $H$: $AH^2 = 5^2 - 4^2 = 9$, $AH = 3$.
+
+  - id: g8-tg-010
+    skillId: g8.tu-giac.hinh-binh-hanh
+    level: easy
+    type: essay
+    target: cho hai đường chéo hình bình hành bằng nhau
+    text: "Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $AC = 10$ cm, $BD = 16$ cm. Tính $OA$ và $OB$."
+    answer: "$OA = 5$ cm; $OB = 8$ cm"
+    solution: "Hai đường chéo cắt nhau tại trung điểm mỗi đường."
+
+  - id: g8-tg-011
+    skillId: g8.tu-giac.dau-hieu-hinh-binh-hanh
+    level: easy
+    type: essay
+    target: dùng cặp cạnh song song và cặp bằng nhau khác nhau
+    text: "Cho hình bình hành $ABCD$. Gọi $E$, $F$ lần lượt là trung điểm của $AB$, $CD$. Chứng minh $AECF$ là hình bình hành."
+    answer: "$AECF$ là hình bình hành"
+    solution: '$AE \parallel CF$ và $AE = \frac{AB}{2} = \frac{CD}{2} = CF$.'
+
+  - id: g8-tg-012
+    skillId: g8.tu-giac.hinh-chu-nhat
+    level: medium
+    type: essay
+    target: không nhớ dấu hiệu hai đường chéo bằng nhau
+    text: "Cho hình bình hành $ABCD$ có $AC = BD$. Chứng minh $ABCD$ là hình chữ nhật."
+    answer: "$ABCD$ là hình chữ nhật"
+    solution: |
+      Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.
+      (Hoặc: $\triangle ADC = \triangle BCD$ (c.c.c) nên $\widehat{D} = \widehat{C} = 90^\circ$.)
+
+  - id: g8-tg-013
+    skillId: g8.tu-giac.hinh-thoi
+    level: medium
+    type: essay
+    target: dùng tính chất đường chéo khi chưa có hình bình hành
+    text: "Hình thoi $ABCD$ có $AC = 12$ cm, $BD = 16$ cm. Tính cạnh và chu vi của hình thoi."
+    answer: "Cạnh $10$ cm; chu vi $40$ cm"
+    solution: |
+      $O$ là giao hai đường chéo: $OA = 6$, $OB = 8$, $OA \perp OB$.
+      $AB^2 = 36 + 64 = 100$ nên $AB = 10$.
+
+  - id: g8-tg-014
+    skillId: g8.tu-giac.hinh-vuong
+    level: hard
+    type: essay
+    target: thiếu điều kiện hình bình hành trước khi dùng đường chéo
+    text: 'Một mảnh vải hình chữ nhật $ABCD$ có $AB = AD$. Bạn An nói: "Mảnh vải là hình vuông nên hai đường chéo vuông góc". Hãy giải thích vì sao bạn An đúng.'
+    answer: '$ABCD$ là hình vuông nên $AC \perp BD$'
+    solution: |
+      Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.
+      Hình vuông là hình thoi nên hai đường chéo vuông góc.

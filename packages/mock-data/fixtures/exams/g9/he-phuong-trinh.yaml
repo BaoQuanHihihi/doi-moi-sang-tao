@@ -1,0 +1,262 @@
+# Phương trình và hệ hai phương trình bậc nhất hai ẩn – lớp 9 (chủ đề trọng tâm).
+topicId: g9.he-phuong-trinh
+grade: 9
+questions:
+  - id: g9-hpt-001
+    skillId: g9.he-phuong-trinh.nghiem-pt-hai-an
+    level: easy
+    type: mcq
+    target: thay ngược hoành độ và tung độ
+    text: "Cặp số nào là nghiệm của phương trình $2x - y = 5$?"
+    choices: ["$(3; 4)$", "$(4; 3)$", "$(2; 1)$", "$(5; 0)$"]
+    answer: B
+    solution: '$2 \cdot 4 - 3 = 5$.'
+    distractors: { A: g9.he-phuong-trinh.err.thay-nguoc, C: null, D: null }
+
+  - id: g9-hpt-002
+    skillId: g9.he-phuong-trinh.kiem-tra-nghiem-he
+    level: easy
+    type: mcq
+    target: chỉ thử một phương trình của hệ
+    text: 'Cặp số nào là nghiệm của hệ $\begin{cases} x + y = 5 \\ x - y = 1 \end{cases}$?'
+    choices: ["$(2; 1)$", "$(4; 1)$", "$(2; 3)$", "$(3; 2)$"]
+    answer: D
+    solution: "$3 + 2 = 5$ và $3 - 2 = 1$."
+    distractors:
+      {
+        A: g9.he-phuong-trinh.err.chi-thu-mot-phuong-trinh,
+        B: g9.he-phuong-trinh.err.chi-thu-mot-phuong-trinh,
+        C: g9.he-phuong-trinh.err.nhan-sai-thu-tu-cap,
+      }
+
+  - id: g9-hpt-003
+    skillId: g9.he-phuong-trinh.phuong-phap-the
+    level: medium
+    type: mcq
+    target: quên đổi dấu khi rút ẩn
+    text: 'Hệ $\begin{cases} x - 2y = 1 \\ 3x + y = 10 \end{cases}$ có nghiệm là:'
+    choices: ["$(5; 2)$", "$(1; 3)$", "$(3; 1)$", '$(\frac{19}{5}; -\frac{7}{5})$']
+    answer: C
+    solution: "$x = 2y + 1$, thế vào: $3(2y+1) + y = 10$ nên $y = 1$, $x = 3$."
+    distractors: { A: null, B: null, D: g9.he-phuong-trinh.err.rut-an-sai-dau }
+
+  - id: g9-hpt-004
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: medium
+    type: mcq
+    target: cộng khi cần trừ
+    text: 'Với hệ $\begin{cases} 3x + 2y = 7 \\ 3x - 4y = 1 \end{cases}$, để khử ẩn $x$ ta nên:'
+    choices:
+      [
+        "Trừ vế theo vế",
+        "Cộng vế theo vế",
+        "Nhân hai phương trình với nhau",
+        "Chia phương trình thứ nhất cho phương trình thứ hai",
+      ]
+    answer: A
+    solution: "Hệ số của $x$ bằng nhau nên trừ hai phương trình."
+    distractors: { B: g9.he-phuong-trinh.err.cong-khi-can-tru, C: null, D: null }
+
+  - id: g9-hpt-005
+    skillId: g9.he-phuong-trinh.nhan-he-so
+    level: hard
+    type: mcq
+    target: nhân một vế mà quên vế còn lại
+    text: 'Hệ $\begin{cases} 2x + 3y = 8 \\ 3x - 2y = -1 \end{cases}$ có nghiệm là:'
+    choices: ["$(2; 1)$", "$(1; 2)$", "$(-1; 2)$", '$(\frac{5}{13}; \frac{2}{13})$']
+    answer: B
+    solution: "Nhân $(1)$ với $2$, $(2)$ với $3$ rồi cộng: $13x = 13$, $x = 1$, $y = 2$."
+    distractors: { A: null, C: null, D: g9.he-phuong-trinh.err.nhan-mot-ve }
+
+  - id: g9-hpt-006
+    skillId: g9.he-phuong-trinh.so-nghiem
+    level: medium
+    type: mcq
+    target: nhầm hệ vô số nghiệm thành vô nghiệm
+    text: 'Hệ $\begin{cases} x + y = 2 \\ 2x + 2y = 4 \end{cases}$ có:'
+    choices: ["Đúng hai nghiệm", "Vô nghiệm", "Một nghiệm duy nhất", "Vô số nghiệm"]
+    answer: D
+    solution: "Phương trình thứ hai là $2$ lần phương trình thứ nhất."
+    distractors:
+      {
+        A: null,
+        B: g9.he-phuong-trinh.err.vo-so-thanh-vo-nghiem,
+        C: g9.he-phuong-trinh.err.ket-luan-x-bang-0,
+      }
+
+  - id: g9-hpt-007
+    skillId: g9.he-phuong-trinh.lap-he
+    level: easy
+    type: mcq
+    target: lập hệ sai khi đọc đề
+    text: "Tổng hai số là $50$, số lớn hơn số bé $12$. Hệ đúng (số lớn $x$, số bé $y$) là:"
+    choices:
+      [
+        "$x + y = 50$ và $y - x = 12$",
+        "$x + y = 12$ và $x - y = 50$",
+        "$x + y = 50$ và $x - y = 12$",
+        "$x + y = 62$ và $x - y = 0$",
+      ]
+    answer: C
+    solution: "Tổng $x + y = 50$, hiệu $x - y = 12$."
+    distractors:
+      {
+        A: g9.he-phuong-trinh.err.ghep-sai-du-kien,
+        B: g9.he-phuong-trinh.err.ghep-sai-du-kien,
+        D: null,
+      }
+
+  - id: g9-hpt-008
+    skillId: g9.he-phuong-trinh.so-nghiem
+    level: hard
+    type: mcq
+    target: từ 0x bằng c kết luận x bằng 0
+    text: 'Với giá trị nào của $m$ thì hệ $\begin{cases} x + my = 1 \\ 2x + 4y = 5 \end{cases}$ vô nghiệm?'
+    choices: ["$m = 2$", "$m = -2$", "$m = 4$", "$m = 0$"]
+    answer: A
+    solution: "Nhân $(1)$ với $2$: $(4 - 2m) y = 3$; vô nghiệm khi $m = 2$."
+    distractors: { B: null, C: null, D: g9.he-phuong-trinh.err.ket-luan-x-bang-0 }
+
+  - id: g9-hpt-009
+    skillId: g9.he-phuong-trinh.nghiem-pt-hai-an
+    level: hard
+    type: mcq
+    target: cho rằng phương trình bậc nhất hai ẩn chỉ có một nghiệm
+    text: "Phương trình $x + 2y = 6$ có bao nhiêu nghiệm là cặp số tự nhiên $(x; y)$?"
+    choices: ["Vô số", "$1$", "$3$", "$4$"]
+    answer: D
+    solution: "$y = 0, 1, 2, 3$ cho $x = 6, 4, 2, 0$."
+    distractors: { A: null, B: g9.he-phuong-trinh.err.chi-mot-nghiem, C: null }
+
+  - id: g9-hpt-010
+    skillId: g9.he-phuong-trinh.phuong-phap-the
+    level: easy
+    type: mcq
+    target: tìm một ẩn rồi quên ẩn còn lại
+    text: 'Giải hệ $\begin{cases} y = 2x \\ x + y = 9 \end{cases}$ được:'
+    choices: ["$x = 3$, $y = 3$", "$x = 3$, $y = 6$", "$x = 6$, $y = 3$", "$x = 4{,}5$, $y = 9$"]
+    answer: B
+    solution: "$3x = 9$ nên $x = 3$, $y = 6$."
+    distractors: { A: g9.he-phuong-trinh.err.quen-tim-an-con-lai, C: null, D: null }
+
+  - id: g9-hpt-011
+    skillId: g9.he-phuong-trinh.nghiem-pt-hai-an
+    level: easy
+    type: essay
+    target: chỉ tìm được một nghiệm
+    text: "Viết nghiệm tổng quát của phương trình $3x - y = 4$ và nêu hai nghiệm cụ thể."
+    answer: "$y = 3x - 4$ với $x$ tùy ý; ví dụ $(1; -1)$, $(2; 2)$"
+    solution: "$y = 3x - 4$; cho $x = 1$, $x = 2$."
+
+  - id: g9-hpt-012
+    skillId: g9.he-phuong-trinh.kiem-tra-nghiem-he
+    level: easy
+    type: essay
+    target: chỉ thử một phương trình
+    text: 'Cặp số $(2; -1)$ có là nghiệm của hệ $\begin{cases} x + 3y = -1 \\ 2x + y = 4 \end{cases}$ không?'
+    answer: "Không"
+    solution: |
+      $2 + 3 \cdot (-1) = -1$ đúng.
+      $2 \cdot 2 + (-1) = 3 \ne 4$, sai.
+
+  - id: g9-hpt-013
+    skillId: g9.he-phuong-trinh.phuong-phap-the
+    level: medium
+    type: essay
+    target: thế ngược vào chính phương trình vừa rút ẩn
+    text: 'Giải hệ bằng phương pháp thế: $\begin{cases} x + 4y = 11 \\ 2x - y = 4 \end{cases}$.'
+    answer: "$(3; 2)$"
+    solution: "$y = 2x - 4$, thế vào: $x + 4(2x-4) = 11$ nên $x = 3$, $y = 2$."
+
+  - id: g9-hpt-014
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: easy
+    type: essay
+    target: sai dấu khi trừ hai phương trình
+    text: 'Giải hệ bằng phương pháp cộng đại số: $\begin{cases} 2x + y = 7 \\ x - y = 2 \end{cases}$.'
+    answer: "$(3; 1)$"
+    solution: "Cộng hai phương trình: $3x = 9$, $x = 3$; $y = 1$."
+
+  - id: g9-hpt-015
+    skillId: g9.he-phuong-trinh.nhan-he-so
+    level: medium
+    type: essay
+    target: chọn số nhân không làm hệ số bằng nhau
+    text: 'Giải hệ $\begin{cases} 5x + 2y = 1 \\ 3x + 7y = -11 \end{cases}$.'
+    answer: "$(1; -2)$"
+    solution: |
+      Nhân $(1)$ với $7$, $(2)$ với $2$: $35x + 14y = 7$, $6x + 14y = -22$.
+      Trừ: $29x = 29$, $x = 1$, $y = -2$.
+
+  - id: g9-hpt-016
+    skillId: g9.he-phuong-trinh.so-nghiem
+    level: medium
+    type: essay
+    target: kết luận x bằng 0 từ phương trình 0x bằng c
+    text: 'Giải hệ $\begin{cases} 3x - y = 2 \\ -6x + 2y = 5 \end{cases}$ và kết luận.'
+    answer: "Hệ vô nghiệm"
+    solution: "Nhân $(1)$ với $2$ rồi cộng với $(2)$: $0x + 0y = 9$, vô lí."
+
+  - id: g9-hpt-017
+    skillId: g9.he-phuong-trinh.lap-he
+    level: medium
+    type: essay
+    target: không đối chiếu nghiệm với điều kiện
+    text: "Một rạp bán $200$ vé gồm vé người lớn $80000$ đồng và vé trẻ em $50000$ đồng, thu được $13$ triệu đồng. Tính số vé mỗi loại."
+    answer: "$100$ vé người lớn, $100$ vé trẻ em"
+    solution: |
+      Gọi $x$, $y$ là số vé ($x, y \in \mathbb{N}$): $x + y = 200$, $8x + 5y = 1300$.
+      Giải được $x = 100$, $y = 100$ (thỏa mãn).
+
+  - id: g9-hpt-018
+    skillId: g9.he-phuong-trinh.lap-he
+    level: hard
+    type: essay
+    target: lập hệ sai khi đọc bài toán có lời văn
+    text: 'Hai vòi nước cùng chảy vào bể cạn thì $6$ giờ đầy bể. Nếu vòi 1 chảy $2$ giờ rồi vòi 2 chảy tiếp $3$ giờ thì được $\frac{2}{5}$ bể. Hỏi mỗi vòi chảy một mình bao lâu đầy bể?'
+    answer: "Vòi 1: $10$ giờ; vòi 2: $15$ giờ"
+    solution: |
+      Gọi $a$, $b$ là phần bể mỗi vòi chảy trong $1$ giờ: $a + b = \frac{1}{6}$, $2a + 3b = \frac{2}{5}$.
+      $a = \frac{1}{10}$, $b = \frac{1}{15}$.
+
+  - id: g9-hpt-019
+    skillId: g9.he-phuong-trinh.lap-he
+    level: hard
+    type: essay
+    target: quên điều kiện của ẩn trong bài thi vào 10
+    text: 'Một mảnh vườn hình chữ nhật có chu vi $56$ m. Nếu tăng chiều rộng $2$ m và giảm chiều dài $4$ m thì diện tích giảm $12\ \text{m}^2$. Tính chiều dài và chiều rộng.'
+    answer: "Dài $18$ m, rộng $10$ m"
+    solution: |
+      $x$, $y$ là dài, rộng ($x > y > 0$, $x > 4$): $x + y = 28$, $(x - 4)(y + 2) = xy - 12$.
+      Suy ra $x - 2y = -2$. Giải được $x = 18$, $y = 10$.
+
+  - id: g9-hpt-020
+    skillId: g9.he-phuong-trinh.lap-he
+    level: medium
+    type: essay
+    target: không đối chiếu điều kiện
+    text: 'Trong kì thi thử vào lớp 10, hai lớp 9A và 9B có $80$ học sinh, trong đó $66$ bạn đạt điểm khá trở lên. Biết tỉ lệ đạt của lớp 9A là $75\%$, lớp 9B là $90\%$. Tính sĩ số mỗi lớp.'
+    answer: "9A: $40$ học sinh; 9B: $40$ học sinh"
+    solution: |
+      Gọi $x$, $y$ là sĩ số ($x, y \in \mathbb{N}^*$): $x + y = 80$, $0{,}75x + 0{,}9y = 66$.
+      $0{,}15y = 6$ nên $y = 40$, $x = 40$.
+
+  - id: g9-hpt-021
+    skillId: g9.he-phuong-trinh.nhan-he-so
+    level: easy
+    type: essay
+    target: nhân một vế mà quên vế còn lại
+    text: 'Giải hệ $\begin{cases} x + 2y = 4 \\ 3x + y = 7 \end{cases}$.'
+    answer: "$(2; 1)$"
+    solution: "Nhân $(2)$ với $2$: $6x + 2y = 14$, trừ $(1)$: $5x = 10$, $x = 2$, $y = 1$."
+
+  - id: g9-hpt-022
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: hard
+    type: essay
+    target: sai dấu khi trừ hai phương trình
+    text: 'Giải hệ $\begin{cases} \frac{1}{x} + \frac{1}{y} = \frac{5}{6} \\ \frac{1}{x} - \frac{1}{y} = \frac{1}{6} \end{cases}$.'
+    answer: "$x = 2$, $y = 3$"
+    solution: |
+      Đặt $a = \frac{1}{x}$, $b = \frac{1}{y}$: $a + b = \frac{5}{6}$, $a - b = \frac{1}{6}$.
+      $a = \frac{1}{2}$, $b = \frac{1}{3}$.

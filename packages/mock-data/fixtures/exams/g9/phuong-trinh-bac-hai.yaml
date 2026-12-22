@@ -1,0 +1,285 @@
+# Phương trình bậc hai một ẩn và định lí Viète – lớp 9 (chủ đề trọng tâm).
+topicId: g9.phuong-trinh-bac-hai
+grade: 9
+questions:
+  - id: g9-pt2-001
+    skillId: g9.phuong-trinh-bac-hai.phuong-trinh-khuyet
+    level: easy
+    type: mcq
+    target: bỏ sót nghiệm âm
+    text: "Phương trình $x^2 - 16 = 0$ có nghiệm là:"
+    choices: ["$x = 16$", "$x = 4$", "$x = 8$ hoặc $x = -8$", "$x = 4$ hoặc $x = -4$"]
+    answer: D
+    solution: '$x^2 = 16$ nên $x = \pm 4$.'
+    distractors: { A: null, B: g9.phuong-trinh-bac-hai.err.thieu-nghiem-am, C: null }
+
+  - id: g9-pt2-002
+    skillId: g9.phuong-trinh-bac-hai.cong-thuc-nghiem
+    level: easy
+    type: mcq
+    target: bình phương b âm ra số âm
+    text: 'Biệt thức $\Delta$ của phương trình $x^2 - 5x + 4 = 0$ bằng:'
+    choices: ["$1$", "$-41$", "$41$", "$9$"]
+    answer: D
+    solution: '$\Delta = (-5)^2 - 4 \cdot 1 \cdot 4 = 9$.'
+    distractors:
+      {
+        A: null,
+        B: g9.phuong-trinh-bac-hai.err.delta-sai-dau-b,
+        C: g9.phuong-trinh-bac-hai.err.quen-dau-tru-b,
+      }
+
+  - id: g9-pt2-003
+    skillId: g9.phuong-trinh-bac-hai.cong-thuc-thu-gon
+    level: medium
+    type: mcq
+    target: lấy b thay cho b phẩy
+    text: 'Phương trình $x^2 + 6x + 5 = 0$ có $\Delta^{\prime}$ bằng:'
+    choices: ["$4$", "$31$", "$16$", "$36$"]
+    answer: A
+    solution: '$b^{\prime} = 3$, $\Delta^{\prime} = 3^2 - 5 = 4$.'
+    distractors: { B: g9.phuong-trinh-bac-hai.err.b-phay-sai, C: null, D: null }
+
+  - id: g9-pt2-004
+    skillId: g9.phuong-trinh-bac-hai.so-nghiem-tham-so
+    level: medium
+    type: mcq
+    target: lấy cả trường hợp delta bằng 0 cho hai nghiệm phân biệt
+    text: "Phương trình $x^2 - 4x + m = 0$ có hai nghiệm phân biệt khi:"
+    choices: ["$m > 4$", '$m \le 4$', "$m < 4$", "$m < 16$"]
+    answer: C
+    solution: '$\Delta^{\prime} = 4 - m > 0$ nên $m < 4$.'
+    distractors:
+      {
+        A: g9.phuong-trinh-bac-hai.err.giai-bpt-sai-chieu,
+        B: g9.phuong-trinh-bac-hai.err.lay-ca-dau-bang,
+        D: null,
+      }
+
+  - id: g9-pt2-005
+    skillId: g9.phuong-trinh-bac-hai.dinh-li-viete
+    level: medium
+    type: mcq
+    target: quên dấu trừ trong công thức tổng
+    text: "Gọi $x_1$, $x_2$ là nghiệm của $2x^2 - 7x + 3 = 0$. Khi đó $x_1 + x_2$ bằng:"
+    choices: ['$-\frac{7}{2}$', '$\frac{7}{2}$', '$\frac{3}{2}$', "$7$"]
+    answer: B
+    solution: '$x_1 + x_2 = -\frac{b}{a} = \frac{7}{2}$.'
+    distractors: { A: g9.phuong-trinh-bac-hai.err.sai-dau-tong, C: null, D: null }
+
+  - id: g9-pt2-006
+    skillId: g9.phuong-trinh-bac-hai.nham-nghiem
+    level: easy
+    type: mcq
+    target: lấy a chia c làm nghiệm thứ hai
+    text: "Phương trình $2x^2 - 5x + 3 = 0$ có hai nghiệm là:"
+    choices:
+      [
+        '$1$ và $\frac{2}{3}$',
+        '$1$ và $\frac{3}{2}$',
+        '$-1$ và $-\frac{3}{2}$',
+        '$1$ và $-\frac{3}{2}$',
+      ]
+    answer: B
+    solution: '$a + b + c = 0$ nên $x_1 = 1$, $x_2 = \frac{c}{a} = \frac{3}{2}$.'
+    distractors:
+      {
+        A: g9.phuong-trinh-bac-hai.err.nghiem-thu-hai-sai,
+        C: g9.phuong-trinh-bac-hai.err.bo-sot-truong-hop,
+        D: null,
+      }
+
+  - id: g9-pt2-007
+    skillId: g9.phuong-trinh-bac-hai.tim-hai-so
+    level: hard
+    type: mcq
+    target: lập sai dấu phương trình
+    text: "Hai số có tổng $11$ và tích $28$ là nghiệm của phương trình:"
+    choices:
+      [
+        "$x^2 - 11x - 28 = 0$",
+        "$x^2 + 11x + 28 = 0$",
+        "$x^2 - 11x + 28 = 0$",
+        "$x^2 - 28x + 11 = 0$",
+      ]
+    answer: C
+    solution: "$x^2 - Sx + P = 0$."
+    distractors:
+      {
+        A: g9.phuong-trinh-bac-hai.err.sai-dau-phuong-trinh,
+        B: g9.phuong-trinh-bac-hai.err.sai-dau-phuong-trinh,
+        D: null,
+      }
+
+  - id: g9-pt2-008
+    skillId: g9.phuong-trinh-bac-hai.dinh-li-viete
+    level: hard
+    type: mcq
+    target: cho tổng bình phương bằng bình phương của tổng
+    text: "Với $x_1$, $x_2$ là nghiệm của $x^2 - 6x + 4 = 0$, giá trị $x_1^2 + x_2^2$ là:"
+    choices: ["$32$", "$36$", "$44$", "$28$"]
+    answer: D
+    solution: "$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 36 - 8 = 28$."
+    distractors: { A: null, B: g9.phuong-trinh-bac-hai.err.binh-phuong-tong, C: null }
+
+  - id: g9-pt2-009
+    skillId: g9.phuong-trinh-bac-hai.phuong-trinh-khuyet
+    level: hard
+    type: mcq
+    target: chia hai vế cho x làm mất nghiệm
+    text: "Phương trình $3x^2 = 12x$ có tập nghiệm:"
+    choices: ['$\{0; 4\}$', '$\{4\}$', '$\{2; -2\}$', '$\{0\}$']
+    answer: A
+    solution: "$3x(x - 4) = 0$ nên $x = 0$ hoặc $x = 4$."
+    distractors: { B: g9.phuong-trinh-bac-hai.err.chia-cho-x, C: null, D: null }
+
+  - id: g9-pt2-010
+    skillId: g9.phuong-trinh-bac-hai.lap-phuong-trinh
+    level: medium
+    type: mcq
+    target: dùng tổng thay cho tích khi lập phương trình diện tích
+    text: 'Vườn hình chữ nhật dài hơn rộng $5$ m, diện tích $84\ \text{m}^2$. Gọi chiều rộng là $x$ (m). Phương trình đúng là:'
+    choices: ["$x + (x + 5) = 84$", "$x(x + 5) = 84$", "$x(x - 5) = 84$", "$2x + 5 = 84$"]
+    answer: B
+    solution: "Chiều dài $x + 5$, diện tích $x(x+5)$."
+    distractors:
+      {
+        A: g9.phuong-trinh-bac-hai.err.lap-sai-quan-he,
+        C: null,
+        D: g9.phuong-trinh-bac-hai.err.lap-sai-quan-he,
+      }
+
+  - id: g9-pt2-011
+    skillId: g9.phuong-trinh-bac-hai.phuong-trinh-khuyet
+    level: easy
+    type: essay
+    target: bỏ sót nghiệm âm
+    text: "Giải: a) $2x^2 - 18 = 0$; b) $x^2 + 7x = 0$."
+    answer: 'a) $x = \pm 3$; b) $x = 0$ hoặc $x = -7$'
+    solution: |
+      a) $x^2 = 9$ nên $x = \pm 3$.
+      b) $x(x+7) = 0$.
+
+  - id: g9-pt2-012
+    skillId: g9.phuong-trinh-bac-hai.cong-thuc-nghiem
+    level: easy
+    type: essay
+    target: xác định hệ số theo thứ tự viết
+    text: "Giải phương trình $3 - 2x^2 + 5x = 0$."
+    answer: '$x = 3$ hoặc $x = -\frac{1}{2}$'
+    solution: |
+      Viết $-2x^2 + 5x + 3 = 0$: $\Delta = 25 + 24 = 49$.
+      $x = 3$ hoặc $x = -\frac{1}{2}$.
+
+  - id: g9-pt2-013
+    skillId: g9.phuong-trinh-bac-hai.cong-thuc-nghiem
+    level: medium
+    type: essay
+    target: quên dấu trừ trước b trong công thức nghiệm
+    text: "Giải phương trình $x^2 - x - 1 = 0$."
+    answer: '$x = \frac{1 \pm \sqrt{5}}{2}$'
+    solution: '$\Delta = 1 + 4 = 5$ nên $x = \frac{1 \pm \sqrt{5}}{2}$.'
+
+  - id: g9-pt2-014
+    skillId: g9.phuong-trinh-bac-hai.cong-thuc-thu-gon
+    level: easy
+    type: essay
+    target: chia cho 2a trong công thức thu gọn
+    text: "Giải phương trình $x^2 - 8x + 7 = 0$ bằng công thức nghiệm thu gọn."
+    answer: "$x = 1$ hoặc $x = 7$"
+    solution: '$b^{\prime} = -4$, $\Delta^{\prime} = 9$, $x = 4 \pm 3$.'
+
+  - id: g9-pt2-015
+    skillId: g9.phuong-trinh-bac-hai.so-nghiem-tham-so
+    level: hard
+    type: essay
+    target: giải bất phương trình theo tham số sai chiều
+    text: "Tìm $m$ để phương trình $x^2 - 2x + 2m - 3 = 0$ vô nghiệm."
+    answer: "$m > 2$"
+    solution: '$\Delta^{\prime} = 1 - (2m - 3) = 4 - 2m < 0$ nên $m > 2$.'
+
+  - id: g9-pt2-016
+    skillId: g9.phuong-trinh-bac-hai.dinh-li-viete
+    level: hard
+    type: essay
+    target: dùng Viète khi phương trình vô nghiệm
+    text: 'Cho phương trình $x^2 - 2x - 5 = 0$ có nghiệm $x_1$, $x_2$. Không giải phương trình, hãy tính $\frac{1}{x_1} + \frac{1}{x_2}$.'
+    answer: '$-\frac{2}{5}$'
+    solution: |
+      $ac = -5 < 0$ nên có hai nghiệm phân biệt.
+      $\frac{x_1 + x_2}{x_1 x_2} = \frac{2}{-5}$.
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" sai dấu tích hai nghiệm.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: '$\frac{2}{5}$'
+
+  - id: g9-pt2-017
+    skillId: g9.phuong-trinh-bac-hai.nham-nghiem
+    level: medium
+    type: essay
+    target: chỉ thử a cộng b cộng c mà quên trường hợp còn lại
+    text: "Nhẩm nghiệm: a) $4x^2 + 5x + 1 = 0$; b) $x^2 - 2025x + 2024 = 0$."
+    answer: 'a) $-1$ và $-\frac{1}{4}$; b) $1$ và $2024$'
+    solution: |
+      a) $a - b + c = 0$ nên nghiệm $-1$ và $-\frac{c}{a}$.
+      b) $a + b + c = 0$ nên nghiệm $1$ và $2024$.
+
+  - id: g9-pt2-018
+    skillId: g9.phuong-trinh-bac-hai.tim-hai-so
+    level: medium
+    type: essay
+    target: không kiểm tra điều kiện tồn tại hai số
+    text: "Tìm hai số có tổng $13$ và tích $36$."
+    answer: "$4$ và $9$"
+    solution: |
+      $x^2 - 13x + 36 = 0$, $\Delta = 169 - 144 = 25 \ge 0$.
+      Nghiệm $x = 9$ hoặc $x = 4$.
+
+  - id: g9-pt2-019
+    skillId: g9.phuong-trinh-bac-hai.lap-phuong-trinh
+    level: hard
+    type: essay
+    target: không loại nghiệm không thỏa điều kiện
+    text: "Một đội xe cần chở $120$ tấn hàng. Khi làm việc có $2$ xe phải đi chỗ khác nên mỗi xe còn lại chở thêm $2$ tấn. Hỏi lúc đầu đội có bao nhiêu xe (các xe chở như nhau)?"
+    answer: "$12$ xe"
+    solution: |
+      Gọi số xe là $x > 2$: $\frac{120}{x-2} - \frac{120}{x} = 2$.
+      $x^2 - 2x - 120 = 0$ nên $x = 12$ (loại $x = -10$).
+
+  - id: g9-pt2-020
+    skillId: g9.phuong-trinh-bac-hai.lap-phuong-trinh
+    level: medium
+    type: essay
+    target: không loại nghiệm âm
+    text: "Một người đi xe đạp từ A đến B dài $30$ km. Lúc về tăng vận tốc thêm $3$ km/h nên thời gian về ít hơn thời gian đi $30$ phút. Tính vận tốc lúc đi."
+    answer: "$12$ km/h"
+    solution: |
+      Gọi vận tốc lúc đi $x > 0$: $\frac{30}{x} - \frac{30}{x+3} = \frac{1}{2}$.
+      $x^2 + 3x - 180 = 0$ nên $x = 12$ (loại $x = -15$).
+
+  - id: g9-pt2-021
+    skillId: g9.phuong-trinh-bac-hai.so-nghiem-tham-so
+    level: easy
+    type: essay
+    target: lấy cả trường hợp delta bằng 0 cho hai nghiệm phân biệt
+    text: "Phương trình $x^2 + 6x + 9 = 0$ và $x^2 + x + 1 = 0$ mỗi phương trình có bao nhiêu nghiệm?"
+    answer: "Phương trình 1: một nghiệm kép $x = -3$; phương trình 2: vô nghiệm"
+    solution: |
+      PT1: $\Delta = 36 - 36 = 0$.
+      PT2: $\Delta = 1 - 4 = -3 < 0$.
+
+  - id: g9-pt2-022
+    skillId: g9.phuong-trinh-bac-hai.tim-hai-so
+    level: easy
+    type: mcq
+    target: không kiểm tra điều kiện tồn tại
+    text: "Có hai số thực nào có tổng $2$ và tích $5$ không?"
+    choices:
+      [
+        "Có, là $2$ và $5$",
+        "Có, là $1$ và $5$",
+        "Có, là $-1$ và $3$",
+        'Không, vì $2^2 < 4 \cdot 5$',
+      ]
+    answer: D
+    solution: '$x^2 - 2x + 5 = 0$ có $\Delta = 4 - 20 < 0$.'
+    distractors: { A: null, B: g9.phuong-trinh-bac-hai.err.quen-dieu-kien-ton-tai, C: null }

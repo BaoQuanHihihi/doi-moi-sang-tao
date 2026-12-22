@@ -1,0 +1,292 @@
+# Tam giác đồng dạng – lớp 8 (chủ đề trọng tâm).
+topicId: g8.tam-giac-dong-dang
+grade: 8
+questions:
+  - id: g8-tgdd-001
+    skillId: g8.tam-giac-dong-dang.khai-niem-ti-so
+    level: easy
+    type: mcq
+    target: lập tỉ số với cạnh không tương ứng
+    text: 'Cho $\triangle ABC \backsim \triangle MNP$. Tỉ số $\frac{AB}{MN}$ bằng tỉ số nào?'
+    choices: ['$\frac{NP}{BC}$', '$\frac{BC}{MP}$', '$\frac{AC}{NP}$', '$\frac{BC}{NP}$']
+    answer: D
+    solution: "Các cạnh tương ứng là $AB - MN$, $BC - NP$, $CA - PM$."
+    distractors:
+      {
+        A: null,
+        B: g8.tam-giac-dong-dang.err.sai-canh-tuong-ung,
+        C: g8.tam-giac-dong-dang.err.sai-canh-tuong-ung,
+      }
+
+  - id: g8-tgdd-002
+    skillId: g8.tam-giac-dong-dang.khai-niem-ti-so
+    level: medium
+    type: mcq
+    target: nhân với tỉ số đồng dạng thay vì chia
+    text: '$\triangle ABC \backsim \triangle DEF$ theo tỉ số $k = \frac{AB}{DE} = \frac{2}{3}$. Biết $BC = 8$ cm, độ dài $EF$ là:'
+    choices: ['$\frac{16}{3}$ cm', "$12$ cm", "$10$ cm", "$24$ cm"]
+    answer: B
+    solution: '$\frac{BC}{EF} = \frac{2}{3}$ nên $EF = 8 : \frac{2}{3} = 12$ cm.'
+    distractors: { A: g8.tam-giac-dong-dang.err.nhan-thay-vi-chia-k, C: null, D: null }
+
+  - id: g8-tgdd-003
+    skillId: g8.tam-giac-dong-dang.truong-hop-ccc
+    level: easy
+    type: mcq
+    target: ghép cặp cạnh không theo thứ tự độ dài
+    text: "Tam giác có ba cạnh $4$ cm, $6$ cm, $8$ cm đồng dạng với tam giác có ba cạnh:"
+    choices:
+      [
+        "$2$ cm, $3$ cm, $5$ cm",
+        "$5$ cm, $7$ cm, $9$ cm",
+        "$8$ cm, $10$ cm, $12$ cm",
+        "$6$ cm, $9$ cm, $12$ cm",
+      ]
+    answer: D
+    solution: '$\frac{4}{6} = \frac{6}{9} = \frac{8}{12} = \frac{2}{3}$.'
+    distractors:
+      {
+        A: g8.tam-giac-dong-dang.err.ghep-cap-sai-thu-tu,
+        B: null,
+        C: g8.tam-giac-dong-dang.err.chi-hai-ti-so,
+      }
+
+  - id: g8-tgdd-004
+    skillId: g8.tam-giac-dong-dang.truong-hop-cgc
+    level: medium
+    type: mcq
+    target: dùng góc không xen giữa hai cặp cạnh tỉ lệ
+    text: 'Cho $\triangle ABC$ và $\triangle DEF$ có $\frac{AB}{DE} = \frac{AC}{DF}$. Cần thêm điều kiện nào để hai tam giác đồng dạng theo trường hợp c.g.c?'
+    choices:
+      [
+        '$\widehat{C} = \widehat{F}$',
+        '$\widehat{B} = \widehat{E}$',
+        '$\widehat{A} = \widehat{D}$',
+        '$\frac{BC}{EF} = 1$',
+      ]
+    answer: C
+    solution: 'Góc xen giữa $AB$, $AC$ là $\widehat{A}$.'
+    distractors:
+      {
+        A: g8.tam-giac-dong-dang.err.goc-khong-xen-giua,
+        B: g8.tam-giac-dong-dang.err.goc-khong-xen-giua,
+        D: null,
+      }
+
+  - id: g8-tgdd-005
+    skillId: g8.tam-giac-dong-dang.truong-hop-gg
+    level: easy
+    type: mcq
+    target: không tính góc thứ ba
+    text: '$\triangle ABC$ có $\widehat{A} = 60^\circ$, $\widehat{B} = 70^\circ$. $\triangle MNP$ có $\widehat{M} = 60^\circ$, $\widehat{P} = 50^\circ$. Kết luận đúng là:'
+    choices:
+      [
+        '$\triangle ABC \backsim \triangle MNP$',
+        "Hai tam giác không đồng dạng",
+        '$\triangle ABC \backsim \triangle MPN$',
+        "Chưa đủ điều kiện để kết luận",
+      ]
+    answer: A
+    solution: '$\widehat{C} = 50^\circ = \widehat{P}$, lại có $\widehat{A} = \widehat{M}$ nên đồng dạng g.g.'
+    distractors:
+      {
+        B: g8.tam-giac-dong-dang.err.khong-tinh-goc-thu-ba,
+        C: g8.tam-giac-dong-dang.err.ghep-dinh-sai,
+        D: g8.tam-giac-dong-dang.err.khong-tinh-goc-thu-ba,
+      }
+
+  - id: g8-tgdd-006
+    skillId: g8.tam-giac-dong-dang.tam-giac-vuong
+    level: hard
+    type: mcq
+    target: không nhận ra góc nhọn chung
+    text: '$\triangle ABC$ vuông tại $A$, đường cao $AH$. Cặp tam giác nào đồng dạng nhờ góc nhọn chung $\widehat{B}$?'
+    choices:
+      [
+        '$\triangle HBA \backsim \triangle ACB$',
+        '$\triangle HAC \backsim \triangle ABC$',
+        '$\triangle HBA \backsim \triangle ABC$',
+        '$\triangle ABH \backsim \triangle ACH$',
+      ]
+    answer: C
+    solution: '$\triangle HBA$ và $\triangle ABC$ vuông tại $H$, $A$ và chung $\widehat{B}$.'
+    distractors:
+      {
+        A: g8.tam-giac-dong-dang.err.ti-le-sai-thu-tu,
+        B: g8.tam-giac-dong-dang.err.bo-qua-goc-chung,
+        D: null,
+      }
+
+  - id: g8-tgdd-007
+    skillId: g8.tam-giac-dong-dang.ung-dung-thuc-te
+    level: medium
+    type: mcq
+    target: ghép cạnh của hai tam giác không tương ứng
+    text: "Cùng một thời điểm, cây cọc cao $1{,}5$ m có bóng dài $2$ m, còn cột cờ có bóng dài $12$ m. Chiều cao cột cờ là:"
+    choices: ["$16$ m", "$9$ m", "$11{,}5$ m", "$6$ m"]
+    answer: B
+    solution: '$\frac{h}{12} = \frac{1{,}5}{2}$ nên $h = 9$ m.'
+    distractors: { A: g8.tam-giac-dong-dang.err.ghep-sai-tam-giac, C: null, D: null }
+
+  - id: g8-tgdd-008
+    skillId: g8.tam-giac-dong-dang.truong-hop-ccc
+    level: hard
+    type: mcq
+    target: kết luận c.c.c khi mới có hai tỉ số bằng nhau
+    text: 'Tam giác $ABC$ có $AB = 6$, $BC = 9$, $CA = 12$. Tam giác $DEF$ có $DE = 4$, $EF = 6$. Để $\triangle ABC \backsim \triangle DEF$ theo trường hợp c.c.c thì $FD$ bằng:'
+    choices: ["$10$", "$7$", "$18$", "$8$"]
+    answer: D
+    solution: '$\frac{6}{4} = \frac{9}{6} = \frac{3}{2}$ nên $FD = 12 : \frac{3}{2} = 8$.'
+    distractors: { A: null, B: null, C: g8.tam-giac-dong-dang.err.chi-hai-ti-so }
+
+  - id: g8-tgdd-009
+    skillId: g8.tam-giac-dong-dang.truong-hop-gg
+    level: hard
+    type: mcq
+    target: ghép đỉnh không theo cặp góc bằng nhau
+    text: 'Cho $\triangle ABC$, điểm $D$ trên $AC$ sao cho $\widehat{ABD} = \widehat{C}$. Kết luận nào đúng?'
+    choices:
+      [
+        '$AB^2 = AD \cdot AC$',
+        '$AB^2 = DC \cdot AC$',
+        '$BD^2 = AD \cdot DC$',
+        '$AB \cdot AD = AC^2$',
+      ]
+    answer: A
+    solution: '$\triangle ABD \backsim \triangle ACB$ (g.g) nên $\frac{AB}{AC} = \frac{AD}{AB}$.'
+    distractors:
+      {
+        B: g8.tam-giac-dong-dang.err.ghep-dinh-sai,
+        C: null,
+        D: g8.tam-giac-dong-dang.err.ghep-dinh-sai,
+      }
+
+  - id: g8-tgdd-010
+    skillId: g8.tam-giac-dong-dang.truong-hop-cgc
+    level: easy
+    type: mcq
+    target: viết sai thứ tự đỉnh tương ứng
+    text: 'Hai tam giác $ABC$ và $MNP$ có $\widehat{A} = \widehat{N} = 50^\circ$, $\frac{AB}{NM} = \frac{AC}{NP}$. Kí hiệu đúng là:'
+    choices:
+      [
+        '$\triangle ABC \backsim \triangle MNP$',
+        '$\triangle ABC \backsim \triangle NMP$',
+        '$\triangle ABC \backsim \triangle PNM$',
+        '$\triangle ABC \backsim \triangle NPM$',
+      ]
+    answer: B
+    solution: "$A$ ứng $N$, $B$ ứng $M$, $C$ ứng $P$."
+    distractors:
+      {
+        A: g8.tam-giac-dong-dang.err.sai-thu-tu-dinh,
+        C: g8.tam-giac-dong-dang.err.sai-thu-tu-dinh,
+        D: g8.tam-giac-dong-dang.err.sai-thu-tu-dinh,
+      }
+
+  - id: g8-tgdd-011
+    skillId: g8.tam-giac-dong-dang.khai-niem-ti-so
+    level: easy
+    type: essay
+    target: lập tỉ số với cạnh không tương ứng
+    text: 'Cho $\triangle ABC \backsim \triangle DEF$ với $AB = 3$ cm, $BC = 5$ cm, $DE = 9$ cm. Tính $EF$.'
+    answer: "$EF = 15$ cm"
+    solution: '$\frac{AB}{DE} = \frac{BC}{EF}$ nên $\frac{3}{9} = \frac{5}{EF}$, $EF = 15$.'
+
+  - id: g8-tgdd-012
+    skillId: g8.tam-giac-dong-dang.truong-hop-ccc
+    level: easy
+    type: essay
+    target: chỉ kiểm tra hai tỉ số
+    text: "Tam giác $ABC$ có $AB = 4$ cm, $BC = 5$ cm, $CA = 6$ cm; tam giác $MNP$ có $MN = 8$ cm, $NP = 10$ cm, $PM = 12$ cm. Chứng minh hai tam giác đồng dạng."
+    answer: '$\triangle ABC \backsim \triangle MNP$ (c.c.c)'
+    solution: '$\frac{4}{8} = \frac{5}{10} = \frac{6}{12} = \frac{1}{2}$.'
+
+  - id: g8-tgdd-013
+    skillId: g8.tam-giac-dong-dang.truong-hop-gg
+    level: easy
+    type: essay
+    target: quên chỉ ra góc đối đỉnh
+    text: 'Cho $AB \parallel CD$, hai đoạn $AD$ và $BC$ cắt nhau tại $O$. Chứng minh $\triangle OAB \backsim \triangle ODC$.'
+    answer: '$\triangle OAB \backsim \triangle ODC$ (g.g)'
+    solution: |
+      $\widehat{AOB} = \widehat{DOC}$ (đối đỉnh).
+      $\widehat{OAB} = \widehat{ODC}$ (so le trong). Vậy đồng dạng g.g.
+
+  - id: g8-tgdd-014
+    skillId: g8.tam-giac-dong-dang.truong-hop-cgc
+    level: medium
+    type: essay
+    target: dùng góc không xen giữa
+    text: 'Cho góc $xAy$. Trên tia $Ax$ lấy $B$, $C$ với $AB = 4$ cm, $AC = 9$ cm; trên tia $Ay$ lấy $D$, $E$ với $AD = 3$ cm, $AE = 12$ cm. Chứng minh $\triangle ABD \backsim \triangle AEC$.'
+    answer: '$\triangle ABD \backsim \triangle AEC$ (c.g.c)'
+    solution: |
+      $\widehat{A}$ chung, $\frac{AB}{AE} = \frac{4}{12} = \frac{1}{3}$, $\frac{AD}{AC} = \frac{3}{9} = \frac{1}{3}$.
+      Vậy hai tam giác đồng dạng (c.g.c).
+
+  - id: g8-tgdd-015
+    skillId: g8.tam-giac-dong-dang.tam-giac-vuong
+    level: medium
+    type: essay
+    target: lập tỉ lệ không theo thứ tự đỉnh
+    text: 'Cho $\triangle ABC$ vuông tại $A$, đường cao $AH$. Chứng minh $AB^2 = BH \cdot BC$.'
+    answer: '$AB^2 = BH \cdot BC$'
+    solution: |
+      $\triangle HBA \backsim \triangle ABC$ (góc $B$ chung).
+      Nên $\frac{BH}{AB} = \frac{AB}{BC}$, suy ra $AB^2 = BH \cdot BC$.
+
+  - id: g8-tgdd-016
+    skillId: g8.tam-giac-dong-dang.tam-giac-vuong
+    figureId: fig-g8-duong-cao-tam-giac-vuong
+    level: hard
+    type: essay
+    target: không nhận ra góc nhọn bằng nhau
+    text: 'Cho $\triangle ABC$ vuông tại $A$ có $AB = 6$ cm, $AC = 8$ cm, đường cao $AH$. Tính $BH$ và $AH$.'
+    answer: "$BH = 3{,}6$ cm; $AH = 4{,}8$ cm"
+    solution: |
+      $BC = 10$ cm. $\triangle HBA \backsim \triangle ABC$ nên $BH = \frac{AB^2}{BC} = 3{,}6$.
+      $AH = \frac{AB \cdot AC}{BC} = 4{,}8$.
+
+  - id: g8-tgdd-017
+    skillId: g8.tam-giac-dong-dang.ung-dung-thuc-te
+    figureId: fig-g8-do-chieu-rong-song
+    level: medium
+    type: essay
+    target: lập tỉ lệ mà không chỉ ra hai tam giác đồng dạng
+    text: 'Để đo chiều rộng $AB$ của khúc sông, người ta chọn điểm $C$ trên bờ sao cho $AC \perp AB$, lấy $D$ trên $AC$ và dựng $DE \parallel AB$ với $E$ trên $CB$. Biết $CD = 5$ m, $CA = 20$ m, $DE = 6$ m. Tính $AB$.'
+    answer: "$AB = 24$ m"
+    solution: |
+      $\triangle CDE \backsim \triangle CAB$ (vì $DE \parallel AB$).
+      $\frac{DE}{AB} = \frac{CD}{CA} = \frac{1}{4}$ nên $AB = 24$ m.
+
+  - id: g8-tgdd-018
+    skillId: g8.tam-giac-dong-dang.ung-dung-thuc-te
+    level: hard
+    type: essay
+    target: ghép chiều cao và bóng sai đối tượng
+    text: "Bạn Minh cao $1{,}6$ m đứng cách chân cột đèn $3$ m, bóng của Minh dài $2$ m. Cột đèn cao bao nhiêu mét?"
+    answer: "$4$ m"
+    solution: |
+      Đỉnh đèn, đỉnh đầu và đầu bóng thẳng hàng nên hai tam giác đồng dạng.
+      $\frac{1{,}6}{h} = \frac{2}{2 + 3}$, suy ra $h = 4$.
+
+  - id: g8-tgdd-019
+    skillId: g8.tam-giac-dong-dang.truong-hop-gg
+    level: hard
+    type: essay
+    target: ghép đỉnh không theo cặp góc bằng nhau
+    text: 'Cho $\triangle ABC$ nhọn, hai đường cao $BD$ và $CE$. Chứng minh $AB \cdot AE = AC \cdot AD$.'
+    answer: '$AB \cdot AE = AC \cdot AD$'
+    solution: |
+      $\triangle ABD \backsim \triangle ACE$ (góc $A$ chung, $\widehat{D} = \widehat{E} = 90^\circ$).
+      $\frac{AB}{AC} = \frac{AD}{AE}$ nên $AB \cdot AE = AC \cdot AD$.
+
+  - id: g8-tgdd-020
+    skillId: g8.tam-giac-dong-dang.truong-hop-cgc
+    level: hard
+    type: essay
+    target: viết sai thứ tự đỉnh khi suy ra góc
+    text: 'Cho $\triangle ABC$ có $AB = 6$ cm, $AC = 9$ cm. Lấy $M$ trên $AB$ sao cho $AM = 3$ cm, $N$ trên $AC$ sao cho $AN = 2$ cm. Chứng minh $\widehat{AMN} = \widehat{C}$.'
+    answer: '$\widehat{AMN} = \widehat{C}$'
+    solution: |
+      $\frac{AM}{AC} = \frac{3}{9} = \frac{1}{3}$, $\frac{AN}{AB} = \frac{2}{6} = \frac{1}{3}$, $\widehat{A}$ chung.
+      $\triangle AMN \backsim \triangle ACB$ (c.g.c) nên $\widehat{AMN} = \widehat{C}$.

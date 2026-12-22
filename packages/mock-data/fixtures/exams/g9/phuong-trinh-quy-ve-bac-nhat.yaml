@@ -1,0 +1,162 @@
+# Phương trình quy về phương trình bậc nhất một ẩn – lớp 9.
+topicId: g9.phuong-trinh-quy-ve-bac-nhat
+grade: 9
+questions:
+  - id: g9-ptq-001
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.phuong-trinh-tich
+    level: easy
+    type: mcq
+    target: chỉ giải một nhân tử
+    text: "Phương trình $(x - 3)(x + 5) = 0$ có tập nghiệm:"
+    choices: ['$\{-3; 5\}$', '$\{3\}$', '$\{3; -5\}$', '$\{-5\}$']
+    answer: C
+    solution: "$x = 3$ hoặc $x = -5$."
+    distractors:
+      {
+        A: null,
+        B: g9.phuong-trinh-quy-ve-bac-nhat.err.chi-mot-nhan-tu,
+        D: g9.phuong-trinh-quy-ve-bac-nhat.err.chi-mot-nhan-tu,
+      }
+
+  - id: g9-ptq-002
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.phuong-trinh-tich
+    level: medium
+    type: mcq
+    target: tách nhân tử khi vế phải khác 0
+    text: "Phương trình $(x - 1)(x + 2) = 4$ có nghiệm là:"
+    choices:
+      [
+        "$x = 5$ hoặc $x = 2$",
+        "$x = 2$ hoặc $x = -3$",
+        "$x = 1$ hoặc $x = -2$",
+        "$x = 4$ hoặc $x = -4$",
+      ]
+    answer: B
+    solution: "$x^2 + x - 6 = 0$ nên $(x-2)(x+3) = 0$."
+    distractors:
+      { A: g9.phuong-trinh-quy-ve-bac-nhat.err.tach-khi-ve-phai-khac-0, C: null, D: null }
+
+  - id: g9-ptq-003
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.dua-ve-phuong-trinh-tich
+    level: easy
+    type: mcq
+    target: chia hai vế cho ẩn làm mất nghiệm
+    text: "Phương trình $x^2 = 5x$ có tập nghiệm:"
+    choices: ['$\{0; 5\}$', '$\{5\}$', '$\{0\}$', '$\{-5; 5\}$']
+    answer: A
+    solution: "$x(x - 5) = 0$."
+    distractors: { B: g9.phuong-trinh-quy-ve-bac-nhat.err.chia-cho-an, C: null, D: null }
+
+  - id: g9-ptq-004
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.dieu-kien-xac-dinh
+    level: medium
+    type: mcq
+    target: chỉ xét một mẫu thức
+    text: 'Điều kiện xác định của $\frac{2}{x - 1} = \frac{3}{x + 2}$ là:'
+    choices: ['$x \ne -2$', '$x \ne 1$', '$x \ne 1$ và $x \ne -2$', '$x \ne 2$ và $x \ne 3$']
+    answer: C
+    solution: "Cả hai mẫu phải khác $0$."
+    distractors:
+      {
+        A: g9.phuong-trinh-quy-ve-bac-nhat.err.thieu-mot-mau,
+        B: g9.phuong-trinh-quy-ve-bac-nhat.err.thieu-mot-mau,
+        D: g9.phuong-trinh-quy-ve-bac-nhat.err.dat-dieu-kien-cho-tu,
+      }
+
+  - id: g9-ptq-005
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.giai-chua-an-o-mau
+    level: hard
+    type: mcq
+    target: bỏ mẫu mà không nhân tử với nhân tử phụ
+    text: 'Phương trình $\frac{2}{x} = \frac{3}{x + 1}$ có nghiệm:'
+    choices: ["Vô nghiệm", "$x = -2$", '$x = \frac{1}{5}$', "$x = 2$"]
+    answer: D
+    solution: "$2(x + 1) = 3x$ nên $x = 2$ (thỏa điều kiện)."
+    distractors:
+      {
+        A: null,
+        B: g9.phuong-trinh-quy-ve-bac-nhat.err.nhan-tu-phu-sai,
+        C: g9.phuong-trinh-quy-ve-bac-nhat.err.bo-mau-khong-nhan-tu-phu,
+      }
+
+  - id: g9-ptq-006
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.doi-chieu-dieu-kien
+    level: hard
+    type: mcq
+    target: không loại nghiệm vi phạm điều kiện
+    text: 'Nghiệm của phương trình $\frac{x}{x - 2} = \frac{2}{x - 2}$ là:'
+    choices: ["$x = 2$", "Vô nghiệm", "$x = 0$", "Vô số nghiệm"]
+    answer: B
+    solution: 'Điều kiện $x \ne 2$; khử mẫu được $x = 2$ bị loại.'
+    distractors:
+      {
+        A: g9.phuong-trinh-quy-ve-bac-nhat.err.khong-loai-nghiem,
+        C: null,
+        D: g9.phuong-trinh-quy-ve-bac-nhat.err.khong-ghi-dieu-kien,
+      }
+
+  - id: g9-ptq-007
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.phuong-trinh-tich
+    level: easy
+    type: essay
+    target: chỉ giải một nhân tử
+    text: "Giải $(2x + 6)(x - 4) = 0$."
+    answer: "$x = -3$ hoặc $x = 4$"
+    solution: "$2x + 6 = 0$ hoặc $x - 4 = 0$."
+
+  - id: g9-ptq-008
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.dua-ve-phuong-trinh-tich
+    level: medium
+    type: essay
+    target: chia hai vế cho biểu thức chứa ẩn
+    text: "Giải $x(x - 7) = 3(x - 7)$."
+    answer: "$x = 7$ hoặc $x = 3$"
+    solution: "$(x - 7)(x - 3) = 0$."
+
+  - id: g9-ptq-009
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.dieu-kien-xac-dinh
+    level: easy
+    type: essay
+    target: đặt điều kiện cho tử thức
+    text: 'Tìm điều kiện xác định của phương trình $\frac{x + 1}{x^2 - 9} + \frac{1}{x} = 0$.'
+    answer: '$x \ne 0$, $x \ne 3$, $x \ne -3$'
+    solution: '$x^2 - 9 \ne 0$ và $x \ne 0$.'
+
+  - id: g9-ptq-010
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.giai-chua-an-o-mau
+    level: medium
+    type: essay
+    target: ghép sai nhân tử phụ
+    text: 'Giải $\frac{3}{x - 1} - \frac{2}{x + 1} = \frac{9}{x^2 - 1}$.'
+    answer: "$x = 4$"
+    solution: |
+      Điều kiện $x \ne \pm 1$. $3(x+1) - 2(x-1) = 9$.
+      $x + 5 = 9$ nên $x = 4$.
+
+  - id: g9-ptq-011
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.doi-chieu-dieu-kien
+    level: hard
+    type: essay
+    target: khử mẫu mà không ghi điều kiện
+    text: 'Giải $\frac{x + 3}{x - 3} = \frac{6x}{x^2 - 9}$.'
+    answer: "Vô nghiệm"
+    solution: |
+      Điều kiện $x \ne \pm 3$. $(x+3)^2 = 6x$ nên $x^2 + 9 = 0$, vô nghiệm.
+
+  - id: g9-ptq-012
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.doi-chieu-dieu-kien
+    level: medium
+    type: essay
+    target: không loại nghiệm
+    text: 'Giải $\frac{x^2 - 4}{x - 2} = 0$.'
+    answer: "$x = -2$"
+    solution: 'Điều kiện $x \ne 2$. Tử bằng $0$ khi $x = \pm 2$, loại $x = 2$.'
+
+  - id: g9-ptq-013
+    skillId: g9.phuong-trinh-quy-ve-bac-nhat.dua-ve-phuong-trinh-tich
+    level: hard
+    type: essay
+    target: chia hai vế cho biểu thức chứa ẩn
+    text: "Giải phương trình $(x^2 - 9) - (x - 3)(2x + 1) = 0$."
+    answer: "$x = 3$ hoặc $x = 2$"
+    solution: "$(x - 3)(x + 3 - 2x - 1) = 0$, tức $(x - 3)(2 - x) = 0$."

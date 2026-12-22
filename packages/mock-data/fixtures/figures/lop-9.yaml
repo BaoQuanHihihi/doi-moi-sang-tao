@@ -1,0 +1,193 @@
+# Hình minh họa SVG cho câu hình học lớp 9.
+figures:
+  - id: fig-g9-goc-nang-thap
+    questionId: g9-htl-012
+    alt: "Tháp thẳng đứng, người quan sát cách chân tháp 30 mét nhìn đỉnh tháp với góc nâng 60 độ"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 248" role="img" aria-label="Tháp thẳng đứng, người quan sát cách chân tháp 30 mét nhìn đỉnh tháp với góc nâng 60 độ">
+      <line x1="137.9" y1="214.0" x2="34.0" y2="214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="214.0" x2="34.0" y2="34.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="137.9" y1="214.0" x2="34.0" y2="34.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <path d="M 34.0 204.0 L 44.0 204.0 L 44.0 214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 129.3 199.0 A 17.3 17.3 0 0 0 120.6 214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="86.0" y="232.0" font-size="14" text-anchor="middle" fill="#1f2937">30 m</text>
+      <text x="111.1" y="200.8" font-size="14" text-anchor="middle" fill="#1f2937">60°</text>
+      </svg>
+
+  - id: fig-g9-hai-tiep-tuyen
+    questionId: g9-dtr-015
+    alt: "Đường tròn tâm O và hai tiếp tuyến MA, MB kẻ từ điểm M ở ngoài đường tròn"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 228" role="img" aria-label="Đường tròn tâm O và hai tiếp tuyến MA, MB kẻ từ điểm M ở ngoài đường tròn">
+      <circle cx="114.0" cy="114.0" r="80.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="274.0" y1="114.0" x2="154.0" y2="44.7" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="274.0" y1="114.0" x2="154.0" y2="183.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="114.0" y1="114.0" x2="154.0" y2="44.7" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="114.0" y1="114.0" x2="154.0" y2="183.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="114.0" y1="114.0" x2="274.0" y2="114.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <circle cx="114.0" cy="114.0" r="2.6" fill="#1f2937"/>
+      <path d="M 149.0 53.4 L 157.7 58.4 L 162.7 49.7" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 149.0 174.6 L 157.7 169.6 L 162.7 178.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="102.0" y="119.0" font-size="14" text-anchor="middle" fill="#1f2937">O</text>
+      <text x="286.0" y="119.0" font-size="14" text-anchor="middle" fill="#1f2937">M</text>
+      <text x="154.0" y="34.7" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="154.0" y="201.3" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      </svg>
+
+  - id: fig-g9-cong-vom
+    questionId: g9-dtr-017
+    alt: "Cổng vòm là một cung tròn, chân cổng AB rộng 8 mét, điểm cao nhất cách AB 2 mét"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 128" role="img" aria-label="Cổng vòm là một cung tròn, chân cổng AB rộng 8 mét, điểm cao nhất cách AB 2 mét">
+      <path d="M 274.0 94.0 A 150.0 150.0 0 0 0 34.0 94.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="94.0" x2="274.0" y2="94.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="154.0" y1="94.0" x2="154.0" y2="34.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <path d="M 164.0 94.0 L 164.0 84.0 L 154.0 84.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="24.0" y="108.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="284.0" y="108.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="214.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2937">4 m</text>
+      <text x="94.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2937">4 m</text>
+      <text x="172.0" y="68.0" font-size="14" text-anchor="middle" fill="#1f2937">2 m</text>
+      </svg>
+
+  - id: fig-g9-goc-noi-tiep
+    questionId: g9-gdt-009
+    alt: "Đường tròn tâm O có góc nội tiếp ACB và góc ở tâm AOB cùng chắn cung AB"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 248" role="img" aria-label="Đường tròn tâm O có góc nội tiếp ACB và góc ở tâm AOB cùng chắn cung AB">
+      <circle cx="124.0" cy="124.0" r="90.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="108.4" y1="35.4" x2="50.3" y2="175.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="108.4" y1="35.4" x2="197.7" y2="175.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="124.0" y1="124.0" x2="50.3" y2="175.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="124.0" y1="124.0" x2="197.7" y2="175.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <circle cx="124.0" cy="124.0" r="2.6" fill="#1f2937"/>
+      <text x="38.3" y="183.6" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="209.7" y="183.6" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="108.4" y="25.4" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="124.0" y="114.0" font-size="14" text-anchor="middle" fill="#1f2937">O</text>
+      </svg>
+
+  - id: fig-g9-hai-duong-cao
+    questionId: g9-gdt-015
+    alt: "Tam giác nhọn ABC có hai đường cao BD và CE"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 236" role="img" aria-label="Tam giác nhọn ABC có hai đường cao BD và CE">
+      <polygon points="118.0,34.0 34.0,202.0 274.0,202.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="202.0" x2="162.9" y2="82.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="274.0" y1="202.0" x2="82.0" y2="106.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 155.6 89.1 L 162.4 96.4 L 169.7 89.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 90.9 110.5 L 86.5 119.4 L 77.5 114.9" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <text x="118.0" y="26.0" font-size="14" text-anchor="middle" fill="#1f2937">A</text>
+      <text x="24.0" y="214.0" font-size="14" text-anchor="middle" fill="#1f2937">B</text>
+      <text x="284.0" y="214.0" font-size="14" text-anchor="middle" fill="#1f2937">C</text>
+      <text x="174.9" y="78.3" font-size="14" text-anchor="middle" fill="#1f2937">D</text>
+      <text x="70.0" y="102.0" font-size="14" text-anchor="middle" fill="#1f2937">E</text>
+      </svg>
+
+  - id: fig-g9-loi-di-quanh-bon-hoa
+    questionId: g9-cvd-012
+    alt: "Hai đường tròn đồng tâm: bồn hoa bán kính 5 mét và lối đi rộng 2 mét bao quanh"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 248" role="img" aria-label="Hai đường tròn đồng tâm: bồn hoa bán kính 5 mét và lối đi rộng 2 mét bao quanh">
+      <circle cx="124.0" cy="124.0" r="64.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <circle cx="124.0" cy="124.0" r="90.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <circle cx="124.0" cy="124.0" r="2.6" fill="#1f2937"/>
+      <line x1="124.0" y1="124.0" x2="188.3" y2="124.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="188.3" y1="124.0" x2="214.0" y2="124.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <text x="156.1" y="116.0" font-size="14" text-anchor="middle" fill="#1f2937">5 m</text>
+      <text x="201.1" y="116.0" font-size="14" text-anchor="middle" fill="#1f2937">2 m</text>
+      <text x="114.0" y="129.0" font-size="14" text-anchor="middle" fill="#1f2937">O</text>
+      </svg>
+
+  - id: fig-g9-tru-va-nua-cau
+    questionId: g9-hcau-012
+    alt: "Đồ chơi gồm hình trụ bán kính 3 xăng-ti-mét cao 5 xăng-ti-mét, phía trên gắn nửa hình cầu"
+    svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 248" role="img" aria-label="Đồ chơi gồm hình trụ bán kính 3 xăng-ti-mét cao 5 xăng-ti-mét, phía trên gắn nửa hình cầu">
+      <line x1="34.0" y1="199.5" x2="34.0" y2="96.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="158.1" y1="199.5" x2="158.1" y2="96.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <path d="M 158.1 96.1 A 62.1 62.1 0 0 0 34.0 96.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.0" y1="199.5" x2="34.8" y2="201.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.8" y1="201.8" x2="37.0" y2="204.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="37.0" y1="204.0" x2="40.8" y2="206.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="40.8" y1="206.1" x2="45.9" y2="208.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="45.9" y1="208.0" x2="52.2" y2="209.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="52.2" y1="209.8" x2="59.6" y2="211.2" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="59.6" y1="211.2" x2="67.9" y2="212.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="67.9" y1="212.4" x2="76.9" y2="213.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="76.9" y1="213.3" x2="86.4" y2="213.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="86.4" y1="213.8" x2="96.1" y2="214.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="96.1" y1="214.0" x2="105.8" y2="213.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="105.8" y1="213.8" x2="115.2" y2="213.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="115.2" y1="213.3" x2="124.2" y2="212.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="124.2" y1="212.4" x2="132.6" y2="211.2" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="132.6" y1="211.2" x2="140.0" y2="209.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="140.0" y1="209.8" x2="146.3" y2="208.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="146.3" y1="208.0" x2="151.4" y2="206.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="151.4" y1="206.1" x2="155.1" y2="204.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="155.1" y1="204.0" x2="157.4" y2="201.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="157.4" y1="201.8" x2="158.1" y2="199.5" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="158.1" y1="199.5" x2="157.4" y2="197.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="157.4" y1="197.3" x2="155.1" y2="195.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="155.1" y1="195.0" x2="151.4" y2="192.9" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="151.4" y1="192.9" x2="146.3" y2="191.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="146.3" y1="191.0" x2="140.0" y2="189.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="140.0" y1="189.3" x2="132.6" y2="187.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="132.6" y1="187.8" x2="124.2" y2="186.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="124.2" y1="186.6" x2="115.2" y2="185.7" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="115.2" y1="185.7" x2="105.8" y2="185.2" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="105.8" y1="185.2" x2="96.1" y2="185.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="96.1" y1="185.0" x2="86.4" y2="185.2" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="86.4" y1="185.2" x2="76.9" y2="185.7" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="76.9" y1="185.7" x2="67.9" y2="186.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="67.9" y1="186.6" x2="59.6" y2="187.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="59.6" y1="187.8" x2="52.2" y2="189.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="52.2" y1="189.3" x2="45.9" y2="191.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="45.9" y1="191.0" x2="40.8" y2="192.9" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="40.8" y1="192.9" x2="37.0" y2="195.0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="37.0" y1="195.0" x2="34.8" y2="197.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="34.8" y1="197.3" x2="34.0" y2="199.5" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="34.0" y1="96.1" x2="34.8" y2="98.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="34.8" y1="98.3" x2="37.0" y2="100.5" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="37.0" y1="100.5" x2="40.8" y2="102.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="40.8" y1="102.6" x2="45.9" y2="104.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="45.9" y1="104.6" x2="52.2" y2="106.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="52.2" y1="106.3" x2="59.6" y2="107.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="59.6" y1="107.8" x2="67.9" y2="109.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="67.9" y1="109.0" x2="76.9" y2="109.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="76.9" y1="109.8" x2="86.4" y2="110.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="86.4" y1="110.4" x2="96.1" y2="110.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="96.1" y1="110.6" x2="105.8" y2="110.4" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="105.8" y1="110.4" x2="115.2" y2="109.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="115.2" y1="109.8" x2="124.2" y2="109.0" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="124.2" y1="109.0" x2="132.6" y2="107.8" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="132.6" y1="107.8" x2="140.0" y2="106.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="140.0" y1="106.3" x2="146.3" y2="104.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="146.3" y1="104.6" x2="151.4" y2="102.6" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="151.4" y1="102.6" x2="155.1" y2="100.5" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="155.1" y1="100.5" x2="157.4" y2="98.3" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="157.4" y1="98.3" x2="158.1" y2="96.1" stroke="#1f2937" stroke-width="1.6" fill="none"/>
+      <line x1="158.1" y1="96.1" x2="157.4" y2="93.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="157.4" y1="93.8" x2="155.1" y2="91.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="155.1" y1="91.6" x2="151.4" y2="89.5" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="151.4" y1="89.5" x2="146.3" y2="87.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="146.3" y1="87.6" x2="140.0" y2="85.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="140.0" y1="85.8" x2="132.6" y2="84.4" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="132.6" y1="84.4" x2="124.2" y2="83.2" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="124.2" y1="83.2" x2="115.2" y2="82.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="115.2" y1="82.3" x2="105.8" y2="81.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="105.8" y1="81.8" x2="96.1" y2="81.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="96.1" y1="81.6" x2="86.4" y2="81.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="86.4" y1="81.8" x2="76.9" y2="82.3" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="76.9" y1="82.3" x2="67.9" y2="83.2" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="67.9" y1="83.2" x2="59.6" y2="84.4" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="59.6" y1="84.4" x2="52.2" y2="85.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="52.2" y1="85.8" x2="45.9" y2="87.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="45.9" y1="87.6" x2="40.8" y2="89.5" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="40.8" y1="89.5" x2="37.0" y2="91.6" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="37.0" y1="91.6" x2="34.8" y2="93.8" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="34.8" y1="93.8" x2="34.0" y2="96.1" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <line x1="96.1" y1="199.5" x2="158.1" y2="199.5" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+      <text x="127.1" y="179.5" font-size="14" text-anchor="middle" fill="#1f2937">3 cm</text>
+      <text x="180.1" y="151.8" font-size="14" text-anchor="middle" fill="#1f2937">5 cm</text>
+      </svg>

@@ -7,7 +7,7 @@ questions:
     level: easy
     type: mcq
     target: cho rằng ba điểm bất kì luôn thẳng hàng
-    text: "Khẳng định nào sau đây đúng?"
+    text: "Khẳng định nào sau đây về điểm và đường thẳng là đúng?"
     choices:
       - "Qua hai điểm phân biệt chỉ có một đường thẳng."
       - "Ba điểm bất kì luôn thẳng hàng."

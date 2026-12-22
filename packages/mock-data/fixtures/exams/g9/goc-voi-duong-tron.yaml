@@ -1,0 +1,265 @@
+# Góc nội tiếp, tứ giác nội tiếp, đa giác đều – lớp 9 (chủ đề trọng tâm).
+topicId: g9.goc-voi-duong-tron
+grade: 9
+questions:
+  - id: g9-gdt-001
+    skillId: g9.goc-voi-duong-tron.goc-noi-tiep
+    level: easy
+    type: mcq
+    target: cho góc nội tiếp bằng số đo cung bị chắn
+    text: 'Góc nội tiếp chắn cung $80^\circ$ có số đo:'
+    choices: ['$40^\circ$', '$80^\circ$', '$160^\circ$', '$100^\circ$']
+    answer: A
+    solution: "Góc nội tiếp bằng nửa số đo cung bị chắn."
+    distractors:
+      {
+        B: g9.goc-voi-duong-tron.err.bang-so-do-cung,
+        C: g9.goc-voi-duong-tron.err.dao-quan-he,
+        D: null,
+      }
+
+  - id: g9-gdt-002
+    skillId: g9.goc-voi-duong-tron.he-qua-goc-noi-tiep
+    level: easy
+    type: mcq
+    target: không nhận ra góc nội tiếp chắn nửa đường tròn
+    text: 'Cho $(O)$ đường kính $AB$, điểm $C$ thuộc đường tròn (khác $A$, $B$). Số đo $\widehat{ACB}$ là:'
+    choices: ['$180^\circ$', '$90^\circ$', '$45^\circ$', "Phụ thuộc vị trí $C$"]
+    answer: B
+    solution: "Góc nội tiếp chắn nửa đường tròn là góc vuông."
+    distractors: { A: null, C: null, D: g9.goc-voi-duong-tron.err.khong-nhan-ra-goc-vuong }
+
+  - id: g9-gdt-003
+    skillId: g9.goc-voi-duong-tron.tu-giac-noi-tiep
+    level: medium
+    type: mcq
+    target: cho hai góc đối bằng nhau
+    text: 'Tứ giác $ABCD$ nội tiếp có $\widehat{A} = 75^\circ$. Số đo $\widehat{C}$ là:'
+    choices: ['$285^\circ$', '$75^\circ$', '$105^\circ$', '$15^\circ$']
+    answer: C
+    solution: "Hai góc đối bù nhau."
+    distractors:
+      {
+        A: null,
+        B: g9.goc-voi-duong-tron.err.goc-doi-bang-nhau,
+        D: g9.goc-voi-duong-tron.err.goc-ke-bu-nhau,
+      }
+
+  - id: g9-gdt-004
+    skillId: g9.goc-voi-duong-tron.chung-minh-noi-tiep
+    level: medium
+    type: mcq
+    target: dùng tổng hai góc kề thay vì hai góc đối
+    text: "Tứ giác $ABCD$ chắc chắn nội tiếp đường tròn khi:"
+    choices:
+      [
+        '$\widehat{A} + \widehat{C} = 180^\circ$',
+        '$\widehat{A} + \widehat{B} = 180^\circ$',
+        '$\widehat{A} = \widehat{C}$',
+        "Nhìn hình thấy bốn điểm gần như cùng trên một đường tròn",
+      ]
+    answer: A
+    solution: 'Dấu hiệu: tổng hai góc đối bằng $180^\circ$.'
+    distractors:
+      {
+        B: g9.goc-voi-duong-tron.err.dung-hai-goc-ke,
+        C: null,
+        D: g9.goc-voi-duong-tron.err.ket-luan-tu-hinh-ve,
+      }
+
+  - id: g9-gdt-005
+    skillId: g9.goc-voi-duong-tron.duong-tron-ngoai-tiep-tam-giac
+    level: medium
+    type: mcq
+    target: cho bán kính bằng cả cạnh huyền
+    text: "Tam giác vuông có hai cạnh góc vuông $6$ cm và $8$ cm. Bán kính đường tròn ngoại tiếp là:"
+    choices: ["$10$ cm", "$5$ cm", "$7$ cm", "$2$ cm"]
+    answer: B
+    solution: "Cạnh huyền $10$; tâm là trung điểm cạnh huyền nên $R = 5$."
+    distractors:
+      {
+        A: g9.goc-voi-duong-tron.err.ban-kinh-bang-canh-huyen,
+        C: null,
+        D: g9.goc-voi-duong-tron.err.nham-tam-noi-ngoai,
+      }
+
+  - id: g9-gdt-006
+    skillId: g9.goc-voi-duong-tron.tam-giac-deu
+    level: hard
+    type: mcq
+    target: đảo công thức bán kính ngoại tiếp và nội tiếp
+    text: "Tam giác đều cạnh $6$ cm có bán kính đường tròn ngoại tiếp là:"
+    choices: ['$3\sqrt{3}$ cm', '$\sqrt{3}$ cm', "$4$ cm", '$2\sqrt{3}$ cm']
+    answer: D
+    solution: '$R = \frac{a\sqrt{3}}{3} = 2\sqrt{3}$.'
+    distractors:
+      {
+        A: null,
+        B: g9.goc-voi-duong-tron.err.dao-ban-kinh-ngoai-noi,
+        C: g9.goc-voi-duong-tron.err.lay-hai-phan-ba-canh,
+      }
+
+  - id: g9-gdt-007
+    skillId: g9.goc-voi-duong-tron.da-giac-deu
+    level: hard
+    type: mcq
+    target: nhầm góc của đa giác đều với góc ở tâm
+    text: "Mỗi góc trong của ngũ giác đều bằng:"
+    choices: ['$120^\circ$', '$72^\circ$', '$108^\circ$', '$90^\circ$']
+    answer: C
+    solution: '$\frac{(5 - 2) \cdot 180^\circ}{5} = 108^\circ$.'
+    distractors: { A: null, B: g9.goc-voi-duong-tron.err.nham-goc-o-tam, D: null }
+
+  - id: g9-gdt-008
+    skillId: g9.goc-voi-duong-tron.da-giac-deu
+    level: easy
+    type: mcq
+    target: chọn góc quay không phải bội của 360 độ chia n
+    text: "Phép quay nào quanh tâm biến hình vuông thành chính nó?"
+    choices: ['Quay $90^\circ$', 'Quay $45^\circ$', 'Quay $60^\circ$', 'Quay $120^\circ$']
+    answer: A
+    solution: 'Góc quay phải là bội của $\frac{360^\circ}{4} = 90^\circ$.'
+    distractors:
+      {
+        B: g9.goc-voi-duong-tron.err.goc-quay-sai,
+        C: g9.goc-voi-duong-tron.err.goc-quay-sai,
+        D: g9.goc-voi-duong-tron.err.goc-quay-sai,
+      }
+
+  - id: g9-gdt-009
+    skillId: g9.goc-voi-duong-tron.goc-noi-tiep
+    figureId: fig-g9-goc-noi-tiep
+    level: hard
+    type: mcq
+    target: đảo quan hệ giữa góc ở tâm và góc nội tiếp
+    text: 'Trên $(O)$ lấy $A$, $B$, $C$ với $C$ thuộc cung lớn $AB$, $\widehat{ACB} = 55^\circ$. Số đo $\widehat{AOB}$ là:'
+    choices: ['$55^\circ$', '$110^\circ$', '$27{,}5^\circ$', '$250^\circ$']
+    answer: B
+    solution: "Góc ở tâm gấp đôi góc nội tiếp cùng chắn một cung."
+    distractors:
+      {
+        A: g9.goc-voi-duong-tron.err.bang-so-do-cung,
+        C: g9.goc-voi-duong-tron.err.dao-quan-he,
+        D: null,
+      }
+
+  - id: g9-gdt-010
+    skillId: g9.goc-voi-duong-tron.he-qua-goc-noi-tiep
+    level: hard
+    type: mcq
+    target: cho hai góc nội tiếp bất kì bằng nhau
+    text: "Trên $(O)$ lấy $A$, $B$, $C$, $D$ theo thứ tự. Cặp góc chắc chắn bằng nhau là:"
+    choices:
+      [
+        '$\widehat{ADB}$ và $\widehat{BDC}$',
+        '$\widehat{ABD}$ và $\widehat{ACB}$',
+        '$\widehat{BAC}$ và $\widehat{ACB}$',
+        '$\widehat{ADB}$ và $\widehat{ACB}$',
+      ]
+    answer: D
+    solution: "Hai góc nội tiếp cùng chắn cung $AB$."
+    distractors:
+      {
+        A: g9.goc-voi-duong-tron.err.khac-cung-van-bang,
+        B: g9.goc-voi-duong-tron.err.khac-cung-van-bang,
+        C: g9.goc-voi-duong-tron.err.khac-cung-van-bang,
+      }
+
+  - id: g9-gdt-011
+    skillId: g9.goc-voi-duong-tron.goc-noi-tiep
+    level: easy
+    type: essay
+    target: cho góc nội tiếp bằng số đo cung
+    text: 'Cung $AB$ nhỏ có số đo $100^\circ$, $C$ thuộc cung lớn $AB$. Tính $\widehat{ACB}$ và $\widehat{AOB}$.'
+    answer: '$\widehat{ACB} = 50^\circ$; $\widehat{AOB} = 100^\circ$'
+    solution: "Góc ở tâm bằng số đo cung, góc nội tiếp bằng một nửa."
+
+  - id: g9-gdt-012
+    skillId: g9.goc-voi-duong-tron.he-qua-goc-noi-tiep
+    level: medium
+    type: essay
+    target: không nhận ra góc vuông nội tiếp chắn đường kính
+    text: "Cho đường tròn đường kính $BC = 13$ cm, $A$ thuộc đường tròn với $AB = 5$ cm. Tính $AC$."
+    answer: "$AC = 12$ cm"
+    solution: '$\widehat{BAC} = 90^\circ$ nên $AC = \sqrt{13^2 - 5^2} = 12$.'
+
+  - id: g9-gdt-013
+    skillId: g9.goc-voi-duong-tron.tu-giac-noi-tiep
+    level: easy
+    type: essay
+    target: cho hai góc kề bù nhau
+    text: 'Tứ giác $MNPQ$ nội tiếp có $\widehat{M} = 100^\circ$, $\widehat{N} = 65^\circ$. Tính $\widehat{P}$ và $\widehat{Q}$.'
+    answer: '$\widehat{P} = 80^\circ$; $\widehat{Q} = 115^\circ$'
+    solution: '$\widehat{P} = 180^\circ - 100^\circ$, $\widehat{Q} = 180^\circ - 65^\circ$.'
+
+  - id: g9-gdt-014
+    skillId: g9.goc-voi-duong-tron.chung-minh-noi-tiep
+    level: easy
+    type: essay
+    target: dùng tổng hai góc kề
+    text: "Cho tam giác $ABC$ nhọn, hai đường cao $BD$, $CE$ cắt nhau tại $H$. Chứng minh tứ giác $ADHE$ nội tiếp."
+    answer: "$ADHE$ nội tiếp"
+    solution: |
+      $\widehat{ADH} = \widehat{AEH} = 90^\circ$.
+      Hai góc đối có tổng $180^\circ$ nên $ADHE$ nội tiếp.
+
+  - id: g9-gdt-015
+    skillId: g9.goc-voi-duong-tron.chung-minh-noi-tiep
+    figureId: fig-g9-hai-duong-cao
+    level: hard
+    type: essay
+    target: kết luận nội tiếp từ hình vẽ
+    text: "Cho tam giác $ABC$ nhọn với đường cao $BD$, $CE$. Chứng minh bốn điểm $B$, $C$, $D$, $E$ cùng thuộc một đường tròn và xác định tâm."
+    answer: "Cùng thuộc đường tròn đường kính $BC$, tâm là trung điểm $BC$"
+    solution: |
+      $\widehat{BDC} = \widehat{BEC} = 90^\circ$.
+      $D$, $E$ cùng thuộc đường tròn đường kính $BC$.
+
+  - id: g9-gdt-016
+    skillId: g9.goc-voi-duong-tron.duong-tron-ngoai-tiep-tam-giac
+    level: easy
+    type: essay
+    target: nhầm tâm ngoại tiếp với tâm nội tiếp
+    text: "Tam giác $ABC$ vuông tại $A$, $BC = 24$ cm. Xác định tâm và bán kính đường tròn ngoại tiếp."
+    answer: "Tâm là trung điểm $BC$, $R = 12$ cm"
+    solution: "Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền."
+
+  - id: g9-gdt-017
+    skillId: g9.goc-voi-duong-tron.tam-giac-deu
+    level: medium
+    type: essay
+    target: lấy hai phần ba cạnh thay vì hai phần ba đường cao
+    text: 'Tam giác đều cạnh $4\sqrt{3}$ cm. Tính bán kính đường tròn ngoại tiếp và nội tiếp.'
+    answer: "$R = 4$ cm; $r = 2$ cm"
+    solution: '$R = \frac{a\sqrt{3}}{3} = 4$, $r = \frac{a\sqrt{3}}{6} = 2$.'
+
+  - id: g9-gdt-018
+    skillId: g9.goc-voi-duong-tron.da-giac-deu
+    level: medium
+    type: essay
+    target: nhầm góc của đa giác đều với góc ở tâm
+    text: "Một viên gạch hình lục giác đều. Tính mỗi góc trong của lục giác và góc ở tâm chắn một cạnh."
+    answer: 'Góc trong $120^\circ$; góc ở tâm $60^\circ$'
+    solution: '$\frac{(6 - 2) \cdot 180^\circ}{6} = 120^\circ$, $\frac{360^\circ}{6} = 60^\circ$.'
+
+  - id: g9-gdt-019
+    skillId: g9.goc-voi-duong-tron.tu-giac-noi-tiep
+    level: hard
+    type: essay
+    target: cho hai góc đối bằng nhau
+    text: 'Tứ giác $ABCD$ nội tiếp có $\widehat{A} - \widehat{C} = 40^\circ$, $\widehat{B} = 2\widehat{D}$. Tính bốn góc.'
+    answer: '$\widehat{A} = 110^\circ$, $\widehat{B} = 120^\circ$, $\widehat{C} = 70^\circ$, $\widehat{D} = 60^\circ$'
+    solution: |
+      $\widehat{A} + \widehat{C} = 180^\circ$ nên $\widehat{A} = 110^\circ$, $\widehat{C} = 70^\circ$.
+      $\widehat{B} + \widehat{D} = 180^\circ$ nên $\widehat{D} = 60^\circ$, $\widehat{B} = 120^\circ$.
+
+  - id: g9-gdt-020
+    skillId: g9.goc-voi-duong-tron.tam-giac-deu
+    level: easy
+    type: mcq
+    target: đảo bán kính ngoại tiếp và nội tiếp
+    text: "Trong tam giác đều, bán kính đường tròn ngoại tiếp $R$ và nội tiếp $r$ liên hệ:"
+    choices: ["$R = r$", "$r = 2R$", "$R = 2r$", "$R = 3r$"]
+    answer: C
+    solution: "Trọng tâm chia đường cao theo tỉ số $2 : 1$."
+    distractors: { A: null, B: g9.goc-voi-duong-tron.err.dao-ban-kinh-ngoai-noi, D: null }

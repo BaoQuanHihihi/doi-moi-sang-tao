@@ -1,0 +1,160 @@
+# Phân tích đa thức thành nhân tử – lớp 8.
+topicId: g8.phan-tich-nhan-tu
+grade: 8
+questions:
+  - id: g8-ptnt-001
+    skillId: g8.phan-tich-nhan-tu.dat-nhan-tu-chung
+    level: easy
+    type: mcq
+    target: chưa lấy hết nhân tử chung
+    text: "Phân tích $6x^2 + 9x$ thành nhân tử được:"
+    choices: ["$x(6x + 9)$", "$3(2x^2 + 3x)$", "$3x(2x + 3)$", "$3x(2x + 9)$"]
+    answer: C
+    solution: "Nhân tử chung lớn nhất là $3x$."
+    distractors:
+      {
+        A: g8.phan-tich-nhan-tu.err.chua-lay-het-nhan-tu-chung,
+        B: g8.phan-tich-nhan-tu.err.chua-lay-het-nhan-tu-chung,
+        D: null,
+      }
+
+  - id: g8-ptnt-002
+    skillId: g8.phan-tich-nhan-tu.dung-hang-dang-thuc
+    level: easy
+    type: mcq
+    target: viết hiệu hai bình phương thành bình phương của hiệu
+    text: "Đa thức $x^2 - 49$ được phân tích thành:"
+    choices: ["$(x - 7)(x + 7)$", "$(x - 7)^2$", "$(x + 7)^2$", "$(x - 49)(x + 1)$"]
+    answer: A
+    solution: "$x^2 - 7^2 = (x-7)(x+7)$."
+    distractors:
+      {
+        B: g8.phan-tich-nhan-tu.err.hieu-thanh-binh-phuong,
+        C: null,
+        D: g8.phan-tich-nhan-tu.err.khong-nhan-ra-dang,
+      }
+
+  - id: g8-ptnt-003
+    skillId: g8.phan-tich-nhan-tu.nhom-hang-tu
+    level: medium
+    type: mcq
+    target: sai dấu khi đặt dấu trừ trước nhóm
+    text: "Phân tích $xy - 2x - 3y + 6$ thành nhân tử được:"
+    choices: ["$(x + 3)(y - 2)$", "$(x - 3)(y - 2)$", "$(x - 3)(y + 2)$", "$x(y - 2) - 3y + 6$"]
+    answer: B
+    solution: "$x(y-2) - 3(y-2) = (x-3)(y-2)$."
+    distractors:
+      {
+        A: g8.phan-tich-nhan-tu.err.nhom-sai-dau,
+        C: g8.phan-tich-nhan-tu.err.nhom-sai-dau,
+        D: g8.phan-tich-nhan-tu.err.dung-giua-chung,
+      }
+
+  - id: g8-ptnt-004
+    skillId: g8.phan-tich-nhan-tu.phoi-hop-phuong-phap
+    level: medium
+    type: mcq
+    target: chưa phân tích hết
+    text: "Phân tích đầy đủ $2x^3 - 8x$ thành nhân tử được:"
+    choices: ["$2(x^3 - 4x)$", "$2x(x^2 - 4)$", "$2x(x - 2)(x + 2)$", "$2x(x - 2)^2$"]
+    answer: C
+    solution: "$2x(x^2 - 4) = 2x(x-2)(x+2)$."
+    distractors:
+      {
+        A: g8.phan-tich-nhan-tu.err.chua-phan-tich-het,
+        B: g8.phan-tich-nhan-tu.err.chua-phan-tich-het,
+        D: null,
+      }
+
+  - id: g8-ptnt-005
+    skillId: g8.phan-tich-nhan-tu.tinh-nhanh
+    level: hard
+    type: mcq
+    target: tính hiệu hai bình phương như bình phương của hiệu
+    text: "Giá trị của $57^2 - 43^2$ là:"
+    choices: ["$700$", "$196$", "$14$", "$1400$"]
+    answer: D
+    solution: '$(57-43)(57+43) = 14 \cdot 100 = 1400$.'
+    distractors:
+      { A: null, B: g8.phan-tich-nhan-tu.err.hieu-binh-phuong-thanh-binh-phuong-hieu, C: null }
+
+  - id: g8-ptnt-006
+    skillId: g8.phan-tich-nhan-tu.dat-nhan-tu-chung
+    level: hard
+    type: mcq
+    target: đổi dấu sai khi tạo nhân tử chung
+    text: "Phân tích $x(x - 4) + 3(4 - x)$ thành nhân tử được:"
+    choices: ["$(x - 4)(x - 3)$", "$(x - 4)(x + 3)$", "$(4 - x)(x + 3)$", "$(x - 4)^2 - 3$"]
+    answer: A
+    solution: "$3(4 - x) = -3(x - 4)$ nên bằng $(x-4)(x-3)$."
+    distractors:
+      { B: g8.phan-tich-nhan-tu.err.doi-dau-sai, C: g8.phan-tich-nhan-tu.err.doi-dau-sai, D: null }
+
+  - id: g8-ptnt-007
+    skillId: g8.phan-tich-nhan-tu.dat-nhan-tu-chung
+    level: easy
+    type: essay
+    target: bỏ mất số 1 khi đặt nhân tử chung
+    text: "Phân tích thành nhân tử: $5x^2 y + 5xy$."
+    answer: "$5xy(x + 1)$"
+    solution: '$5x^2 y = 5xy \cdot x$, $5xy = 5xy \cdot 1$.'
+
+  - id: g8-ptnt-008
+    skillId: g8.phan-tich-nhan-tu.dung-hang-dang-thuc
+    level: medium
+    type: essay
+    target: không nhận ra hằng đẳng thức khi dùng ngược
+    text: "Phân tích thành nhân tử: a) $x^2 + 14x + 49$; b) $x^3 - 8$."
+    answer: "a) $(x + 7)^2$; b) $(x - 2)(x^2 + 2x + 4)$"
+    solution: |
+      a) $x^2 + 2 \cdot 7x + 7^2$.
+      b) $x^3 - 2^3$.
+
+  - id: g8-ptnt-009
+    skillId: g8.phan-tich-nhan-tu.nhom-hang-tu
+    level: easy
+    type: essay
+    target: dừng khi kết quả vẫn còn là một tổng
+    text: "Phân tích thành nhân tử: $ax + ay + bx + by$."
+    answer: "$(a + b)(x + y)$"
+    solution: "$a(x+y) + b(x+y) = (a+b)(x+y)$."
+
+  - id: g8-ptnt-010
+    skillId: g8.phan-tich-nhan-tu.phoi-hop-phuong-phap
+    level: hard
+    type: essay
+    target: nhóm hạng tử không tạo ra hằng đẳng thức
+    text: "Phân tích thành nhân tử: $x^2 - 2xy + y^2 - 25$."
+    answer: "$(x - y - 5)(x - y + 5)$"
+    solution: |
+      Nhóm $x^2 - 2xy + y^2 = (x-y)^2$.
+      $(x-y)^2 - 5^2 = (x-y-5)(x-y+5)$.
+
+  - id: g8-ptnt-011
+    skillId: g8.phan-tich-nhan-tu.tinh-nhanh
+    level: easy
+    type: essay
+    target: viết tích thay vì tổng trong ngoặc
+    text: 'Tính nhanh: $37 \cdot 64 + 37 \cdot 36$.'
+    answer: "$3700$"
+    solution: '$37(64 + 36) = 37 \cdot 100$.'
+
+  - id: g8-ptnt-012
+    skillId: g8.phan-tich-nhan-tu.phoi-hop-phuong-phap
+    level: medium
+    type: essay
+    target: chưa phân tích hết
+    text: "Phân tích đa thức $3x^2 - 6x + 3$ thành nhân tử."
+    answer: "$3(x - 1)^2$"
+    solution: "$3(x^2 - 2x + 1) = 3(x-1)^2$."
+
+  - id: g8-ptnt-013
+    skillId: g8.phan-tich-nhan-tu.dung-hang-dang-thuc
+    level: hard
+    type: essay
+    target: không nhận ra hằng đẳng thức
+    text: "Tìm $x$ biết $x^2 - 6x + 9 - (2x)^2 = 0$."
+    answer: "$x = 1$ hoặc $x = -3$"
+    solution: |
+      $(x-3)^2 - (2x)^2 = (-x-3)(3x-3) = 0$.
+      Nên $x = -3$ hoặc $x = 1$.

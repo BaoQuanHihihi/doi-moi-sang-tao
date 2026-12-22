@@ -1,0 +1,242 @@
+# Vị trí tương đối, tiếp tuyến, hai đường tròn – lớp 9 (chủ đề trọng tâm).
+topicId: g9.duong-tron
+grade: 9
+questions:
+  - id: g9-dtr-001
+    skillId: g9.duong-tron.vi-tri-duong-thang
+    level: easy
+    type: mcq
+    target: so sánh sai khoảng cách với bán kính
+    text: "Đường tròn bán kính $5$ cm, khoảng cách từ tâm đến đường thẳng $a$ bằng $3$ cm. Đường thẳng và đường tròn:"
+    choices: ["Trùng nhau", "Tiếp xúc nhau", "Không giao nhau", "Cắt nhau tại hai điểm"]
+    answer: D
+    solution: "$d = 3 < R = 5$ nên cắt nhau."
+    distractors: { A: null, B: null, C: g9.duong-tron.err.so-sanh-sai-d-r }
+
+  - id: g9-dtr-002
+    skillId: g9.duong-tron.tinh-chat-tiep-tuyen
+    level: easy
+    type: mcq
+    target: quên tiếp tuyến vuông góc với bán kính
+    text: 'Từ điểm $M$ kẻ tiếp tuyến $MA$ đến $(O; 6\ \text{cm})$, $OM = 10$ cm. Độ dài $MA$ là:'
+    choices: ['$\sqrt{136}$ cm', "$16$ cm", "$4$ cm", "$8$ cm"]
+    answer: D
+    solution: '$MA \perp OA$ nên $MA = \sqrt{10^2 - 6^2} = 8$.'
+    distractors:
+      { A: g9.duong-tron.err.nham-canh-huyen, B: g9.duong-tron.err.quen-vuong-goc, C: null }
+
+  - id: g9-dtr-003
+    skillId: g9.duong-tron.chung-minh-tiep-tuyen
+    level: medium
+    type: mcq
+    target: thiếu điều kiện đường thẳng đi qua một điểm của đường tròn
+    text: "Đường thẳng $d$ là tiếp tuyến của $(O)$ khi:"
+    choices:
+      [
+        '$d \perp OA$ với $A$ tùy ý',
+        '$d$ đi qua $A \in (O)$ và $d \perp OA$',
+        '$d$ đi qua $A \in (O)$',
+        "$d$ trông như chạm đường tròn trên hình vẽ",
+      ]
+    answer: B
+    solution: "Cần đủ hai điều kiện: đi qua điểm của đường tròn và vuông góc bán kính tại đó."
+    distractors:
+      {
+        A: g9.duong-tron.err.thieu-dieu-kien-qua-diem,
+        C: g9.duong-tron.err.thieu-dieu-kien-qua-diem,
+        D: g9.duong-tron.err.ket-luan-tu-hinh-ve,
+      }
+
+  - id: g9-dtr-004
+    skillId: g9.duong-tron.hai-tiep-tuyen-cat-nhau
+    level: medium
+    type: mcq
+    target: quên hai đoạn tiếp tuyến bằng nhau
+    text: 'Hai tiếp tuyến tại $A$, $B$ của $(O)$ cắt nhau tại $M$, $\widehat{AMB} = 60^\circ$, $MA = 7$ cm. Độ dài $AB$ là:'
+    choices: ["$7$ cm", "$14$ cm", "$3{,}5$ cm", '$7\sqrt{3}$ cm']
+    answer: A
+    solution: '$MA = MB$ và góc $M$ bằng $60^\circ$ nên tam giác $MAB$ đều.'
+    distractors: { B: g9.duong-tron.err.quen-ma-bang-mb, C: null, D: null }
+
+  - id: g9-dtr-005
+    skillId: g9.duong-tron.vi-tri-hai-duong-tron
+    level: medium
+    type: mcq
+    target: nhầm tiếp xúc trong với tiếp xúc ngoài
+    text: 'Cho $(O; 7)$ và $(O^{\prime}; 3)$ có $OO^{\prime} = 4$. Hai đường tròn:'
+    choices: ["Cắt nhau", "Tiếp xúc ngoài", "Tiếp xúc trong", "Ở ngoài nhau"]
+    answer: C
+    solution: '$OO^{\prime} = R - r = 4$.'
+    distractors:
+      {
+        A: g9.duong-tron.err.chi-so-voi-tong,
+        B: g9.duong-tron.err.nham-tiep-xuc-trong-ngoai,
+        D: null,
+      }
+
+  - id: g9-dtr-006
+    skillId: g9.duong-tron.khoang-cach-va-ban-kinh
+    level: hard
+    type: mcq
+    target: dùng cả dây thay cho nửa dây
+    text: "Đường tròn $(O; 13)$ có dây $AB = 24$. Khoảng cách từ $O$ đến $AB$ là:"
+    choices: ["$11$", '$\sqrt{745}$', "$5$", "$12$"]
+    answer: C
+    solution: '$H$ là trung điểm $AB$: $OH = \sqrt{13^2 - 12^2} = 5$.'
+    distractors:
+      { A: null, B: g9.duong-tron.err.quen-trung-diem, D: g9.duong-tron.err.khong-ke-duong-phu }
+
+  - id: g9-dtr-007
+    skillId: g9.duong-tron.vi-tri-hai-duong-tron
+    level: easy
+    type: mcq
+    target: chỉ so đoạn nối tâm với tổng hai bán kính
+    text: 'Cho $(O; 5)$, $(O^{\prime}; 3)$ với $OO^{\prime} = 6$. Hai đường tròn:'
+    choices: ["Cắt nhau", "Tiếp xúc ngoài", "Ở ngoài nhau", "Đựng nhau"]
+    answer: A
+    solution: "$5 - 3 < 6 < 5 + 3$."
+    distractors: { B: null, C: g9.duong-tron.err.chi-so-voi-tong, D: null }
+
+  - id: g9-dtr-008
+    skillId: g9.duong-tron.tinh-chat-tiep-tuyen
+    level: hard
+    type: mcq
+    target: nhầm cạnh huyền khi dùng Pythagore
+    text: "Tiếp tuyến tại $A$ của $(O; 9)$ lấy điểm $B$ sao cho $AB = 12$. Đoạn $OB$ dài:"
+    choices: ['$\sqrt{63}$', "$3$", "$21$", "$15$"]
+    answer: D
+    solution: '$OA \perp AB$ nên $OB = \sqrt{81 + 144} = 15$.'
+    distractors: { A: g9.duong-tron.err.nham-canh-huyen, B: null, C: null }
+
+  - id: g9-dtr-009
+    skillId: g9.duong-tron.chung-minh-tiep-tuyen
+    level: hard
+    type: mcq
+    target: kết luận tiếp tuyến vì nhìn hình
+    text: 'Cho $\triangle ABC$ có $AB = 6$, $AC = 8$, $BC = 10$. Vẽ đường tròn $(B; BA)$. Đường thẳng $AC$:'
+    choices:
+      [
+        "Cắt đường tròn tại hai điểm phân biệt",
+        "Là tiếp tuyến tại $A$",
+        "Không có điểm chung với đường tròn",
+        "Chỉ chạm nhìn thấy trên hình, chưa thể kết luận",
+      ]
+    answer: B
+    solution: '$6^2 + 8^2 = 10^2$ nên $AC \perp AB$ tại $A$ thuộc đường tròn.'
+    distractors: { A: null, C: null, D: g9.duong-tron.err.ket-luan-tu-hinh-ve }
+
+  - id: g9-dtr-010
+    skillId: g9.duong-tron.khoang-cach-va-ban-kinh
+    level: easy
+    type: mcq
+    target: không biết kẻ đường phụ
+    text: "Đường tròn bán kính $10$ cm có dây cách tâm $6$ cm. Độ dài dây là:"
+    choices: ["$16$ cm", "$8$ cm", "$4$ cm", "$12$ cm"]
+    answer: A
+    solution: 'Nửa dây $\sqrt{100 - 36} = 8$, dây $16$ cm.'
+    distractors:
+      { B: g9.duong-tron.err.quen-trung-diem, C: g9.duong-tron.err.khong-ke-duong-phu, D: null }
+
+  - id: g9-dtr-011
+    skillId: g9.duong-tron.vi-tri-duong-thang
+    level: easy
+    type: essay
+    target: lấy đoạn nối tâm với một điểm bất kì làm khoảng cách
+    text: "Đường tròn $(O; 4)$ và đường thẳng $a$ cách $O$ một khoảng $4$ cm. Xác định vị trí tương đối và cho biết có bao nhiêu điểm chung."
+    answer: "Tiếp xúc nhau, một điểm chung"
+    solution: "$d = R = 4$ nên đường thẳng tiếp xúc đường tròn."
+
+  - id: g9-dtr-012
+    skillId: g9.duong-tron.tinh-chat-tiep-tuyen
+    level: medium
+    type: essay
+    target: quên vuông góc tại tiếp điểm
+    text: "Từ $M$ ngoài $(O; 5)$ kẻ tiếp tuyến $MA$ với $MA = 12$. Tính $OM$ và diện tích tam giác $OAM$."
+    answer: "$OM = 13$; diện tích $30$"
+    solution: |
+      $\widehat{OAM} = 90^\circ$ nên $OM = \sqrt{25 + 144} = 13$.
+      $S = \frac{1}{2} \cdot 5 \cdot 12 = 30$.
+
+  - id: g9-dtr-013
+    skillId: g9.duong-tron.chung-minh-tiep-tuyen
+    level: medium
+    type: essay
+    target: thiếu điều kiện đi qua điểm của đường tròn
+    text: 'Cho đường tròn $(O)$ đường kính $AB$. Qua $B$ vẽ đường thẳng $d \perp AB$. Chứng minh $d$ là tiếp tuyến của $(O)$.'
+    answer: "$d$ là tiếp tuyến tại $B$"
+    solution: |
+      $B \in (O)$ và $d \perp OB$ tại $B$.
+      Theo dấu hiệu nhận biết, $d$ là tiếp tuyến của $(O)$.
+
+  - id: g9-dtr-014
+    skillId: g9.duong-tron.hai-tiep-tuyen-cat-nhau
+    level: easy
+    type: essay
+    target: quên hai đoạn tiếp tuyến bằng nhau
+    text: 'Hai tiếp tuyến $MA$, $MB$ của $(O)$ ($A$, $B$ là tiếp điểm), $MA = 9$ cm, $\widehat{AMB} = 80^\circ$. Tính $MB$ và $\widehat{AMO}$.'
+    answer: '$MB = 9$ cm; $\widehat{AMO} = 40^\circ$'
+    solution: "$MA = MB$ và $MO$ là phân giác góc $AMB$."
+
+  - id: g9-dtr-015
+    skillId: g9.duong-tron.hai-tiep-tuyen-cat-nhau
+    figureId: fig-g9-hai-tiep-tuyen
+    level: hard
+    type: essay
+    target: quên MO là tia phân giác của góc hai tiếp tuyến
+    text: 'Cho $(O; 3)$, $M$ ngoài đường tròn với $OM = 6$, hai tiếp tuyến $MA$, $MB$. Tính $\widehat{AOB}$ và chu vi tam giác $MAB$.'
+    answer: '$\widehat{AOB} = 120^\circ$; chu vi $9\sqrt{3}$'
+    solution: |
+      $\cos \widehat{AOM} = \frac{3}{6}$ nên $\widehat{AOM} = 60^\circ$, $\widehat{AOB} = 120^\circ$.
+      $MA = 3\sqrt{3}$, $\widehat{AMB} = 60^\circ$ nên $MAB$ đều, chu vi $9\sqrt{3}$.
+
+  - id: g9-dtr-016
+    skillId: g9.duong-tron.vi-tri-hai-duong-tron
+    level: medium
+    type: essay
+    target: chỉ so đoạn nối tâm với tổng
+    text: 'Cho $(O; 8)$ và $(O^{\prime}; 3)$. Xác định vị trí tương đối khi: a) $OO^{\prime} = 11$; b) $OO^{\prime} = 2$; c) $OO^{\prime} = 9$.'
+    answer: "a) tiếp xúc ngoài; b) đựng nhau; c) cắt nhau"
+    solution: |
+      $R + r = 11$, $R - r = 5$.
+      $2 < 5$ nên đựng nhau; $5 < 9 < 11$ nên cắt nhau.
+
+  - id: g9-dtr-017
+    skillId: g9.duong-tron.khoang-cach-va-ban-kinh
+    figureId: fig-g9-cong-vom
+    level: hard
+    type: essay
+    target: không biết kẻ đường phụ
+    text: "Một cổng vòm có dạng một phần đường tròn, chiều rộng chân cổng $AB = 8$ m, chiều cao ở giữa $2$ m. Tính bán kính đường tròn."
+    answer: "$5$ m"
+    solution: |
+      Gọi $R$ là bán kính: $R^2 = 4^2 + (R - 2)^2$.
+      $4R = 20$ nên $R = 5$.
+
+  - id: g9-dtr-018
+    skillId: g9.duong-tron.tinh-chat-tiep-tuyen
+    level: easy
+    type: essay
+    target: nhầm cạnh huyền
+    text: "Từ $M$ ngoài $(O; 7)$ kẻ tiếp tuyến $MA$, $OM = 25$. Tính $MA$."
+    answer: "$MA = 24$"
+    solution: '$MA = \sqrt{25^2 - 7^2} = 24$.'
+
+  - id: g9-dtr-019
+    skillId: g9.duong-tron.chung-minh-tiep-tuyen
+    level: hard
+    type: essay
+    target: kết luận từ hình vẽ
+    text: 'Cho $\triangle ABC$ vuông tại $A$, đường cao $AH$. Chứng minh $BC$ là tiếp tuyến của đường tròn tâm $A$ bán kính $AH$.'
+    answer: "$BC$ là tiếp tuyến của $(A; AH)$ tại $H$"
+    solution: '$H$ thuộc $(A; AH)$ và $BC \perp AH$ tại $H$.'
+
+  - id: g9-dtr-020
+    skillId: g9.duong-tron.vi-tri-duong-thang
+    level: hard
+    type: essay
+    target: so sánh sai d và R
+    text: "Trên mặt phẳng tọa độ cho đường tròn tâm $A(2; 3)$ bán kính $2{,}5$. Đường tròn và hai trục tọa độ có vị trí tương đối thế nào?"
+    answer: "Cắt trục tung, không giao trục hoành"
+    solution: |
+      Khoảng cách đến $Oy$ là $2 < 2{,}5$ nên cắt.
+      Khoảng cách đến $Ox$ là $3 > 2{,}5$ nên không giao.

@@ -18,7 +18,7 @@ questions:
     level: easy
     type: mcq
     target: cho rằng hai góc bằng nhau thì đối đỉnh
-    text: "Khẳng định nào sau đây đúng?"
+    text: "Khẳng định nào sau đây về hai góc đối đỉnh là đúng?"
     choices:
       - "Hai góc kề nhau thì đối đỉnh."
       - "Hai góc bằng nhau thì đối đỉnh."

@@ -1,0 +1,260 @@
+# Hằng đẳng thức đáng nhớ – lớp 8 (chủ đề trọng tâm).
+topicId: g8.hang-dang-thuc
+grade: 8
+questions:
+  - id: g8-hdt-001
+    skillId: g8.hang-dang-thuc.binh-phuong-tong-hieu
+    level: easy
+    type: mcq
+    target: quên hạng tử 2ab
+    text: "Khai triển $(x + 4)^2$ ta được:"
+    choices: ["$x^2 + 16$", "$x^2 + 8x + 16$", "$x^2 + 4x + 16$", "$x^2 + 8x + 8$"]
+    answer: B
+    solution: '$(x+4)^2 = x^2 + 2 \cdot x \cdot 4 + 4^2 = x^2 + 8x + 16$.'
+    distractors: { A: g8.hang-dang-thuc.err.quen-2ab, C: g8.hang-dang-thuc.err.quen-2ab, D: null }
+
+  - id: g8-hdt-002
+    skillId: g8.hang-dang-thuc.hieu-hai-binh-phuong
+    level: easy
+    type: mcq
+    target: nhầm tích tổng hiệu với bình phương của hiệu
+    text: "Tích $(x - 5)(x + 5)$ bằng:"
+    choices: ["$x^2 - 10x + 25$", "$(x - 5)^2$", "$x^2 + 25$", "$x^2 - 25$"]
+    answer: D
+    solution: "Áp dụng $(a-b)(a+b) = a^2 - b^2$ được $x^2 - 25$."
+    distractors:
+      {
+        A: g8.hang-dang-thuc.err.nham-thanh-binh-phuong-hieu,
+        B: g8.hang-dang-thuc.err.nham-thanh-binh-phuong-hieu,
+        C: g8.hang-dang-thuc.err.ra-tong-binh-phuong,
+      }
+
+  - id: g8-hdt-003
+    skillId: g8.hang-dang-thuc.lap-phuong-tong-hieu
+    level: medium
+    type: mcq
+    target: sai dấu ở lập phương của một hiệu
+    text: "Khai triển $(x - 2)^3$ ta được:"
+    choices:
+      ["$x^3 - 6x^2 - 12x - 8$", "$x^3 - 8$", "$x^3 - 6x^2 + 12x - 8$", "$x^3 - 2x^2 + 4x - 8$"]
+    answer: C
+    solution: '$(x-2)^3 = x^3 - 3x^2 \cdot 2 + 3x \cdot 2^2 - 2^3 = x^3 - 6x^2 + 12x - 8$.'
+    distractors:
+      {
+        A: g8.hang-dang-thuc.err.sai-dau-lap-phuong-hieu,
+        B: g8.hang-dang-thuc.err.nham-voi-tong-lap-phuong,
+        D: null,
+      }
+
+  - id: g8-hdt-004
+    skillId: g8.hang-dang-thuc.tong-hieu-lap-phuong
+    level: medium
+    type: mcq
+    target: sai dấu trong bình phương thiếu
+    text: "Đa thức $x^3 + 27$ được viết thành:"
+    choices:
+      [
+        "$(x + 3)(x^2 - 3x + 9)$",
+        "$(x + 3)(x^2 + 3x + 9)$",
+        "$(x + 3)^3$",
+        "$(x + 3)(x^2 - 6x + 9)$",
+      ]
+    answer: A
+    solution: "$x^3 + 3^3 = (x+3)(x^2 - 3x + 9)$."
+    distractors:
+      {
+        B: g8.hang-dang-thuc.err.sai-dau-binh-phuong-thieu,
+        C: g8.hang-dang-thuc.err.nham-voi-lap-phuong-hieu,
+        D: null,
+      }
+
+  - id: g8-hdt-005
+    skillId: g8.hang-dang-thuc.viet-nguoc
+    level: easy
+    type: mcq
+    target: chọn sai dấu khi viết ngược hằng đẳng thức
+    text: "Biểu thức $x^2 - 10x + 25$ bằng:"
+    choices: ["$(x - 25)^2$", "$(x + 5)^2$", "$(x - 5)^2$", "$(x - 5)(x + 5)$"]
+    answer: C
+    solution: '$x^2 - 10x + 25 = x^2 - 2 \cdot x \cdot 5 + 5^2 = (x-5)^2$.'
+    distractors:
+      {
+        A: g8.hang-dang-thuc.err.khong-tim-b,
+        B: g8.hang-dang-thuc.err.sai-dau-khi-viet-nguoc,
+        D: null,
+      }
+
+  - id: g8-hdt-006
+    skillId: g8.hang-dang-thuc.tinh-nhanh
+    level: medium
+    type: mcq
+    target: coi tích hai số đối xứng quanh 100 là 100 bình phương
+    text: 'Tính nhanh $103 \cdot 97$ được kết quả là:'
+    choices: ["$10000$", "$9991$", "$10009$", "$9981$"]
+    answer: B
+    solution: '$103 \cdot 97 = (100+3)(100-3) = 100^2 - 3^2 = 9991$.'
+    distractors: { A: g8.hang-dang-thuc.err.nham-thanh-binh-phuong, C: null, D: null }
+
+  - id: g8-hdt-007
+    skillId: g8.hang-dang-thuc.binh-phuong-tong-hieu
+    level: hard
+    type: mcq
+    target: quên bình phương hệ số
+    text: "Khai triển $(3x - 2y)^2$ ta được:"
+    choices:
+      ["$9x^2 - 4y^2$", "$3x^2 - 12xy + 2y^2$", "$9x^2 + 12xy + 4y^2$", "$9x^2 - 12xy + 4y^2$"]
+    answer: D
+    solution: '$(3x)^2 - 2 \cdot 3x \cdot 2y + (2y)^2 = 9x^2 - 12xy + 4y^2$.'
+    distractors:
+      {
+        A: g8.hang-dang-thuc.err.quen-2ab,
+        B: g8.hang-dang-thuc.err.quen-binh-phuong-he-so,
+        C: g8.hang-dang-thuc.err.sai-dau-binh-phuong-hieu,
+      }
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" ra đáp án quên 2ab.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: A
+
+  - id: g8-hdt-008
+    skillId: g8.hang-dang-thuc.rut-gon-bieu-thuc
+    level: hard
+    type: mcq
+    target: trừ một tích mà không đặt trong ngoặc
+    text: "Rút gọn biểu thức $(x + 3)^2 - (x - 1)(x + 1)$ được:"
+    choices: ["$6x + 10$", "$6x + 8$", "$2x^2 + 6x + 8$", "$10$"]
+    answer: A
+    solution: "$x^2 + 6x + 9 - (x^2 - 1) = 6x + 10$."
+    distractors:
+      {
+        B: g8.hang-dang-thuc.err.tru-khong-ngoac,
+        C: null,
+        D: g8.hang-dang-thuc.err.khong-thuoc-hang-dang-thuc,
+      }
+
+  - id: g8-hdt-009
+    skillId: g8.hang-dang-thuc.lap-phuong-tong-hieu
+    level: hard
+    type: mcq
+    target: quên lũy thừa hóa hệ số
+    text: "Hệ số của $x^2$ trong khai triển $(2x + 1)^3$ là:"
+    choices: ["$6$", "$12$", "$3$", "$8$"]
+    answer: B
+    solution: 'Hạng tử chứa $x^2$ là $3 \cdot (2x)^2 \cdot 1 = 12x^2$.'
+    distractors:
+      {
+        A: g8.hang-dang-thuc.err.quen-lap-phuong-he-so,
+        C: g8.hang-dang-thuc.err.quen-lap-phuong-he-so,
+        D: null,
+      }
+
+  - id: g8-hdt-010
+    skillId: g8.hang-dang-thuc.rut-gon-bieu-thuc
+    level: easy
+    type: mcq
+    target: khai triển sai vì không thuộc hằng đẳng thức
+    text: "Rút gọn $(x + 2)^2 - 4x$ được:"
+    choices: ["$x^2 + 8x + 4$", "$x^2$", "$x^2 - 4x + 4$", "$x^2 + 4$"]
+    answer: D
+    solution: "$x^2 + 4x + 4 - 4x = x^2 + 4$."
+    distractors: { A: null, B: g8.hang-dang-thuc.err.khong-thuoc-hang-dang-thuc, C: null }
+
+  - id: g8-hdt-011
+    skillId: g8.hang-dang-thuc.binh-phuong-tong-hieu
+    level: easy
+    type: essay
+    target: sai dấu ở bình phương của một hiệu
+    text: |
+      Khai triển:
+      a) $(x + 6)^2$
+      b) $(y - 7)^2$
+    answer: "a) $x^2 + 12x + 36$; b) $y^2 - 14y + 49$"
+    solution: |
+      a) $x^2 + 2 \cdot x \cdot 6 + 36$.
+      b) $y^2 - 2 \cdot y \cdot 7 + 49$.
+
+  - id: g8-hdt-012
+    skillId: g8.hang-dang-thuc.hieu-hai-binh-phuong
+    level: easy
+    type: essay
+    target: viết thành tổng hai bình phương
+    text: 'Điền vào chỗ trống: $(2x - 3)(2x + 3) = \ldots$'
+    answer: "$4x^2 - 9$"
+    solution: "$(2x)^2 - 3^2 = 4x^2 - 9$."
+
+  - id: g8-hdt-013
+    skillId: g8.hang-dang-thuc.viet-nguoc
+    level: medium
+    type: essay
+    target: không tìm đúng b từ hạng tử tự do
+    text: "Viết biểu thức $4x^2 + 20x + 25$ dưới dạng bình phương của một tổng."
+    answer: "$(2x + 5)^2$"
+    solution: '$4x^2 = (2x)^2$, $25 = 5^2$ và $20x = 2 \cdot 2x \cdot 5$.'
+
+  - id: g8-hdt-014
+    skillId: g8.hang-dang-thuc.tinh-nhanh
+    level: easy
+    type: essay
+    target: quên 2ab khi tính bình phương
+    text: "Tính nhanh: a) $101^2$; b) $49^2$."
+    answer: "a) $10201$; b) $2401$"
+    solution: |
+      a) $(100+1)^2 = 10000 + 200 + 1$.
+      b) $(50-1)^2 = 2500 - 100 + 1$.
+
+  - id: g8-hdt-015
+    skillId: g8.hang-dang-thuc.rut-gon-bieu-thuc
+    level: medium
+    type: essay
+    target: trừ một tích mà không đặt trong ngoặc
+    text: "Rút gọn biểu thức $A = (x - 4)^2 - (x - 2)(x + 2)$."
+    answer: "$A = -8x + 20$"
+    solution: "$A = x^2 - 8x + 16 - (x^2 - 4) = -8x + 20$."
+
+  - id: g8-hdt-016
+    skillId: g8.hang-dang-thuc.tong-hieu-lap-phuong
+    level: medium
+    type: essay
+    target: nhầm hiệu hai lập phương với lập phương của hiệu
+    text: "Viết tích $(x - 4)(x^2 + 4x + 16)$ dưới dạng hiệu hai lập phương."
+    answer: "$x^3 - 64$"
+    solution: "Dạng $(a-b)(a^2 + ab + b^2) = a^3 - b^3$ với $a = x$, $b = 4$."
+
+  - id: g8-hdt-017
+    skillId: g8.hang-dang-thuc.tong-hieu-lap-phuong
+    level: hard
+    type: essay
+    target: sai dấu trong bình phương thiếu
+    text: "Rút gọn biểu thức $(x + 2)(x^2 - 2x + 4) - x(x^2 - 3)$."
+    answer: "$3x + 8$"
+    solution: "$x^3 + 8 - x^3 + 3x = 3x + 8$."
+
+  - id: g8-hdt-018
+    skillId: g8.hang-dang-thuc.hieu-hai-binh-phuong
+    level: medium
+    type: essay
+    target: nhầm hiệu hai bình phương với bình phương của hiệu
+    text: "Một mảnh vườn hình vuông cạnh $x$ (m) được mở rộng một chiều thêm $3$ m và thu hẹp chiều kia $3$ m. Viết diện tích mới và cho biết diện tích tăng hay giảm bao nhiêu mét vuông."
+    answer: '$(x + 3)(x - 3) = x^2 - 9$; giảm $9\ \text{m}^2$'
+    solution: |
+      Diện tích mới $(x+3)(x-3) = x^2 - 9$.
+      So với $x^2$ thì giảm $9\ \text{m}^2$.
+
+  - id: g8-hdt-019
+    skillId: g8.hang-dang-thuc.viet-nguoc
+    level: hard
+    type: essay
+    target: chọn sai dấu khi viết ngược
+    text: "Chứng minh rằng $x^2 - 6x + 11 > 0$ với mọi số thực $x$."
+    answer: "$x^2 - 6x + 11 = (x - 3)^2 + 2 > 0$"
+    solution: '$(x-3)^2 \geq 0$ nên $(x-3)^2 + 2 \geq 2 > 0$.'
+
+  - id: g8-hdt-020
+    skillId: g8.hang-dang-thuc.tinh-nhanh
+    level: hard
+    type: essay
+    target: quên 2ab khi tính nhanh
+    text: 'Tính nhanh giá trị của $M = 67^2 + 2 \cdot 67 \cdot 33 + 33^2$ và $N = 86^2 - 14^2$.'
+    answer: "$M = 10000$; $N = 7200$"
+    solution: |
+      $M = (67 + 33)^2 = 100^2$.
+      $N = (86 - 14)(86 + 14) = 72 \cdot 100$.

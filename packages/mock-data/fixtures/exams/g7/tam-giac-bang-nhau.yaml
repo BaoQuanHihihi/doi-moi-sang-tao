@@ -95,6 +95,7 @@ questions:
 
   - id: g7-tgbn-007
     skillId: g7.tam-giac-bang-nhau.ccc
+    figureId: fig-g7-tu-giac-canh-ke-bang-nhau
     level: easy
     type: essay
     target: quên chỉ ra cạnh chung
@@ -115,6 +116,7 @@ questions:
 
   - id: g7-tgbn-009
     skillId: g7.tam-giac-bang-nhau.cgc
+    figureId: fig-g7-hai-doan-cat-nhau
     level: medium
     type: essay
     target: kết luận khi chưa chỉ ra đủ ba yếu tố
@@ -159,6 +161,7 @@ questions:
 
   - id: g7-tgbn-013
     skillId: g7.tam-giac-bang-nhau.tam-giac-vuong
+    figureId: fig-g7-tam-giac-can-duong-cao
     level: hard
     type: essay
     target: dùng trường hợp cạnh huyền – cạnh góc vuông khi không phải tam giác vuông

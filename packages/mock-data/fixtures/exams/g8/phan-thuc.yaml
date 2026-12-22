@@ -1,0 +1,226 @@
+# Phân thức đại số – lớp 8 (chủ đề trọng tâm).
+topicId: g8.phan-thuc
+grade: 8
+questions:
+  - id: g8-pt-001
+    skillId: g8.phan-thuc.dieu-kien-xac-dinh
+    level: easy
+    type: mcq
+    target: đặt điều kiện cho tử thay vì mẫu
+    text: 'Điều kiện xác định của phân thức $\frac{x + 2}{x - 5}$ là:'
+    choices: ['$x \ne 0$', '$x \ne -2$', '$x \ne -5$', '$x \ne 5$']
+    answer: D
+    solution: 'Mẫu phải khác $0$, tức $x - 5 \ne 0$, hay $x \ne 5$.'
+    distractors: { A: null, B: g8.phan-thuc.err.xet-tu-khac-0, C: null }
+
+  - id: g8-pt-002
+    skillId: g8.phan-thuc.rut-gon
+    level: easy
+    type: mcq
+    target: giản ước hạng tử thay vì nhân tử
+    text: 'Rút gọn phân thức $\frac{6x^2 y}{9xy^2}$ (với $x, y \ne 0$) được:'
+    choices: ['$\frac{2x^2}{3y^2}$', '$\frac{2x}{3y}$', '$\frac{x}{y}$', '$\frac{2y}{3x}$']
+    answer: B
+    solution: 'Chia cả tử và mẫu cho $3xy$ được $\frac{2x}{3y}$.'
+    distractors:
+      { A: g8.phan-thuc.err.chua-phan-tich-het, C: g8.phan-thuc.err.gian-uoc-hang-tu, D: null }
+
+  - id: g8-pt-003
+    skillId: g8.phan-thuc.phan-thuc-bang-nhau
+    level: easy
+    type: mcq
+    target: bớt cùng một hạng tử ở tử và mẫu
+    text: 'Phân thức nào bằng phân thức $\frac{x}{x - 3}$ (với $x \ne 3$ và $x \ne -3$)?'
+    choices:
+      [
+        '$\frac{x^2 + 3x}{x^2 - 9}$',
+        '$\frac{x + 1}{x - 2}$',
+        '$\frac{x^2}{x^2 - 3}$',
+        '$\frac{2x}{2x - 3}$',
+      ]
+    answer: A
+    solution: '$\frac{x^2 + 3x}{x^2 - 9} = \frac{x(x+3)}{(x-3)(x+3)} = \frac{x}{x-3}$.'
+    distractors: { B: g8.phan-thuc.err.bot-hang-tu, C: g8.phan-thuc.err.nhan-cheo-sai, D: null }
+
+  - id: g8-pt-004
+    skillId: g8.phan-thuc.quy-dong
+    level: medium
+    type: mcq
+    target: lấy tích các mẫu làm mẫu thức chung
+    text: 'Mẫu thức chung đơn giản nhất của $\frac{1}{x^2 - 4}$ và $\frac{3}{x + 2}$ là:'
+    choices: ["$x + 2$", "$(x^2 - 4)(x + 2)$", "$x^2 - 4$", "$x - 2$"]
+    answer: C
+    solution: "$x^2 - 4 = (x-2)(x+2)$ đã chứa $x + 2$."
+    distractors: { A: null, B: g8.phan-thuc.err.mau-chung-la-tich, D: null }
+
+  - id: g8-pt-005
+    skillId: g8.phan-thuc.cong-tru
+    level: medium
+    type: mcq
+    target: cộng tử với tử, mẫu với mẫu
+    text: 'Kết quả của $\frac{2}{x} + \frac{3}{2x}$ (với $x \ne 0$) là:'
+    choices: ['$\frac{7}{2x^2}$', '$\frac{5}{3x}$', '$\frac{5}{2x}$', '$\frac{7}{2x}$']
+    answer: D
+    solution: '$\frac{4}{2x} + \frac{3}{2x} = \frac{7}{2x}$.'
+    distractors: { A: null, B: g8.phan-thuc.err.cong-tu-cong-mau, C: null }
+
+  - id: g8-pt-006
+    skillId: g8.phan-thuc.nhan-chia
+    level: medium
+    type: mcq
+    target: chia mà không đảo ngược phân thức chia
+    text: 'Kết quả của $\frac{x^2}{y} : \frac{x}{y^2}$ (với $x, y \ne 0$) là:'
+    choices: ['$\frac{x}{y}$', '$\frac{x^3}{y^3}$', "$xy$", '$\frac{y}{x}$']
+    answer: C
+    solution: '$\frac{x^2}{y} \cdot \frac{y^2}{x} = xy$.'
+    distractors: { A: null, B: g8.phan-thuc.err.chia-khong-nghich-dao, D: null }
+
+  - id: g8-pt-007
+    skillId: g8.phan-thuc.gia-tri-phan-thuc
+    level: easy
+    type: mcq
+    target: sai dấu khi thay số âm vào mẫu
+    text: 'Giá trị của phân thức $\frac{x - 1}{x + 4}$ tại $x = -2$ là:'
+    choices: ['$\frac{3}{2}$', '$-\frac{3}{2}$', '$-\frac{1}{6}$', '$\frac{1}{6}$']
+    answer: B
+    solution: '$\frac{-2 - 1}{-2 + 4} = \frac{-3}{2}$.'
+    distractors: { A: g8.phan-thuc.err.thay-so-am-sai, C: g8.phan-thuc.err.thay-so-am-sai, D: null }
+
+  - id: g8-pt-008
+    skillId: g8.phan-thuc.dieu-kien-xac-dinh
+    level: hard
+    type: mcq
+    target: bỏ sót giá trị âm làm mẫu bằng 0
+    text: 'Phân thức $\frac{x + 1}{x^2 - 16}$ xác định khi:'
+    choices: ['$x \ne 4$ và $x \ne -4$', '$x \ne 4$', '$x \ne 16$', '$x \ne -1$']
+    answer: A
+    solution: '$x^2 - 16 = (x-4)(x+4) \ne 0$ nên $x \ne \pm 4$.'
+    distractors:
+      { B: g8.phan-thuc.err.thieu-gia-tri-am, C: null, D: g8.phan-thuc.err.xet-tu-khac-0 }
+
+  - id: g8-pt-009
+    skillId: g8.phan-thuc.rut-gon
+    level: hard
+    type: mcq
+    target: giản ước hạng tử thay vì nhân tử
+    text: 'Rút gọn $\frac{x^2 - 6x + 9}{x^2 - 9}$ (với $x \ne \pm 3$) được:'
+    choices: ["$1 - 6x$", '$\frac{-6x + 9}{-9}$', '$\frac{x + 3}{x - 3}$', '$\frac{x - 3}{x + 3}$']
+    answer: D
+    solution: '$\frac{(x-3)^2}{(x-3)(x+3)} = \frac{x-3}{x+3}$.'
+    distractors:
+      { A: g8.phan-thuc.err.gian-uoc-hang-tu, B: g8.phan-thuc.err.gian-uoc-hang-tu, C: null }
+
+  - id: g8-pt-010
+    skillId: g8.phan-thuc.cong-tru
+    level: hard
+    type: mcq
+    target: trừ tử thức mà không đặt trong ngoặc
+    text: 'Kết quả của $\frac{3x}{x - 2} - \frac{x + 4}{x - 2}$ (với $x \ne 2$) là:'
+    choices: ['$\frac{2x + 4}{x - 2}$', "$2$", "$-2$", '$\frac{4x + 4}{x - 2}$']
+    answer: B
+    solution: '$\frac{3x - x - 4}{x - 2} = \frac{2(x - 2)}{x - 2} = 2$.'
+    distractors: { A: g8.phan-thuc.err.tru-tu-khong-ngoac, C: null, D: null }
+
+  - id: g8-pt-011
+    skillId: g8.phan-thuc.dieu-kien-xac-dinh
+    level: easy
+    type: essay
+    target: đặt điều kiện cho tử thay vì mẫu
+    text: 'Tìm điều kiện xác định của các phân thức: a) $\frac{5}{2x + 6}$; b) $\frac{x}{x(x - 1)}$.'
+    answer: 'a) $x \ne -3$; b) $x \ne 0$ và $x \ne 1$'
+    solution: |
+      a) $2x + 6 \ne 0$ khi $x \ne -3$.
+      b) $x(x-1) \ne 0$ khi $x \ne 0$ và $x \ne 1$.
+
+  - id: g8-pt-012
+    skillId: g8.phan-thuc.rut-gon
+    level: easy
+    type: essay
+    target: chưa phân tích hết mẫu nên không thấy nhân tử chung
+    text: 'Rút gọn phân thức $\frac{4x + 8}{x^2 + 2x}$ (với $x \ne 0$, $x \ne -2$).'
+    answer: '$\frac{4}{x}$'
+    solution: '$\frac{4(x+2)}{x(x+2)} = \frac{4}{x}$.'
+
+  - id: g8-pt-013
+    skillId: g8.phan-thuc.phan-thuc-bang-nhau
+    level: medium
+    type: essay
+    target: nhân sai cặp khi kiểm tra tích chéo
+    text: 'Chứng tỏ hai phân thức $\frac{x - 2}{x + 1}$ và $\frac{x^2 - 4}{x^2 + 3x + 2}$ bằng nhau (với các giá trị làm chúng xác định).'
+    answer: "Hai phân thức bằng nhau"
+    solution: |
+      $x^2 + 3x + 2 = (x+1)(x+2)$, $x^2 - 4 = (x-2)(x+2)$.
+      Rút gọn phân thức thứ hai cho $x + 2$ được $\frac{x-2}{x+1}$.
+
+  - id: g8-pt-014
+    skillId: g8.phan-thuc.quy-dong
+    level: medium
+    type: essay
+    target: quên nhân tử khi nhân mẫu với nhân tử phụ
+    text: 'Quy đồng mẫu thức hai phân thức $\frac{1}{x - 1}$ và $\frac{2}{x + 1}$.'
+    answer: '$\frac{x + 1}{x^2 - 1}$ và $\frac{2x - 2}{x^2 - 1}$'
+    solution: |
+      Mẫu chung $(x-1)(x+1) = x^2 - 1$.
+      Nhân tử phụ lần lượt là $x + 1$ và $x - 1$.
+
+  - id: g8-pt-015
+    skillId: g8.phan-thuc.cong-tru
+    level: medium
+    type: essay
+    target: cộng tử với tử, mẫu với mẫu
+    text: 'Tính $\frac{x}{x + 3} + \frac{3}{x + 3}$ và $\frac{1}{x} - \frac{1}{x + 1}$ (với các giá trị làm biểu thức xác định).'
+    answer: '$1$ và $\frac{1}{x(x + 1)}$'
+    solution: |
+      $\frac{x + 3}{x + 3} = 1$.
+      $\frac{x + 1 - x}{x(x+1)} = \frac{1}{x(x+1)}$.
+
+  - id: g8-pt-016
+    skillId: g8.phan-thuc.nhan-chia
+    level: easy
+    type: essay
+    target: nhân bung ra rồi không rút gọn được
+    text: 'Tính $\frac{5x}{x - 4} \cdot \frac{x - 4}{10x^2}$ (với $x \ne 0$, $x \ne 4$).'
+    answer: '$\frac{1}{2x}$'
+    solution: 'Rút gọn $x - 4$ rồi $\frac{5x}{10x^2} = \frac{1}{2x}$.'
+
+  - id: g8-pt-017
+    skillId: g8.phan-thuc.nhan-chia
+    level: hard
+    type: essay
+    target: chia mà không đảo ngược phân thức chia
+    text: 'Rút gọn $P = \frac{x^2 - 1}{x^2 + 2x} : \frac{x - 1}{x}$ (với $x \ne 0$, $x \ne 1$, $x \ne -2$).'
+    answer: '$P = \frac{x + 1}{x + 2}$'
+    solution: '$P = \frac{(x-1)(x+1)}{x(x+2)} \cdot \frac{x}{x-1} = \frac{x+1}{x+2}$.'
+
+  - id: g8-pt-018
+    skillId: g8.phan-thuc.gia-tri-phan-thuc
+    level: medium
+    type: essay
+    target: thay vào phân thức đã rút gọn khi giá trị không thỏa điều kiện
+    text: 'Cho $Q = \frac{x^2 - 2x}{x - 2}$. Tính giá trị của $Q$ tại $x = 5$ và tại $x = 2$.'
+    answer: "$Q = 5$ khi $x = 5$; tại $x = 2$ thì $Q$ không xác định"
+    solution: |
+      Điều kiện $x \ne 2$. Khi đó $Q = x$ nên tại $x = 5$, $Q = 5$.
+      $x = 2$ làm mẫu bằng $0$ nên $Q$ không xác định.
+
+  - id: g8-pt-019
+    skillId: g8.phan-thuc.gia-tri-phan-thuc
+    level: hard
+    type: essay
+    target: bỏ qua điều kiện khi tính giá trị
+    text: "Một ô tô đi quãng đường $120$ km với vận tốc $x$ km/h, lúc về tăng vận tốc thêm $10$ km/h. a) Viết phân thức biểu thị tổng thời gian đi và về. b) Tính tổng thời gian khi $x = 50$."
+    answer: 'a) $\frac{120}{x} + \frac{120}{x + 10}$; b) $4{,}4$ giờ'
+    solution: |
+      a) Thời gian đi $\frac{120}{x}$, về $\frac{120}{x+10}$.
+      b) $\frac{120}{50} + \frac{120}{60} = 2{,}4 + 2 = 4{,}4$ (giờ).
+
+  - id: g8-pt-020
+    skillId: g8.phan-thuc.cong-tru
+    level: hard
+    type: essay
+    target: trừ tử thức mà không đặt trong ngoặc
+    text: 'Rút gọn $A = \frac{x}{x - 2} - \frac{2}{x + 2} - \frac{8}{x^2 - 4}$ (với $x \ne \pm 2$).'
+    answer: "$A = 1$"
+    solution: |
+      Mẫu chung $x^2 - 4$. Tử: $x(x+2) - 2(x-2) - 8 = x^2 - 4$.
+      Vậy $A = 1$.

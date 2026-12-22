@@ -1,0 +1,156 @@
+# Hệ thức lượng trong tam giác vuông – lớp 9.
+topicId: g9.he-thuc-luong
+grade: 9
+questions:
+  - id: g9-htl-001
+    skillId: g9.he-thuc-luong.ti-so-luong-giac
+    level: easy
+    type: mcq
+    target: nhầm cạnh đối với cạnh kề
+    text: '$\triangle ABC$ vuông tại $A$ có $AB = 3$, $AC = 4$, $BC = 5$. Giá trị $\sin B$ là:'
+    choices: ['$\frac{3}{5}$', '$\frac{4}{5}$', '$\frac{4}{3}$', '$\frac{3}{4}$']
+    answer: B
+    solution: "Cạnh đối góc $B$ là $AC = 4$."
+    distractors: { A: g9.he-thuc-luong.err.nham-doi-ke, C: null, D: g9.he-thuc-luong.err.tan-nguoc }
+
+  - id: g9-htl-002
+    skillId: g9.he-thuc-luong.goc-phu-nhau
+    level: easy
+    type: mcq
+    target: cho sin hai góc phụ nhau bằng nhau
+    text: '$\sin 35^\circ$ bằng:'
+    choices: ['$\cos 35^\circ$', '$\sin 55^\circ$', '$\cos 55^\circ$', '$\cos 145^\circ$']
+    answer: C
+    solution: "Hai góc phụ nhau: sin góc này bằng cos góc kia."
+    distractors:
+      { A: null, B: g9.he-thuc-luong.err.sin-bang-sin, D: g9.he-thuc-luong.err.nham-bu-voi-phu }
+
+  - id: g9-htl-003
+    skillId: g9.he-thuc-luong.goc-dac-biet
+    level: medium
+    type: mcq
+    target: nhầm giá trị của góc 30 độ với 60 độ
+    text: 'Giá trị $\cos 30^\circ + \sin 60^\circ$ là:'
+    choices: ["$1$", '$\sqrt{3}$', '$\frac{\sqrt{3} + 1}{2}$', '$\frac{1}{2}$']
+    answer: B
+    solution: '$\frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2} = \sqrt{3}$.'
+    distractors: { A: g9.he-thuc-luong.err.nham-30-60, C: g9.he-thuc-luong.err.nham-30-60, D: null }
+
+  - id: g9-htl-004
+    skillId: g9.he-thuc-luong.he-thuc-canh-goc
+    level: medium
+    type: mcq
+    target: chọn cos thay vì sin cho cạnh đối
+    text: '$\triangle ABC$ vuông tại $A$, $BC = 10$, $\widehat{B} = 30^\circ$. Cạnh $AC$ bằng:'
+    choices: ["$20$", '$5\sqrt{3}$', "$5$", '$10\sqrt{3}$']
+    answer: C
+    solution: '$AC = BC \cdot \sin B = 10 \cdot \frac{1}{2} = 5$.'
+    distractors:
+      { A: g9.he-thuc-luong.err.chia-thay-nhan, B: g9.he-thuc-luong.err.chon-sai-ti-so, D: null }
+
+  - id: g9-htl-005
+    skillId: g9.he-thuc-luong.ung-dung-thuc-te
+    level: hard
+    type: mcq
+    target: dùng cos cho cạnh đối
+    text: 'Máy bay cất cánh theo góc $30^\circ$ so với đường băng. Sau khi bay $4$ km thì máy bay ở độ cao:'
+    choices: ["$4$ km", '$2\sqrt{3}$ km', "$8$ km", "$2$ km"]
+    answer: D
+    solution: '$h = 4 \cdot \sin 30^\circ = 2$.'
+    distractors:
+      { A: g9.he-thuc-luong.err.goc-nang-sai, B: g9.he-thuc-luong.err.cos-thay-sin, C: null }
+
+  - id: g9-htl-006
+    skillId: g9.he-thuc-luong.may-tinh
+    level: hard
+    type: mcq
+    target: bấm tan thay vì phím ngược khi tìm góc
+    text: 'Tam giác vuông có cạnh góc vuông đối góc $\alpha$ dài $5$, cạnh kề dài $5$. Số đo $\alpha$ là:'
+    choices: ['$45^\circ$', '$1^\circ$', '$30^\circ$', '$60^\circ$']
+    answer: A
+    solution: '$\tan \alpha = 1$ nên $\alpha = 45^\circ$.'
+    distractors: { B: g9.he-thuc-luong.err.tim-goc-sai-phim, C: null, D: null }
+
+  - id: g9-htl-007
+    skillId: g9.he-thuc-luong.ti-so-luong-giac
+    level: easy
+    type: essay
+    target: lấy kề chia đối khi tính tan
+    text: 'Tam giác $DEF$ vuông tại $D$ có $DE = 5$, $DF = 12$. Tính $\tan E$ và $\cos E$.'
+    answer: '$\tan E = \frac{12}{5}$; $\cos E = \frac{5}{13}$'
+    solution: '$EF = 13$; $\tan E = \frac{DF}{DE}$, $\cos E = \frac{DE}{EF}$.'
+
+  - id: g9-htl-008
+    skillId: g9.he-thuc-luong.goc-phu-nhau
+    level: easy
+    type: essay
+    target: nhầm góc phụ với góc bù
+    text: 'Viết các tỉ số sau thành tỉ số lượng giác của góc nhỏ hơn $45^\circ$: $\sin 70^\circ$, $\cos 60^\circ$, $\tan 80^\circ$.'
+    answer: '$\cos 20^\circ$; $\sin 30^\circ$; $\cot 10^\circ$'
+    solution: 'Dùng tính chất hai góc phụ nhau: $\sin \alpha = \cos(90^\circ - \alpha)$.'
+
+  - id: g9-htl-009
+    skillId: g9.he-thuc-luong.goc-dac-biet
+    level: easy
+    type: essay
+    target: nhớ sai giá trị tan 45 độ
+    text: 'Tính $\tan 45^\circ + 2\cos 60^\circ - \sin 30^\circ$.'
+    answer: '$\frac{3}{2}$'
+    solution: '$1 + 1 - \frac{1}{2} = \frac{3}{2}$.'
+
+  - id: g9-htl-010
+    skillId: g9.he-thuc-luong.may-tinh
+    level: medium
+    type: essay
+    target: tính khi máy đang ở chế độ radian
+    text: 'Dùng máy tính cầm tay, tìm góc $\alpha$ (làm tròn đến độ) biết $\sin \alpha = 0{,}6$.'
+    answer: '$\alpha \approx 37^\circ$'
+    solution: 'Máy ở chế độ độ (DEG): $\alpha = \sin^{-1}(0{,}6) \approx 36{,}87^\circ$.'
+
+  - id: g9-htl-011
+    skillId: g9.he-thuc-luong.giai-tam-giac-vuong
+    level: medium
+    type: essay
+    target: chưa tìm đủ các yếu tố còn lại
+    text: 'Giải tam giác $ABC$ vuông tại $A$ biết $AB = 6$, $\widehat{B} = 60^\circ$.'
+    answer: '$\widehat{C} = 30^\circ$, $AC = 6\sqrt{3}$, $BC = 12$'
+    solution: '$AC = AB \tan 60^\circ = 6\sqrt{3}$; $BC = \frac{AB}{\cos 60^\circ} = 12$.'
+
+  - id: g9-htl-012
+    skillId: g9.he-thuc-luong.ung-dung-thuc-te
+    figureId: fig-g9-goc-nang-thap
+    level: medium
+    type: essay
+    target: xác định sai góc nâng
+    text: 'Đứng cách chân tháp $30$ m, người quan sát nhìn đỉnh tháp với góc nâng $60^\circ$ từ điểm ngang chân tháp. Tính chiều cao tháp (làm tròn đến mét).'
+    answer: "$52$ m"
+    solution: '$h = 30 \cdot \tan 60^\circ = 30\sqrt{3} \approx 52$.'
+
+  - id: g9-htl-013
+    skillId: g9.he-thuc-luong.he-thuc-canh-goc
+    level: hard
+    type: essay
+    target: chia cho sin thay vì nhân
+    text: 'Một con dốc dài $120$ m nghiêng $8^\circ$ so với phương ngang. Tính độ cao của dốc (làm tròn đến mét, $\sin 8^\circ \approx 0{,}139$).'
+    answer: "$17$ m"
+    solution: '$h = 120 \cdot \sin 8^\circ \approx 16{,}7 \approx 17$.'
+
+  - id: g9-htl-014
+    skillId: g9.he-thuc-luong.giai-tam-giac-vuong
+    level: hard
+    type: essay
+    target: lập tan không đúng với góc đang xét
+    text: 'Tam giác $ABC$ vuông tại $A$ có $AB = 7$, $AC = 7\sqrt{3}$. Tính $\widehat{B}$, $\widehat{C}$ và $BC$.'
+    answer: '$\widehat{B} = 60^\circ$, $\widehat{C} = 30^\circ$, $BC = 14$'
+    solution: '$\tan B = \frac{AC}{AB} = \sqrt{3}$ nên $\widehat{B} = 60^\circ$; $BC = 14$.'
+
+  - id: g9-htl-015
+    skillId: g9.he-thuc-luong.ti-so-luong-giac
+    level: hard
+    type: mcq
+    target: lấy kề chia đối
+    text: 'Biết $\sin \alpha = \frac{3}{5}$ ($\alpha$ nhọn). Giá trị $\tan \alpha$ là:'
+    choices: ['$\frac{3}{5}$', '$\frac{4}{3}$', '$\frac{4}{5}$', '$\frac{3}{4}$']
+    answer: D
+    solution: '$\cos \alpha = \frac{4}{5}$ nên $\tan \alpha = \frac{3}{4}$.'
+    distractors: { A: null, B: g9.he-thuc-luong.err.tan-nguoc, C: null }
