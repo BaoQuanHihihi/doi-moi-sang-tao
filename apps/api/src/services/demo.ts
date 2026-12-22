@@ -5,6 +5,9 @@ import type { Auth } from '../auth'
 export const DEMO_EMAIL = 'demo@devuasuc.vn'
 export const DEMO_NAME = 'Cô Thu Hà (demo)'
 
+/** Tài khoản demo được xem thêm kho câu mẫu và khôi phục dữ liệu. */
+export const isDemoUser = (user: { email: string }): boolean => user.email === DEMO_EMAIL
+
 /** Mật khẩu của tài khoản demo suy ra từ BETTER_AUTH_SECRET nên không ai biết ngoài máy chủ. */
 function demoPassword(secret: string): string {
   return createHmac('sha256', secret).update('de-vua-suc:demo-account').digest('base64url')

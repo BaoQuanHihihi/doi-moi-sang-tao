@@ -4,12 +4,15 @@
  */
 export { answersMatch, normalizeAnswer } from './answers'
 export { needsAttention } from './attention'
+export { callName } from './call-name'
 export { estimateMinutes, type MixSuggestion, type Shift, splitMix, suggestMix } from './difficulty'
 export { formatDayMonth } from './format'
 export { historyDigest, topicLabelOf } from './history-digest'
+export { mixOfQuestions } from './mix-of-questions'
 export {
   type BuildReportSummaryInput,
   buildReportSummary,
+  newlyFilledSkillIds,
   type ReportExam,
   type ReportGrading,
   type ReportPeriod,

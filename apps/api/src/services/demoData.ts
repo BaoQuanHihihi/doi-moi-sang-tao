@@ -1,5 +1,6 @@
 /** Xóa và tạo lại dữ liệu của tài khoản demo; dùng chung cho `pnpm db:seed` và POST /api/demo/reset. */
 import { eq } from 'drizzle-orm'
+import { runBatch } from '../db/batch'
 import type { Db } from '../db/client'
 import * as schema from '../db/schema'
 import { buildDemoRecords } from './demoRecords'
@@ -21,18 +22,18 @@ export async function resetDemoData(
 ): Promise<DemoCounts> {
   // Dựng xong hết rồi mới mở transaction: dữ liệu mẫu hỏng thì dữ liệu cũ vẫn còn nguyên.
   const records = await buildDemoRecords({ tutorId, now })
-  await db.transaction(async (tx) => {
-    await tx.delete(schema.students).where(eq(schema.students.tutorId, tutorId))
-    await tx.delete(schema.customErrors).where(eq(schema.customErrors.tutorId, tutorId))
-    await tx.insert(schema.students).values(records.students)
-    await tx.insert(schema.exams).values(records.exams)
-    await tx.insert(schema.questions).values(records.questions)
-    await tx.insert(schema.gradings).values(records.gradings)
-    await tx.insert(schema.questionResults).values(records.questionResults)
-    await tx.insert(schema.analyses).values(records.analyses)
-    await tx.insert(schema.verifications).values(records.verifications)
-    await tx.insert(schema.reports).values(records.reports)
-  })
+  await runBatch(db, [
+    db.delete(schema.students).where(eq(schema.students.tutorId, tutorId)),
+    db.delete(schema.customErrors).where(eq(schema.customErrors.tutorId, tutorId)),
+    db.insert(schema.students).values(records.students),
+    db.insert(schema.exams).values(records.exams),
+    db.insert(schema.questions).values(records.questions),
+    db.insert(schema.gradings).values(records.gradings),
+    db.insert(schema.questionResults).values(records.questionResults),
+    db.insert(schema.analyses).values(records.analyses),
+    db.insert(schema.verifications).values(records.verifications),
+    db.insert(schema.reports).values(records.reports),
+  ])
   return {
     students: records.students.length,
     exams: records.exams.length,

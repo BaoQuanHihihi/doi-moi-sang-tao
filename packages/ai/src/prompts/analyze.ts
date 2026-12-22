@@ -21,7 +21,7 @@ const ANALYZE_SYSTEM = joinSections([
     ...bullets([
       'overview: 2–4 câu – em mạnh, yếu ở đâu, trình độ so với đề.',
       'patterns: tối đa 4 lỗi LẶP LẠI cụ thể (mỗi ý dưới 20 từ); không có lỗi lặp lại thì để mảng rỗng.',
-      'nextSuggestion: 2–3 câu – đề kế tiếp nên chỉnh độ khó và dạng bài ra sao.',
+      'nextSuggestion: 2–3 câu – đề kế tiếp nên chỉnh độ khó và dạng bài ra sao. Phụ huynh có thể đọc mục này: chỉ nói về kiến thức và cách luyện, KHÔNG nhắc tới ghi chú hồ sơ, thái độ hay hoàn cảnh của em.',
       'items: mỗi câu trong mục CHI TIẾT một nhận xét 1 câu (questionId đúng mã câu).',
       `Câu có ghi chú "${NO_NOTE}" thì chỉ nhận xét theo đúng/sai và nói rõ là chưa đủ thông tin để biết nguyên nhân.`,
       'Không bịa nguyên nhân, không suy diễn quá dữ liệu. Tiếng Việt, ngắn gọn, thực tế, giọng đồng nghiệp góp ý.',

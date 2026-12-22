@@ -8,18 +8,26 @@ export type Db = ReturnType<typeof createDb>['db']
 
 const FILE_PREFIX = 'file:'
 
-/** Tạo thư mục chứa file DB nếu chưa có (chỉ với địa chỉ `file:` dạng đường dẫn). */
-function ensureDataDir(url: string): void {
-  if (!url.startsWith(FILE_PREFIX)) return
+/** Chờ khóa tối đa chừng này khi tiến trình khác (ví dụ `pnpm db:seed`) đang ghi cùng file. */
+const BUSY_TIMEOUT_MS = 5000
+
+/** Đường dẫn file của địa chỉ `file:`; `undefined` với CSDL trong bộ nhớ hoặc từ xa. */
+export function databaseFilePath(url: string): string | undefined {
+  if (!url.startsWith(FILE_PREFIX)) return undefined
   const path = url.slice(FILE_PREFIX.length)
-  if (path === '' || path.startsWith(':')) return
-  mkdirSync(dirname(path), { recursive: true })
+  return path === '' || path.startsWith(':') ? undefined : path
+}
+
+/** Tạo thư mục chứa file DB nếu chưa có. */
+function ensureDataDir(url: string): void {
+  const path = databaseFilePath(url)
+  if (path) mkdirSync(dirname(path), { recursive: true })
 }
 
 /** Mở kết nối libSQL theo `DATABASE_URL` và bật khóa ngoại (để xóa dây chuyền hoạt động). */
 export function createDb(url: string) {
   ensureDataDir(url)
-  const client = createClient({ url })
+  const client = createClient({ url, timeout: BUSY_TIMEOUT_MS })
   const db = drizzle(client, { schema })
   return { db, client }
 }

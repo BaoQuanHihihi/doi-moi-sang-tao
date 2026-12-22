@@ -26,7 +26,7 @@
 | 6 | [Dữ liệu mẫu (1): câu hỏi lớp 6 và 7](#buoc-6) | Sonnet · high | ✅ |
 | 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ✅ |
 | 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ✅ |
-| 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ⬜ |
+| 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ✅ |
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ⬜ |
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ⬜ |
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ⬜ |
@@ -625,7 +625,54 @@ Kiểm tra: pnpm test, pnpm typecheck, pnpm lint. Nếu có API key trong .env, 
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 9, danh sách endpoint đã xong), commit "step-09: API nghiệp vụ đầy đủ".
 ```
 
-**Nhật ký bước 9:** _(Claude Code điền)_
+**Nhật ký bước 9** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - Mọi endpoint còn lại ở docs/02 §6 (danh sách bên dưới), mọi truy vấn lọc theo `tutorId` (R5), `AppType` đã cập nhật.
+  - Soạn đề qua SSE: `progress` → `question` → `done`/`error`; client ngắt kết nối thì hủy lượt AI và không lưu đề.
+  - Mọi lượt AI đi qua `createAiCalls().run()`: giới hạn R7 (tính cả lượt đang chạy song song) và ghi `ai_usage`, kể cả khi lỗi mà đã tốn token.
+  - Chấm bài: tự tính đúng/sai câu trắc nghiệm, gợi ý lỗi từ phương án nhiễu, lưu rồi phân tích. AI hỏng thì kết quả chấm vẫn được lưu, trả kèm `analysisError`.
+  - File tải lên: nhận dạng theo nội dung file, Word đọc bằng mammoth, lưu riêng theo gia sư. Hình SVG của AI được lọc theo danh sách trắng.
+  - Báo cáo phụ huynh: tạo, sửa, chia sẻ bằng token 24 ký tự, thu hồi; trang công khai chỉ trả dữ liệu theo R6.
+  - Rà soát mã và bảo mật bằng hai agent; các lỗi tìm được đã sửa kèm test (xem "Lỗi đã sửa sau rà soát").
+- File/thư mục chính: `apps/api/src/{routes,services,tests}/`, `apps/api/src/db/batch.ts`, `apps/api/src/lib/{fileType,params,svgSanitize}.ts`, `packages/shared/src/schemas/api.ts`, `packages/core/src/{call-name,mix-of-questions}.ts`.
+- Phiên bản thư viện mới cài: mammoth@1.13.1 · sanitize-html@2.19.0 · unpdf@3.1.0 · fflate@0.8.4.
+- Kiểm tra đã chạy: `pnpm test` → 41 file, 536 test ✔ · `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm coverage` → `packages/core` 99,6% câu lệnh, 97,63% nhánh ✔ · `pnpm build`, `pnpm mock:validate` ✔ · chạy máy chủ thật với CSDL tạm, sự kiện SSE về dần từng câu ✔ · `pnpm ai:smoke --demo` (mock) → 0 câu trùng đề cũ ✔.
+- **Chưa chạy** `pnpm ai:smoke` với Claude/Gemini thật: máy không có file `.env` và không có key.
+
+Endpoint đã xong (tiền tố `/api`):
+
+| Nhóm | Endpoint |
+|---|---|
+| Học sinh | `GET /students/:id/suggestion` · `GET /students/:id/skill-map` · `GET /students/:id/progress` |
+| Soạn đề | `POST /exams/generate` (SSE) · `POST /exams/compose` · `POST /uploads` · `GET /bank` |
+| Đề | `GET /exams` · `GET/PATCH/DELETE /exams/:id` · `PUT /exams/:id/questions` · `POST /exams/:id/verify` · `POST /exams/:id/figure/:questionId` |
+| Chấm và phân tích | `PUT /exams/:id/grading` · `POST /exams/:id/analyze` · `POST /exams/:id/photo-grade` |
+| Kho lỗi | `GET /errors` · `POST /errors` · `DELETE /errors/:id` |
+| Báo cáo | `GET/POST /students/:id/reports` · `PATCH /reports/:id` · `GET /public/reports/:token` |
+| Tổng quan | `GET /dashboard` · `GET /usage` |
+| Có từ bước 4 và 8 | `GET /health` · `/auth/*` · `GET /curriculum` · `GET/POST /students` · `GET/PATCH/DELETE /students/:id` · `POST /demo/login` · `POST /demo/reset` |
+
+- Khác với kế hoạch / quyết định quan trọng:
+  - Dùng `db.batch` (`runBatch`) thay cho `db.transaction`: thử 16 lượt ghi song song thì `db.transaction` chỉ thành công 1, `runBatch` thành công cả 16.
+  - Lỗi trước khi gọi AI (dữ liệu sai, không có quyền, file hỏng) là lỗi HTTP; từ lúc gọi AI trở đi mọi lỗi là sự kiện SSE `error`, kể cả hết lượt.
+  - Đề đã chấm: sửa nội dung câu được và trả `regradeNeeded`; thêm hoặc xóa câu → 409 `exam_graded`.
+  - Chấm lại giữ ngày chấm đầu tiên. Mỗi đề chỉ giữ một bản phân tích và một lần kiểm tra chéo mới nhất.
+  - `chosenOption` quyết định đúng/sai, bỏ qua `status` client gửi; `errorId: null` nghĩa là không nhận lỗi gợi ý.
+  - AI trả dưới 3 câu hợp lệ thì báo lỗi, không lưu đề. Chỉ gửi AI 30 câu đã giao gần nhất cùng chủ đề.
+  - Báo cáo mặc định lấy 28 ngày gần nhất; kỳ chưa có đề đã chấm → 409 `no_graded_exam`. Chia sẻ lại sau khi thu hồi tạo token mới.
+  - `callName` bỏ họ trước khi tên ra ngoài ứng dụng (AI, trang công khai). Họ hay dùng trong tên đôi (Hoàng, Mai, Hà, Dương, Lý, Đào) không bị bỏ ở tên hai tiếng.
+  - File tải lên: PDF tối đa 10 trang, tài liệu tối đa 10 MB, xóa sau 7 ngày, mỗi gia sư giữ 30 file mới nhất.
+  - Ngân hàng câu hỏi có thêm bộ lọc `topicId` và `hasFigure`.
+- Lỗi đã sửa sau rà soát:
+  - Phân tích của lần chấm cũ về muộn đè lên lần chấm mới → nay bỏ kết quả cũ, trả 409 `grading_changed`.
+  - Đổi phương án trong lúc đang kiểm tra chéo vẫn bị ghi "khớp" → nay so cả phương án và loại câu.
+  - Xóa lỗi riêng làm bài đã gắn lỗi đó không chấm lại được → nay gỡ mã lỗi khỏi bài chấm.
+  - Hai lần chấm đầu tiên cùng lúc gây lỗi khóa ngoại → nay dùng chung mã bài chấm suy ra từ đề.
+  - Lưu tin nhắn cùng lúc với thu hồi làm liên kết sống lại → nay chỉ ghi trường được sửa.
+  - File Word nén quá mức có thể làm tràn bộ nhớ → nay giới hạn phần XML giải nén 2 MB.
+  - Phần kế hoạch trong báo cáo có thể lộ ghi chú hồ sơ → gia sư sửa hoặc ẩn được, và câu lệnh AI cấm nhắc tới ghi chú.
+- Tồn đọng: xem mục Vấn đề tồn đọng (key thật, giới hạn AI toàn hệ thống, xưng hô mặc định, công thức Word, việc cho bước 12 và 13).
+- Commit: `step-09: API nghiệp vụ đầy đủ` (xem `git log`)
 
 ---
 
@@ -785,14 +832,20 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 ## Vấn đề tồn đọng (Claude Code cập nhật khi phát hiện)
 - [Bước 5 – đã xử lý] Ràng buộc JSON Schema mà structured output không hỗ trợ: dùng schema "dây" (`packages/ai/src/wire.ts`: `items` thành mảng, `skillId`/`questionId` thành enum, bỏ `sourceId`), SDK Claude tự chuyển ràng buộc thừa vào `description`, schema cho Gemini được lọc theo tập từ khóa hỗ trợ; kết quả luôn `parse` lại bằng schema chuẩn.
 - [Bước 5 → khi có key] Chưa chạy thử với API thật (máy chưa có key). Cần chạy `pnpm ai:smoke` với `ANTHROPIC_API_KEY` và với `GEMINI_API_KEY` để xác nhận: structured output đi cùng `thinking: adaptive` (soạn kỹ), Gemini nhận được `responseJsonSchema` có `anyOf`/`enum`. `thinkingLevel` chỉ có ở Gemini 3; nếu đặt `GEMINI_MODEL` là dòng 2.5 thì "soạn kỹ" có thể bị từ chối.
-- [Bước 7] `GeneratedQuestion` chưa có trường hình. Câu mẫu có `figureId` thì API cần tra hình theo `sourceId` (hoặc thêm `figureSvg` vào kết quả mock) khi lưu đề. `drawFigure` ở mock tìm hình theo nội dung đề.
+- [Bước 7 – đã xử lý ở bước 9: API tra hình theo `sourceId` khi lưu đề] `GeneratedQuestion` chưa có trường hình. Câu mẫu có `figureId` thì API cần tra hình theo `sourceId` (hoặc thêm `figureSvg` vào kết quả mock) khi lưu đề. `drawFigure` ở mock tìm hình theo nội dung đề.
 - [Bước 6 – đã xử lý] Cả `g7.bieu-thuc-dai-so` và `g7.da-thuc-mot-bien` trong `FOCUS_TOPIC_IDS` đều đã có 20 câu.
 - [Bước 8 → trước khi dùng thật] Bước 8 đã giải lại cả kho và sửa 60 câu, nhưng người rà soát vẫn là model AI và nhìn thấy sẵn đáp án trong lúc rà. Cần một người dạy Toán xem lại, ưu tiên câu Khó và câu có hình.
-- [Bước 9] `recentQuestions` nhận tối đa `RECENT_QUESTIONS_MAX` = 30 câu; API phải cắt danh sách trước khi gọi lớp AI, nếu không đầu vào bị từ chối.
+- [Bước 9 – đã xử lý] `recentQuestions` nhận tối đa `RECENT_QUESTIONS_MAX` = 30 câu; API phải cắt danh sách trước khi gọi lớp AI, nếu không đầu vào bị từ chối.
 - [Bước 8 – đã xử lý] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề đã đủ số lượng (30/30/9/19). Biến `{buoc}` không được hỗ trợ vì kết quả chấm không ghi bước sai; ví dụ trong docs/05 §5 đã đổi theo.
-- [Bước 9] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
-- [Bước 9] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
-- [Bước 4/13] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
+- [Bước 9 – đã xử lý] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
+- [Bước 9 – đã xử lý] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
+- [Bước 4/13 – phần API đã xử lý ở bước 9 bằng `callName`; còn nhãn ô tên trong form học sinh] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
+- [Bước 9 → bước 10] Chưa có nơi lưu xưng hô mặc định của gia sư (F16). `POST /students/:id/reports` nhận `addressTerm`, không gửi thì dùng "cô".
+- [Bước 9 → bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
+- [Bước 9 → bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
+- [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.
+- [Bước 9] Công thức soạn bằng Equation của Word (OMML) không được trích ra khi tải file docx; đề có nhiều công thức nên tải lên dạng PDF hoặc ảnh.
+- [Bước 9] `pnpm audit --prod` báo 1 lỗ hổng mức trung bình ở esbuild, đi theo drizzle-kit.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
 ```markdown

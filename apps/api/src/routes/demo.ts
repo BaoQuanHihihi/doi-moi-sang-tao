@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 import { forbidden } from '../lib/errors'
 import { type AuthVariables, requireAuth } from '../middleware/auth'
 import type { Runtime } from '../runtime'
-import { DEMO_EMAIL, signInDemo } from '../services/demo'
+import { isDemoUser, signInDemo } from '../services/demo'
 import { resetDemoData } from '../services/demoData'
 
 const DEMO_ONLY = 'Chỉ tài khoản dùng thử mới khôi phục được dữ liệu mẫu.'
@@ -22,7 +22,7 @@ export function demoRoutes({ env, db, auth }: Pick<Runtime, 'env' | 'db' | 'auth
     })
     .post('/reset', requireAuth(auth), async (c) => {
       const user = c.get('user')
-      if (user.email !== DEMO_EMAIL) throw forbidden(DEMO_ONLY)
+      if (!isDemoUser(user)) throw forbidden(DEMO_ONLY)
       return c.json({ ok: true as const, ...(await resetDemoData(db, user.id)) }, 200)
     })
 }

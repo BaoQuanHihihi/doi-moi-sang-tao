@@ -57,6 +57,15 @@ const MIN_EXAMS_FOR_TREND = 2
 const isFilledOrSolid = (status: SkillStatus | undefined): boolean =>
   status === 'filled' || status === 'solid'
 
+/** Mã kỹ năng mới chuyển sang Đã lấp/Vững giữa hai thời điểm. */
+export function newlyFilledSkillIds(before: SkillMapLike, after: SkillMapLike): string[] {
+  return [...after]
+    .filter(
+      ([id, { status }]) => isFilledOrSolid(status) && !isFilledOrSolid(before.get(id)?.status),
+    )
+    .map(([id]) => id)
+}
+
 /** Thứ tự kỹ năng theo mục lục (lớp → chủ đề → kỹ năng); mã lạ xếp cuối. */
 const SKILL_ORDER = new Map(SKILLS.map((skill, index) => [skill.id, index]))
 
@@ -108,13 +117,6 @@ export function buildReportSummary(input: BuildReportSummaryInput): ReportSummar
   const hasTrend =
     inPeriod.length >= MIN_EXAMS_FOR_TREND && first !== undefined && last !== undefined
 
-  const newlyFilled = [...input.skillMapAfter]
-    .filter(
-      ([id, state]) =>
-        isFilledOrSolid(state.status) && !isFilledOrSolid(input.skillMapBefore.get(id)?.status),
-    )
-    .map(([id]) => id)
-
   return {
     displayName: student.name.replace(/\s+/g, ' ').trim(),
     grade: student.grade,
@@ -123,7 +125,7 @@ export function buildReportSummary(input: BuildReportSummaryInput): ReportSummar
     examCount: inPeriod.length,
     accuracyStart: hasTrend ? accuracyOf(first) : null,
     accuracyEnd: hasTrend ? accuracyOf(last) : null,
-    filledSkills: toSkillRefs(newlyFilled),
+    filledSkills: toSkillRefs(newlyFilledSkillIds(input.skillMapBefore, input.skillMapAfter)),
     practicingSkills: skillsWithStatus(input.skillMapAfter, 'filling'),
     gapSkills: skillsWithStatus(input.skillMapAfter, 'gap'),
     skillCounts: summarizeSkillMap(input.skillMapAfter),

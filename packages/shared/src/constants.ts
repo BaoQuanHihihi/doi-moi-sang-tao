@@ -19,6 +19,7 @@ export const STUDENT_NOTE_MAX = 500
 export const RESULT_NOTE_MAX = 300
 export const PARENT_MESSAGE_MAX = 900
 export const REPORT_MESSAGE_MAX = 2000
+export const REPORT_PLAN_MAX = 800
 
 /** Giới hạn đầu ra AI (F03, F08). */
 export const RATIONALE_MAX_ITEMS = 3
@@ -29,6 +30,11 @@ export const HISTORY_DIGEST_MAX = 4500
 export const RECENT_QUESTIONS_MAX = 30
 export const ATTACHMENTS_MAX = 5
 export const PHOTO_IMAGES_MAX = 4
+
+/** Giới hạn file tải lên (F13, F14). */
+export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
+export const DOCUMENT_MAX_BYTES = 10 * 1024 * 1024
+export const PDF_MAX_PAGES = 10
 
 /** Nhãn tiếng Việt cho các giá trị liệt kê, dùng chung cho giao diện và câu lệnh AI. */
 export const LEVEL_LABELS = {

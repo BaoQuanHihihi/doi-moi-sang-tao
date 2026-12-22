@@ -27,7 +27,8 @@ Nguyên tắc: **cài bản ổn định mới nhất tại thời điểm làm*
 | Validation | **Zod 4** | 4.x | Schema dùng chung |
 | AI – Claude | **@anthropic-ai/sdk** | mới nhất | Model mặc định `claude-sonnet-5-5`, nhanh `claude-haiku-5-5` |
 | AI – Gemini | **@google/genai** (KHÔNG dùng `@google/generative-ai` đã ngừng phát triển) | mới nhất | Model mặc định `gemini-3.8-flash`, nhanh `gemini-3.5-flash-lite` |
-| Đọc file | `mammoth` (docx → text) | mới nhất | Đính kèm Word |
+| Đọc file | `mammoth` (docx → text), `unpdf` (đếm trang PDF) | mới nhất | Đính kèm Word, PDF |
+| Làm sạch SVG | `sanitize-html` (chế độ XML, danh sách trắng) | mới nhất | Hình AI vẽ |
 | YAML | `yaml` | mới nhất | Đọc dữ liệu mock |
 | Kiểm thử | **Vitest** (unit), **Playwright** (e2e) | mới nhất | Test |
 | Chất lượng mã | **Biome** (lint + format) | mới nhất | Thay ESLint + Prettier |
@@ -48,10 +49,11 @@ de-vua-suc/
 │   │   │   ├── app.ts             # tạo Hono app, gắn middleware, export type AppType
 │   │   │   ├── auth.ts            # Better Auth
 │   │   │   ├── db/ (schema.ts, client.ts, migrate.ts, seed.ts)
-│   │   │   ├── routes/ (students.ts, exams.ts, grading.ts, analysis.ts, skills.ts,
-│   │   │   │            reports.ts, bank.ts, errors.ts, uploads.ts, health.ts, public.ts)
-│   │   │   ├── services/ (suggestion.ts, skillMap.ts, verify.ts, reportSummary.ts, ...)
-│   │   │   └── lib/ (rateLimit.ts, sse.ts, svgSanitize.ts, errors.ts)
+│   │   │   ├── routes/ (students.ts, insights.ts, exams.ts, generate.ts, reports.ts,
+│   │   │   │            library.ts, overview.ts, demo.ts, public.ts)
+│   │   │   ├── services/ (ownership.ts, examStore.ts, aiCalls.ts, generateExam.ts, grading.ts,
+│   │   │   │            analysis.ts, verify.ts, questionEdits.ts, bank.ts, reports.ts, ...)
+│   │   │   └── lib/ (errors.ts, validate.ts, svgSanitize.ts, fileType.ts, ...)
 │   │   └── data/                  # app.db (gitignore), uploads/
 │   └── web/                       # React SPA
 │       ├── index.html  vite.config.ts
@@ -165,22 +167,26 @@ type CommonError = { id: string; skillId: string; label: string; wrongExample: s
 | `GET /students/:id/suggestion?kind=` | Cơ cấu độ khó gợi ý + lý do (F04) |
 | `GET /students/:id/skill-map` | Bản đồ lỗ hổng (F09) |
 | `GET /students/:id/progress` | Chuỗi số liệu cho biểu đồ |
-| `POST /exams/generate` | **SSE**: sự kiện `progress {done,total}`, `question {...}`, `done {examId}`, `error {code,message}` |
+| `POST /exams/generate` | **SSE**: sự kiện `progress {done,total}`, `question {index,question}`, `done {examId,trimmed,missing}`, `error {code,message}` |
 | `GET /exams?studentId=` · `GET/PATCH/DELETE /exams/:id` | Danh sách / chi tiết (kèm câu, chấm, phân tích) / sửa / xóa |
 | `PUT /exams/:id/questions` | Lưu toàn bộ câu sau khi sửa (đặt `verifyStatus=stale` nếu đổi nội dung) |
 | `POST /exams/:id/verify` | F06 |
 | `POST /exams/:id/figure/:questionId` | Sinh SVG minh họa (P2) |
-| `PUT /exams/:id/grading` | Lưu kết quả chấm (F07) → tự gọi phân tích |
+| `PUT /exams/:id/grading` | Lưu kết quả chấm (F07) → tự gọi phân tích → `{ results, analysis, analysisError }`; 409 `grading_changed` nếu đề được chấm lại ở nơi khác trong lúc phân tích |
 | `POST /exams/:id/analyze` | F08 (chạy lại) |
-| `POST /exams/:id/photo-grade` | F14 – multipart ảnh → đề xuất |
+| `POST /exams/:id/photo-grade` | F14 – multipart, trường `images` lặp 1–4 lần → đề xuất |
 | `POST /exams/compose` | Lưu đề tự ghép (F11) |
-| `GET /bank?q=&grade=&level=&skillId=&type=` | Ngân hàng câu hỏi |
-| `POST /uploads` | Tải file đính kèm → `{ fileId, kind, pages?, chars? }` |
+| `GET /bank?q=&grade=&level=&topicId=&skillId=&type=&hasFigure=&limit=&offset=` | Ngân hàng câu hỏi → `{ items, total }` |
+| `POST /uploads` | Tải file đính kèm (multipart, trường `file`) → `{ fileId, name, kind, pages?, chars? }` |
 | `GET /students/:id/reports` · `POST /students/:id/reports` | Lịch sử / tạo báo cáo (F10) |
-| `PATCH /reports/:id` | Sửa tin nhắn; `{share:true}` tạo token; `{revoke:true}` thu hồi |
+| `PATCH /reports/:id` | Sửa tin nhắn (`message`) và phần kế hoạch (`plan`, `null` = ẩn); `{share:true}` tạo token; `{revoke:true}` thu hồi |
 | `GET /public/reports/:token` | Trang báo cáo công khai (không cần đăng nhập) |
 | `GET /dashboard` | Số liệu F15 |
 | `GET /usage` | Lượt AI đã dùng giờ này |
+
+Schema của mọi yêu cầu nằm ở `packages/shared/src/schemas/api.ts`. Lỗi trả `{ error: { code, message, fields? } }`; lỗi AI: `rate_limited` 429, `attachment` 422, `network` 503, `auth`/`invalid_output`/`unknown` 502. Với `POST /exams/generate`, yêu cầu sai trả lỗi HTTP như thường, còn từ lúc gọi AI trở đi mọi lỗi (kể cả hết lượt) là sự kiện SSE `error`.
+
+Ghi nhiều bảng cùng lúc dùng `runBatch` (`apps/api/src/db/batch.ts`), không dùng `db.transaction`: libSQL cục bộ báo `SQLITE_BUSY` khi có yêu cầu khác ghi xen giữa transaction.
 
 Frontend gọi API bằng **Hono RPC client (`hc<AppType>`)** để có kiểu end-to-end; SSE đọc bằng `fetch` + `ReadableStream` (vì cần cookie và POST body).
 

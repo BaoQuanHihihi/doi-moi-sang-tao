@@ -13,8 +13,10 @@ import type { Auth } from '../auth'
 import type { Db } from '../db/client'
 import { students } from '../db/schema'
 import { notFound } from '../lib/errors'
+import { IdParamSchema } from '../lib/params'
 import { validate } from '../lib/validate'
 import { type AuthVariables, requireAuth } from '../middleware/auth'
+import { findStudent, type StudentRow } from '../services/ownership'
 import { computeStudentStats } from '../services/studentStats'
 
 const STUDENT_NOT_FOUND = 'Không tìm thấy học sinh này.'
@@ -34,26 +36,11 @@ const ListQuerySchema = z.object({
     .transform((value) => value === 'true'),
 })
 
-const IdParamSchema = z.object({ id: z.string().trim().min(1).max(100) })
-
-type StudentRow = typeof students.$inferSelect
-
 function toStudent(row: StudentRow) {
   return StudentSchema.parse(row)
 }
 
 export function studentRoutes(db: Db, auth: Auth) {
-  /** Tìm học sinh của đúng gia sư; không có (hoặc của người khác) thì 404. */
-  async function findOwned(tutorId: string, id: string): Promise<StudentRow> {
-    const [row] = await db
-      .select()
-      .from(students)
-      .where(and(eq(students.id, id), eq(students.tutorId, tutorId)))
-      .limit(1)
-    if (!row) throw notFound(STUDENT_NOT_FOUND)
-    return row
-  }
-
   async function summarize(tutorId: string, rows: StudentRow[]): Promise<StudentSummary[]> {
     const stats = await computeStudentStats(db, tutorId, rows)
     return rows.map((row) => {
@@ -102,7 +89,7 @@ export function studentRoutes(db: Db, auth: Auth) {
     })
     .get('/:id', validate('param', IdParamSchema), async (c) => {
       const tutorId = c.get('user').id
-      const row = await findOwned(tutorId, c.req.valid('param').id)
+      const row = await findStudent(db, tutorId, c.req.valid('param').id)
       const [summary] = await summarize(tutorId, [row])
       return c.json({ student: summary }, 200)
     })
@@ -112,7 +99,7 @@ export function studentRoutes(db: Db, auth: Auth) {
       validate('json', StudentPatchSchema),
       async (c) => {
         const tutorId = c.get('user').id
-        const current = await findOwned(tutorId, c.req.valid('param').id)
+        const current = await findStudent(db, tutorId, c.req.valid('param').id)
         const patch = c.req.valid('json')
         const now = Date.now()
         const archivedAt =
@@ -139,7 +126,7 @@ export function studentRoutes(db: Db, auth: Auth) {
     )
     .delete('/:id', validate('param', IdParamSchema), async (c) => {
       const tutorId = c.get('user').id
-      const current = await findOwned(tutorId, c.req.valid('param').id)
+      const current = await findStudent(db, tutorId, c.req.valid('param').id)
       // Đề, kết quả chấm, báo cáo của em bị xóa dây chuyền theo khóa ngoại.
       await db
         .delete(students)

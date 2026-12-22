@@ -11,6 +11,7 @@ import {
   computeSkillMap,
   examSignature,
   type GradedExam,
+  mixOfQuestions,
   suggestMix,
 } from '@dvs/core'
 import { getError } from '@dvs/curriculum'
@@ -24,7 +25,7 @@ import {
   type MockData,
   type MockQuestion,
 } from '@dvs/mock-data'
-import { AnalyzeInputSchema, type ChoiceLetter, ERROR_ID_PATTERN, type Mix } from '@dvs/shared'
+import { AnalyzeInputSchema, type ChoiceLetter, ERROR_ID_PATTERN } from '@dvs/shared'
 import type * as schema from '../db/schema'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -69,17 +70,6 @@ interface Context {
 function vietnamTime(now: number, daysAgo: number, hour: number): number {
   const midnight = Math.floor((now + VN_OFFSET_MS) / DAY_MS) * DAY_MS - VN_OFFSET_MS
   return midnight - daysAgo * DAY_MS + hour * HOUR_MS
-}
-
-function mixOf(questions: readonly MockQuestion[]): Mix {
-  const count = (type: MockQuestion['type'], level: MockQuestion['level']) =>
-    questions.filter((question) => question.type === type && question.level === level).length
-  const levels = (type: MockQuestion['type']) => ({
-    easy: count(type, 'easy'),
-    medium: count(type, 'medium'),
-    hard: count(type, 'hard'),
-  })
-  return { mcq: levels('mcq'), essay: levels('essay') }
 }
 
 function fixture(data: MockData, id: string): MockQuestion {
@@ -229,7 +219,7 @@ async function examRecords(
         gradeOfContent: student.grade,
         topicIds: exam.topicIds,
         skillIds: [],
-        mix: mixOf(fixtures),
+        mix: mixOfQuestions(fixtures),
         focusText: exam.focusText ?? null,
         attachments: [],
         rationale: exam.rationale,

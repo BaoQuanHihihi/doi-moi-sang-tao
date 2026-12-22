@@ -28,6 +28,9 @@ export type QuestionEvent = z.infer<typeof QuestionEventSchema>
 export const DoneEventSchema = z.object({
   type: z.literal('done'),
   examId: IdSchema,
+  /** Số câu AI viết thừa đã bị cắt / số câu còn thiếu so với cơ cấu (F03: báo cho gia sư). */
+  trimmed: z.number().int().nonnegative().default(0),
+  missing: z.number().int().nonnegative().default(0),
 })
 export type DoneEvent = z.infer<typeof DoneEventSchema>
 
