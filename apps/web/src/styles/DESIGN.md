@@ -10,7 +10,7 @@ Quyết định thiết kế cuối cùng của bước 10. Token nằm trong `a
 |---|---|---|
 | Nhãn vở (viền kép) | Cho biết đây là sổ của ai; chứa biểu mẫu đăng nhập | `notebook-label`: `Sidebar`, `AuthLayout` |
 | Tab giấy nối với trang | Mục đang mở | `Sidebar`, `BottomNav` |
-| Lề đỏ, ngày ghi ngoài lề | Danh sách theo thời gian | `RecentActivity`, `NotebookStory` |
+| Lề đỏ, ngày hoặc số thứ tự ghi ngoài lề | Danh sách theo thời gian, các bước có thứ tự | `RecentActivity`, `NotebookStory`, `ExamHistory`, `WizardStep`, `GeneratingScreen` |
 | Dấu mộc | Trạng thái kỹ năng | `StatusStamp` |
 
 Điểm nhấn duy nhất là **dạ quang**. Mọi thứ quanh nó giữ yên: giấy phẳng, đường kẻ mảnh, bóng rất nhẹ.
@@ -35,7 +35,7 @@ Khác với docs/03 và lý do:
 
 - Cam `#FF7A1A`, xanh lá `#2E8B57`, xanh ngọc `#1F8A8A` không đạt AA khi làm **chữ** trên giấy. Cam gốc chỉ làm **nền**, chữ trên nó là mực (5,5:1), không dùng chữ trắng. Chữ trạng thái dùng bản đậm hơn cùng tông; chữ đạt từ 5,6:1 trên `paper`, `sheet` và từ 5:1 trên các nền nhạt `*-wash`, `paper-deep`.
 - docs/03 đặt tên `--color-solid`; ở đây là `mastered` vì `border-solid`, `outline-solid` đã là lớp kiểu viền của Tailwind.
-- Màu trạng thái chỉ dành cho kỹ năng và cảnh báo. Mức độ câu hỏi (`LevelPill`) dùng vạch mực để không lẫn.
+- Màu trạng thái chỉ dành cho kỹ năng và cảnh báo. Mức độ câu hỏi dùng mực để không lẫn: `LevelPill` là vạch mực, thanh cơ cấu đề là ba độ đậm `ink/25`, `ink/55`, `ink`, khó hơn thì đậm hơn.
 
 Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các token trên. Thành phần thêm bằng `pnpm dlx shadcn@latest add` sẽ đúng màu, nhưng vẫn cần chỉnh bo góc, chiều cao 44 px và nhãn tiếng Việt.
 
@@ -61,7 +61,7 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 
 ## 5. Utility riêng
 
-- `bg-grid-paper`: giấy ô li. Chỉ dùng cho đề, bài làm, bản đồ kỹ năng, minh họa; không dùng làm nền trang.
+- `bg-grid-paper`: giấy ô li. Chỉ dùng cho đề (kể cả đầu đề trong bản xem trước, màn hình chờ), bài làm, dải kết quả trên thẻ học sinh, bản đồ kỹ năng, minh họa; không dùng làm nền trang.
 - `highlight-stroke`: nét dạ quang dưới chữ, đặt trên phần tử `inline`. Mỗi trang một lần, ở tiêu đề.
 - `on-cover`: mặt bìa; vòng focus tự đổi sang vàng.
 - `notebook-label`: nhãn vở.
@@ -70,17 +70,21 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 
 | Nhóm | Thành phần |
 |---|---|
-| Khung | `layout/AppShell`, `Sidebar`, `BottomNav`, `TopBar`, `PageHeader`, `ComingSoon` |
+| Khung | `layout/AppShell`, `Sidebar`, `BottomNav`, `TopBar`, `PageHeader`, `ComingSoon`; trang học sinh có `StudentLayout` + `StudentTabs` (tab giấy, cuộn ngang trên điện thoại) |
 | Nội dung | `Sheet` (tờ giấy có tiêu đề), `StatStrip` + `StatCard`, `StudentAvatar`, `AiModeBadge` |
 | Trạng thái | `feedback/EmptyState`, `ErrorState`, `skeletons`, `ConfirmDialog` (2 bước), toast qua `toast.*` của `sonner` |
 | Kỹ năng | `skills/StatusStamp`, `LevelPill` |
+| Số liệu | `Sparkline` (trang trí cạnh con số, không có trục), `charts/ProgressChart` |
+| Nhập liệu nhiều bước | `compose/WizardStep`: mỗi lúc mở một bước, bước đóng tóm tắt lựa chọn trong một dòng |
 | Công thức | `math/MathText` cho `$…$`, `$$…$$`, `**đậm**` |
-| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập |
+| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa |
 
 Quy tắc dùng:
 
 - Mỗi màn hình tối đa một nút cam trong phần nội dung; việc phụ dùng `outline`, `ghost`.
 - Số liệu và danh sách nằm chung một tờ, ngăn bằng đường kẻ. Không cắt thành nhiều thẻ rời.
+- Biểu đồ: mỗi hình một trục tung, khác đơn vị thì tách hai hình chung trục ngang. Chỉ ghi số ở điểm cuối, và có bảng số cho trình đọc màn hình (bọc bảng trong `div.sr-only`, đặt `sr-only` thẳng lên `table` làm trang tràn ngang).
+- Việc hoàn tác được (lưu trữ) thì làm ngay, toast có nút "Hoàn tác". Chỉ việc không lấy lại được mới hỏi 2 bước.
 - Trạng thái luôn có chữ đi kèm màu. `StatusStamp` còn khác nhau ở kiểu viền và nền.
 
 ## 7. Sáng/tối
@@ -90,6 +94,7 @@ Quy tắc dùng:
 ## 8. Chuyển động
 
 - Một đoạn có đạo diễn: trang vở ở màn hình đăng nhập (tô chỗ sai, lời phê, hai dấu tick, đóng mộc), chạy một lần.
+- Màn hình chờ soạn đề: mỗi ô câu hiện ra khi máy chủ báo xong câu đó, nội dung hiện lần lượt rồi mới mở đề. Chuyển động đi theo tiến độ thật, không chạy giả.
 - Còn lại chỉ là phản hồi cho thao tác: mở hộp thoại, nhấn nút. Không cho khối nội dung trượt vào khi tải trang.
 - `prefers-reduced-motion`: CSS tắt mọi animation và transition; `MotionConfig reducedMotion="user"` lo phần Motion.
 

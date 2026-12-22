@@ -45,3 +45,19 @@ test('thất bại thì giữ hộp thoại để thử lại; mở lại luôn 
   await user.click(screen.getByRole('button', { name: 'Xóa học sinh' }))
   expect(screen.getByText('Xóa Minh An?')).toBeTruthy()
 })
+
+test('mở từ nơi khác qua `open`: hủy thì báo lại cho nơi gọi', async () => {
+  const onOpenChange = vi.fn()
+  render(
+    <ConfirmDialog
+      open
+      onOpenChange={onOpenChange}
+      first={{ title: 'Xóa Minh An?', description: 'Xóa kèm 7 đề.' }}
+      second={{ title: 'Không lấy lại được', description: 'Bạn chắc chắn chứ?' }}
+      confirmLabel="Xóa vĩnh viễn"
+      onConfirm={() => undefined}
+    />,
+  )
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Hủy' }))
+  expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false)
+})

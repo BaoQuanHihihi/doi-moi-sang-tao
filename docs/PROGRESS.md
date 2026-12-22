@@ -17,7 +17,7 @@
 
 | Bước | Nội dung | Model · Effort | Trạng thái |
 |---|---|---|---|
-| 0 | [Chuẩn bị máy, cài skill frontend-design](#buoc-0) | (thủ công) | ⬜ |
+| 0 | [Chuẩn bị máy, cài skill frontend-design](#buoc-0) | (thủ công) | ✅ |
 | 1 | [Khởi tạo monorepo và công cụ](#buoc-1) | Sonnet · high | ✅ |
 | 2 | [Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi](#buoc-2) | Opus · xhigh | ✅ |
 | 3 | [Logic thuần (`packages/core`) + unit test](#buoc-3) | Sonnet · high | ✅ |
@@ -28,7 +28,7 @@
 | 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ✅ |
 | 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ✅ |
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ✅ |
-| 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ⬜ |
+| 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ✅ |
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ⬜ |
 | 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ⬜ |
 | 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ⬜ |
@@ -750,7 +750,25 @@ Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chạy pnpm dev ở chế đ�
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 11), commit "step-11: UI học sinh và soạn đề".
 ```
 
-**Nhật ký bước 11:** _(Claude Code điền)_
+**Nhật ký bước 11** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - `/hoc-sinh`: lưới thẻ (sparkline, "Cần chú ý", số đề), tìm không dấu, lọc lớp, hiện em đã lưu trữ; ngăn kéo thêm/sửa; lưu trữ có "Hoàn tác"; xóa xác nhận 2 bước.
+  - `/hoc-sinh/$id`: phần đầu và 5 tab. Tổng quan có ghi chú sửa tại chỗ, phân tích gần nhất, biểu đồ tiến độ, 3 kỹ năng hổng nhất, nút "Soạn đề lấp lỗ hổng". Lịch sử đề ở `/hoc-sinh/$id/lich-su`. Hai tab Bản đồ và Báo cáo là trang tạm (bước 13).
+  - `/hoc-sinh/$id/soan-de`: trình soạn 4 bước, bản xem trước sống, khung "Vì sao đề này?", tải file kéo thả, "Soạn kỹ", mở sẵn kỹ năng từ `?skills=a,b`.
+  - Màn hình chờ theo tiến độ thật từ SSE: "Đã xong n/m câu", Dừng, Thử lại, hỏi trước khi rời trang, xong thì mở `/de/$id`.
+  - Cache: tạo/sửa ghi thẳng hồ sơ vào cache; mọi thay đổi và mọi lượt soạn (kể cả lỗi, dừng) đều làm mới danh sách học sinh, đề, trang tổng quan, lượt AI.
+- File/thư mục chính: `apps/web/src/features/{students,compose}/`, `apps/web/src/routes/_app/hoc-sinh/`, `apps/web/src/components/{charts,ui}/`, `apps/web/src/lib/queries.ts`, `packages/shared/src/schemas/responses.ts`.
+- Phiên bản thư viện mới cài: không có. `apps/web` dùng thêm `@dvs/core` (ước tính thời gian làm bài); `core` và `curriculum` khai báo `sideEffects: false`, đã kiểm tra dữ liệu chương trình không lọt vào gói JS.
+- Kiểm tra đã chạy: `pnpm test` → 51 file, 609 test ✔ · `pnpm typecheck`, `pnpm lint`, `pnpm build` ✔ · Playwright (ngoài repo) ở 1280 và 390 px: thêm học sinh, sửa ghi chú, soạn đề đầu vào cho em mới và đề luyện cho Minh An, lưu trữ, xóa ✔ · ở 1280 px: tải file, dừng, lỗi, mất mạng, hết phiên giữa chừng, trả focus ✔ · đo tràn ngang ở 360/390/1280 px, xem chế độ tối ở 1280 px ✔ · ảnh ở `docs/screenshots/step11-*.png`.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Thử trên một bản chạy riêng (cổng 8788/5174, CSDL tạm, ép chế độ mock) thay cho `pnpm dev`, để không đụng dữ liệu của bản `pnpm dev` đang mở.
+  - Máy chủ gửi nội dung các câu cùng lúc khi cả đề đã hợp lệ, nên trong lúc chờ mỗi ô chỉ ghi "Đã soạn xong"; nội dung hiện lần lượt ở cuối.
+  - Một đề chỉ lấy nội dung của một lớp. Em hổng ở nhiều lớp thì nút "Soạn đề lấp lỗ hổng" chọn lớp hổng nhiều nhất và báo số kỹ năng còn lại.
+  - Mất mạng thì mọi thao tác ghi báo lỗi ngay (`networkMode: 'always'`), không treo rồi tự chạy lại khi có mạng.
+  - Đổi loại đề thì số câu trở về gợi ý của loại đó.
+- Lỗi đã sửa sau rà soát (một agent): lưu một ghi chú làm mất chữ đang gõ ở ô khác; soạn đề lúc mất mạng thì treo; lỗ hổng khác lớp bị bỏ mà không báo; đóng ngăn kéo hoặc hộp xác nhận thì mất focus; bấm lại tab đang mở làm mất yêu cầu đang điền.
+- Tồn đọng: xem mục Vấn đề tồn đọng (chuyển tab mất yêu cầu soạn đề, thứ tự Tab trên điện thoại).
+- Commit: `step-11: UI học sinh và soạn đề` (xem `git log`)
 
 ---
 
@@ -871,10 +889,12 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 8 – đã xử lý] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề đã đủ số lượng (30/30/9/19). Biến `{buoc}` không được hỗ trợ vì kết quả chấm không ghi bước sai; ví dụ trong docs/05 §5 đã đổi theo.
 - [Bước 9 – đã xử lý] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
 - [Bước 9 – đã xử lý] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
-- [Bước 4/13 – phần API đã xử lý ở bước 9 bằng `callName`; còn nhãn ô tên trong form học sinh] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
+- [Bước 4/13 – đã xử lý: API ở bước 9 bằng `callName`, gợi ý ở ô tên trong form học sinh ở bước 11] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
 - [Bước 9 – đã xử lý ở bước 10] Xưng hô mặc định của gia sư (F16) lưu ở `user.address_term`, sửa trong Cài đặt; `POST /students/:id/reports` không gửi `addressTerm` thì dùng giá trị này.
-- [Bước 10 → bước 11] `readSSE` báo lỗi qua `onError`, không qua TanStack Query, nên 401 lúc soạn đề chưa tự chuyển về trang đăng nhập. Nên bọc lượt soạn trong `useMutation` và ném lại lỗi từ `onError`.
+- [Bước 10 – đã xử lý ở bước 11 bằng `useGenerateExam`] `readSSE` báo lỗi qua `onError`, không qua TanStack Query, nên 401 lúc soạn đề chưa tự chuyển về trang đăng nhập. Nên bọc lượt soạn trong `useMutation` và ném lại lỗi từ `onError`.
 - [Bước 10 → bước 15] Gói JS chính 554 kB (177 kB nén), Vite cảnh báo quá 500 kB. Chưa đo thời gian tải trang đầu (mục tiêu < 2 s).
+- [Bước 11] Đang điền yêu cầu soạn đề mà chuyển sang tab khác thì mất phần đã điền. Nếu gia sư thấy phiền thì lưu nháp theo học sinh.
+- [Bước 11 → bước 15] Tab Tổng quan trên điện thoại hiện "Kỹ năng hổng nhất" đầu tiên bằng CSS `order`, nhưng phím Tab và trình đọc màn hình vẫn đi từ "Phân tích gần nhất".
 - [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
 - [Bước 9 → bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
 - [Bước 9 → bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.

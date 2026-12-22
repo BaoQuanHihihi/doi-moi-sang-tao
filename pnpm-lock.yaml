@@ -96,6 +96,9 @@ importers:
       '@dnd-kit/react':
         specifier: ^0.5.4
         version: 0.5.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@dvs/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@dvs/shared':
         specifier: workspace:*
         version: link:../../packages/shared

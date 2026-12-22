@@ -2,7 +2,9 @@ import { describe, expect, test } from 'vitest'
 import {
   formatDaysAgo,
   formatDuration,
+  formatFileSize,
   formatLongDate,
+  formatPercent,
   formatShortDate,
   initialOf,
   searchText,
@@ -36,6 +38,19 @@ test.each([
   [120, '2 phút'],
 ])('formatDuration(%i) = %s', (seconds, text) => {
   expect(formatDuration(seconds)).toBe(text)
+})
+
+test('formatPercent làm tròn', () => {
+  expect(formatPercent(0.625)).toBe('63%')
+  expect(formatPercent(1)).toBe('100%')
+})
+
+test.each([
+  [12, '1 KB'],
+  [1536, '2 KB'],
+  [2.5 * 1024 * 1024, '2,5 MB'],
+])('formatFileSize(%i) = %s', (bytes, text) => {
+  expect(formatFileSize(bytes)).toBe(text)
 })
 
 test('initialOf lấy chữ đầu của tên gọi', () => {

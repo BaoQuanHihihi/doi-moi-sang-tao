@@ -1,7 +1,7 @@
 import { MutationCache, QueryCache, QueryClient, type QueryFilters } from '@tanstack/react-query'
 import { sessionQuery } from './auth'
 import { ApiError, isUnauthorized } from './errors'
-import { healthQuery } from './queries'
+import { curriculumQuery, healthQuery } from './queries'
 
 const STALE_MS = 30 * 1000
 const MAX_RETRIES = 1
@@ -22,13 +22,22 @@ export function createQueryClient(onSignedOut: () => void): QueryClient {
   const queryClient = new QueryClient({
     queryCache: new QueryCache({ onError: handleError }),
     mutationCache: new MutationCache({ onError: handleError }),
-    defaultOptions: { queries: { staleTime: STALE_MS, retry: shouldRetry } },
+    defaultOptions: {
+      queries: { staleTime: STALE_MS, retry: shouldRetry },
+      // Mất mạng thì báo lỗi ngay. Mặc định của thư viện là treo rồi tự chạy lại khi có mạng, nghĩa là
+      // có thể soạn đề hoặc xóa học sinh vào lúc gia sư không còn chờ nữa.
+      mutations: { networkMode: 'always' },
+    },
   })
   return queryClient
 }
 
 /** Khóa không thuộc tài khoản nào, giữ lại khi đổi tài khoản. */
-const SHARED_KEYS: readonly unknown[] = [healthQuery.queryKey[0], sessionQuery.queryKey[0]]
+const SHARED_KEYS: readonly unknown[] = [
+  healthQuery.queryKey[0],
+  sessionQuery.queryKey[0],
+  curriculumQuery.queryKey[0],
+]
 const ACCOUNT_QUERIES: QueryFilters = {
   predicate: ({ queryKey }) => !SHARED_KEYS.includes(queryKey[0]),
 }

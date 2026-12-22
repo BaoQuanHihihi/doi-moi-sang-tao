@@ -22,6 +22,8 @@ export function Toaster() {
           toast:
             'flex w-full items-center gap-3 rounded-lg border border-rule bg-sheet px-4 py-3 font-sans text-sm font-medium text-ink shadow-pop',
           description: 'font-normal text-ink-soft',
+          actionButton:
+            'ml-auto h-9 shrink-0 rounded-md border-[1.5px] border-rule-strong px-3 font-semibold hover:border-ink hover:bg-paper-deep pointer-coarse:h-11',
         },
       }}
     />

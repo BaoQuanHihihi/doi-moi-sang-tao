@@ -19,12 +19,14 @@ import { Route as GuestDangKyRouteImport } from './routes/_guest/dang-ky'
 import { Route as GuestDangNhapRouteImport } from './routes/_guest/dang-nhap'
 import { Route as BaoCaoTokenRouteImport } from './routes/bao-cao/$token'
 import { Route as AppHocSinhIndexRouteImport } from './routes/_app/hoc-sinh/index'
+import { Route as AppHocSinhIdRouteRouteImport } from './routes/_app/hoc-sinh/$id/route'
 import { Route as AppDeIdIndexRouteImport } from './routes/_app/de/$id/index'
 import { Route as AppDeIdChamRouteImport } from './routes/_app/de/$id/cham'
 import { Route as AppDeIdKetQuaRouteImport } from './routes/_app/de/$id/ket-qua'
 import { Route as AppHocSinhIdIndexRouteImport } from './routes/_app/hoc-sinh/$id/index'
 import { Route as AppHocSinhIdBanDoRouteImport } from './routes/_app/hoc-sinh/$id/ban-do'
 import { Route as AppHocSinhIdBaoCaoRouteImport } from './routes/_app/hoc-sinh/$id/bao-cao'
+import { Route as AppHocSinhIdLichSuRouteImport } from './routes/_app/hoc-sinh/$id/lich-su'
 import { Route as AppHocSinhIdSoanDeRouteImport } from './routes/_app/hoc-sinh/$id/soan-de'
 
 const AppRoute = AppRouteImport.update({
@@ -75,6 +77,11 @@ const AppHocSinhIndexRoute = AppHocSinhIndexRouteImport.update({
   path: '/hoc-sinh/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppHocSinhIdRouteRoute = AppHocSinhIdRouteRouteImport.update({
+  id: '/hoc-sinh/$id',
+  path: '/hoc-sinh/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDeIdIndexRoute = AppDeIdIndexRouteImport.update({
   id: '/de/$id/',
   path: '/de/$id/',
@@ -91,24 +98,29 @@ const AppDeIdKetQuaRoute = AppDeIdKetQuaRouteImport.update({
   getParentRoute: () => AppRoute,
 } as any)
 const AppHocSinhIdIndexRoute = AppHocSinhIdIndexRouteImport.update({
-  id: '/hoc-sinh/$id/',
-  path: '/hoc-sinh/$id/',
-  getParentRoute: () => AppRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppHocSinhIdRouteRoute,
 } as any)
 const AppHocSinhIdBanDoRoute = AppHocSinhIdBanDoRouteImport.update({
-  id: '/hoc-sinh/$id/ban-do',
-  path: '/hoc-sinh/$id/ban-do',
-  getParentRoute: () => AppRoute,
+  id: '/ban-do',
+  path: '/ban-do',
+  getParentRoute: () => AppHocSinhIdRouteRoute,
 } as any)
 const AppHocSinhIdBaoCaoRoute = AppHocSinhIdBaoCaoRouteImport.update({
-  id: '/hoc-sinh/$id/bao-cao',
-  path: '/hoc-sinh/$id/bao-cao',
-  getParentRoute: () => AppRoute,
+  id: '/bao-cao',
+  path: '/bao-cao',
+  getParentRoute: () => AppHocSinhIdRouteRoute,
+} as any)
+const AppHocSinhIdLichSuRoute = AppHocSinhIdLichSuRouteImport.update({
+  id: '/lich-su',
+  path: '/lich-su',
+  getParentRoute: () => AppHocSinhIdRouteRoute,
 } as any)
 const AppHocSinhIdSoanDeRoute = AppHocSinhIdSoanDeRouteImport.update({
-  id: '/hoc-sinh/$id/soan-de',
-  path: '/hoc-sinh/$id/soan-de',
-  getParentRoute: () => AppRoute,
+  id: '/soan-de',
+  path: '/soan-de',
+  getParentRoute: () => AppHocSinhIdRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -119,11 +131,13 @@ export interface FileRoutesByFullPath {
   '/dang-ky': typeof GuestDangKyRoute
   '/dang-nhap': typeof GuestDangNhapRoute
   '/bao-cao/$token': typeof BaoCaoTokenRoute
+  '/hoc-sinh/$id': typeof AppHocSinhIdRouteRouteWithChildren
   '/hoc-sinh/': typeof AppHocSinhIndexRoute
   '/de/$id/cham': typeof AppDeIdChamRoute
   '/de/$id/ket-qua': typeof AppDeIdKetQuaRoute
   '/hoc-sinh/$id/ban-do': typeof AppHocSinhIdBanDoRoute
   '/hoc-sinh/$id/bao-cao': typeof AppHocSinhIdBaoCaoRoute
+  '/hoc-sinh/$id/lich-su': typeof AppHocSinhIdLichSuRoute
   '/hoc-sinh/$id/soan-de': typeof AppHocSinhIdSoanDeRoute
   '/de/$id/': typeof AppDeIdIndexRoute
   '/hoc-sinh/$id/': typeof AppHocSinhIdIndexRoute
@@ -141,6 +155,7 @@ export interface FileRoutesByTo {
   '/de/$id/ket-qua': typeof AppDeIdKetQuaRoute
   '/hoc-sinh/$id/ban-do': typeof AppHocSinhIdBanDoRoute
   '/hoc-sinh/$id/bao-cao': typeof AppHocSinhIdBaoCaoRoute
+  '/hoc-sinh/$id/lich-su': typeof AppHocSinhIdLichSuRoute
   '/hoc-sinh/$id/soan-de': typeof AppHocSinhIdSoanDeRoute
   '/de/$id': typeof AppDeIdIndexRoute
   '/hoc-sinh/$id': typeof AppHocSinhIdIndexRoute
@@ -156,11 +171,13 @@ export interface FileRoutesById {
   '/_guest/dang-nhap': typeof GuestDangNhapRoute
   '/bao-cao/$token': typeof BaoCaoTokenRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/hoc-sinh/$id': typeof AppHocSinhIdRouteRouteWithChildren
   '/_app/hoc-sinh/': typeof AppHocSinhIndexRoute
   '/_app/de/$id/cham': typeof AppDeIdChamRoute
   '/_app/de/$id/ket-qua': typeof AppDeIdKetQuaRoute
   '/_app/hoc-sinh/$id/ban-do': typeof AppHocSinhIdBanDoRoute
   '/_app/hoc-sinh/$id/bao-cao': typeof AppHocSinhIdBaoCaoRoute
+  '/_app/hoc-sinh/$id/lich-su': typeof AppHocSinhIdLichSuRoute
   '/_app/hoc-sinh/$id/soan-de': typeof AppHocSinhIdSoanDeRoute
   '/_app/de/$id/': typeof AppDeIdIndexRoute
   '/_app/hoc-sinh/$id/': typeof AppHocSinhIdIndexRoute
@@ -175,11 +192,13 @@ export interface FileRouteTypes {
     | '/dang-ky'
     | '/dang-nhap'
     | '/bao-cao/$token'
+    | '/hoc-sinh/$id'
     | '/hoc-sinh/'
     | '/de/$id/cham'
     | '/de/$id/ket-qua'
     | '/hoc-sinh/$id/ban-do'
     | '/hoc-sinh/$id/bao-cao'
+    | '/hoc-sinh/$id/lich-su'
     | '/hoc-sinh/$id/soan-de'
     | '/de/$id/'
     | '/hoc-sinh/$id/'
@@ -197,6 +216,7 @@ export interface FileRouteTypes {
     | '/de/$id/ket-qua'
     | '/hoc-sinh/$id/ban-do'
     | '/hoc-sinh/$id/bao-cao'
+    | '/hoc-sinh/$id/lich-su'
     | '/hoc-sinh/$id/soan-de'
     | '/de/$id'
     | '/hoc-sinh/$id'
@@ -211,11 +231,13 @@ export interface FileRouteTypes {
     | '/_guest/dang-nhap'
     | '/bao-cao/$token'
     | '/_app/'
+    | '/_app/hoc-sinh/$id'
     | '/_app/hoc-sinh/'
     | '/_app/de/$id/cham'
     | '/_app/de/$id/ket-qua'
     | '/_app/hoc-sinh/$id/ban-do'
     | '/_app/hoc-sinh/$id/bao-cao'
+    | '/_app/hoc-sinh/$id/lich-su'
     | '/_app/hoc-sinh/$id/soan-de'
     | '/_app/de/$id/'
     | '/_app/hoc-sinh/$id/'
@@ -299,6 +321,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHocSinhIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/hoc-sinh/$id': {
+      id: '/_app/hoc-sinh/$id'
+      path: '/hoc-sinh/$id'
+      fullPath: '/hoc-sinh/$id'
+      preLoaderRoute: typeof AppHocSinhIdRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/de/$id/': {
       id: '/_app/de/$id/'
       path: '/de/$id'
@@ -322,48 +351,71 @@ declare module '@tanstack/react-router' {
     }
     '/_app/hoc-sinh/$id/': {
       id: '/_app/hoc-sinh/$id/'
-      path: '/hoc-sinh/$id'
+      path: '/'
       fullPath: '/hoc-sinh/$id/'
       preLoaderRoute: typeof AppHocSinhIdIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppHocSinhIdRouteRoute
     }
     '/_app/hoc-sinh/$id/ban-do': {
       id: '/_app/hoc-sinh/$id/ban-do'
-      path: '/hoc-sinh/$id/ban-do'
+      path: '/ban-do'
       fullPath: '/hoc-sinh/$id/ban-do'
       preLoaderRoute: typeof AppHocSinhIdBanDoRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppHocSinhIdRouteRoute
     }
     '/_app/hoc-sinh/$id/bao-cao': {
       id: '/_app/hoc-sinh/$id/bao-cao'
-      path: '/hoc-sinh/$id/bao-cao'
+      path: '/bao-cao'
       fullPath: '/hoc-sinh/$id/bao-cao'
       preLoaderRoute: typeof AppHocSinhIdBaoCaoRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppHocSinhIdRouteRoute
+    }
+    '/_app/hoc-sinh/$id/lich-su': {
+      id: '/_app/hoc-sinh/$id/lich-su'
+      path: '/lich-su'
+      fullPath: '/hoc-sinh/$id/lich-su'
+      preLoaderRoute: typeof AppHocSinhIdLichSuRouteImport
+      parentRoute: typeof AppHocSinhIdRouteRoute
     }
     '/_app/hoc-sinh/$id/soan-de': {
       id: '/_app/hoc-sinh/$id/soan-de'
-      path: '/hoc-sinh/$id/soan-de'
+      path: '/soan-de'
       fullPath: '/hoc-sinh/$id/soan-de'
       preLoaderRoute: typeof AppHocSinhIdSoanDeRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppHocSinhIdRouteRoute
     }
   }
 }
+
+interface AppHocSinhIdRouteRouteChildren {
+  AppHocSinhIdBanDoRoute: typeof AppHocSinhIdBanDoRoute
+  AppHocSinhIdBaoCaoRoute: typeof AppHocSinhIdBaoCaoRoute
+  AppHocSinhIdLichSuRoute: typeof AppHocSinhIdLichSuRoute
+  AppHocSinhIdSoanDeRoute: typeof AppHocSinhIdSoanDeRoute
+  AppHocSinhIdIndexRoute: typeof AppHocSinhIdIndexRoute
+}
+
+const AppHocSinhIdRouteRouteChildren: AppHocSinhIdRouteRouteChildren = {
+  AppHocSinhIdBanDoRoute: AppHocSinhIdBanDoRoute,
+  AppHocSinhIdBaoCaoRoute: AppHocSinhIdBaoCaoRoute,
+  AppHocSinhIdLichSuRoute: AppHocSinhIdLichSuRoute,
+  AppHocSinhIdSoanDeRoute: AppHocSinhIdSoanDeRoute,
+  AppHocSinhIdIndexRoute: AppHocSinhIdIndexRoute,
+}
+
+const AppHocSinhIdRouteRouteWithChildren =
+  AppHocSinhIdRouteRoute._addFileChildren(AppHocSinhIdRouteRouteChildren)
 
 interface AppRouteChildren {
   AppCaiDatRoute: typeof AppCaiDatRoute
   AppKhoLoiRoute: typeof AppKhoLoiRoute
   AppNganHangRoute: typeof AppNganHangRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppHocSinhIdRouteRoute: typeof AppHocSinhIdRouteRouteWithChildren
   AppHocSinhIndexRoute: typeof AppHocSinhIndexRoute
   AppDeIdChamRoute: typeof AppDeIdChamRoute
   AppDeIdKetQuaRoute: typeof AppDeIdKetQuaRoute
-  AppHocSinhIdBanDoRoute: typeof AppHocSinhIdBanDoRoute
-  AppHocSinhIdBaoCaoRoute: typeof AppHocSinhIdBaoCaoRoute
-  AppHocSinhIdSoanDeRoute: typeof AppHocSinhIdSoanDeRoute
   AppDeIdIndexRoute: typeof AppDeIdIndexRoute
-  AppHocSinhIdIndexRoute: typeof AppHocSinhIdIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -371,14 +423,11 @@ const AppRouteChildren: AppRouteChildren = {
   AppKhoLoiRoute: AppKhoLoiRoute,
   AppNganHangRoute: AppNganHangRoute,
   AppIndexRoute: AppIndexRoute,
+  AppHocSinhIdRouteRoute: AppHocSinhIdRouteRouteWithChildren,
   AppHocSinhIndexRoute: AppHocSinhIndexRoute,
   AppDeIdChamRoute: AppDeIdChamRoute,
   AppDeIdKetQuaRoute: AppDeIdKetQuaRoute,
-  AppHocSinhIdBanDoRoute: AppHocSinhIdBanDoRoute,
-  AppHocSinhIdBaoCaoRoute: AppHocSinhIdBaoCaoRoute,
-  AppHocSinhIdSoanDeRoute: AppHocSinhIdSoanDeRoute,
   AppDeIdIndexRoute: AppDeIdIndexRoute,
-  AppHocSinhIdIndexRoute: AppHocSinhIdIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

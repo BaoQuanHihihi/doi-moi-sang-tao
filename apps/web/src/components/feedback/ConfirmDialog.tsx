@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useRef, useState } from 'react'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -15,8 +15,12 @@ interface ConfirmStep {
 }
 
 interface ConfirmDialogProps {
-  /** Nút mở hộp thoại. */
-  trigger: ReactNode
+  /** Nút mở hộp thoại. Mở từ nơi khác (mục trong menu) thì bỏ trống và dùng `open`. */
+  trigger?: ReactNode
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  /** Khi không có `trigger`: phần tử nhận lại focus lúc hộp thoại đóng. */
+  returnFocusRef?: RefObject<HTMLElement | null>
   /** Bước 1: nói rõ hậu quả. */
   first: ConfirmStep
   /** Bước 2: hỏi lại lần cuối. */
@@ -32,20 +36,29 @@ type Phase = 'first' | 'second' | 'working'
 /** Xác nhận 2 bước cho việc không hoàn tác được (xóa học sinh, khôi phục dữ liệu). */
 export function ConfirmDialog({
   trigger,
+  open: controlledOpen,
+  onOpenChange,
+  returnFocusRef,
   first,
   second,
   confirmLabel,
   onConfirm,
 }: ConfirmDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [ownOpen, setOwnOpen] = useState(false)
+  const open = controlledOpen ?? ownOpen
   const [phase, setPhase] = useState<Phase>('first')
   const cancelRef = useRef<HTMLButtonElement>(null)
   const step = phase === 'first' ? first : second
 
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next)
+    onOpenChange?.(next)
+    // Lần mở sau luôn bắt đầu từ bước 1.
+    if (!next) setPhase('first')
+  }
+
   const changeOpen = (next: boolean) => {
-    if (phase === 'working') return
-    setOpen(next)
-    if (next) setPhase('first')
+    if (phase !== 'working') setOpen(next)
   }
 
   const advance = () => {
@@ -61,14 +74,20 @@ export function ConfirmDialog({
       setOpen(false)
     } catch {
       // Nơi gọi đã báo lỗi bằng toast; giữ hộp thoại mở để bấm lại.
+      setPhase('second')
     }
-    setPhase('second')
   }
 
   return (
     <AlertDialog open={open} onOpenChange={changeOpen}>
-      <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
-      <AlertDialogContent>
+      {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
+      <AlertDialogContent
+        onCloseAutoFocus={(event) => {
+          if (!returnFocusRef) return
+          event.preventDefault()
+          returnFocusRef.current?.focus()
+        }}
+      >
         <div aria-live="polite">
           <p className="text-sm text-ink-soft">Bước {phase === 'first' ? 1 : 2}/2</p>
           <AlertDialogTitle className="mt-1">{step.title}</AlertDialogTitle>

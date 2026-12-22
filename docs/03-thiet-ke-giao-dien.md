@@ -38,6 +38,7 @@ Skill `frontend-design` được quyền tinh chỉnh bảng màu/kiểu chữ n
 | `/hoc-sinh` | Danh sách học sinh | Lưới thẻ học sinh: tên, lớp, chấm tròn màu, sparkline tỉ lệ đúng, nhãn "cần chú ý"; nút thêm học sinh mở ngăn kéo bên phải |
 | `/hoc-sinh/$id` | Tổng quan học sinh | Ghi chú hồ sơ (sửa tại chỗ), phân tích gần nhất, biểu đồ tiến độ, 3 kỹ năng hổng nhất, nút "Soạn đề lấp lỗ hổng" |
 | `/hoc-sinh/$id/soan-de` | Soạn đề | Trình hướng dẫn 4 bước ở cột trái; cột phải là **bản xem trước sống**: cơ cấu đề (thanh Dễ/TB/Khó), thời gian ước tính, khung "Vì sao đề này?" liệt kê lý do từ F04 |
+| `/hoc-sinh/$id/lich-su` | Lịch sử đề | Danh sách đề của em, mới nhất trước: ngày ngoài lề đỏ, tên đề, loại, số câu, chủ đề, đúng x/y, độ vừa sức; đề chưa chấm có nút "Chấm bài" |
 | `/de/$id` | Xem/sửa đề | Trang giấy A4 ở giữa; thanh công cụ (đáp án, cột, in đề, in đáp án, kiểm tra đáp án, chấm bài); bấm vào câu để sửa trong ngăn bên; trạng thái kiểm tra chéo trên từng câu |
 | `/de/$id/cham` | Chấm bài | Thẻ từng câu, nút dấu chấm bài, chip lỗi gợi ý, độ vừa sức, đồng hồ chấm; nút "Chấm từ ảnh" |
 | `/de/$id/ket-qua` | Kết quả & phân tích | Điểm, câu đúng/sai, phân tích AI, gợi ý đề kế tiếp, nút "Soạn đề tiếp theo" |

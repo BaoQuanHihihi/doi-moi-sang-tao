@@ -67,3 +67,16 @@ export const searchText = (text: string): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .replaceAll('đ', 'd')
+
+/** 0.625 → "63%" */
+export const formatPercent = (ratio: number): string => `${Math.round(ratio * 100)}%`
+
+const BYTES_PER_KB = 1024
+
+/** 1536 → "2 KB", 2621440 → "2,5 MB" */
+export function formatFileSize(bytes: number): string {
+  const kilobytes = bytes / BYTES_PER_KB
+  if (kilobytes < BYTES_PER_KB) return `${Math.max(1, Math.round(kilobytes))} KB`
+  const megabytes = (kilobytes / BYTES_PER_KB).toLocaleString('vi-VN', { maximumFractionDigits: 1 })
+  return `${megabytes} MB`
+}
