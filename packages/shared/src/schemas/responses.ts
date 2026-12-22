@@ -5,6 +5,7 @@
 import { z } from 'zod'
 import { DEFAULT_ADDRESS_TERM } from '../constants'
 import { AnalysisSchema } from './analysis'
+import { PublicReportSchema } from './api'
 import { GradeSchema, IdSchema, RatioSchema, TimestampSchema } from './common'
 import { CommonErrorSchema, CustomErrorSchema } from './curriculum'
 import {
@@ -21,6 +22,7 @@ import {
 import { ExamSchema } from './exam'
 import { GradingSchema, QuestionResultSchema } from './grading'
 import { MixSchema } from './mix'
+import { ReportSchema } from './report'
 import { StudentSummarySchema } from './student'
 
 /** Mọi lỗi API trả `{ error: { code, message, fields? } }`. */
@@ -164,6 +166,8 @@ export const SkillMapSchema = z.object({
               questionId: IdSchema.optional(),
               status: ResultStatusSchema,
               note: z.string().optional(),
+              /** Lỗi thường gặp đã gắn khi chấm; tra nhãn ở GET /errors. */
+              errorId: IdSchema.optional(),
             }),
           ),
         }),
@@ -191,6 +195,15 @@ export const ProgressSeriesSchema = z.object({
   ),
 })
 export type ProgressPoint = z.infer<typeof ProgressSeriesSchema>['points'][number]
+
+/** GET /students/:id/reports: mới nhất trước. */
+export const ReportListSchema = z.object({ reports: z.array(ReportSchema) })
+
+/** POST /students/:id/reports và PATCH /reports/:id */
+export const ReportDetailSchema = z.object({ report: ReportSchema })
+
+/** GET /public/reports/:token */
+export const PublicReportDetailSchema = z.object({ report: PublicReportSchema })
 
 /** GET /exams/:id */
 export const ExamDetailSchema = z.object({

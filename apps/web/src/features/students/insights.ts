@@ -1,5 +1,6 @@
 /** Suy ra thông tin hiển thị từ bản đồ lỗ hổng và danh sách đề (logic thuần). */
-import type { ExamListItem, SkillMap, StudentSummary } from '@dvs/shared'
+import type { ExamListItem, Grade, SkillMap, StudentSummary } from '@dvs/shared'
+import { gradeOfSkills, skillsOfGrade } from '@/features/compose/draft'
 import { searchText } from '@/lib/format'
 
 type SkillEntry = SkillMap['topics'][number]['skills'][number]
@@ -37,6 +38,21 @@ export function rankGaps(map: SkillMap): SkillGap[] {
       (a, b) =>
         b.missed - a.missed || b.missed / b.attempts - a.missed / a.attempts || b.lastAt - a.lastAt,
     )
+}
+
+export interface GapSelection {
+  skillIds: string[]
+  grade: Grade
+  /** Kỹ năng đang hổng ở lớp khác, phải soạn đề riêng. */
+  otherCount: number
+}
+
+/** Kỹ năng chọn sẵn cho đề lấp lỗ hổng: một đề chỉ lấy nội dung của một lớp, nên lấy lớp em hổng nhiều nhất. */
+export function selectGaps(gaps: readonly SkillGap[], studentGrade: Grade): GapSelection {
+  const gapIds = gaps.map((gap) => gap.skillId)
+  const grade = gradeOfSkills(gapIds, studentGrade)
+  const skillIds = skillsOfGrade(gapIds, grade)
+  return { skillIds, grade, otherCount: gapIds.length - skillIds.length }
 }
 
 /** Tỉ lệ đúng các đề đã chấm của từng em, cũ → mới (cho sparkline). */

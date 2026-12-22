@@ -45,6 +45,8 @@ export interface SkillHistoryItem {
   questionId: string | undefined
   status: ResultStatus
   note?: string | undefined
+  /** Lỗi thường gặp đã gắn khi chấm. */
+  errorId?: string | undefined
 }
 
 export interface SkillMapSkill {
@@ -73,6 +75,7 @@ function historyOf(state: SkillState | undefined, byExam: ReadonlyMap<string, Gr
       questionId: attempt.questionId,
       status: attempt.status,
       note: result?.note,
+      errorId: result?.errorId,
     }
   })
 }

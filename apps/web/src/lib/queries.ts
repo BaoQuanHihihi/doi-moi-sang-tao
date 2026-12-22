@@ -11,6 +11,7 @@ import {
   type GeneratedExamKind,
   HealthSchema,
   ProgressSeriesSchema,
+  ReportListSchema,
   SkillMapSchema,
   StudentDetailSchema,
   StudentListSchema,
@@ -84,6 +85,15 @@ export const progressQuery = (id: string) =>
     queryFn: async () =>
       (await request(client.students[':id'].progress.$get({ param: { id } }), ProgressSeriesSchema))
         .points,
+  })
+
+/** Báo cáo phụ huynh của một em, mới nhất trước. */
+export const studentReportsQuery = (id: string) =>
+  queryOptions({
+    queryKey: [...studentKey(id), 'reports'],
+    queryFn: async () =>
+      (await request(client.students[':id'].reports.$get({ param: { id } }), ReportListSchema))
+        .reports,
   })
 
 export const examsQuery = queryOptions({

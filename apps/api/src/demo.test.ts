@@ -1,6 +1,6 @@
 /** Dữ liệu demo (docs/04 §3): seed idempotent, chỉ đụng tài khoản demo, đúng tình huống từng em. */
 import { attemptsFromGradedExams, computeSkillMap } from '@dvs/core'
-import type { SkillStatus } from '@dvs/shared'
+import { SkillMapSchema, type SkillStatus } from '@dvs/shared'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import * as schema from './db/schema'
@@ -179,4 +179,20 @@ describe('POST /api/demo/reset', () => {
     expect(await res.json()).toEqual({ ok: true, students: 3, exams: 7, reports: 1 })
     expect((await guest.get('/api/students/demo-minh-an')).status).toBe(200)
   })
+})
+
+test('lịch sử trong bản đồ kỹ năng kèm ghi chú và lỗi đã gắn khi chấm', async () => {
+  const session = server.session()
+  await session.post('/api/demo/login')
+  const map = SkillMapSchema.parse(
+    await (await session.get('/api/students/demo-minh-an/skill-map')).json(),
+  )
+  const history = map.topics.flatMap((topic) => topic.skills).flatMap((skill) => skill.history)
+  expect(history).toContainEqual(
+    expect.objectContaining({
+      status: 'wrong',
+      note: 'Em cộng cả cơ số, câu a ra 6 mũ 6',
+      errorId: 'g6.luy-thua.err.cong-ca-co-so',
+    }),
+  )
 })

@@ -10,7 +10,7 @@ Quyết định thiết kế cuối cùng của bước 10. Token nằm trong `a
 |---|---|---|
 | Nhãn vở (viền kép) | Cho biết đây là sổ của ai; chứa biểu mẫu đăng nhập | `notebook-label`: `Sidebar`, `AuthLayout` |
 | Tab giấy nối với trang | Mục đang mở | `Sidebar`, `BottomNav` |
-| Lề đỏ, ngày hoặc số thứ tự ghi ngoài lề | Danh sách theo thời gian, các bước có thứ tự | `RecentActivity`, `NotebookStory`, `ExamHistory`, `WizardStep`, `GeneratingScreen`, `QuestionCard`, `ReviewList` |
+| Lề đỏ, ngày hoặc số thứ tự ghi ngoài lề | Danh sách theo thời gian, các bước có thứ tự | `RecentActivity`, `NotebookStory`, `ExamHistory`, `WizardStep`, `GeneratingScreen`, `QuestionCard`, `ReviewList`, `TopicRow`, `SkillDrawer`, `ReportHistory`, `HandwrittenNote` |
 | Dấu mộc | Trạng thái kỹ năng | `StatusStamp` |
 
 Điểm nhấn duy nhất là **dạ quang**. Mọi thứ quanh nó giữ yên: giấy phẳng, đường kẻ mảnh, bóng rất nhẹ.
@@ -30,6 +30,8 @@ Quyết định thiết kế cuối cùng của bước 10. Token nằm trong `a
 | `pen-red` / `pen-blue` | `#B8322A` / `#2458C6` | `#FF8B80` / `#8FB4FF` | Lỗi, xóa, lời phê / vòng focus, bài làm |
 | `gap`, `filling`, `filled` | `#A8420A`, `#146A6A`, `#1F6B41` | `#FF9A52`, `#5CC7C7`, `#6FCF97` | Đang hổng, đang lấp, đã lấp |
 | `mastered` | `#1F6B41` | `#6FCF97` | Vững (dấu mộc nền đặc) |
+| `--leaf` (chỉ là biến CSS) | `#2E8B57` | giữ nguyên | Pha vào `sheet` làm nền ô Đã lấp (22%) và Vững (40%) trên bản đồ; không làm chữ |
+| `--marker-wet` (chỉ là biến CSS) | `#FFD84D` | `#6B5C22` | Vệt dạ quang còn ướt khi ô kỹ năng đổi trạng thái |
 
 Khác với docs/03 và lý do:
 
@@ -66,13 +68,28 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 - `on-cover`: mặt bìa; vòng focus tự đổi sang vàng.
 - `notebook-label`: nhãn vở.
 - `light-paper`: giữ bộ màu sáng cho một khối kể cả khi giao diện tối. Dùng cho tờ đề và nền của hình SVG, vì nét hình vẽ bằng mực đậm.
-- `pen-stroke`: nét bút vẽ dần khi vừa chấm một câu (`GradeMark animated`).
+- `pen-stroke`: nét bút vẽ dần khi vừa chấm một câu (`GradeMark animated`), khi vẽ mũi tên và khoanh điểm trên phiếu liên lạc.
+- `marker-sweep`: vệt vàng quét qua ô rồi khô thành màu trạng thái. `stamp-press`: đóng mộc ngay sau đó. Cả hai đọc `--sweep-delay` để các ô chạy lần lượt.
 
 ### Trang đề và bản in (`exam-paper.css`)
 
 - `exam-paper` đặt chữ có chân, cỡ 17 px trên màn hình và 12 pt khi in. Tờ giấy rộng 210 mm, lề 2 cm, trên điện thoại thì lề co lại.
 - `@page` lo khổ A4, lề 2 cm và số trang. Khi in, trang luôn dùng `color-scheme: light`; thiếu dòng này thì in từ giao diện tối sẽ có lề đen.
 - Thành phần không thuộc tờ đề phải có `print:hidden`.
+
+### Bản đồ lỗ hổng (`features/skill-map`)
+
+- Bản đồ là tờ giấy ô li được tô dần: ô chưa kiểm tra để trống, ô đã kiểm tra tô kín theo trạng thái, càng chắc càng đậm. Mỗi ô có dấu mộc kèm chữ nên không cần chú giải.
+- Cạnh dấu mộc là dấu đúng, sai, bỏ trống của từng đề, cũ tới mới: gia sư thấy ngay vì sao ô có trạng thái đó.
+- Chủ đề chưa có bài làm gập thành một dòng với các ô vuông trống, để phần đã làm luôn nằm trên cùng.
+
+### Phiếu liên lạc (`features/public-report`)
+
+- Ba màu mực, mỗi màu một người viết: **đen** là phần in sẵn, **bút xanh** (`font-remark`, `pen-blue`) là phần gia sư điền, **bút đỏ** là điểm. Không dùng màu nào khác ngoài màu trạng thái kỹ năng.
+- Chữ viết tay cao dòng 32 px, chân chữ nằm trên dòng kẻ. Đổi cỡ chữ hoặc đệm trên của `HandwrittenNote` thì phải chụp lại để kiểm tra.
+- Điểm cuối kỳ được khoanh khi giữ nguyên hoặc tăng; giảm thì chỉ có mũi tên.
+- Câu chữ nói về đúng kỳ báo cáo ("Tính đến 20/12", "đề cuối kỳ"), không viết "tới nay", vì phụ huynh có thể mở lại sau nhiều tuần.
+- Không có nút cam: phụ huynh chỉ đọc.
 
 ## 6. Thành phần
 
@@ -81,13 +98,14 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 | Khung | `layout/AppShell`, `Sidebar`, `BottomNav`, `TopBar`, `PageHeader`, `ComingSoon`; trang học sinh có `StudentLayout` + `StudentTabs` (tab giấy, cuộn ngang trên điện thoại) |
 | Nội dung | `Sheet` (tờ giấy có tiêu đề), `StatStrip` + `StatCard`, `StudentAvatar`, `AiModeBadge` |
 | Trạng thái | `feedback/EmptyState`, `ErrorState`, `skeletons`, `ConfirmDialog` (2 bước), toast qua `toast.*` của `sonner` |
-| Kỹ năng | `skills/StatusStamp`, `LevelPill` |
+| Kỹ năng | `skills/StatusStamp`, `LevelPill`; bản đồ có `skill-map/SkillCell`, `TopicRow`, `SkillDrawer` |
+| Phiếu liên lạc | `public-report/Slip` (khung in viền kép), `HandwrittenNote`, `FilledField`, `ScorePanel` |
 | Số liệu | `Sparkline` (trang trí cạnh con số, không có trục), `charts/ProgressChart` |
 | Nhập liệu nhiều bước | `compose/WizardStep`: mỗi lúc mở một bước, bước đóng tóm tắt lựa chọn trong một dòng |
 | Công thức | `math/MathText` cho `$…$`, `$$…$$`, `**đậm**` |
 | Chấm bài | `GradeMark`: dấu đúng, sai, bỏ trống nét vẽ tay, luôn có nhãn chữ |
 | Kết quả | `results/ScoreSheet`: khung "Điểm, Nhận xét" như góc trên tờ bài kiểm tra |
-| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa (`size="wide"` khi có cột xem trước); `ui/select` là ô chọn của trình duyệt viết lại theo token |
+| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa (`size="wide"` khi có cột xem trước, `dismissOnOutsideClick` khi chỉ để xem); `ui/select` là ô chọn của trình duyệt viết lại theo token |
 
 Quy tắc dùng:
 
@@ -105,6 +123,8 @@ Quy tắc dùng:
 
 - Một đoạn có đạo diễn: trang vở ở màn hình đăng nhập (tô chỗ sai, lời phê, hai dấu tick, đóng mộc), chạy một lần.
 - Màn hình chờ soạn đề: mỗi ô câu hiện ra khi máy chủ báo xong câu đó, nội dung hiện lần lượt rồi mới mở đề. Chuyển động đi theo tiến độ thật, không chạy giả.
+- Bản đồ lỗ hổng: mở trang thì tô lại những ô mà đề chấm gần nhất đã làm đổi trạng thái, lần lượt từng ô.
+- Phiếu liên lạc: vẽ mũi tên, khoanh điểm, đóng mộc "Đã lấp", chạy một lần.
 - Còn lại chỉ là phản hồi cho thao tác: mở hộp thoại, nhấn nút. Không cho khối nội dung trượt vào khi tải trang.
 - `prefers-reduced-motion`: CSS tắt mọi animation và transition; `MotionConfig reducedMotion="user"` lo phần Motion.
 
@@ -112,6 +132,7 @@ Quy tắc dùng:
 
 - Vùng chạm từ 44 px trên màn hình cảm ứng; nút `sm` cao 36 px chỉ dành cho chuột.
 - Focus: viền 2,5 px xanh mực, vàng trên bìa.
+- Nút biến mất sau khi bấm (Lưu, Thu hồi) thì dùng `useFocusWhenLost` để focus không rơi về đầu trang.
 - Có liên kết "Tới nội dung chính"; biểu mẫu sai thì focus nhảy tới ô sai đầu tiên; hộp xác nhận đặt focus vào "Hủy".
 
 ## 10. Giọng văn

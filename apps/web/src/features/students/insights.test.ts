@@ -1,6 +1,6 @@
 import type { ExamListItem, SkillMap } from '@dvs/shared'
 import { describe, expect, test } from 'vitest'
-import { accuracyByStudent, filterStudents, latestGraded, rankGaps } from './insights'
+import { accuracyByStudent, filterStudents, latestGraded, rankGaps, selectGaps } from './insights'
 
 type Status = 'correct' | 'wrong' | 'skipped'
 
@@ -44,6 +44,22 @@ describe('rankGaps', () => {
       'sai-1-tren-2',
     ])
     expect(rankGaps(map)[0]).toMatchObject({ topicTitle: 'Lũy thừa', missed: 2, attempts: 2 })
+  })
+})
+
+test('selectGaps: lấy lớp hổng nhiều nhất, báo số kỹ năng của lớp khác', () => {
+  const gaps = ['g6.a.x', 'g7.b.y', 'g6.a.z'].map((skillId) => ({
+    skillId,
+    title: skillId,
+    topicTitle: '',
+    missed: 1,
+    attempts: 1,
+    lastAt: 1,
+  }))
+  expect(selectGaps(gaps, 7)).toEqual({
+    skillIds: ['g6.a.x', 'g6.a.z'],
+    grade: 6,
+    otherCount: 1,
   })
 })
 

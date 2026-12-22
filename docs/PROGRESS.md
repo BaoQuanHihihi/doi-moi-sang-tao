@@ -30,7 +30,7 @@
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ✅ |
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ✅ |
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ✅ |
-| 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ⬜ |
+| 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ✅ |
 | 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ⬜ |
 | 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ⬜ |
 | 16 | [Rà soát cuối theo đặc tả](#buoc-16) | Opus · xhigh | ⬜ |
@@ -830,7 +830,25 @@ Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: xem bản �
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 13), commit "step-13: bản đồ lỗ hổng và báo cáo phụ huynh".
 ```
 
-**Nhật ký bước 13:** _(Claude Code điền)_
+**Nhật ký bước 13** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - `/hoc-sinh/$id/ban-do`: bản đồ là tờ giấy ô li được tô dần; mỗi ô có dấu mộc trạng thái và dấu đúng/sai của từng đề. Có dòng tóm tắt, lọc lớp và chủ đề, nút "Soạn đề lấp lỗ hổng", biểu đồ tiến độ.
+  - Bấm ô mở ngăn lịch sử (ngày, đề, đúng/sai, lỗi, ghi chú) và nút "Luyện kỹ năng này".
+  - `/hoc-sinh/$id/bao-cao`: chọn 2, 4, 8 tuần hoặc tự chọn ngày; sửa tin nhắn, đếm ký tự, sao chép; sửa hoặc ẩn kế hoạch; tạo, sao chép, thu hồi liên kết; số liệu đối chiếu và lịch sử báo cáo.
+  - `/bao-cao/$token`: phiếu liên lạc in trên giấy vở, mực đen là phần in, bút xanh là gia sư, bút đỏ là điểm. Có trang riêng khi liên kết sai hoặc đã thu hồi, thẻ Open Graph, `noindex` và `no-referrer`.
+  - API: lịch sử trong bản đồ kỹ năng trả thêm `errorId`.
+- File/thư mục chính: `apps/web/src/features/{skill-map,reports,public-report}/`, `apps/web/src/routes/bao-cao/$token.tsx`, `apps/web/src/lib/{clipboard,openGraph,useFocusWhenLost}.ts`, `apps/web/src/styles/app.css`, `apps/api/src/services/students.ts`, `packages/shared/src/schemas/responses.ts`.
+- Phiên bản thư viện mới cài: không có.
+- Kiểm tra đã chạy: `pnpm test` → 64 file, 685 test ✔ · `pnpm typecheck`, `pnpm lint`, `pnpm build` ✔ · Playwright (ngoài repo, chế độ mock, CSDL tạm): bản đồ của Minh An và Gia Hân, tạo báo cáo cho Gia Hân, sửa, sao chép, chia sẻ, ẩn kế hoạch, thu hồi; mở liên kết trong trình duyệt không đăng nhập, trang không chứa email, tên gia sư, ghi chú hồ sơ hay mã học sinh ✔ · tràn ngang 0 ở 390 và 1280 px, sáng và tối (phiếu liên lạc đo thêm ở 360 px) · học sinh chưa có bài nào ✔ · 24 ảnh ở `docs/screenshots/step13-*.png`.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Hiệu ứng tô dạ quang chạy khi mở trang, ở những ô mà đề chấm gần nhất làm đổi trạng thái (tính lại bản đồ khi bỏ đề đó). Trạng thái chỉ đổi sau khi chấm ở trang khác, nên nếu chỉ chờ đổi tại chỗ thì gia sư gần như không bao giờ thấy.
+  - Chủ đề chưa có bài làm gập thành một dòng, có nút "Mở tất cả". Ô lọc Lớp chỉ liệt kê các lớp có trên bản đồ.
+  - "Số buổi" trong đề bài hiện là "Số đề đã chấm", vì ứng dụng không lưu số buổi dạy.
+  - Trên phiếu, khung điểm đứng trước lời nhắn để phụ huynh thấy ngay khi mở từ Zalo.
+  - Sao chép tin đã sửa thì lưu luôn bản đó. Tạo liên kết thì lưu phần đang sửa trong cùng yêu cầu, để trang phụ huynh đúng như gia sư đang thấy.
+- Lỗi đã sửa sau khi tự thử và sau rà soát (một agent): phiếu tràn khung ở 360 px; phiếu ghi "tới nay" và "đề gần nhất" trong khi số liệu dừng ở cuối kỳ; focus rơi về đầu trang sau khi lưu, chia sẻ, thu hồi; chuyển tab làm mất phần đang sửa (nay hỏi trước khi rời); lỗi của lần tạo trước còn hiện khi đã đổi khoảng thời gian; tắt kế hoạch rồi lưu là xóa hẳn mà không báo trước.
+- Tồn đọng: xem mục Vấn đề tồn đọng (xem trước liên kết trên Zalo, ẩn kế hoạch là xóa).
+- Commit: `step-13: bản đồ lỗ hổng và báo cáo phụ huynh` (xem `git log`)
 
 ---
 
@@ -918,8 +936,10 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
 - [Bước 9 – đã xử lý ở bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
 - [Bước 12] Sửa đáp án câu tự luận sau khi đã chấm thì chỉ có thông báo lúc lưu, không có dải nhắc ở trang đề và trang kết quả như câu trắc nghiệm. Muốn có thì API phải lưu cờ "cần chấm lại".
-- [Bước 12 → bước 13] Lịch sử trong bản đồ kỹ năng chỉ trả `note`, không trả nhãn lỗi đã gắn khi chấm. Muốn hiện nguyên nhân sai thì thêm nhãn lỗi vào API.
-- [Bước 9 → bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
+- [Bước 12 – đã xử lý ở bước 13 bằng `errorId`] Lịch sử trong bản đồ kỹ năng chỉ trả `note`, không trả nhãn lỗi đã gắn khi chấm. Muốn hiện nguyên nhân sai thì thêm nhãn lỗi vào API.
+- [Bước 9 – đã xử lý ở bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
+- [Bước 13 → bước 15] Thẻ Open Graph riêng của `/bao-cao/:token` do JavaScript điền, nên trình đọc liên kết không chạy JavaScript (Zalo) chỉ thấy thẻ chung trong `index.html`. Khi API phục vụ bản web đã build, cần chèn thẻ theo từng báo cáo từ máy chủ; `og:image` cần tên miền thật.
+- [Bước 13] Ẩn kế hoạch rồi lưu là xóa hẳn khỏi báo cáo (giao diện có báo trước). Muốn bật lại được thì API phải lưu riêng cờ ẩn/hiện.
 - [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.
 - [Bước 9] Công thức soạn bằng Equation của Word (OMML) không được trích ra khi tải file docx; đề có nhiều công thức nên tải lên dạng PDF hoặc ảnh.
 - [Bước 9] `pnpm audit --prod` báo 1 lỗ hổng mức trung bình ở esbuild, đi theo drizzle-kit.

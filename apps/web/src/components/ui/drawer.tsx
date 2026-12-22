@@ -13,12 +13,14 @@ interface DrawerProps {
   returnFocusRef: RefObject<HTMLElement | null>
   /** `wide`: đủ chỗ cho biểu mẫu và bản xem trước cạnh nhau trên máy tính. */
   size?: 'default' | 'wide'
+  /** Ngăn kéo chỉ để xem: bấm ra ngoài thì đóng, vì không có gì để mất. */
+  dismissOnOutsideClick?: boolean
   children: ReactNode
 }
 
 /**
- * Ngăn kéo bên phải cho biểu mẫu dài; trên điện thoại chiếm cả màn hình. Bấm ra ngoài không đóng,
- * để lỡ tay không mất phần đang gõ; đóng bằng nút X hoặc Esc.
+ * Ngăn kéo bên phải cho biểu mẫu dài; trên điện thoại chiếm cả màn hình. Mặc định bấm ra ngoài
+ * không đóng, để lỡ tay không mất phần đang gõ; đóng bằng nút X hoặc Esc.
  */
 export function Drawer({
   open,
@@ -27,6 +29,7 @@ export function Drawer({
   description,
   returnFocusRef,
   size = 'default',
+  dismissOnOutsideClick = false,
   children,
 }: DrawerProps) {
   return (
@@ -34,7 +37,9 @@ export function Drawer({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className={overlayClass} />
         <DialogPrimitive.Content
-          onInteractOutside={(event) => event.preventDefault()}
+          onInteractOutside={(event) => {
+            if (!dismissOnOutsideClick) event.preventDefault()
+          }}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             returnFocusRef.current?.focus()

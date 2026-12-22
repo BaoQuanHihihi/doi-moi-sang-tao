@@ -15,6 +15,12 @@ const shortDate = new Intl.DateTimeFormat('vi-VN', {
   day: 'numeric',
   month: 'numeric',
 })
+const fullDate = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: TIME_ZONE,
+  day: 'numeric',
+  month: 'numeric',
+  year: 'numeric',
+})
 const clock = new Intl.DateTimeFormat('vi-VN', {
   timeZone: TIME_ZONE,
   hour: '2-digit',
@@ -28,6 +34,9 @@ export const formatLongDate = (time: number) => capitalize(longDate.format(time)
 
 /** "22/12" */
 export const formatShortDate = (time: number) => shortDate.format(time)
+
+/** "22/12/2026" */
+export const formatFullDate = (time: number) => fullDate.format(time)
 
 /** "14:05" */
 export const formatClock = (time: number) => clock.format(time)

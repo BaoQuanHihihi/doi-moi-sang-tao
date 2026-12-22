@@ -36,6 +36,7 @@
   /* Dạ quang và bút */
   --highlight: #ff7a1a;
   --marker: #ffd84d;
+  --marker-wet: #ffd84d;
   --on-highlight: #1b2a41;
   --pen-red: #b8322a;
   --pen-blue: #2458c6;
@@ -47,6 +48,8 @@
   --filling-wash: #dcf0ee;
   --filled: #1f6b41;
   --filled-wash: #dff1e4;
+  /* Xanh lá vở: chỉ làm nền ô đã lấp, vững (không đủ tương phản để làm chữ) */
+  --leaf: #2e8b57;
   --mastered: #1f6b41;
   --on-mastered: #fffefb;
 
@@ -73,6 +76,7 @@
   --grid-major: rgb(133 165 214 / 0.17);
   --margin-red: #a8474b;
 
+  --marker-wet: #6b5c22;
   --on-highlight: #14171f;
   --pen-red: #ff8b80;
   --pen-blue: #8fb4ff;
@@ -278,12 +282,44 @@
   }
 }
 
+/*
+ * Tô dạ quang một ô kỹ năng vừa đổi trạng thái: vệt vàng còn ướt quét từ trái sang rồi khô lại thành
+ * màu trạng thái (màu nền của chính phần tử). `--sweep-delay` để các ô lần lượt được tô.
+ */
+@utility marker-sweep {
+  animation: marker-sweep 950ms var(--ease-pen) var(--sweep-delay, 0ms) both;
+}
+
+@keyframes marker-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+    background-color: var(--marker-wet);
+  }
+  55% {
+    clip-path: inset(0);
+    background-color: var(--marker-wet);
+  }
+}
+
+/* Đóng mộc xuống sau khi vệt dạ quang quét qua. */
+@utility stamp-press {
+  animation: stamp-press 200ms ease-in calc(var(--sweep-delay, 0ms) + 600ms) both;
+}
+
+@keyframes stamp-press {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
 /* biome-ignore-start lint/complexity/noImportantStyles: phải thắng mọi lớp animate-* và transition-* của Tailwind */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

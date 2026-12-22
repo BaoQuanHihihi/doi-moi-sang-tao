@@ -6,10 +6,9 @@ import { ErrorState } from '@/components/feedback/ErrorState'
 import { Sheet } from '@/components/Sheet'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { gradeOfSkills, skillsOfGrade } from '@/features/compose/draft'
 import { formatShortDate } from '@/lib/format'
 import { skillMapQuery, studentQuery } from '@/lib/queries'
-import { rankGaps, type SkillGap } from '../insights'
+import { rankGaps, type SkillGap, selectGaps } from '../insights'
 
 const GAPS_SHOWN = 3
 
@@ -32,11 +31,7 @@ interface GapListProps {
 }
 
 function GapList({ gaps, studentId, studentGrade }: GapListProps) {
-  // Một đề chỉ lấy nội dung của một lớp: chọn lớp em hổng nhiều nhất và nói rõ phần còn lại.
-  const gapIds = gaps.map((gap) => gap.skillId)
-  const grade = gradeOfSkills(gapIds, studentGrade)
-  const selectedIds = skillsOfGrade(gapIds, grade)
-  const otherCount = gapIds.length - selectedIds.length
+  const { skillIds, grade, otherCount } = selectGaps(gaps, studentGrade)
   return (
     <>
       <ul className="divide-y divide-rule">
@@ -49,7 +44,7 @@ function GapList({ gaps, studentId, studentGrade }: GapListProps) {
           <Link
             to="/hoc-sinh/$id/soan-de"
             params={{ id: studentId }}
-            search={{ skills: selectedIds.join(',') }}
+            search={{ skills: skillIds.join(',') }}
           >
             <PencilLine aria-hidden />
             Soạn đề lấp lỗ hổng
@@ -57,8 +52,8 @@ function GapList({ gaps, studentId, studentGrade }: GapListProps) {
         </Button>
         {otherCount > 0 ? (
           <p className="text-center text-sm text-pretty text-ink-soft">
-            Chọn sẵn {selectedIds.length} kỹ năng lớp {grade}. Còn {otherCount} kỹ năng lớp khác,
-            cần soạn đề riêng.
+            Chọn sẵn {skillIds.length} kỹ năng lớp {grade}. Còn {otherCount} kỹ năng lớp khác, cần
+            soạn đề riêng.
           </p>
         ) : (
           gaps.length > GAPS_SHOWN && (
