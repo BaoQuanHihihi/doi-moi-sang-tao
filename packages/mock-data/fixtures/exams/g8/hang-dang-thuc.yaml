@@ -156,7 +156,7 @@ questions:
     choices: ["$x^2 + 8x + 4$", "$x^2$", "$x^2 - 4x + 4$", "$x^2 + 4$"]
     answer: D
     solution: "$x^2 + 4x + 4 - 4x = x^2 + 4$."
-    distractors: { A: null, B: g8.hang-dang-thuc.err.khong-thuoc-hang-dang-thuc, C: null }
+    distractors: { A: null, B: null, C: g8.hang-dang-thuc.err.khong-thuoc-hang-dang-thuc }
 
   - id: g8-hdt-011
     skillId: g8.hang-dang-thuc.binh-phuong-tong-hieu

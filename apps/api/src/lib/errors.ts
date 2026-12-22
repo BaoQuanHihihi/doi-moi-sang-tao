@@ -34,6 +34,8 @@ export class AppError extends Error {
 export const unauthorized = () =>
   new AppError(401, 'unauthorized', 'Bạn cần đăng nhập để tiếp tục.')
 
+export const forbidden = (message: string) => new AppError(403, 'forbidden', message)
+
 export const notFound = (what = 'Không tìm thấy dữ liệu.') => new AppError(404, 'not_found', what)
 
 export function errorBody(code: string, message: string, fields?: FieldIssue[]): ErrorBody {

@@ -34,7 +34,7 @@ questions:
     level: medium
     type: mcq
     target: chia cho số âm mà không đổi chiều
-    text: "Tập nghiệm của $-2x + 6 > 0$ là:"
+    text: "Nghiệm của bất phương trình $-2x + 6 > 0$ là:"
     choices: ["$x < -3$", "$x > 3$", "$x < 3$", "$x > -3$"]
     answer: C
     solution: "$-2x > -6$ nên $x < 3$."
@@ -72,7 +72,7 @@ questions:
     level: hard
     type: mcq
     target: làm tròn lên khi ẩn là số tự nhiên
-    text: "Bạn có $200000$ đồng, mỗi quyển sách giá $37000$ đồng. Mua được nhiều nhất bao nhiêu quyển?"
+    text: "Bạn Minh có $200000$ đồng, mỗi quyển sách giá $37000$ đồng. Mua được nhiều nhất bao nhiêu quyển?"
     choices: ["$7$", "$6$", "$4$", "$5$"]
     answer: D
     solution: '$37000x \le 200000$ nên $x \le 5{,}4$; $x$ tự nhiên nên $x = 5$.'

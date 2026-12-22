@@ -11,7 +11,7 @@ questions:
     choices: ['$\frac{3}{5}$', '$\frac{4}{5}$', '$\frac{4}{3}$', '$\frac{3}{4}$']
     answer: B
     solution: "Cạnh đối góc $B$ là $AC = 4$."
-    distractors: { A: g9.he-thuc-luong.err.nham-doi-ke, C: null, D: g9.he-thuc-luong.err.tan-nguoc }
+    distractors: { A: g9.he-thuc-luong.err.nham-doi-ke, C: null, D: null }
 
   - id: g9-htl-002
     skillId: g9.he-thuc-luong.goc-phu-nhau
@@ -19,11 +19,10 @@ questions:
     type: mcq
     target: cho sin hai góc phụ nhau bằng nhau
     text: '$\sin 35^\circ$ bằng:'
-    choices: ['$\cos 35^\circ$', '$\sin 55^\circ$', '$\cos 55^\circ$', '$\cos 145^\circ$']
+    choices: ['$\cos 35^\circ$', '$\sin 55^\circ$', '$\cos 55^\circ$', '$\tan 55^\circ$']
     answer: C
     solution: "Hai góc phụ nhau: sin góc này bằng cos góc kia."
-    distractors:
-      { A: null, B: g9.he-thuc-luong.err.sin-bang-sin, D: g9.he-thuc-luong.err.nham-bu-voi-phu }
+    distractors: { A: null, B: g9.he-thuc-luong.err.sin-bang-sin, D: null }
 
   - id: g9-htl-003
     skillId: g9.he-thuc-luong.goc-dac-biet
@@ -57,8 +56,7 @@ questions:
     choices: ["$4$ km", '$2\sqrt{3}$ km', "$8$ km", "$2$ km"]
     answer: D
     solution: '$h = 4 \cdot \sin 30^\circ = 2$.'
-    distractors:
-      { A: g9.he-thuc-luong.err.goc-nang-sai, B: g9.he-thuc-luong.err.cos-thay-sin, C: null }
+    distractors: { A: null, B: g9.he-thuc-luong.err.cos-thay-sin, C: null }
 
   - id: g9-htl-006
     skillId: g9.he-thuc-luong.may-tinh

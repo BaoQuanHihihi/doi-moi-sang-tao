@@ -1,41 +1,378 @@
-# Kịch bản phân tích kết quả cho chế độ mock (docs/05 §5). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 24 kịch bản.
-# Mock chọn kịch bản có điều kiện `when` khớp và cụ thể nhất (nhiều điều kiện nhất); mẫu nào cần
-# biến không có dữ liệu (ví dụ {ky_nang_yeu_2} khi em chỉ yếu một kỹ năng) thì bị bỏ qua.
+# Kịch bản phân tích kết quả cho chế độ mock (docs/05 §5).
+#
+# Cách chọn: lọc các kịch bản thỏa mọi điều kiện `when`, lấy `priority` cao nhất, rồi kịch bản nhiều điều
+# kiện nhất, rồi thứ tự trong file. Kịch bản cần biến không có dữ liệu (ví dụ {ky_nang_tot} khi kỹ năng nào
+# cũng có câu sai) thì bị bỏ qua, nên luôn có kịch bản mặc định ở cuối.
+#   Lưới chung (priority 0): {quá dễ, vừa sức, quá khó} × {dưới một nửa, từ một nửa, từ 80%} × {có, không ghi chú}
+#   Tình huống đặc biệt (priority 1–3): bỏ trống nhiều, sai hết trắc nghiệm/tự luận, chỉ sai câu khó, sai dấu…
+#
+# Quy tắc viết: chỉ khẳng định điều suy ra được từ `when` và biến; điều còn lại nói là "có thể", "nên hỏi lại".
+# `nextSuggestion` còn được đưa vào tin nhắn phụ huynh (kế hoạch tuần tới) nên viết gọn, không chê trách em.
 # Biến: {ten} {lop} {ti_le} {so_dung} {tong_cau} {chu_de} {ky_nang_yeu_1} {ky_nang_yeu_2}
-#       {ky_nang_tot} {ghi_chu_noi_bat} {so_bo_trong} {thoi_gian}
+#       {ky_nang_tot} {ghi_chu_noi_bat} {so_bo_trong}
+#       {thoi_gian} là thời gian GIA SƯ CHẤM, không phải thời gian em làm bài: đừng dùng để nhận xét em.
 # Biến của nhận xét từng câu: {ten} {cau} {ky_nang} {muc} {ghi_chu} {loi}
 itemNotes:
-  withNote: "Câu {cau} ({ky_nang}): gia sư ghi «{ghi_chu}». Nên cho em làm lại một câu cùng dạng với số nhỏ hơn và nói to từng bước."
+  withNote: "Câu {cau} ({ky_nang}): gia sư ghi «{ghi_chu}». Cho em làm lại một câu cùng dạng với số nhỏ hơn và nói to từng bước."
   noNote: "Câu {cau} ({ky_nang}) sai nhưng chưa có ghi chú, nên chưa đủ thông tin để biết em sai ở bước nào."
   skipped: "Câu {cau} ({ky_nang}) bị bỏ trống: có thể em chưa biết bắt đầu từ đâu hoặc không đủ thời gian."
-  correctWithNote: "Câu {cau} em làm đúng; ghi chú «{ghi_chu}» cho thấy vẫn nên luyện thêm vài câu cho chắc."
+  correctWithNote: "Câu {cau} em làm đúng, gia sư ghi «{ghi_chu}». Đề sau có thể cho một câu cùng dạng để xem em còn giữ được không."
+
 scenarios:
-  - id: too-hard-low
-    when: { fit: hard, accuracyMax: 0.5 }
+  # ==================== Quá khó ====================
+  - id: hard-low-notes
+    when: { fit: hard, accuracyMax: 0.499, hasNotes: true }
     overview: >-
-      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Em làm được các câu áp dụng trực tiếp
-      nhưng còn lúng túng ở {ky_nang_yeu_1}; đề này nặng hơn sức em ở các câu nhiều bước.
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này đang nặng so với sức em. Chỗ vướng rõ nhất là
+      «{ky_nang_yeu_1}». Ghi chú «{ghi_chu_noi_bat}» cho thấy em nhầm ngay ở quy tắc, chưa phải do bài dài.
     patterns:
-      - "Sai lặp lại ở kỹ năng {ky_nang_yeu_1}"
-      - "Dễ bỏ dở khi bài có từ hai bước trở lên"
+      - "Chưa chắc quy tắc ở kỹ năng «{ky_nang_yeu_1}»"
+      - "Kỹ năng «{ky_nang_yeu_2}» cũng có câu chưa làm được"
     nextSuggestion: >-
-      Đề sau nên giảm câu khó, thêm câu dễ về {ky_nang_yeu_1}. Tách bài nhiều bước thành các ý nhỏ
-      a), b) để em lấy lại tự tin trước khi nâng độ khó.
-  - id: careless-good-student
-    when: { fit: easy, accuracyMin: 0.8 }
+      Giảm câu khó, bắt đầu bằng ba, bốn câu dễ về «{ky_nang_yeu_1}» với số nhỏ. Bài nhiều bước thì tách thành
+      ý a), b) để em làm chắc từng ý.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Quay về ví dụ số nhỏ, cho em viết đủ phép tính ra rồi tự rút lại quy tắc."
+
+  - id: hard-low-no-notes
+    when: { fit: hard, accuracyMax: 0.499, hasNotes: false }
     overview: >-
-      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này hơi nhẹ so với sức em. Em nắm chắc
-      {ky_nang_tot}; các lỗi còn lại chủ yếu do làm vội.
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này đang nặng so với sức em. Câu sai tập trung ở
+      «{ky_nang_yeu_1}», nhưng chưa có ghi chú nên chưa rõ em sai do không nhớ quy tắc hay do tính nhầm.
     patterns:
-      - "Làm nhanh nhưng đôi khi bỏ qua bước kiểm tra lại"
+      - "Chưa làm được các câu về «{ky_nang_yeu_1}»"
     nextSuggestion: >-
-      Có thể tăng thêm câu khó, kết hợp nhiều kiến thức của {chu_de}. Nhắc em dành một phút cuối để
-      soát lại phép tính.
-  - id: default
+      Giảm câu khó, thêm câu dễ về «{ky_nang_yeu_1}» và yêu cầu em viết đủ từng dòng. Khi chấm, ghi lại bước sai
+      đầu tiên của em để đề sau nhắm trúng hơn.
+
+  - id: hard-mid-notes
+    when: { fit: hard, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: true }
     overview: >-
-      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) ở chủ đề {chu_de}. Kết quả này phản ánh khá sát
-      mức hiện tại của em.
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) dù đề được đánh giá là quá khó, như vậy phần nền của em
+      không yếu. Điểm cần gỡ là «{ky_nang_yeu_1}», gia sư ghi «{ghi_chu_noi_bat}».
+    patterns:
+      - "Vướng ở kỹ năng «{ky_nang_yeu_1}» khi đề nâng độ khó"
+    nextSuggestion: >-
+      Bớt một câu khó, thay bằng câu trung bình về «{ky_nang_yeu_1}». Giữ một câu khó cuối đề để em vẫn có chỗ
+      thử sức.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Cho em chữa lại đúng bước này trước, chưa cần làm lại cả bài."
+
+  - id: hard-mid-no-notes
+    when: { fit: hard, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) với một đề quá sức, kết quả này là đáng khen. Phần chưa
+      qua được là «{ky_nang_yeu_1}»; chưa có ghi chú nên cần hỏi em vướng ở bước nào.
+    patterns:
+      - "Mất điểm ở kỹ năng «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Hạ nhẹ độ khó, thêm câu trung bình về «{ky_nang_yeu_1}». Cho em giải miệng lại một câu sai trước khi làm
+      đề mới.
+
+  - id: hard-high-notes
+    when: { fit: hard, accuracyMin: 0.8, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) nhưng gia sư vẫn thấy đề quá khó, nghĩa là em làm được mà
+      tốn sức. Ghi chú cần để ý: «{ghi_chu_noi_bat}».
+    patterns:
+      - "Làm được bài khó nhưng chưa thành thạo, dễ sót ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Giữ dạng bài, hạ một bậc độ khó để em làm quen tay và nhanh hơn. Câu nào em mất nhiều thời gian thì cho
+      làm lại sau vài ngày.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Em gần đúng rồi, chỉ cần soát lại riêng bước này."
+
+  - id: hard-high-no-notes
+    when: { fit: hard, accuracyMin: 0.8, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) ở một đề được đánh giá là quá khó. Kết quả tốt nhưng nên
+      hỏi xem em tự làm trọn vẹn hay phải gợi ý, vì hai trường hợp cần đề kế tiếp khác nhau.
     patterns: []
     nextSuggestion: >-
-      Giữ cơ cấu độ khó tương tự ở đề sau và thêm một, hai câu cùng dạng với các câu em còn sai để
-      kiểm tra lại.
+      Hạ nhẹ độ khó để em làm trơn tru các dạng của {chu_de}, rồi mới quay lại mức này. Ghi chú câu nào em cần
+      gợi ý.
+
+  # ==================== Vừa sức ====================
+  - id: ok-low-notes
+    when: { fit: ok, accuracyMax: 0.499, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Mức độ đề hợp với em nhưng còn lỗ hổng ở
+      «{ky_nang_yeu_1}»: gia sư ghi «{ghi_chu_noi_bat}». Lấp được chỗ này thì kết quả sẽ lên nhanh.
+    patterns:
+      - "Hiểu chưa đúng ở kỹ năng «{ky_nang_yeu_1}»"
+      - "Cần kiểm tra lại cả kỹ năng «{ky_nang_yeu_2}»"
+    nextSuggestion: >-
+      Dành đầu buổi ôn lại «{ky_nang_yeu_1}» bằng hai ví dụ một đúng, một sai để em tự chỉ ra chỗ khác nhau. Đề
+      sau giữ mức này, thêm câu dễ cùng kỹ năng.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Đưa em một lời giải sai giống hệt và để em tìm lỗi."
+
+  - id: ok-low-no-notes
+    when: { fit: ok, accuracyMax: 0.499, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Đề vừa sức mà sai hơn một nửa thì nhiều khả năng em
+      thiếu một kiến thức nền, trước hết nên xem «{ky_nang_yeu_1}». Chưa có ghi chú nên chưa kết luận được
+      nguyên nhân.
+    patterns:
+      - "Nhiều câu chưa đúng, rõ nhất ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Cho em làm lại hai câu sai ngay trước mặt gia sư để thấy bước vướng. Đề sau thêm câu dễ về
+      «{ky_nang_yeu_1}», bớt câu khó.
+
+  - id: ok-mid-notes
+    when: { fit: ok, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này vừa sức. Phần nền đã có, điểm cần sửa là
+      «{ky_nang_yeu_1}» với ghi chú «{ghi_chu_noi_bat}».
+    patterns:
+      - "Còn nhầm ở kỹ năng «{ky_nang_yeu_1}»"
+      - "Chưa chắc kỹ năng «{ky_nang_yeu_2}»"
+    nextSuggestion: >-
+      Giữ cơ cấu đề, thay hai câu bằng câu về «{ky_nang_yeu_1}» ở mức dễ và trung bình. Trước khi tính, cho em
+      nói quy tắc sẽ dùng.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Cho em làm thêm hai câu tương tự, câu sau đổi số để chắc là em hiểu chứ không nhớ."
+
+  - id: ok-mid-no-notes
+    when: { fit: ok, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này vừa sức. Câu chưa đúng nằm nhiều ở
+      «{ky_nang_yeu_1}»; chưa có ghi chú nên nên xem lại bài giấy để biết em sai cách làm hay sai phép tính.
+    patterns:
+      - "Mất điểm chủ yếu ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Giữ độ khó như đề này, thêm một, hai câu về «{ky_nang_yeu_1}» để kiểm tra lại. Lần chấm tới nên ghi ngắn
+      nguyên nhân cho các câu sai.
+
+  - id: ok-high-notes
+    when: { fit: ok, accuracyMin: 0.8, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), em đang tiến triển tốt ở {chu_de}. Chỗ còn sót là
+      «{ky_nang_yeu_1}», gia sư ghi «{ghi_chu_noi_bat}».
+    patterns:
+      - "Chỉ còn sót ở kỹ năng «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Cho em làm lại đúng dạng «{ky_nang_yeu_1}» một lần nữa sau vài ngày để chắc là đã nhớ. Phần còn lại có thể
+      nâng nhẹ độ khó.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Đây là câu hiếm hoi em sót, chữa ngay trong buổi là đủ."
+
+  - id: ok-high-no-notes
+    when: { fit: ok, accuracyMin: 0.8, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề vừa sức và em xử lý tốt phần lớn các dạng của
+      {chu_de}. Em nắm chắc «{ky_nang_tot}».
+    patterns: []
+    nextSuggestion: >-
+      Giữ cơ cấu này, thay một câu trung bình bằng câu khó để em thử sức. Xen lại dạng cũ sau một, hai tuần để
+      em không quên.
+
+  # ==================== Quá dễ ====================
+  - id: easy-low-notes
+    when: { fit: easy, accuracyMax: 0.499, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) dù đề được đánh giá là quá dễ. Hai điều này trái nhau,
+      nên vấn đề có thể ở cách làm bài hơn là kiến thức. Ghi chú «{ghi_chu_noi_bat}» là chỗ nên hỏi em trước.
+    patterns:
+      - "Sai cả ở câu được coi là dễ, nhất là «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Chưa vội tăng độ khó. Cho em làm một đề ngắn cùng mức, yêu cầu viết đủ các bước và tự soát lại trước khi
+      nộp.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Hỏi em đọc lại đề và giải miệng, xem em sai vì vội hay vì chưa hiểu."
+
+  - id: easy-low-no-notes
+    when: { fit: easy, accuracyMax: 0.499, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) nhưng đề lại được đánh giá là quá dễ. Nên xem lại đánh
+      giá độ vừa sức, hoặc hỏi em hôm đó có mệt hay làm vội không, vì chưa có ghi chú nào giải thích.
+    patterns:
+      - "Kết quả và đánh giá độ khó chưa khớp nhau"
+    nextSuggestion: >-
+      Giữ nguyên độ khó thêm một đề nữa và ghi chú nguyên nhân từng câu sai. Có đủ thông tin rồi mới quyết định
+      tăng hay giảm.
+
+  - id: easy-mid-notes
+    when: { fit: easy, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) ở một đề nhẹ so với sức em. Điểm mất đi là đáng tiếc:
+      gia sư ghi «{ghi_chu_noi_bat}» ở phần «{ky_nang_yeu_1}».
+    patterns:
+      - "Mất điểm ở câu trong tầm tay, phần «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Tăng một ít câu khó để em tập trung hơn, kèm hai câu dễ về «{ky_nang_yeu_1}» phải đúng tuyệt đối. Tập cho em
+      thói quen thay kết quả vào đề để thử lại.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Câu này em làm được; tập cho em dừng lại soát riêng bước hay nhầm."
+
+  - id: easy-mid-no-notes
+    when: { fit: easy, accuracyMin: 0.5, accuracyMax: 0.799, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Đề nhẹ so với sức em mà vẫn mất điểm ở
+      «{ky_nang_yeu_1}», nên cần xem bài giấy để phân biệt làm vội với chưa hiểu.
+    patterns:
+      - "Còn sai ở câu không khó, phần «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Tăng nhẹ độ khó nhưng giữ một, hai câu cơ bản về «{ky_nang_yeu_1}». Khi chấm nên ghi rõ em sai do tính hay do
+      hiểu sai.
+
+  - id: easy-high-notes
+    when: { fit: easy, accuracyMin: 0.8, hasNotes: true }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này nhẹ so với sức em. Em nắm chắc «{ky_nang_tot}»;
+      câu còn sai do «{ghi_chu_noi_bat}».
+    patterns:
+      - "Lỗi còn lại nằm ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Tăng câu khó, ưu tiên bài phối hợp nhiều kiến thức của {chu_de}. Dành vài phút cuối cho em tự soát lại bài
+      theo từng dòng.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Em hiểu bài, chỉ cần chữa đúng chỗ này."
+
+  - id: easy-high-no-notes
+    when: { fit: easy, accuracyMin: 0.8, hasNotes: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), đề này nhẹ so với sức em. Em nắm chắc «{ky_nang_tot}» và
+      đã sẵn sàng cho bài khó hơn.
+    patterns: []
+    nextSuggestion: >-
+      Bớt câu áp dụng trực tiếp, thêm câu khó và bài toán có lời văn của {chu_de}. Nếu đề sau vẫn nhẹ thì có thể
+      sang chủ đề mới.
+
+  # ==================== Tình huống đặc biệt ====================
+  - id: perfect-easy
+    priority: 3
+    when: { fit: easy, accuracyMin: 1 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) và đề còn nhẹ so với em. Ở {chu_de}, luyện thêm mức này
+      không còn nhiều tác dụng.
+    patterns: []
+    nextSuggestion: >-
+      Chuyển sang câu khó và bài toán thực tế của {chu_de}, hoặc bắt đầu chủ đề tiếp theo. Thỉnh thoảng xen lại vài
+      câu cũ để em giữ nhịp.
+
+  - id: perfect
+    priority: 3
+    when: { accuracyMin: 1 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Em nắm được các kỹ năng có trong đề về {chu_de}; một đề đúng
+      hết là dấu hiệu tốt, cần thêm một đề nữa để khẳng định.
+    patterns: []
+    nextSuggestion: >-
+      Giữ dạng bài nhưng đổi cách hỏi và thêm một câu khó, để chắc là em hiểu chứ không nhớ mẫu. Nếu vẫn đúng hết thì
+      chuyển chủ đề.
+
+  - id: none-correct
+    priority: 3
+    when: { accuracyMax: 0 }
+    overview: >-
+      {ten} chưa làm đúng câu nào trong {tong_cau} câu của đề này. Với kết quả như vậy, đề chưa đo được em biết gì ở
+      {chu_de}, nên dừng luyện đề và quay lại phần lý thuyết ngắn.
+    patterns:
+      - "Chưa có nền để làm dạng «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Buổi tới ôn lại «{ky_nang_yeu_1}» bằng ví dụ mẫu, làm cùng em hai câu đầu. Đề sau thật ngắn, toàn câu dễ để em có
+      vài câu đúng.
+
+  - id: many-skipped
+    priority: 2
+    when: { skippedMin: 3 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) và bỏ trống {so_bo_trong} câu. Bỏ trống nhiều thường do em
+      không biết bắt đầu hoặc hết giờ, khác với làm sai, nên cần hỏi em trước khi kết luận.
+    patterns:
+      - "Bỏ trống {so_bo_trong} câu"
+      - "Phần chưa làm được rơi nhiều vào «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Rút ngắn đề và tách câu dài thành ý nhỏ, ý đầu thật dễ để em có chỗ bắt đầu. Tập cho em ghi ra điều đã biết dù
+      chưa giải được cả bài.
+
+  - id: careless-sign
+    priority: 2
+    when: { accuracyMin: 0.6, noteKeywords: ["sai dấu", "đổi dấu", "nhầm dấu", "quên dấu"] }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), cách giải nhìn chung đúng hướng. Điểm mất đi có liên quan
+      đến dấu: gia sư ghi «{ghi_chu_noi_bat}». Đây là lỗi thao tác, sửa được bằng thói quen viết.
+    patterns:
+      - "Sai dấu khi biến đổi, dù chọn đúng cách làm"
+      - "Mất điểm ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Giữ hoặc tăng nhẹ độ khó, nhưng yêu cầu em đặt ngoặc trước khi trừ rồi mới bỏ ngoặc đổi dấu. Mỗi bài thay nghiệm
+      vào đề để tự kiểm tra.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Cho em viết lại đúng dòng đó, có ngoặc, rồi thay kết quả vào đề để thử."
+
+  - id: careless-rush
+    priority: 2
+    when: { accuracyMin: 0.6, noteKeywords: ["ẩu", "vội", "chép nhầm", "đọc lướt", "không soát"] }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Theo ghi chú «{ghi_chu_noi_bat}», em mất điểm vì làm nhanh
+      hơn là vì không biết làm.
+    patterns:
+      - "Làm vội, bỏ qua bước soát lại"
+    nextSuggestion: >-
+      Giữ số câu nhưng thêm yêu cầu: gạch chân dữ kiện trước khi làm và soát lại một lượt trước khi nộp. Có thể thêm một
+      câu khó để em chậm lại.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Cho em tự tìm lỗi trong bài của mình trước khi gia sư chỉ ra."
+
+  - id: mcq-all-wrong
+    priority: 1
+    when: { mcqAllWrong: true, essayAllWrong: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}), trong đó chưa được câu trắc nghiệm nào nhưng vẫn có câu tự
+      luận đúng. Em có thể đang chọn theo cảm giác, hoặc bị phương án gần đúng đánh lừa.
+    patterns:
+      - "Chưa đúng câu trắc nghiệm nào"
+      - "Hay vướng ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Với câu trắc nghiệm, cho em giải ra nháp trước rồi mới nhìn phương án. Khi chữa, để em nói vì sao ba phương án còn
+      lại sai.
+
+  - id: essay-all-wrong
+    priority: 1
+    when: { essayAllWrong: true, mcqAllWrong: false }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}); có câu trắc nghiệm đúng nhưng phần tự luận chưa được câu nào.
+      Em nhận ra được đáp án, còn tự viết lời giải từ đầu đến cuối thì chưa vững.
+    patterns:
+      - "Chưa hoàn thành được câu tự luận nào"
+      - "Cần luyện trình bày ở «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Thêm câu tự luận dễ, cho sẵn khung lời giải để em điền tiếp rồi bỏ dần khung. Chấm theo từng bước để em thấy mình
+      đúng đến đâu.
+
+  - id: only-hard-wrong
+    priority: 1
+    when: { onlyHardWrong: true, accuracyMin: 0.5 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}): các câu dễ và trung bình đều đúng, chỉ vướng ở câu khó. Nền
+      của em đã chắc, phần cần tập là phối hợp nhiều bước ở «{ky_nang_yeu_1}».
+    patterns:
+      - "Chỉ mất điểm ở câu khó"
+    nextSuggestion: >-
+      Bớt câu dễ, thêm câu khó về «{ky_nang_yeu_1}» có gợi ý bước đầu. Khi chữa, cho em nói kế hoạch giải trước khi đặt
+      bút tính.
+    itemNote: "Câu {cau} ({ky_nang}): «{ghi_chu}». Câu khó nên chữa theo kế hoạch: cần tìm gì, đã có gì, thiếu bước nào."
+
+  - id: repeated-skill
+    priority: 1
+    when: { sameSkillMissedMin: 3 }
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Có ít nhất ba câu chưa đúng cùng thuộc «{ky_nang_yeu_1}», nên
+      đây là lỗ hổng thật chứ không phải nhầm một lần.
+    patterns:
+      - "Sai lặp lại nhiều câu ở kỹ năng «{ky_nang_yeu_1}»"
+    nextSuggestion: >-
+      Tạm gác phần khác, dành trọn một buổi cho «{ky_nang_yeu_1}»: ôn quy tắc, làm mẫu, rồi năm câu từ dễ đến trung
+      bình. Đề sau chỉ kiểm tra lại đúng kỹ năng này.
+
+  - id: diagnostic-low
+    priority: 1
+    when: { kind: diagnostic, accuracyMax: 0.499 }
+    overview: >-
+      Bài đầu vào: {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}). Đề đầu vào để tìm điểm xuất phát, không phải để
+      chấm điểm. Chỗ nên bắt đầu là «{ky_nang_yeu_1}».
+    patterns:
+      - "Cần lấp trước: «{ky_nang_yeu_1}»"
+      - "Tiếp theo: «{ky_nang_yeu_2}»"
+    nextSuggestion: >-
+      Chọn một, hai kỹ năng để lấp trước, bắt đầu từ «{ky_nang_yeu_1}» với câu dễ. Chưa cần ôn hết {chu_de} cùng lúc.
+
+  # ==================== Mặc định ====================
+  - id: default
+    overview: >-
+      {ten} làm đúng {so_dung}/{tong_cau} câu ({ti_le}) ở {chu_de}. Nên xem lại từng câu chưa đúng cùng em trước khi
+      sang đề mới.
+    patterns: []
+    nextSuggestion: >-
+      Giữ cơ cấu độ khó tương tự ở đề sau và thêm một, hai câu cùng dạng với các câu em còn sai để kiểm tra lại.

@@ -11,23 +11,18 @@ questions:
     choices: ["$M(-5; 3)$", "$M(5; -3)$", "$M(3; 5)$", "$M(-3; 5)$"]
     answer: D
     solution: "Viết hoành độ trước, tung độ sau."
-    distractors:
-      {
-        A: g8.ham-so-bac-nhat.err.dao-hoanh-tung,
-        B: g8.ham-so-bac-nhat.err.dao-hoanh-tung,
-        C: null,
-      }
+    distractors: { A: null, B: g8.ham-so-bac-nhat.err.dao-hoanh-tung, C: null }
 
   - id: g8-hsbn-002
     skillId: g8.ham-so-bac-nhat.gia-tri-ham-so
     level: easy
     type: mcq
-    target: hiểu f(a) là f nhân với a
+    target: quên số hạng tự do khi thay x
     text: "Cho $y = f(x) = 3x - 1$. Giá trị $f(2)$ là:"
     choices: ["$31$", "$6$", "$5$", "$1$"]
     answer: C
     solution: '$f(2) = 3 \cdot 2 - 1 = 5$.'
-    distractors: { A: null, B: g8.ham-so-bac-nhat.err.hieu-f-la-thua-so, D: null }
+    distractors: { A: null, B: null, D: null }
 
   - id: g8-hsbn-003
     skillId: g8.ham-so-bac-nhat.nhan-biet-ham-bac-nhat

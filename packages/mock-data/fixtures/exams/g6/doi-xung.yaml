@@ -76,12 +76,12 @@ questions:
     target: đếm số ô từ mép hình thay vì từ trục
     text: |
       Trên lưới ô vuông, đường thẳng dọc $d$ là trục đối xứng của một hình. Ở bên trái $d$ có điểm $A$ cách $d$ $5$ ô và điểm $B$ cách $d$ $2$ ô, hai điểm cùng nằm trên một hàng. Gọi $A'$, $B'$ là hai điểm đối xứng với $A$, $B$ qua $d$. Khoảng cách giữa $A$ và $B'$ là:
-    choices: ["$3$ ô", "$10$ ô", "$4$ ô", "$7$ ô"]
+    choices: ["$3$ ô", "$10$ ô", "$5$ ô", "$7$ ô"]
     answer: D
     solution: "$B'$ ở bên phải $d$, cách $d$ $2$ ô, còn $A$ ở bên trái cách $5$ ô nên $AB' = 5 + 2 = 7$ ô."
     distractors:
-      A: g6.doi-xung.err.chep-thay-vi-lat
-      B: null
+      A: null
+      B: g6.doi-xung.err.chep-thay-vi-lat
       C: g6.doi-xung.err.dem-o-tu-mep-hinh
 
   - id: g6-dx-007

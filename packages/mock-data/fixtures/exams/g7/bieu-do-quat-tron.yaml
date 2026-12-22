@@ -85,12 +85,12 @@ questions:
     skillId: g7.bieu-do-quat-tron.tinh-so-luong
     level: hard
     type: mcq
-    target: chia tổng số cho tỉ lệ phần trăm
+    target: nhân với tỉ lệ phần trăm khi cần tìm tổng số
     text: 'Theo biểu đồ quạt, $20\%$ sách trong thư viện là truyện tranh, tương ứng $160$ quyển. Thư viện có tất cả bao nhiêu quyển?'
     choices: ["$32$", "$800$", "$200$", '$3\,200$']
     answer: B
     solution: '$160 : 20\% = 800$ quyển.'
-    distractors: { A: g7.bieu-do-quat-tron.err.lay-phan-tram-lam-so-luong, C: null, D: null }
+    distractors: { A: null, C: null, D: null }
 
   - id: g7-quat-007
     skillId: g7.bieu-do-quat-tron.doc-bieu-do-quat

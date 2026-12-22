@@ -2,16 +2,20 @@ import { fileURLToPath } from 'node:url'
 import { getEnv } from '../env'
 import { createRuntime } from '../runtime'
 import { DEMO_EMAIL, ensureDemoUser } from '../services/demo'
+import { resetDemoData } from '../services/demoData'
 
 /**
- * Seed tạm thời: chỉ tạo tài khoản demo (idempotent).
- * Bước 8 sẽ nạp đủ học sinh, đề và báo cáo mẫu.
+ * `pnpm db:seed`: tạo tài khoản demo nếu chưa có, rồi xóa và tạo lại toàn bộ dữ liệu của tài khoản đó.
+ * Chạy bao nhiêu lần cũng ra cùng một kết quả; không đụng tới tài khoản khác.
  */
 async function main(): Promise<void> {
   const runtime = createRuntime(getEnv())
   try {
-    await ensureDemoUser(runtime.auth, runtime.env.betterAuthSecret)
-    console.log(`Đã có tài khoản demo: ${DEMO_EMAIL}`)
+    const tutorId = await ensureDemoUser(runtime.auth, runtime.env.betterAuthSecret)
+    const counts = await resetDemoData(runtime.db, tutorId)
+    console.log(
+      `Đã nạp dữ liệu demo cho ${DEMO_EMAIL}: ${counts.students} học sinh, ${counts.exams} đề, ${counts.reports} báo cáo.`,
+    )
   } finally {
     runtime.close()
   }

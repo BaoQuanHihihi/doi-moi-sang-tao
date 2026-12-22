@@ -35,7 +35,7 @@ questions:
     skillId: g7.ti-le-thuc.day-ti-so-bang-nhau
     level: medium
     type: mcq
-    target: cộng tử nhưng nhân các mẫu
+    target: quên nhân lại để ra x, y
     text: 'Biết $\frac{x}{3} = \frac{y}{5}$ và $x + y = 32$. Khi đó:'
     choices: ["$x = 20$, $y = 12$", "$x = 12$, $y = 20$", "$x = 4$, $y = 28$", "$x = 3$, $y = 5$"]
     answer: B
@@ -53,13 +53,13 @@ questions:
         '$\frac{4}{6} = \frac{10}{15}$',
         '$\frac{4}{15} = \frac{6}{10}$',
         '$\frac{4}{10} = \frac{15}{6}$',
-        '$\frac{15}{6} = \frac{4}{10}$',
+        '$\frac{10}{6} = \frac{4}{15}$',
       ]
     answer: A
     solution: '$4 \cdot 15 = 6 \cdot 10$ nên $\frac{4}{6} = \frac{10}{15}$.'
     distractors:
       B: g7.ti-le-thuc.err.ghep-cung-mot-tich
-      C: g7.ti-le-thuc.err.ghep-cung-mot-tich
+      C: null
       D: g7.ti-le-thuc.err.ghep-cung-mot-tich
 
   - id: g7-tlt-005
@@ -74,7 +74,7 @@ questions:
     distractors:
       A: g7.ti-le-thuc.err.chia-deu
       B: null
-      C: g7.ti-le-thuc.err.lap-ti-so-nguoc
+      C: null
 
   - id: g7-tlt-006
     skillId: g7.ti-le-thuc.tim-so-hang-chua-biet

@@ -1,30 +1,102 @@
-# Tiêu đề và lời giải thích "AI hiểu ghi chú thế nào, đã điều chỉnh ra sao" cho đề mock.
-# Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 15 câu. Mock lấy tối đa 3 câu khớp `when`, cụ thể nhất trước.
+# Tiêu đề và lời giải thích "AI hiểu ghi chú thế nào, đã điều chỉnh ra sao" cho đề mock (docs/05 §9).
+# Mock lấy tối đa 3 dòng khớp `when`, cụ thể nhất trước, mỗi `aspect` (khía cạnh) một dòng để không lặp ý:
+#   level = điều chỉnh độ khó · target = nhắm vào đâu · notes = hiểu ghi chú hồ sơ thế nào · structure = bố cục
+# Chỉ viết điều mock thật sự làm: chọn câu theo mức, ưu tiên kỹ năng hổng và câu khớp yêu cầu tập trung,
+# phương án sai lấy từ kho lỗi thường gặp.
 # Biến: {chu_de} {lop} {so_cau} {tap_trung} {ky_nang_hong} {muc_ghi_chu} {loi_hay_mac}
 titles:
   - id: diagnostic
     when: { kind: diagnostic }
     text: "Kiểm tra đầu vào: {chu_de}"
+  - id: practice-gaps
+    when: { kind: practice, hasGaps: true }
+    text: "Luyện lấp lỗ hổng: {chu_de}"
   - id: practice
     when: { kind: practice }
     text: "Luyện tập: {chu_de}"
   - id: default
     text: "Đề luyện {chu_de}"
+
 rationales:
-  - id: diagnostic-spread
+  # ---------- Độ khó ----------
+  - id: level-diagnostic
+    aspect: level
     when: { kind: diagnostic }
-    text: "Đề đầu vào trải đều các kỹ năng của {chu_de}, không cài bẫy riêng để thấy rõ em mạnh, yếu ở đâu."
-  - id: easier
+    text: "Đề đầu vào có đủ câu dễ, trung bình và khó để thấy em vững đến mức nào, chưa điều chỉnh theo đề cũ."
+  - id: level-easier-gaps
+    aspect: level
+    when: { kind: practice, direction: easier, hasGaps: true }
+    text: "Đề trước còn nặng nên lần này bớt câu khó, thêm câu dễ để em làm chắc từng bước ở phần đang hổng rồi mới nâng dần."
+  - id: level-easier
+    aspect: level
     when: { kind: practice, direction: easier }
     text: "Đề trước còn nặng so với em nên giảm câu khó, thêm câu dễ để em lấy lại đà."
-  - id: harder
+  - id: level-harder-gaps
+    aspect: level
+    when: { kind: practice, direction: harder, hasGaps: true }
+    text: "Đề trước nhẹ so với sức em nên tăng câu khó; riêng phần còn hổng vẫn giữ vài câu cơ bản để kiểm tra lại."
+  - id: level-harder
+    aspect: level
     when: { kind: practice, direction: harder }
-    text: "Em làm tốt đề trước nên tăng thêm câu khó để em thử sức."
-  - id: focus
+    text: "Đề trước nhẹ so với sức em nên bớt câu áp dụng trực tiếp, tăng câu khó cần phối hợp nhiều bước."
+  - id: level-same-history
+    aspect: level
+    when: { kind: practice, direction: same, hasHistory: true }
+    text: "Đề trước vừa sức nên giữ nguyên cơ cấu dễ, trung bình, khó; chỉ thay câu mới để em không làm theo trí nhớ."
+  - id: level-first-practice
+    aspect: level
+    when: { kind: practice, direction: same, hasHistory: false }
+    text: "Em chưa có đề nào được chấm nên dùng mức cân bằng; chấm xong đề này, đề sau sẽ điều chỉnh theo kết quả."
+
+  # ---------- Nhắm vào đâu ----------
+  - id: target-focus-gaps
+    aspect: target
+    when: { hasFocus: true, hasGaps: true }
+    text: "Ưu tiên câu đúng yêu cầu «{tap_trung}» và các kỹ năng em đang hổng: {ky_nang_hong}."
+  - id: target-focus-diagnostic
+    aspect: target
+    when: { kind: diagnostic, hasFocus: true }
+    text: "Vẫn trải đều các kỹ năng của {chu_de}, trong đó ưu tiên câu liên quan đến «{tap_trung}»."
+  - id: target-focus
+    aspect: target
     when: { hasFocus: true }
-    text: "Có câu đặt đúng chỗ gia sư muốn tập trung: {tap_trung}."
-  - id: gaps
-    when: { hasGaps: true }
+    text: "Ưu tiên câu đúng chỗ gia sư muốn tập trung: «{tap_trung}»."
+  - id: target-gaps
+    aspect: target
+    when: { kind: practice, hasGaps: true }
     text: "Ưu tiên các kỹ năng em đang hổng: {ky_nang_hong}."
-  - id: default
+  - id: target-diagnostic
+    aspect: target
+    when: { kind: diagnostic, hasFocus: false }
+    text: "Câu hỏi trải đều các kỹ năng của {chu_de}, không dồn vào một dạng, để thấy rõ em mạnh yếu ở đâu."
+  - id: target-no-gaps
+    aspect: target
+    when: { kind: practice, hasGaps: false, hasHistory: true }
+    text: "Bản đồ chưa có kỹ năng nào đang hổng nên các câu trải đều {chu_de} để củng cố."
+
+  # ---------- Hiểu ghi chú hồ sơ ----------
+  - id: notes-mistakes-diagnostic
+    aspect: notes
+    when: { kind: diagnostic, hasNotes: true }
+    text: "Hồ sơ ghi em hay mắc «{loi_hay_mac}»; phần trắc nghiệm có phương án sai lấy từ các lỗi thường gặp để kiểm chứng điều này."
+  - id: notes-mistakes-easier
+    aspect: notes
+    when: { kind: practice, direction: easier, hasNotes: true }
+    text: "Với ghi chú «{loi_hay_mac}», nên để em làm chậm phần dễ và nói lại quy tắc trước khi tính."
+  - id: notes-mistakes-harder
+    aspect: notes
+    when: { kind: practice, direction: harder, hasNotes: true }
+    text: "Câu khó cần nhiều bước nên cũng là chỗ dễ lộ lại lỗi «{loi_hay_mac}»; khi chấm nên xem kỹ từng dòng biến đổi."
+  - id: notes-mistakes
+    aspect: notes
+    when: { hasNotes: true }
+    text: "Đã đọc ghi chú «{loi_hay_mac}»; phương án sai ở phần trắc nghiệm lấy từ các lỗi thường gặp của chủ đề."
+  - id: notes-level
+    aspect: notes
+    when: { hasNotes: true }
+    text: "Hồ sơ ghi mức hiện tại của em là «{muc_ghi_chu}»; gia sư có thể đổi vài câu nếu thấy chưa sát."
+
+  # ---------- Bố cục ----------
+  - id: structure-default
+    aspect: structure
     text: "Đề gồm {so_cau} câu về {chu_de}, mỗi phần xếp từ dễ đến khó."

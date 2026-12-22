@@ -339,5 +339,6 @@ describe('AppType', () => {
     expect(typeof client.api.students[':id'].$patch).toBe('function')
     expect(typeof client.api.health.$get).toBe('function')
     expect(typeof client.api.demo.login.$post).toBe('function')
+    expect(typeof client.api.demo.reset.$post).toBe('function')
   })
 })

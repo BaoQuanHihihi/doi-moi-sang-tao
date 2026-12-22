@@ -46,7 +46,7 @@ questions:
     solution: "$(-9) - (-14) = (-9) + 14 = 5$."
     distractors:
       A: g6.so-nguyen.err.quen-doi-dau-so-tru
-      C: g6.so-nguyen.err.lay-so-lon-tru-so-nho
+      C: null
       D: null
 
   - id: g6-sn-005
@@ -244,7 +244,7 @@ questions:
     choices: ['$-2\,500$', "$-850$", '$-1\,642$', '$2\,500$']
     answer: A
     solution: '$(-25) \cdot (67 + 33) = (-25) \cdot 100 = -2\,500$.'
-    distractors: { B: null, C: null, D: g6.so-nguyen.err.am-nhan-am-ra-am }
+    distractors: { B: null, C: null, D: null }
 
   - id: g6-sn-022
     skillId: g6.so-nguyen.tinh-gia-tri-bieu-thuc

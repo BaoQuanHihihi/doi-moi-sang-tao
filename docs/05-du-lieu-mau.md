@@ -94,12 +94,14 @@ scenarios:
       - 'Bỏ trống khi bài có từ 3 bước trở lên'
     nextSuggestion: >-
       Giảm câu khó, thêm câu dễ về {ky_nang_yeu_1}. Tách bài nhiều bước thành các ý nhỏ a), b).
-    itemNote: 'Em sai ở bước {buoc}; nên luyện lại {ky_nang} với số nhỏ trước.'
+    itemNote: 'Câu {cau} gia sư ghi «{ghi_chu}»; nên luyện lại {ky_nang} với số nhỏ trước.'
   - id: careless-good-student
     when: { fit: easy, accuracyMin: 0.8 }
     ...
 ```
 Biến hỗ trợ: `{ten}`, `{lop}`, `{ti_le}`, `{so_dung}`, `{tong_cau}`, `{ky_nang_yeu_1}`, `{ky_nang_yeu_2}`, `{ky_nang_tot}`, `{chu_de}`, `{ghi_chu_noi_bat}`. Yêu cầu **≥ 24 kịch bản** phủ: {quá dễ, vừa sức, quá khó} × {tỉ lệ đúng thấp/trung bình/cao} × {có/không ghi chú} + các trường hợp đặc biệt (bỏ trống nhiều, sai toàn câu trắc nghiệm, sai toàn câu tự luận, chỉ sai câu khó, làm ẩu sai dấu…).
+
+Điều kiện `when` bổ sung ở bước 8: `sameSkillMissedMin` (ít nhất chừng này câu chưa đúng thuộc cùng một kỹ năng) và `noteKeywords` (ghi chú ở câu sai có một trong các từ này). Kịch bản có `priority` lớn hơn được xét trước; cùng `priority` thì kịch bản có nhiều điều kiện hơn thắng, rồi tới thứ tự trong file.
 
 ## 6. Mẫu báo cáo phụ huynh (`fixtures/reports/templates.yaml`)
 ≥ 12 mẫu theo các tình huống: tiến bộ rõ, tiến bộ chậm, đi xuống, mới bắt đầu (ít dữ liệu), chuẩn bị thi giữa kỳ/cuối kỳ/thi vào 10; mỗi tình huống có biến thể xưng hô (cô/thầy/anh/chị) và độ dài (ngắn/đầy đủ). Biến: `{xung_ho}`, `{ten_goi}`, `{so_buoi}`, `{ti_le_dau}`, `{ti_le_cuoi}`, `{ky_nang_da_lap}`, `{ky_nang_dang_luyen}`, `{ke_hoach}`. **Không có câu nào khẳng định số liệu không có trong biến.**

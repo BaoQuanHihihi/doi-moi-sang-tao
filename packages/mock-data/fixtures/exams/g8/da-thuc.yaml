@@ -33,8 +33,7 @@ questions:
     choices: ["$9$", "$4$", "$3$", "$2$"]
     answer: B
     solution: "Bậc các hạng tử là $4$, $2$, $3$; bậc đa thức là bậc cao nhất."
-    distractors:
-      { A: g8.da-thuc.err.cong-bac-cac-hang-tu, C: g8.da-thuc.err.bac-hang-tu-dau, D: null }
+    distractors: { A: g8.da-thuc.err.cong-bac-cac-hang-tu, C: null, D: null }
 
   - id: g8-dt-004
     skillId: g8.da-thuc.cong-tru
@@ -56,12 +55,7 @@ questions:
     choices: ["$2x^2 - 3y^2$", "$2x^2 + 5xy - 3y^2$", "$2x^2 + 6xy - 3y^2$", "$2x^2 + 5xy + 3y^2$"]
     answer: B
     solution: "$2x^2 + 6xy - xy - 3y^2 = 2x^2 + 5xy - 3y^2$."
-    distractors:
-      {
-        A: g8.da-thuc.err.bo-sot-tich,
-        C: g8.da-thuc.err.bo-sot-tich,
-        D: g8.da-thuc.err.sai-dau-tich,
-      }
+    distractors: { A: g8.da-thuc.err.bo-sot-tich, C: g8.da-thuc.err.bo-sot-tich, D: null }
 
   - id: g8-dt-006
     skillId: g8.da-thuc.chia-cho-don-thuc
@@ -72,7 +66,7 @@ questions:
     choices: ["$2x^2 - 3y + 1$", "$2x - 3y$", "$2x - 3y + 1$", "$18x^5 y^2$"]
     answer: C
     solution: "Chia từng hạng tử: $2x - 3y + 1$."
-    distractors: { A: g8.da-thuc.err.chia-so-mu, B: g8.da-thuc.err.quen-thuong-bang-1, D: null }
+    distractors: { A: null, B: g8.da-thuc.err.quen-thuong-bang-1, D: null }
 
   - id: g8-dt-007
     skillId: g8.da-thuc.gia-tri-da-thuc

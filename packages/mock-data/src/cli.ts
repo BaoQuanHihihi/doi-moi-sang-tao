@@ -4,6 +4,7 @@
  */
 import { type Grade, GradeSchema } from '@dvs/shared'
 import { formatIssue, readMockData } from './loader'
+import { loadDemoSeed, validateDemoSeed } from './seed'
 import { validateMockData } from './validate'
 
 const ALL_GRADES: readonly Grade[] = [6, 7, 8, 9]
@@ -44,9 +45,14 @@ function main(): number {
       : 'Kiểm tra độ phủ: tắt (bật bằng --coverage hoặc --coverage=6,7)',
   )
   for (const warning of report.warnings) console.warn(`⚠${formatIssue(warning).slice(1)}`)
-  if (report.errors.length > 0) {
-    console.error(`✗ ${report.errors.length} lỗi:`)
-    for (const error of report.errors) console.error(formatIssue(error))
+
+  const seed = loadDemoSeed()
+  const errors = [...report.errors, ...validateDemoSeed(seed, data)]
+  const demoExams = seed.students.flatMap((student) => student.exams)
+  console.log(`Dữ liệu demo: ${seed.students.length} học sinh · ${demoExams.length} đề`)
+  if (errors.length > 0) {
+    console.error(`✗ ${errors.length} lỗi:`)
+    for (const error of errors) console.error(formatIssue(error))
     return 1
   }
   console.log('✓ Dữ liệu mẫu hợp lệ.')

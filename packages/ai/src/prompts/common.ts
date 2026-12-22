@@ -38,10 +38,13 @@ export function bullets(lines: readonly string[], indent = ''): string[] {
   return lines.map((line) => `${indent}- ${line}`)
 }
 
-/** Gộp khoảng trắng và cắt bớt (thêm "…") để câu lệnh không phình to. */
+/** Gộp khoảng trắng và cắt bớt ở ranh giới từ (thêm "…") để câu lệnh không phình to. */
 export function compact(text: string, max: number): string {
   const single = text.replace(/\s+/g, ' ').trim()
-  return single.length <= max ? single : `${single.slice(0, max - 1).trimEnd()}…`
+  if (single.length <= max) return single
+  const cut = single.slice(0, max)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut.slice(0, max - 1)).trimEnd()}…`
 }
 
 export function levelLabel(level: Level): string {

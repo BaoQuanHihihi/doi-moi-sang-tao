@@ -73,7 +73,7 @@ questions:
     type: mcq
     target: cộng các số hạng chứa biến khác nhau
     text: "Thu gọn $4(x + 2y) - 2(x - y)$ được:"
-    choices: ["$2x + 6y$", "$2x + 10y$", "$12xy$", "$2x + 7y$"]
+    choices: ["$2x + 6y$", "$2x + 10y$", "$12xy$", "$2x + 3y$"]
     answer: B
     solution: "$4x + 8y - 2x + 2y = 2x + 10y$."
     distractors:

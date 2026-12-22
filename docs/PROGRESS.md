@@ -25,7 +25,7 @@
 | 5 | [Lớp AI: Claude, Gemini, Mock + prompts](#buoc-5) | Opus · xhigh | ✅ |
 | 6 | [Dữ liệu mẫu (1): câu hỏi lớp 6 và 7](#buoc-6) | Sonnet · high | ✅ |
 | 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ✅ |
-| 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ⬜ |
+| 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ✅ |
 | 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ⬜ |
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ⬜ |
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ⬜ |
@@ -555,7 +555,45 @@ Kiểm tra: pnpm mock:validate, pnpm db:migrate && pnpm db:seed, pnpm test, pnpm
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 8, thống kê toàn bộ dữ liệu mẫu), commit "step-08: kịch bản mock, seed demo, rà soát toán".
 ```
 
-**Nhật ký bước 8:** _(Claude Code điền)_
+**Nhật ký bước 8** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - Kịch bản giả lập: 30 phân tích (đủ 18 ô vừa sức × tỉ lệ đúng × ghi chú, 11 tình huống đặc biệt, 1 mặc định), 30 mẫu tin nhắn phụ huynh, 9 kịch bản chấm ảnh, 19 lý do soạn đề.
+  - Seed demo: Minh An (lớp 6), Gia Hân (lớp 7), Quốc Bảo (lớp 9), tổng 7 đề, 1 báo cáo đã chia sẻ (token `demo-gia-han`), ngày tương đối. `pnpm db:seed` chỉ xóa và tạo lại dữ liệu của tài khoản demo.
+  - `POST /api/demo/reset` dùng chung logic với `db:seed`; chưa đăng nhập trả 401, tài khoản khác trả 403.
+  - Rà soát toán cả 55 chủ đề: giải lại từng câu, đối chiếu đáp án, phương án nhiễu, mã lỗi, `target` và phạm vi chương trình.
+  - Thêm 17 câu mới để đề tiếp theo của học sinh demo không hết câu đúng chủ đề.
+  - `pnpm ai:smoke --demo` soạn thử đề tiếp theo cho cả ba học sinh demo và đếm câu trùng đề cũ.
+- File/thư mục chính: `packages/mock-data/fixtures/{analyses,reports,photo-grading,generation}/`, `packages/mock-data/seed/demo-students.yaml`, `packages/mock-data/src/seed.ts`, `packages/mock-data/scripts/review-report.ts`, `apps/api/src/services/{demoData,demoRecords}.ts`, `apps/api/src/routes/demo.ts`, `apps/api/scripts/{ai-smoke,demo-requests}.ts`.
+- Kiểm tra đã chạy: `pnpm mock:validate` ✔ · `pnpm db:migrate && pnpm db:seed` (chạy lại cho cùng kết quả, tài khoản khác giữ nguyên) ✔ · `pnpm test` → 34 file, 444 test ✔ · `pnpm coverage` → `packages/core` 99,57% câu lệnh, 98,06% nhánh ✔ · `pnpm ai:smoke` và `pnpm ai:smoke --demo` (mock) → cả ba học sinh nhận đề đúng chủ đề, 0 câu trùng đề cũ ✔ · `pnpm lint`, `pnpm typecheck`, `pnpm build` ✔ · kiểm 6641 công thức bằng KaTeX strict (script tạm) → không lỗi.
+- Điều kiện sau seed (`apps/api/src/demo.test.ts`): Minh An có kỹ năng `gap` và `filling`; Gia Hân có kỹ năng `filled`; Quốc Bảo có 1 đề chưa chấm và 1 câu lệch kiểm tra chéo.
+
+Kết quả rà soát toán (không gặp đáp án sai; 60 câu phải sửa ở phương án nhiễu, mã lỗi gắn sai, `target` hoặc lời văn):
+
+| Lớp | Số câu đã sửa | Mã câu |
+|---|---|---|
+| 6 | 7 | `g6-ch-023`, `g6-dx-006`, `g6-sn-004`, `g6-sn-021`, `g6-stn-003`, `g6-stn-005`, `g6-xs-008` |
+| 7 | 12 | `g7-btds-006`, `g7-dltl-004`, `g7-dt-005`, `g7-hk-005`, `g7-quat-006`, `g7-sht-004`, `g7-sht-017`, `g7-st-013`, `g7-tgbn-002`, `g7-tlt-003`, `g7-tlt-004`, `g7-tlt-005` |
+| 8 | 12 | `g8-dt-003`, `g8-dt-005`, `g8-dt-006`, `g8-hdt-010`, `g8-hsbn-001`, `g8-hsbn-002`, `g8-pt-002`, `g8-pt-007`, `g8-pyt-011`, `g8-tg-001`, `g8-tgdd-003`, `g8-tgdd-008` |
+| 9 | 29 | `g9-bdt-003`, `g9-bdt-006`, `g9-ct-006`, `g9-ct-007`, `g9-dtr-003`, `g9-dtr-004`, `g9-dtr-006`, `g9-dtr-007`, `g9-dtr-009`, `g9-gdt-003`, `g9-hcau-003`, `g9-hcau-006`, `g9-hnon-008`, `g9-hnon-011`, `g9-hpt-005`, `g9-hpt-008`, `g9-hs2-006`, `g9-htl-001`, `g9-htl-002`, `g9-htl-005`, `g9-htru-001`, `g9-htru-011`, `g9-pt2-002`, `g9-pt2-006`, `g9-pt2-010`, `g9-ptq-005`, `g9-ptq-006`, `g9-xs-001`, `g9-xs-004` |
+
+Thống kê toàn bộ câu hỏi mẫu sau bước 8:
+
+| Lớp | Số chủ đề | Tổng câu | Trắc nghiệm | Tự luận | Dễ | Trung bình | Khó |
+|---|---|---|---|---|---|---|---|
+| 6 | 12 | 198 | 93 | 105 | 68 | 68 | 62 |
+| 7 | 15 | 228 | 111 | 117 | 73 | 82 | 73 |
+| 8 | 13 | 203 | 98 | 105 | 74 | 67 | 62 |
+| 9 | 15 | 235 | 119 | 116 | 80 | 81 | 74 |
+| **Cả kho** | **55** | **864** | **421** | **443** | **295** | **298** | **271** |
+
+- Số liệu khác: 837 câu có `target` · 8 câu `mockVerifyMismatch` · 15 hình.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Phương án nhiễu không suy ra được từ lỗi nào trong kho thì để `null`, không gắn gượng. 14 câu trắc nghiệm vì vậy không có mã lỗi ở phương án nào.
+  - Cờ `mockVerifyMismatch` chuyển từ `g9-ct-003` sang `g9-hpt-018` để đề chưa chấm của Quốc Bảo có câu lệch.
+  - Kịch bản phân tích có thêm điều kiện `sameSkillMissedMin`, `noteKeywords` và trường `priority` (docs/05 §5).
+  - `compact()` trong prompt cắt chữ ở ranh giới từ.
+- Tồn đọng: đáp án vẫn cần một người dạy Toán kiểm độc lập (xem mục Vấn đề tồn đọng).
+- Commit: `step-08: kịch bản mock, seed demo, rà soát toán` (xem `git log`)
 
 ---
 
@@ -749,9 +787,9 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 5 → khi có key] Chưa chạy thử với API thật (máy chưa có key). Cần chạy `pnpm ai:smoke` với `ANTHROPIC_API_KEY` và với `GEMINI_API_KEY` để xác nhận: structured output đi cùng `thinking: adaptive` (soạn kỹ), Gemini nhận được `responseJsonSchema` có `anyOf`/`enum`. `thinkingLevel` chỉ có ở Gemini 3; nếu đặt `GEMINI_MODEL` là dòng 2.5 thì "soạn kỹ" có thể bị từ chối.
 - [Bước 7] `GeneratedQuestion` chưa có trường hình. Câu mẫu có `figureId` thì API cần tra hình theo `sourceId` (hoặc thêm `figureSvg` vào kết quả mock) khi lưu đề. `drawFigure` ở mock tìm hình theo nội dung đề.
 - [Bước 6 – đã xử lý] Cả `g7.bieu-thuc-dai-so` và `g7.da-thuc-mot-bien` trong `FOCUS_TOPIC_IDS` đều đã có 20 câu.
-- [Bước 8] Đáp án lớp 6–9 và hình minh họa mới được chính model viết câu hỏi tự kiểm lại; cần kiểm toán độc lập.
+- [Bước 8 → trước khi dùng thật] Bước 8 đã giải lại cả kho và sửa 60 câu, nhưng người rà soát vẫn là model AI và nhìn thấy sẵn đáp án trong lúc rà. Cần một người dạy Toán xem lại, ưu tiên câu Khó và câu có hình.
 - [Bước 9] `recentQuestions` nhận tối đa `RECENT_QUESTIONS_MAX` = 30 câu; API phải cắt danh sách trước khi gọi lớp AI, nếu không đầu vào bị từ chối.
-- [Bước 8] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề ở bước 5 là bản tạm, bước 8 bổ sung đủ số lượng (≥ 24 / ≥ 12 / ≥ 6 / ≥ 15). Biến `{buoc}` trong ví dụ docs/05 §5 chưa có trong danh sách biến.
+- [Bước 8 – đã xử lý] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề đã đủ số lượng (30/30/9/19). Biến `{buoc}` không được hỗ trợ vì kết quả chấm không ghi bước sai; ví dụ trong docs/05 §5 đã đổi theo.
 - [Bước 9] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
 - [Bước 9] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
 - [Bước 4/13] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.

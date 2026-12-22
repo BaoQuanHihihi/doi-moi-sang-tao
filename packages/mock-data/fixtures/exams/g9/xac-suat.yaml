@@ -11,12 +11,7 @@ questions:
     choices: ["$2$", "$3$", "$4$", "$6$"]
     answer: C
     solution: "SS, SN, NS, NN."
-    distractors:
-      {
-        A: g9.xac-suat.err.nham-bien-co-voi-khong-gian-mau,
-        B: g9.xac-suat.err.khong-phan-biet-thu-tu,
-        D: null,
-      }
+    distractors: { A: null, B: g9.xac-suat.err.khong-phan-biet-thu-tu, D: null }
 
   - id: g9-xs-002
     skillId: g9.xac-suat.phep-thu-hai-buoc
@@ -56,9 +51,9 @@ questions:
     solution: 'Có $4 \cdot 3 = 12$ kết quả, thuận lợi $2 \cdot 1 = 2$.'
     distractors:
       {
-        A: g9.xac-suat.err.khong-phan-biet-bi-cung-mau,
+        A: null,
         B: g9.xac-suat.err.tinh-nhu-co-hoan-lai,
-        C: null,
+        C: g9.xac-suat.err.khong-phan-biet-bi-cung-mau,
       }
 
   - id: g9-xs-005

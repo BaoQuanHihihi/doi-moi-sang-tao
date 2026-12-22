@@ -31,6 +31,16 @@ export {
 } from './render'
 export * from './schemas'
 export {
+  type DemoExam,
+  type DemoGrading,
+  type DemoResult,
+  type DemoSeed,
+  DemoSeedSchema,
+  type DemoStudent,
+  loadDemoSeed,
+  validateDemoSeed,
+} from './seed'
+export {
   COVERAGE_RULES,
   FOCUS_TOPIC_IDS,
   type MockStats,

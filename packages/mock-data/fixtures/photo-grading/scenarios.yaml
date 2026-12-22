@@ -1,26 +1,117 @@
-# Kịch bản chấm bài từ ảnh cho chế độ mock (docs/05 §7). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 6 kịch bản.
+# Kịch bản chấm bài từ ảnh cho chế độ mock (docs/05 §7).
 # Mock chọn ngẫu nhiên (ổn định theo ảnh) một kịch bản phù hợp `when`, theo trọng số `weight`.
 # `default` áp cho mọi câu; `overrides` ghi đè cho câu được chọn (first, last, firstMcq, lastMcq,
 # firstEssay, lastEssay, hardest). Biến: {cau} {dap_an} {phuong_an} {loi} {ky_nang}.
+# Độ tin cậy: ≥ 0.85 chữ rõ, 0.6–0.85 nên xem lại, < 0.6 giao diện phải làm nổi bật để gia sư tự đọc.
+# Tránh {dap_an} trong wrongStep/reason: đáp án câu nhiều ý có thể dài quá giới hạn 300 ký tự.
 scenarios:
-  - id: all-correct
+  # Ảnh rõ, đúng hết.
+  - id: clear-all-correct
     weight: 2
-    default: { status: correct, choose: answer, confidence: 0.92 }
+    default: { status: correct, choose: answer, confidence: 0.93 }
+
+  # Sai một bước tính ở câu tự luận cuối.
   - id: one-step-wrong
+    weight: 2
     when: { needsEssay: true }
-    default: { status: correct, choose: answer, confidence: 0.88 }
+    default: { status: correct, choose: answer, confidence: 0.9 }
     overrides:
       - select: lastEssay
         status: wrong
-        wrongStep: "Câu {cau}: bước biến đổi cuối chưa đúng nên kết quả khác {dap_an}."
+        wrongStep: "Hướng làm đúng, sai ở một bước biến đổi gần cuối nên kết quả lệch so với đáp án."
         reason: "Có thể em mắc lỗi: {loi}."
-        confidence: 0.7
-  - id: chose-distractor
-    when: { needsMcq: true }
+        confidence: 0.72
+
+  # Bỏ trống câu khó nhất.
+  - id: hardest-left-blank
+    weight: 2
     default: { status: correct, choose: answer, confidence: 0.9 }
+    overrides:
+      - select: hardest
+        status: skipped
+        reason: "Phần bài làm của câu {cau} để trống, không thấy nháp. Nên hỏi em vướng ở chỗ đọc đề hay chưa biết bắt đầu."
+        confidence: 0.88
+
+  # Chữ khó đọc: mọi câu đều cần gia sư nhìn lại.
+  - id: hard-to-read
+    weight: 1
+    default:
+      status: correct
+      choose: answer
+      reason: "Ảnh mờ hoặc chữ sát nhau, mới đọc được kết quả chứ chưa đọc rõ các bước."
+      confidence: 0.55
+    overrides:
+      - select: last
+        status: wrong
+        wrongStep: "Dòng cuối bị nhòe, kết quả đọc được không khớp đáp án."
+        reason: "Chưa chắc em làm sai: có thể do đọc nhầm chữ số. Gia sư xem lại bài giấy giúp câu này."
+        confidence: 0.35
+
+  # Khoanh đúng vào phương án nhiễu.
+  - id: chose-distractor
+    weight: 2
+    when: { needsMcq: true }
+    default: { status: correct, choose: answer, confidence: 0.91 }
     overrides:
       - select: firstMcq
         status: wrong
         choose: distractor
-        reason: "Em khoanh {phuong_an}, đúng với lỗi: {loi}."
-        confidence: 0.85
+        reason: "Em khoanh {phuong_an}, thường gặp khi mắc lỗi: {loi}."
+        confidence: 0.87
+
+  # Kết quả đúng nhưng lập luận sai hoặc thiếu.
+  - id: right-answer-wrong-reasoning
+    weight: 1
+    when: { needsEssay: true }
+    default: { status: correct, choose: answer, confidence: 0.89 }
+    overrides:
+      - select: firstEssay
+        status: wrong
+        wrongStep: "Kết quả cuối trùng đáp án nhưng bước lập luận dẫn tới kết quả đó chưa đúng hoặc bị bỏ qua."
+        reason: "Đề xuất chưa tính điểm trọn câu {cau}: nên hỏi em «vì sao có dòng này» để biết em hiểu hay chỉ nhớ kết quả."
+        confidence: 0.58
+
+  # Sửa đi sửa lại: hai phương án cùng bị khoanh.
+  - id: changed-answer
+    weight: 1
+    when: { needsMcq: true, minQuestions: 4 }
+    default: { status: correct, choose: answer, confidence: 0.9 }
+    overrides:
+      - select: lastMcq
+        status: wrong
+        choose: distractor
+        reason: "Câu {cau} có hai phương án bị khoanh, nét sau cùng có vẻ là {phuong_an}. Nên hỏi lại em chọn phương án nào."
+        confidence: 0.48
+
+  # Bài làm lẫn lộn: vừa khoanh nhầm, vừa sai bước, vừa bỏ trống.
+  - id: mixed-weak
+    weight: 1
+    when: { needsMcq: true, needsEssay: true, minQuestions: 6 }
+    default: { status: correct, choose: answer, confidence: 0.88 }
+    overrides:
+      - select: lastEssay
+        status: skipped
+        reason: "Câu {cau} mới chép đề, chưa có bước giải nào."
+        confidence: 0.84
+      - select: firstEssay
+        status: wrong
+        wrongStep: "Sai ngay ở bước đầu nên các dòng sau đều lệch theo."
+        reason: "Có thể em mắc lỗi: {loi}."
+        confidence: 0.74
+      - select: lastMcq
+        status: wrong
+        choose: distractor
+        reason: "Em khoanh {phuong_an}, thường gặp khi mắc lỗi: {loi}."
+        confidence: 0.86
+
+  # Làm đúng nhưng trình bày tắt: vẫn cho đúng, nhắc gia sư kiểm tra miệng.
+  - id: correct-short-working
+    weight: 1
+    when: { needsEssay: true }
+    default: { status: correct, choose: answer, confidence: 0.92 }
+    overrides:
+      - select: hardest
+        status: correct
+        choose: answer
+        reason: "Kết quả đúng nhưng em trình bày rất tắt. Nên cho em nói lại cách làm để chắc là tự giải."
+        confidence: 0.66

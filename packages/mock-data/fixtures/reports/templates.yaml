@@ -1,31 +1,243 @@
-# Mẫu tin nhắn gửi phụ huynh cho chế độ mock (docs/05 §6). Bản tạm của bước 5; bước 8 bổ sung đủ ≥ 12 mẫu.
+# Mẫu tin nhắn gửi phụ huynh cho chế độ mock (docs/05 §6): tình huống × xưng hô × độ dài.
 # KHÔNG ghi số trực tiếp: mọi số liệu phải đến từ biến (mock:validate báo lỗi nếu có chữ số ngoài biến).
-# Biến: {xung_ho} {Xung_ho} {ten_goi} {lop} {so_buoi} {ti_le_dau} {ti_le_cuoi} {ky_nang_da_lap}
-#       {so_ky_nang_da_lap} {ky_nang_dang_luyen} {ky_nang_con_hong} {ke_hoach}
-# Mẫu cần biến không có dữ liệu (ví dụ chưa đủ đề để so tỉ lệ đầu kỳ, cuối kỳ) thì bị bỏ qua.
+# Gia sư tự xưng {xung_ho}, gọi phụ huynh là "anh chị"; mẫu cho anh/chị (gia sư trẻ) xưng "em" với phụ huynh
+# và chỉ dùng {xung_ho} khi nói về việc học cùng con.
+# Biến: {xung_ho} {Xung_ho} {ten_goi} {lop} {so_buoi} (số đề đã chấm trong kỳ) {ti_le_dau} {ti_le_cuoi}
+#       {ky_nang_da_lap} {so_ky_nang_da_lap} {ky_nang_dang_luyen} {ky_nang_con_hong} {ke_hoach}
+# Chọn mẫu: nhiều điều kiện `when` nhất trước, rồi thứ tự trong file. Mẫu cần biến không có dữ liệu, hoặc dài
+# quá giới hạn sau khi thay biến, thì bị bỏ qua; vì vậy mẫu ít biến đặt sau mẫu nhiều biến.
 templates:
-  - id: up-full
+  # ==================== Lớp 9 chuẩn bị thi vào cấp ba (tháng 4–6) ====================
+  - id: entrance-full-teacher
+    when: { grades: [9], months: [4, 5, 6] }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, kỳ thi vào cấp ba đang đến gần nên {xung_ho} gửi anh chị tình hình ôn Toán của {ten_goi}. Kỳ này
+      con làm {so_buoi} đề, tỉ lệ làm đúng ở đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Phần cần ưu tiên:
+      {ky_nang_con_hong}. Kế hoạch tuần tới: {ke_hoach} Nhờ anh chị giúp con ngủ đủ và giữ nhịp học đều. {Xung_ho} cảm
+      ơn anh chị!
+  - id: entrance-full-young
+    when: { grades: [9], months: [4, 5, 6] }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, sắp thi vào cấp ba nên em gửi anh chị tình hình ôn Toán của {ten_goi}. Kỳ này hai {xung_ho} em
+      làm {so_buoi} đề, tỉ lệ làm đúng ở đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Phần cần ưu tiên:
+      {ky_nang_con_hong}. Kế hoạch tuần tới: {ke_hoach} Nhờ anh chị nhắc bạn ngủ đủ và học đều. Em cảm ơn anh chị ạ!
+  - id: entrance-short
+    when: { grades: [9], months: [4, 5, 6] }
+    length: short
+    text: >-
+      Chào anh chị, {ten_goi} đang ôn thi vào cấp ba và đã làm {so_buoi} đề Toán trong kỳ này. Tỉ lệ làm đúng ở đề đầu
+      là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Nhờ anh chị giúp con giữ nhịp học đều và ngủ đủ. Cảm ơn anh chị!
+
+  # ==================== Trước kỳ thi cuối kỳ (tháng 12–1, 4–5), đang tiến bộ ====================
+  - id: final-up-full-teacher
+    when: { trend: up, months: [12, 1, 4, 5] }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, sắp đến kỳ thi cuối kỳ nên {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Con đã làm
+      {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Con đã chắc hơn ở phần {ky_nang_da_lap}. Kế
+      hoạch tuần tới: {ke_hoach} Trước ngày thi, anh chị nhắc con xem lại các câu từng sai giúp {xung_ho} nhé. Cảm ơn
+      anh chị!
+  - id: final-up-full-young
+    when: { trend: up, months: [12, 1, 4, 5] }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, sắp thi cuối kỳ nên em gửi anh chị tình hình học Toán của {ten_goi}. Hai {xung_ho} em đã làm
+      {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Bạn đã chắc hơn ở phần {ky_nang_da_lap}. Kế
+      hoạch tuần tới: {ke_hoach} Nhờ anh chị nhắc bạn xem lại các câu từng sai trước ngày thi. Em cảm ơn anh chị ạ!
+  - id: final-up-short
+    when: { trend: up, months: [12, 1, 4, 5] }
+    length: short
+    text: >-
+      Chào anh chị, trước kỳ thi cuối kỳ, {ten_goi} đã làm {so_buoi} đề Toán và tỉ lệ làm đúng tăng từ {ti_le_dau} lên
+      {ti_le_cuoi}. Anh chị nhắc con xem lại các câu từng sai trước ngày thi giúp nhé. Cảm ơn anh chị!
+
+  # ==================== Trước kiểm tra giữa kỳ (tháng 10–11, 3), đang tiến bộ ====================
+  - id: midterm-up-full-teacher
+    when: { trend: up, months: [10, 11, 3] }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, đang vào đợt kiểm tra giữa kỳ nên {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Con đã làm
+      {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Con đã chắc hơn ở phần {ky_nang_da_lap}. Kế
+      hoạch tuần tới: {ke_hoach} {Xung_ho} sẽ báo anh chị kết quả đề kế tiếp. Cảm ơn anh chị!
+  - id: midterm-up-full-young
+    when: { trend: up, months: [10, 11, 3] }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, đang vào đợt kiểm tra giữa kỳ nên em gửi anh chị tình hình học Toán của {ten_goi}. Hai {xung_ho}
+      em đã làm {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Bạn đã chắc hơn ở phần
+      {ky_nang_da_lap}. Kế hoạch tuần tới: {ke_hoach} Em cảm ơn anh chị ạ!
+  - id: midterm-up-short
+    when: { trend: up, months: [10, 11, 3] }
+    length: short
+    text: >-
+      Chào anh chị, vào đợt kiểm tra giữa kỳ, {ten_goi} đã làm {so_buoi} đề Toán và tỉ lệ làm đúng tăng từ {ti_le_dau}
+      lên {ti_le_cuoi}. Con giữ được nhịp này thì rất tốt. Cảm ơn anh chị!
+
+  # ==================== Tiến bộ rõ ====================
+  - id: up-full-teacher
+    when: { trend: up }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Con đã làm {so_buoi} đề cùng {xung_ho}, tỉ lệ
+      làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Con đã chắc hơn ở phần {ky_nang_da_lap}. Kế hoạch tuần tới:
+      {ke_hoach} Anh chị khen con một câu giúp {xung_ho}, con đã cố gắng nhiều. Cảm ơn anh chị!
+  - id: up-full-young
+    when: { trend: up }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, em gửi anh chị tình hình học Toán của {ten_goi}. Hai {xung_ho} em đã làm {so_buoi} đề, tỉ lệ làm
+      đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Bạn đã chắc hơn ở phần {ky_nang_da_lap}. Kế hoạch tuần tới: {ke_hoach}
+      Anh chị khen bạn một câu giúp em nhé. Em cảm ơn anh chị ạ!
+  - id: up-full-plain
     when: { trend: up }
     length: full
     text: >-
-      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi} thời gian qua. Em đã làm
-      {so_buoi} đề luyện cùng {xung_ho}, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Những
-      phần em đã nắm chắc hơn: {ky_nang_da_lap}. Thời gian tới {xung_ho} sẽ tập trung vào: {ke_hoach}
-      Cảm ơn anh chị đã luôn đồng hành cùng em!
-  - id: up-short
+      Chào anh chị, gửi anh chị tình hình học Toán của {ten_goi}. Trong kỳ này con đã làm {so_buoi} đề, tỉ lệ làm đúng
+      tăng từ {ti_le_dau} lên {ti_le_cuoi}. Con đang đi đúng hướng, tuần tới sẽ luyện tiếp để giữ kết quả này. Cảm ơn
+      anh chị đã đồng hành cùng con!
+  - id: up-short-teacher
     when: { trend: up }
     length: short
+    addressTerms: [cô, thầy]
     text: >-
-      Chào anh chị, {ten_goi} tiến bộ rõ: tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi} sau
-      {so_buoi} đề luyện. {Xung_ho} sẽ tiếp tục theo sát em. Cảm ơn anh chị!
+      Chào anh chị, {ten_goi} tiến bộ rõ: sau {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}.
+      {Xung_ho} sẽ tiếp tục theo sát con. Cảm ơn anh chị!
+  - id: up-short-young
+    when: { trend: up }
+    length: short
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, {ten_goi} tiến bộ rõ: sau {so_buoi} đề, tỉ lệ làm đúng tăng từ {ti_le_dau} lên {ti_le_cuoi}. Hai
+      {xung_ho} em sẽ cố gắng giữ đà này. Em cảm ơn anh chị ạ!
+
+  # ==================== Tiến bộ chậm / chững lại ====================
+  - id: flat-full-teacher
+    when: { trend: flat }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Con đã làm {so_buoi} đề, tỉ lệ làm đúng ở đề
+      đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}, tức là đang giữ mức chứ chưa bứt lên. Phần cần luyện thêm:
+      {ky_nang_con_hong}. Kế hoạch tuần tới: {ke_hoach} Mong anh chị động viên con làm bài đều. Cảm ơn anh chị!
+  - id: flat-full-young
+    when: { trend: flat }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, em gửi anh chị tình hình học Toán của {ten_goi}. Hai {xung_ho} em đã làm {so_buoi} đề, tỉ lệ làm
+      đúng ở đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}, bạn đang giữ mức chứ chưa bứt lên. Phần cần luyện thêm:
+      {ky_nang_con_hong}. Kế hoạch tuần tới: {ke_hoach} Em cảm ơn anh chị ạ!
+  - id: flat-full-plain
+    when: { trend: flat }
+    length: full
+    text: >-
+      Chào anh chị, gửi anh chị tình hình học Toán của {ten_goi}. Con đã làm {so_buoi} đề trong kỳ này, tỉ lệ làm đúng ở
+      đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Kết quả đang ổn định; tuần tới sẽ đổi dạng bài để con có thêm
+      thử thách. Cảm ơn anh chị!
+  - id: flat-short-teacher
+    when: { trend: flat }
+    length: short
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {ten_goi} đã làm {so_buoi} đề, tỉ lệ làm đúng gần nhất là {ti_le_cuoi}, chưa thay đổi nhiều so với đầu
+      kỳ. {Xung_ho} sẽ điều chỉnh bài luyện cho sát hơn. Cảm ơn anh chị!
+  - id: flat-short-young
+    when: { trend: flat }
+    length: short
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, {ten_goi} đã làm {so_buoi} đề, tỉ lệ làm đúng gần nhất là {ti_le_cuoi}, chưa thay đổi nhiều so với
+      đầu kỳ. Em sẽ điều chỉnh bài luyện cho sát với bạn hơn. Em cảm ơn anh chị ạ!
+
+  # ==================== Đi xuống ====================
+  - id: down-full-teacher
+    when: { trend: down }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {xung_ho} trao đổi với anh chị về việc học Toán của {ten_goi}. Con đã làm {so_buoi} đề, tỉ lệ làm đúng ở
+      đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Con đang vướng ở phần {ky_nang_con_hong}. Kế hoạch tuần tới:
+      {ke_hoach} Nếu dạo này con mệt hoặc nhiều bài ở trường, anh chị nhắn để {xung_ho} giảm tải cho con. Cảm ơn anh chị!
+  - id: down-full-young
+    when: { trend: down }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, em xin trao đổi về việc học Toán của {ten_goi}. Hai {xung_ho} em đã làm {so_buoi} đề, tỉ lệ làm đúng ở
+      đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Bạn đang vướng ở phần {ky_nang_con_hong}. Kế hoạch tuần tới:
+      {ke_hoach} Nếu dạo này bạn mệt hoặc nhiều bài ở trường, anh chị nhắn em biết nhé. Em cảm ơn anh chị ạ!
+  - id: down-full-plain
+    when: { trend: down }
+    length: full
+    text: >-
+      Chào anh chị, xin trao đổi với anh chị về việc học Toán của {ten_goi}. Con đã làm {so_buoi} đề trong kỳ này, tỉ lệ làm
+      đúng ở đề đầu là {ti_le_dau}, đề gần nhất là {ti_le_cuoi}. Tuần tới sẽ giảm bớt câu khó, ôn lại phần cơ bản để con lấy
+      lại tự tin. Mong anh chị động viên con. Cảm ơn anh chị!
+  - id: down-short-teacher
+    when: { trend: down }
+    length: short
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, đề gần nhất {ten_goi} làm đúng {ti_le_cuoi}, thấp hơn đầu kỳ ({ti_le_dau}). {Xung_ho} sẽ ôn lại phần cơ
+      bản cùng con trong tuần tới, mong anh chị động viên con. Cảm ơn anh chị!
+  - id: down-short-young
+    when: { trend: down }
+    length: short
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, đề gần nhất {ten_goi} làm đúng {ti_le_cuoi}, thấp hơn đầu kỳ ({ti_le_dau}). Tuần tới hai {xung_ho} em
+      sẽ ôn lại phần cơ bản, mong anh chị động viên bạn. Em cảm ơn anh chị ạ!
+
+  # ==================== Mới bắt đầu, còn ít dữ liệu ====================
+  - id: new-full-teacher
+    when: { trend: new }
+    length: full
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {xung_ho} mới bắt đầu theo dõi việc học Toán của {ten_goi}, đến nay con đã làm {so_buoi} đề. Số bài còn
+      ít nên {xung_ho} chưa nhận xét về mức tiến bộ. Trước mắt cần luyện phần {ky_nang_con_hong}. Kế hoạch tuần tới:
+      {ke_hoach} Khi có thêm kết quả, {xung_ho} sẽ gửi anh chị báo cáo đầy đủ hơn. Cảm ơn anh chị!
+  - id: new-full-young
+    when: { trend: new }
+    length: full
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, em mới bắt đầu theo dõi việc học Toán của {ten_goi}, đến nay bạn đã làm {so_buoi} đề. Số bài còn ít nên
+      em chưa nhận xét về mức tiến bộ. Trước mắt cần luyện phần {ky_nang_con_hong}. Kế hoạch tuần tới: {ke_hoach} Có thêm kết
+      quả em sẽ báo anh chị ngay. Em cảm ơn anh chị ạ!
+  - id: new-short-teacher
+    when: { trend: new }
+    length: short
+    addressTerms: [cô, thầy]
+    text: >-
+      Chào anh chị, {ten_goi} mới làm {so_buoi} đề Toán cùng {xung_ho} nên chưa đủ để nhận xét mức tiến bộ. {Xung_ho} sẽ báo
+      anh chị khi có thêm kết quả. Cảm ơn anh chị!
+  - id: new-short-young
+    when: { trend: new }
+    length: short
+    addressTerms: [anh, chị]
+    text: >-
+      Em chào anh chị, {ten_goi} mới làm {so_buoi} đề Toán cùng em nên chưa đủ để nhận xét mức tiến bộ. Có thêm kết quả em sẽ
+      báo anh chị ngay. Em cảm ơn anh chị ạ!
+
+  # ==================== Mặc định ====================
   - id: default-full
     length: full
     text: >-
-      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Trong kỳ này em đã làm
-      {so_buoi} đề luyện cùng {xung_ho}. {Xung_ho} sẽ tiếp tục theo dõi sát và báo anh chị khi có thêm
-      kết quả. Cảm ơn anh chị đã tin tưởng!
+      Chào anh chị, {xung_ho} gửi anh chị tình hình học Toán của {ten_goi}. Trong kỳ này con đã làm {so_buoi} đề luyện cùng
+      {xung_ho}. {Xung_ho} sẽ tiếp tục theo dõi sát và báo anh chị khi có thêm kết quả. Cảm ơn anh chị đã tin tưởng!
   - id: default-short
     length: short
     text: >-
-      Chào anh chị, {ten_goi} đã làm {so_buoi} đề luyện Toán cùng {xung_ho} trong kỳ này. {Xung_ho}
-      sẽ báo thêm khi có kết quả mới. Cảm ơn anh chị!
+      Chào anh chị, {ten_goi} đã làm {so_buoi} đề luyện Toán cùng {xung_ho} trong kỳ này. {Xung_ho} sẽ báo thêm khi có kết quả
+      mới. Cảm ơn anh chị!

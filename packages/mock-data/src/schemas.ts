@@ -94,12 +94,18 @@ export const AnalysisWhenSchema = z.strictObject({
   essayAllWrong: z.boolean().optional(),
   /** Chỉ sai/bỏ trống ở câu Khó (cần ≥ 1 câu chưa đúng). */
   onlyHardWrong: z.boolean().optional(),
+  /** Có ít nhất chừng này câu chưa đúng thuộc cùng một kỹ năng (lỗi thật sự lặp lại). */
+  sameSkillMissedMin: z.number().int().min(2).optional(),
+  /** Ghi chú (hoặc nhãn lỗi) của một câu sai có chứa một trong các cụm từ này. */
+  noteKeywords: z.array(z.string().trim().min(2)).min(1).optional(),
 })
 export type AnalysisWhen = z.infer<typeof AnalysisWhenSchema>
 
 export const AnalysisScenarioSchema = z.strictObject({
   id: IdSchema,
   when: AnalysisWhenSchema.default({}),
+  /** Tình huống đặc biệt (> 0) được xét trước lưới chung vừa sức × tỉ lệ đúng × ghi chú. */
+  priority: z.number().int().min(0).default(0),
   overview: TemplateTextSchema,
   patterns: z.array(TemplateTextSchema).max(4),
   nextSuggestion: TemplateTextSchema,
@@ -221,8 +227,12 @@ export const GenerationWhenSchema = z.strictObject({
 })
 export type GenerationWhen = z.infer<typeof GenerationWhenSchema>
 
+/** Khía cạnh một dòng giải thích nói tới; mock lấy tối đa một dòng cho mỗi khía cạnh. */
+export const RationaleAspectSchema = z.enum(['level', 'target', 'notes', 'structure'])
+
 const GenerationLineSchema = z.strictObject({
   id: IdSchema,
+  aspect: RationaleAspectSchema.optional(),
   when: GenerationWhenSchema.default({}),
   text: TemplateTextSchema,
 })

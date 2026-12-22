@@ -116,7 +116,7 @@ questions:
     level: easy
     type: essay
     target: dùng con số lí thuyết thay cho số liệu thực nghiệm
-    text: "Bạn Tú bắn bóng rổ $20$ lần, vào rổ $13$ lần. Tính xác suất thực nghiệm của sự kiện “ném trượt”."
+    text: "Bạn Tú ném bóng vào rổ $20$ lần, trúng $13$ lần. Tính xác suất thực nghiệm của sự kiện “ném trượt”."
     answer: '$\frac{7}{20}$'
     solution: 'Số lần ném trượt là $20 - 13 = 7$, xác suất $\frac{7}{20}$.'
 

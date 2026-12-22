@@ -36,7 +36,7 @@ questions:
     distractors:
       A: g6.so-tu-nhien.err.cong-truoc-nhan
       B: null
-      C: g6.so-tu-nhien.err.cong-truoc-nhan
+      C: null
 
   - id: g6-stn-004
     skillId: g6.so-tu-nhien.chia-co-du
@@ -68,7 +68,7 @@ questions:
     answer: A
     solution: '$3 \cdot (x + 5) = 120 - 75 = 45$, nên $x + 5 = 15$, suy ra $x = 10$.'
     distractors:
-      B: g6.so-tu-nhien.err.go-sai-phep-chia
+      B: null
       C: g6.so-tu-nhien.err.nham-thanh-phan
       D: null
 

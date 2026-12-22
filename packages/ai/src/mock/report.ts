@@ -40,18 +40,34 @@ function vietnamMonth(timestamp: number): number {
   return new Date(timestamp + VN_OFFSET_MS).getUTCMonth() + 1
 }
 
+/** Tên kỹ năng đứng giữa câu nên viết thường chữ đầu ("Tính góc…" → "tính góc…"). */
+function lowerFirst(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1)
+}
+
 /** Liệt kê tối đa 3 kỹ năng; nhiều hơn thì thêm "và một số kỹ năng khác" (không nêu số). */
 function skillList(skills: ReportSummary['filledSkills']): string | undefined {
   if (skills.length === 0) return undefined
-  const titles = skills.map((skill) => skill.title)
+  const titles = skills.map((skill) => lowerFirst(skill.title))
   if (titles.length <= SKILLS_SHOWN) return joinVietnamese(titles)
   return `${titles.slice(0, SKILLS_SHOWN).join(', ')} và một số kỹ năng khác`
 }
 
-function sentence(text: string | null): string | undefined {
+function sentence(text: string | undefined): string | undefined {
   const trimmed = text?.trim()
   if (!trimmed) return undefined
   return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`
+}
+
+/** Tiếng "em" đứng riêng (không phải "xem", "đem"…) trong kế hoạch, luôn chỉ học sinh. */
+const STUDENT_PRONOUN = /(?<!\p{L})(e)m(?!\p{L})/giu
+
+/** Cách gọi học sinh trong tin nhắn: cô/thầy gọi "con", gia sư trẻ xưng anh/chị gọi "bạn". */
+function planForParents(plan: string | null, addressTerm: ReportInput['addressTerm']) {
+  const name = addressTerm === 'cô' || addressTerm === 'thầy' ? 'con' : 'bạn'
+  return plan?.replace(STUDENT_PRONOUN, (_match, first: string) =>
+    first === 'E' ? name.charAt(0).toUpperCase() + name.slice(1) : name,
+  )
 }
 
 function reportVars(input: ReportInput): TemplateVars {
@@ -71,7 +87,7 @@ function reportVars(input: ReportInput): TemplateVars {
       summary.filledSkills.length > 0 ? String(summary.filledSkills.length) : undefined,
     ky_nang_dang_luyen: skillList(summary.practicingSkills),
     ky_nang_con_hong: skillList(summary.gapSkills),
-    ke_hoach: sentence(summary.plan),
+    ke_hoach: sentence(planForParents(summary.plan, addressTerm)),
   }
 }
 

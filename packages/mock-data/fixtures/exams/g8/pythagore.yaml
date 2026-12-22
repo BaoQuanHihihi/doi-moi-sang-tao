@@ -117,7 +117,7 @@ questions:
     skillId: g8.pythagore.ung-dung-thuc-te
     level: hard
     type: essay
-    target: coi chiếc thang là cạnh góc vuông
+    target: quên cộng phần thân cây còn đứng
     text: "Một cây bị gãy ngang, ngọn chạm đất cách gốc $8$ m, phần còn đứng cao $6$ m. Trước khi gãy cây cao bao nhiêu mét?"
     answer: "$16$ m"
     solution: 'Phần gãy dài $\sqrt{6^2 + 8^2} = 10$; cây cao $6 + 10 = 16$ m.'

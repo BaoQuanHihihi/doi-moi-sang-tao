@@ -43,7 +43,7 @@ questions:
     distractors:
       {
         A: g9.duong-tron.err.thieu-dieu-kien-qua-diem,
-        C: g9.duong-tron.err.thieu-dieu-kien-qua-diem,
+        C: null,
         D: g9.duong-tron.err.ket-luan-tu-hinh-ve,
       }
 
@@ -56,7 +56,7 @@ questions:
     choices: ["$7$ cm", "$14$ cm", "$3{,}5$ cm", '$7\sqrt{3}$ cm']
     answer: A
     solution: '$MA = MB$ và góc $M$ bằng $60^\circ$ nên tam giác $MAB$ đều.'
-    distractors: { B: g9.duong-tron.err.quen-ma-bang-mb, C: null, D: null }
+    distractors: { B: null, C: null, D: null }
 
   - id: g9-dtr-005
     skillId: g9.duong-tron.vi-tri-hai-duong-tron
@@ -83,19 +83,18 @@ questions:
     choices: ["$11$", '$\sqrt{745}$', "$5$", "$12$"]
     answer: C
     solution: '$H$ là trung điểm $AB$: $OH = \sqrt{13^2 - 12^2} = 5$.'
-    distractors:
-      { A: null, B: g9.duong-tron.err.quen-trung-diem, D: g9.duong-tron.err.khong-ke-duong-phu }
+    distractors: { A: null, B: g9.duong-tron.err.quen-trung-diem, D: null }
 
   - id: g9-dtr-007
     skillId: g9.duong-tron.vi-tri-hai-duong-tron
     level: easy
     type: mcq
-    target: chỉ so đoạn nối tâm với tổng hai bán kính
+    target: chưa so đoạn nối tâm với cả tổng và hiệu hai bán kính
     text: 'Cho $(O; 5)$, $(O^{\prime}; 3)$ với $OO^{\prime} = 6$. Hai đường tròn:'
     choices: ["Cắt nhau", "Tiếp xúc ngoài", "Ở ngoài nhau", "Đựng nhau"]
     answer: A
     solution: "$5 - 3 < 6 < 5 + 3$."
-    distractors: { B: null, C: g9.duong-tron.err.chi-so-voi-tong, D: null }
+    distractors: { B: null, C: null, D: null }
 
   - id: g9-dtr-008
     skillId: g9.duong-tron.tinh-chat-tiep-tuyen
@@ -112,18 +111,18 @@ questions:
     skillId: g9.duong-tron.chung-minh-tiep-tuyen
     level: hard
     type: mcq
-    target: kết luận tiếp tuyến vì nhìn hình
+    target: không kiểm tra góc vuông trước khi kết luận
     text: 'Cho $\triangle ABC$ có $AB = 6$, $AC = 8$, $BC = 10$. Vẽ đường tròn $(B; BA)$. Đường thẳng $AC$:'
     choices:
       [
         "Cắt đường tròn tại hai điểm phân biệt",
         "Là tiếp tuyến tại $A$",
         "Không có điểm chung với đường tròn",
-        "Chỉ chạm nhìn thấy trên hình, chưa thể kết luận",
+        "Chưa đủ dữ kiện để kết luận",
       ]
     answer: B
     solution: '$6^2 + 8^2 = 10^2$ nên $AC \perp AB$ tại $A$ thuộc đường tròn.'
-    distractors: { A: null, C: null, D: g9.duong-tron.err.ket-luan-tu-hinh-ve }
+    distractors: { A: null, C: null, D: null }
 
   - id: g9-dtr-010
     skillId: g9.duong-tron.khoang-cach-va-ban-kinh

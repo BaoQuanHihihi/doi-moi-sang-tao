@@ -45,7 +45,7 @@ questions:
     choices: ["$5$", "$25$", "$10$", "$50$"]
     answer: A
     solution: "$4r^2 = 100$ nên $r = 5$."
-    distractors: { B: g9.hinh-cau.err.quen-khai-can, C: null, D: g9.hinh-cau.err.nhan-thay-chia }
+    distractors: { B: g9.hinh-cau.err.quen-khai-can, C: null, D: null }
 
   - id: g9-hcau-004
     skillId: g9.hinh-cau.bai-toan-thuc-te
@@ -73,12 +73,12 @@ questions:
     skillId: g9.hinh-cau.tim-ban-kinh
     level: hard
     type: mcq
-    target: nhân thay vì chia khi tìm bán kính
+    target: quên khai căn ở bước cuối
     text: 'Hình cầu có thể tích $288\pi$. Bán kính là:'
     choices: ["$12$", "$216$", "$6$", "$72$"]
     answer: C
     solution: '$r^3 = 288 \cdot \frac{3}{4} = 216$ nên $r = 6$.'
-    distractors: { A: null, B: g9.hinh-cau.err.quen-khai-can, D: g9.hinh-cau.err.nhan-thay-chia }
+    distractors: { A: null, B: g9.hinh-cau.err.quen-khai-can, D: null }
 
   - id: g9-hcau-007
     skillId: g9.hinh-cau.dien-tich-mat-cau

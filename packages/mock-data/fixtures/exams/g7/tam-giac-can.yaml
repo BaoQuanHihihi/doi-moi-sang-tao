@@ -150,3 +150,31 @@ questions:
     solution: |
       $CA = CD$ nên $\triangle ACD$ cân tại $C$.
       $\widehat{ACD} = 180^\circ - 60^\circ = 120^\circ$ nên $\widehat{ADB} = 30^\circ$.
+
+  - id: g7-tgc-013
+    skillId: g7.tam-giac-can.tinh-goc-tam-giac-can
+    level: easy
+    type: mcq
+    target: nhầm góc ở đỉnh với góc ở đáy
+    text: 'Tam giác $ABC$ cân tại $A$ có $\widehat{B} = 50^\circ$. Số đo $\widehat{C}$ là:'
+    choices: ['$65^\circ$', '$80^\circ$', '$50^\circ$', '$130^\circ$']
+    answer: C
+    distractors:
+      A: g7.tam-giac-can.err.nham-goc-dinh-goc-day
+      B: null
+      D: g7.tam-giac-can.err.quen-chia-doi
+    solution: 'Tam giác cân tại $A$ nên hai góc ở đáy bằng nhau: $\widehat{C} = \widehat{B} = 50^\circ$.'
+
+  - id: g7-tgc-014
+    skillId: g7.tam-giac-can.tinh-goc-tam-giac-can
+    level: medium
+    type: mcq
+    target: nhầm góc ở đỉnh với góc ở đáy
+    text: 'Tam giác $DEF$ cân tại $D$ có $\widehat{E} = 35^\circ$. Số đo $\widehat{D}$ là:'
+    choices: ['$110^\circ$', '$72{,}5^\circ$', '$145^\circ$', '$35^\circ$']
+    answer: A
+    distractors:
+      B: g7.tam-giac-can.err.nham-goc-dinh-goc-day
+      C: null
+      D: g7.tam-giac-can.err.goc-dinh-bang-goc-day
+    solution: '$\widehat{F} = \widehat{E} = 35^\circ$ nên $\widehat{D} = 180^\circ - 2 \cdot 35^\circ = 110^\circ$.'

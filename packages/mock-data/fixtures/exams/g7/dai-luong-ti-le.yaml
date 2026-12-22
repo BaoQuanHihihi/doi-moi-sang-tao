@@ -52,7 +52,7 @@ questions:
     solution: 'Mỗi quyển $8\,000$ đồng nên $8$ quyển hết $64\,000$ đồng.'
     distractors:
       A: g7.dai-luong-ti-le.err.giai-nhu-ti-le-nghich
-      C: g7.dai-luong-ti-le.err.ti-le-thuc-lech
+      C: null
       D: null
 
   - id: g7-dltl-005

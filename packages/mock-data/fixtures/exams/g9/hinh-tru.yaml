@@ -14,7 +14,7 @@ questions:
     distractors:
       {
         B: g9.hinh-tru.err.nham-duong-kinh-ban-kinh,
-        C: g9.hinh-tru.err.duong-sinh-khac-chieu-cao,
+        C: null,
         D: g9.hinh-tru.err.nham-duong-kinh-ban-kinh,
       }
 
@@ -127,7 +127,7 @@ questions:
     skillId: g9.hinh-tru.dien-tich
     level: hard
     type: essay
-    target: chỉ cộng một mặt đáy
+    target: cộng cả hai mặt đáy dù thùng không có nắp
     text: 'Cần bao nhiêu tôn để làm một thùng hình trụ không nắp, bán kính đáy $0{,}5$ m, cao $1{,}2$ m (lấy $\pi \approx 3{,}14$)?'
     answer: '$4{,}553\ \text{m}^2$'
     solution: '$2 \cdot 3{,}14 \cdot 0{,}5 \cdot 1{,}2 + 3{,}14 \cdot 0{,}25 = 3{,}768 + 0{,}785 = 4{,}553$.'

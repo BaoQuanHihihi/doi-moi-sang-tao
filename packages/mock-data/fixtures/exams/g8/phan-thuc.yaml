@@ -17,13 +17,12 @@ questions:
     skillId: g8.phan-thuc.rut-gon
     level: easy
     type: mcq
-    target: giản ước hạng tử thay vì nhân tử
+    target: chưa lấy hết nhân tử chung khi rút gọn
     text: 'Rút gọn phân thức $\frac{6x^2 y}{9xy^2}$ (với $x, y \ne 0$) được:'
     choices: ['$\frac{2x^2}{3y^2}$', '$\frac{2x}{3y}$', '$\frac{x}{y}$', '$\frac{2y}{3x}$']
     answer: B
     solution: 'Chia cả tử và mẫu cho $3xy$ được $\frac{2x}{3y}$.'
-    distractors:
-      { A: g8.phan-thuc.err.chua-phan-tich-het, C: g8.phan-thuc.err.gian-uoc-hang-tu, D: null }
+    distractors: { A: g8.phan-thuc.err.chua-phan-tich-het, C: null, D: null }
 
   - id: g8-pt-003
     skillId: g8.phan-thuc.phan-thuc-bang-nhau
@@ -81,7 +80,7 @@ questions:
     type: mcq
     target: sai dấu khi thay số âm vào mẫu
     text: 'Giá trị của phân thức $\frac{x - 1}{x + 4}$ tại $x = -2$ là:'
-    choices: ['$\frac{3}{2}$', '$-\frac{3}{2}$', '$-\frac{1}{6}$', '$\frac{1}{6}$']
+    choices: ['$\frac{3}{2}$', '$-\frac{3}{2}$', '$-\frac{1}{2}$', '$\frac{1}{6}$']
     answer: B
     solution: '$\frac{-2 - 1}{-2 + 4} = \frac{-3}{2}$.'
     distractors: { A: g8.phan-thuc.err.thay-so-am-sai, C: g8.phan-thuc.err.thay-so-am-sai, D: null }

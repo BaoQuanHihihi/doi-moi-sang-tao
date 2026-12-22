@@ -69,14 +69,14 @@ questions:
     type: mcq
     target: bỏ mẫu mà không nhân tử với nhân tử phụ
     text: 'Phương trình $\frac{2}{x} = \frac{3}{x + 1}$ có nghiệm:'
-    choices: ["Vô nghiệm", "$x = -2$", '$x = \frac{1}{5}$', "$x = 2$"]
+    choices: ["Vô nghiệm", "$x = -3$", "$x = 1$", "$x = 2$"]
     answer: D
     solution: "$2(x + 1) = 3x$ nên $x = 2$ (thỏa điều kiện)."
     distractors:
       {
-        A: null,
+        A: g9.phuong-trinh-quy-ve-bac-nhat.err.bo-mau-khong-nhan-tu-phu,
         B: g9.phuong-trinh-quy-ve-bac-nhat.err.nhan-tu-phu-sai,
-        C: g9.phuong-trinh-quy-ve-bac-nhat.err.bo-mau-khong-nhan-tu-phu,
+        C: null,
       }
 
   - id: g9-ptq-006
@@ -88,12 +88,7 @@ questions:
     choices: ["$x = 2$", "Vô nghiệm", "$x = 0$", "Vô số nghiệm"]
     answer: B
     solution: 'Điều kiện $x \ne 2$; khử mẫu được $x = 2$ bị loại.'
-    distractors:
-      {
-        A: g9.phuong-trinh-quy-ve-bac-nhat.err.khong-loai-nghiem,
-        C: null,
-        D: g9.phuong-trinh-quy-ve-bac-nhat.err.khong-ghi-dieu-kien,
-      }
+    distractors: { A: g9.phuong-trinh-quy-ve-bac-nhat.err.khong-loai-nghiem, C: null, D: null }
 
   - id: g9-ptq-007
     skillId: g9.phuong-trinh-quy-ve-bac-nhat.phuong-trinh-tich

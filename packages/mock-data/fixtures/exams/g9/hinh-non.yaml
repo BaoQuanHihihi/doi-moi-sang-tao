@@ -99,7 +99,7 @@ questions:
     skillId: g9.hinh-non.dien-tich
     level: medium
     type: essay
-    target: cộng mặt đáy khi không có đáy
+    target: nhân 2 như công thức hình trụ
     text: "Tính diện tích xung quanh và diện tích toàn phần hình nón bán kính $3$, đường sinh $7$."
     answer: '$S_{xq} = 21\pi$; $S_{tp} = 30\pi$'
     solution: '$\pi \cdot 3 \cdot 7 = 21\pi$; cộng đáy $9\pi$.'
@@ -126,7 +126,7 @@ questions:
     skillId: g9.hinh-non.bai-toan-thuc-te
     level: hard
     type: essay
-    target: dùng đường sinh làm chiều cao
+    target: dùng đường kính đáy làm bán kính
     text: 'Đống cát hình nón có đường kính đáy $4$ m, cao $1{,}2$ m. Tính thể tích cát (lấy $\pi \approx 3{,}14$).'
     answer: '$5{,}024\ \text{m}^3$'
     solution: '$r = 2$, $V = \frac{1}{3} \cdot 3{,}14 \cdot 4 \cdot 1{,}2 = 5{,}024$.'

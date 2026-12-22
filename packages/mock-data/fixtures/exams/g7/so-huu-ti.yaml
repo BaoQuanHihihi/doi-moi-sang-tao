@@ -54,7 +54,7 @@ questions:
     type: mcq
     target: chia cho hỗn số theo từng phần
     text: 'Giá trị của $\frac{7}{4} : \left(-1\frac{3}{4}\right)$ là:'
-    choices: ["$1$", '$-\frac{49}{16}$', "$-1$", '$-\frac{3}{4}$']
+    choices: ["$1$", '$-\frac{49}{16}$', "$-1$", '$-\frac{49}{12}$']
     answer: C
     solution: '$-1\frac{3}{4} = -\frac{7}{4}$ nên $\frac{7}{4} : \left(-\frac{7}{4}\right) = -1$.'
     distractors:
@@ -208,7 +208,7 @@ questions:
     choices: ["$a > b$", "$a < b$", "$a = 2b$", "$a = b$"]
     answer: D
     solution: '$\frac{1}{4} = \left(\frac{1}{2}\right)^2$, $\frac{1}{8} = \left(\frac{1}{2}\right)^3$ nên $a = b = \left(\frac{1}{2}\right)^{12}$.'
-    distractors: { A: g7.so-huu-ti.err.luy-thua-cua-luy-thua, B: null, C: null }
+    distractors: { A: null, B: g7.so-huu-ti.err.luy-thua-cua-luy-thua, C: null }
 
   - id: g7-sht-018
     skillId: g7.so-huu-ti.nhan-chia

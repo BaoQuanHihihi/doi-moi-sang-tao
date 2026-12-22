@@ -38,12 +38,7 @@ questions:
     choices: ['$285^\circ$', '$75^\circ$', '$105^\circ$', '$15^\circ$']
     answer: C
     solution: "Hai góc đối bù nhau."
-    distractors:
-      {
-        A: null,
-        B: g9.goc-voi-duong-tron.err.goc-doi-bang-nhau,
-        D: g9.goc-voi-duong-tron.err.goc-ke-bu-nhau,
-      }
+    distractors: { A: null, B: g9.goc-voi-duong-tron.err.goc-doi-bang-nhau, D: null }
 
   - id: g9-gdt-004
     skillId: g9.goc-voi-duong-tron.chung-minh-noi-tiep

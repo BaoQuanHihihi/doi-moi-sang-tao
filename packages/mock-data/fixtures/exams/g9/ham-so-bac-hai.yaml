@@ -79,7 +79,7 @@ questions:
     type: mcq
     target: thay ngược hoành độ và tung độ
     text: "Parabol $y = ax^2$ đi qua $M(-2; 6)$. Hệ số $a$ là:"
-    choices: ['$-\frac{3}{2}$', '$\frac{3}{2}$', "$3$", '$-\frac{1}{18}$']
+    choices: ['$-\frac{3}{2}$', '$\frac{3}{2}$', "$-3$", '$-\frac{1}{18}$']
     answer: B
     solution: '$6 = a \cdot 4$ nên $a = \frac{3}{2}$.'
     distractors:

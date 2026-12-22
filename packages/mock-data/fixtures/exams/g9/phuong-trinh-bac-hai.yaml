@@ -22,12 +22,7 @@ questions:
     choices: ["$1$", "$-41$", "$41$", "$9$"]
     answer: D
     solution: '$\Delta = (-5)^2 - 4 \cdot 1 \cdot 4 = 9$.'
-    distractors:
-      {
-        A: null,
-        B: g9.phuong-trinh-bac-hai.err.delta-sai-dau-b,
-        C: g9.phuong-trinh-bac-hai.err.quen-dau-tru-b,
-      }
+    distractors: { A: null, B: g9.phuong-trinh-bac-hai.err.delta-sai-dau-b, C: null }
 
   - id: g9-pt2-003
     skillId: g9.phuong-trinh-bac-hai.cong-thuc-thu-gon
@@ -82,12 +77,7 @@ questions:
       ]
     answer: B
     solution: '$a + b + c = 0$ nên $x_1 = 1$, $x_2 = \frac{c}{a} = \frac{3}{2}$.'
-    distractors:
-      {
-        A: g9.phuong-trinh-bac-hai.err.nghiem-thu-hai-sai,
-        C: g9.phuong-trinh-bac-hai.err.bo-sot-truong-hop,
-        D: null,
-      }
+    distractors: { A: g9.phuong-trinh-bac-hai.err.nghiem-thu-hai-sai, C: null, D: null }
 
   - id: g9-pt2-007
     skillId: g9.phuong-trinh-bac-hai.tim-hai-so
@@ -139,7 +129,7 @@ questions:
     type: mcq
     target: dùng tổng thay cho tích khi lập phương trình diện tích
     text: 'Vườn hình chữ nhật dài hơn rộng $5$ m, diện tích $84\ \text{m}^2$. Gọi chiều rộng là $x$ (m). Phương trình đúng là:'
-    choices: ["$x + (x + 5) = 84$", "$x(x + 5) = 84$", "$x(x - 5) = 84$", "$2x + 5 = 84$"]
+    choices: ["$x + (x + 5) = 84$", "$x(x + 5) = 84$", "$x(x - 5) = 84$", "$2(x + x + 5) = 84$"]
     answer: B
     solution: "Chiều dài $x + 5$, diện tích $x(x+5)$."
     distractors:

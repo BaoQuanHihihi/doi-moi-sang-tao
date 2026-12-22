@@ -1,0 +1,307 @@
+# Dữ liệu demo nạp bằng `pnpm db:seed` hoặc POST /api/demo/reset (docs/04 §3, docs/05 §8).
+#
+# - `questions` là mã câu trong fixtures/exams; `mix`, đáp án, lời giải, hình được lấy từ đó.
+# - `results`: mã câu → trạng thái. Viết tắt `correct` khi câu đúng, không ghi chú. Trắc nghiệm đúng thì phương án
+#   khoanh là đáp án; trắc nghiệm sai cần `chosen`, mã lỗi tự lấy từ `distractors` của phương án đó.
+# - `daysAgo` tính lùi từ lúc seed nên dữ liệu demo luôn "mới".
+# - `verified: true`: chạy kiểm tra chéo giả lập; câu có `mockVerifyMismatch` sẽ mang cảnh báo.
+# - Phân tích, lý do gợi ý độ khó và tin nhắn báo cáo KHÔNG viết ở đây: seed gọi đúng mock provider và
+#   packages/core, nên luôn khớp với số liệu và với những gì ứng dụng tự sinh ra.
+students:
+  # ---------------------------------------------------------------- Minh An, lớp 6
+  # Nhầm lũy thừa với phép nhân. Đề đầu vào vừa sức, đề luyện quá khó → app gợi ý giảm độ khó.
+  - id: demo-minh-an
+    name: Minh An
+    grade: 6
+    avatarHue: 55
+    createdDaysAgo: 20
+    notes:
+      level: Trung bình khá, giữa kỳ được 6,5. Cộng trừ nhân chia số tự nhiên ổn, sang lũy thừa thì bắt đầu rối.
+      commonMistakes: Nhầm lũy thừa với phép nhân (2⁵ thành 10), nhân hai lũy thừa thì cộng luôn cả cơ số.
+      attitude: Ngoan, chịu làm nhưng nhanh nản. Gặp câu dài hay ngồi im chứ không hỏi.
+      goal: Bài thi cuối học kỳ lên 8 điểm. Mẹ muốn con tự tin hơn khi lên bảng.
+    exams:
+      - id: demo-minh-an-1
+        kind: diagnostic
+        title: "Kiểm tra đầu vào: Số tự nhiên và lũy thừa"
+        topicIds: [g6.so-tu-nhien, g6.luy-thua]
+        daysAgo: 16
+        rationale:
+          - Trải đều phần số tự nhiên và lũy thừa để biết em rối từ chỗ nào.
+          - Phần trắc nghiệm về lũy thừa có phương án sai đúng kiểu «2⁵ = 10» mà hồ sơ đã ghi.
+        questions:
+          - g6-stn-001
+          - g6-lt-001
+          - g6-stn-003
+          - g6-lt-003
+          - g6-stn-005
+          - g6-lt-006
+          - g6-lt-008
+          - g6-stn-012
+          - g6-lt-010
+          - g6-stn-013
+        grading:
+          daysAgo: 15
+          fit: ok
+          durationSec: 145
+          results:
+            g6-stn-001: correct
+            g6-lt-001: { status: wrong, chosen: C, note: Em lấy 2 nhân 5 }
+            g6-stn-003: correct
+            g6-lt-003: { status: wrong, chosen: D, note: Em cộng cả cơ số }
+            g6-stn-005: correct
+            g6-lt-006:
+              {
+                status: correct,
+                note: "Thử lần lượt 3, 9, 27, 81 mới ra, chưa quen viết 81 thành lũy thừa",
+              }
+            g6-lt-008: correct
+            g6-stn-012: correct
+            g6-lt-010:
+              status: wrong
+              note: Lấy 5 nhân 2 trước rồi mới mũ 3
+              error: g6.luy-thua.err.nhan-truoc-luy-thua
+            g6-stn-013: { status: correct, note: Làm 6 phút nhưng tự nghĩ ra phải thêm một xe }
+
+      - id: demo-minh-an-2
+        kind: practice
+        title: "Luyện tập: Lũy thừa với số mũ tự nhiên"
+        topicIds: [g6.luy-thua]
+        focusText: Nhân, chia hai lũy thừa cùng cơ số; em hay cộng cả cơ số
+        daysAgo: 5
+        rationale:
+          - Đề trước vừa sức nên giữ nguyên cơ cấu dễ, trung bình, khó.
+          - Có câu nhân, chia hai lũy thừa cùng cơ số vì em vừa sai «cộng cả cơ số».
+          - Thêm một câu so sánh và một câu tìm số mũ để thử em ở dạng mới.
+        questions:
+          - g6-lt-013
+          - g6-lt-002
+          - g6-lt-004
+          - g6-lt-016
+          - g6-lt-020
+          - g6-lt-019
+          - g6-lt-014
+          - g6-lt-012
+        grading:
+          daysAgo: 4
+          fit: hard
+          durationSec: 168
+          results:
+            g6-lt-013:
+              {
+                status: correct,
+                note: "Nhớ được số mũ 0 thì bằng 1, không còn nhân cơ số với số mũ",
+              }
+            g6-lt-002: correct
+            g6-lt-004: { status: wrong, chosen: B, note: Em lấy 9 chia 3 }
+            g6-lt-016: { status: wrong, chosen: B, note: Bình phương từng số trong ngoặc rồi cộng }
+            g6-lt-020: { status: wrong, chosen: A, note: Thấy 30 lớn hơn 20 nên chọn luôn }
+            g6-lt-019: correct
+            g6-lt-014:
+              status: wrong
+              note: Em cộng cả cơ số, câu a ra 6 mũ 6
+              error: g6.luy-thua.err.cong-ca-co-so
+            g6-lt-012: { status: skipped, note: Ngồi nhìn 6 phút rồi bỏ }
+
+  # ---------------------------------------------------------------- Gia Hân, lớp 7
+  # Chọn sai góc xen giữa ở trường hợp c.g.c; ba đề, tiến bộ rõ; đã gửi một báo cáo cho phụ huynh.
+  - id: demo-gia-han
+    name: Gia Hân
+    grade: 7
+    avatarHue: 345
+    createdDaysAgo: 30
+    notes:
+      level: Khá. Đại số chắc, hình học mới làm quen với chứng minh nên còn dè dặt.
+      commonMistakes: Trường hợp c.g.c hay lấy góc không nằm giữa hai cạnh; quên ghi lí do hai góc đối đỉnh.
+      attitude: Chăm, ghi chép đẹp, thích được giao thêm bài. Ngại nói ra khi chưa hiểu.
+      goal: Làm trọn câu hình trong bài thi cuối học kỳ.
+    exams:
+      - id: demo-gia-han-1
+        kind: diagnostic
+        title: "Kiểm tra đầu vào: Hai tam giác bằng nhau"
+        topicIds: [g7.tam-giac-bang-nhau]
+        daysAgo: 26
+        rationale:
+          - Mỗi trường hợp bằng nhau có ít nhất một câu để biết em vướng ở trường hợp nào.
+          - Câu trắc nghiệm c.g.c có phương án lấy góc không xen giữa, đúng chỗ hồ sơ ghi em hay nhầm.
+        questions:
+          - g7-tgbn-002
+          - g7-tgbn-017
+          - g7-tgbn-003
+          - g7-tgbn-016
+          - g7-tgbn-005
+          - g7-tgbn-015
+          - g7-tgbn-007
+          - g7-tgbn-009
+          - g7-tgbn-014
+          - g7-tgbn-012
+        grading:
+          daysAgo: 25
+          fit: ok
+          durationSec: 190
+          results:
+            g7-tgbn-002: correct
+            g7-tgbn-017: { status: wrong, chosen: C, note: Chọn góc B vì thấy gần cạnh AB }
+            g7-tgbn-003:
+              { status: wrong, chosen: A, note: "Lấy góc A, không nằm giữa hai cạnh AB và BC" }
+            g7-tgbn-016: correct
+            g7-tgbn-005: correct
+            g7-tgbn-015: { status: wrong, chosen: C, note: Ghép nhầm cạnh AD với cạnh BD }
+            g7-tgbn-007: { status: correct, note: Trình bày gọn }
+            g7-tgbn-009:
+              status: wrong
+              note: Có hai cặp cạnh nhưng quên nói hai góc đối đỉnh
+              error: g7.tam-giac-bang-nhau.err.thieu-yeu-to
+            g7-tgbn-014: correct
+            g7-tgbn-012: { status: skipped, note: Vẽ được hình rồi dừng }
+
+      - id: demo-gia-han-2
+        kind: practice
+        title: "Luyện tập: Chọn đúng trường hợp bằng nhau của tam giác"
+        topicIds: [g7.tam-giac-bang-nhau]
+        focusText: Trường hợp c.g.c, chọn đúng góc xen giữa hai cạnh
+        daysAgo: 15
+        verified: true
+        rationale:
+          - Mở đầu bằng câu nhận ra góc xen giữa rồi mới đến câu bổ sung điều kiện.
+          - Giữ độ khó như đề đầu vào vì đề trước vừa sức.
+        questions:
+          - g7-tgbn-001
+          - g7-tgbn-021
+          - g7-tgbn-004
+          - g7-tgbn-023
+          - g7-tgbn-006
+          - g7-tgbn-008
+          - g7-tgbn-011
+          - g7-tgbn-019
+        grading:
+          daysAgo: 14
+          fit: ok
+          durationSec: 150
+          results:
+            g7-tgbn-001: correct
+            g7-tgbn-021: { status: correct, note: Tự nói được «góc chung đỉnh của hai cạnh» }
+            g7-tgbn-004: { status: wrong, chosen: C, note: Chưa nhận ra BC là cạnh huyền }
+            g7-tgbn-023: correct
+            g7-tgbn-006:
+              { status: wrong, chosen: A, note: "Lấy cạnh AC, không kề cả hai góc A và B" }
+            g7-tgbn-008: correct
+            g7-tgbn-011: correct
+            g7-tgbn-019: { status: correct, note: "Làm 9 phút, cần nhắc tìm cạnh chung" }
+
+      - id: demo-gia-han-3
+        kind: practice
+        title: "Luyện tập: Tam giác bằng nhau và tam giác cân"
+        topicIds: [g7.tam-giac-bang-nhau, g7.tam-giac-can]
+        focusText: Củng cố c.g.c, làm quen tam giác cân
+        daysAgo: 4
+        verified: true
+        rationale:
+          - Kiểm tra lại c.g.c lần nữa bằng một bài chứng minh trọn vẹn.
+          - Phần trắc nghiệm chuyển dần sang tam giác cân để nối với bài mới trên lớp.
+        questions:
+          - g7-tgc-001
+          - g7-tgc-002
+          - g7-tgc-003
+          - g7-tgc-004
+          - g7-tgc-005
+          - g7-tgbn-018
+          - g7-tgbn-022
+          - g7-tgbn-020
+        grading:
+          daysAgo: 3
+          fit: ok
+          durationSec: 132
+          results:
+            g7-tgc-001: correct
+            g7-tgc-002: correct
+            g7-tgc-003: correct
+            g7-tgc-004: correct
+            g7-tgc-005: { status: wrong, chosen: B, note: Lấy 100 độ làm góc ở đáy }
+            g7-tgbn-018: correct
+            g7-tgbn-022:
+              { status: correct, note: "Chỉ đúng góc xen giữa, có ghi lí do tia phân giác" }
+            g7-tgbn-020: { status: correct, note: Nêu đủ ba cách }
+    report:
+      id: demo-gia-han-bao-cao
+      daysAgo: 2
+      periodDays: 28
+      addressTerm: cô
+      length: full
+      shareToken: demo-gia-han
+
+  # ---------------------------------------------------------------- Quốc Bảo, lớp 9
+  # Giỏi nhưng ẩu, sai dấu khi trừ vế. Một đề chưa chấm để demo luồng chấm, trong đó có một câu bị cảnh báo
+  # kiểm tra chéo (g9-hpt-018); câu g9-hpt-023 có phương án B gắn lỗi "sai dấu khi trừ vế theo vế" (docs/04 §4).
+  - id: demo-quoc-bao
+    name: Quốc Bảo
+    grade: 9
+    avatarHue: 230
+    createdDaysAgo: 12
+    notes:
+      level: Giỏi, tính nhanh. Điểm trên lớp 8 đến 9, mất điểm toàn vì lỗi vặt.
+      commonMistakes: Trừ hai phương trình vế theo vế hay sai dấu; ra nghiệm không thay lại để thử.
+      attitude: Làm ẩu khi thấy dễ, thích bài lạ. Chán nếu phải làm nhiều câu giống nhau.
+      goal: Thi vào lớp 10 chuyên Toán; muốn chắc phần hệ phương trình trước khi sang phương trình bậc hai.
+    exams:
+      - id: demo-quoc-bao-1
+        kind: diagnostic
+        title: "Kiểm tra đầu vào: Phương trình và hệ phương trình"
+        topicIds: [g9.he-phuong-trinh, g9.phuong-trinh-quy-ve-bac-nhat]
+        daysAgo: 8
+        verified: true
+        rationale:
+          - Có đủ phương pháp thế, cộng đại số và lập hệ để xem em mất điểm ở thao tác nào.
+          - Một câu phương trình chứa ẩn ở mẫu để thử thói quen đối chiếu điều kiện.
+        questions:
+          - g9-hpt-001
+          - g9-hpt-002
+          - g9-hpt-003
+          - g9-hpt-004
+          - g9-hpt-009
+          - g9-ptq-006
+          - g9-hpt-014
+          - g9-hpt-015
+          - g9-hpt-016
+          - g9-hpt-019
+        grading:
+          daysAgo: 7
+          fit: easy
+          durationSec: 118
+          results:
+            g9-hpt-001: correct
+            g9-hpt-002: correct
+            g9-hpt-003: correct
+            g9-hpt-004: correct
+            g9-hpt-009: correct
+            g9-ptq-006: { status: correct, note: Nhớ loại x bằng 2 }
+            g9-hpt-014:
+              status: wrong
+              note: Không cộng mà đem trừ, quên đổi dấu của y
+              error: g9.he-phuong-trinh.err.tru-sai-dau
+            g9-hpt-015:
+              status: wrong
+              note: "Sai dấu vế phải: 7 trừ âm 22 ghi thành 7 trừ 22"
+            g9-hpt-016: correct
+            g9-hpt-019: { status: correct, note: "Làm 6 phút, đặt điều kiện đầy đủ" }
+
+      - id: demo-quoc-bao-2
+        kind: practice
+        title: "Luyện tập: Hệ phương trình, chú ý dấu khi trừ vế"
+        topicIds: [g9.he-phuong-trinh]
+        focusText: Sai dấu khi trừ hai phương trình vế theo vế
+        daysAgo: 1
+        verified: true
+        rationale:
+          - Đề trước nhẹ so với sức em nên tăng câu khó.
+          - Có câu trừ vế theo vế mà phương án sai đúng là kết quả khi quên đổi dấu.
+          - Bài vòi nước cuối đề cần lập hệ rồi mới giải, hợp với em thích bài lạ.
+        questions:
+          - g9-hpt-010
+          - g9-hpt-023
+          - g9-hpt-006
+          - g9-hpt-005
+          - g9-hpt-008
+          - g9-hpt-021
+          - g9-hpt-013
+          - g9-hpt-018

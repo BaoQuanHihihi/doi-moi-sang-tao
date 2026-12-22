@@ -145,7 +145,7 @@ questions:
     skillId: g7.so-thuc.gia-tri-tuyet-doi
     level: hard
     type: essay
-    target: vẫn tìm ra x khi giá trị tuyệt đối bằng số âm
+    target: bỏ dấu giá trị tuyệt đối mà không xét dấu biểu thức bên trong
     text: 'Tính giá trị của $P = |-2{,}5| + |\sqrt{3} - 2| + \sqrt{3}$.'
     answer: "$4{,}5$"
     solution: |

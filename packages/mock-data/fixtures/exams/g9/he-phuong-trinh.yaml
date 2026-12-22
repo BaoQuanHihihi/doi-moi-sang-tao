@@ -63,7 +63,7 @@ questions:
     type: mcq
     target: nhân một vế mà quên vế còn lại
     text: 'Hệ $\begin{cases} 2x + 3y = 8 \\ 3x - 2y = -1 \end{cases}$ có nghiệm là:'
-    choices: ["$(2; 1)$", "$(1; 2)$", "$(-1; 2)$", '$(\frac{5}{13}; \frac{2}{13})$']
+    choices: ["$(2; 1)$", "$(1; 2)$", "$(-1; 2)$", '$(\frac{5}{13}; \frac{14}{13})$']
     answer: B
     solution: "Nhân $(1)$ với $2$, $(2)$ với $3$ rồi cộng: $13x = 13$, $x = 1$, $y = 2$."
     distractors: { A: null, C: null, D: g9.he-phuong-trinh.err.nhan-mot-ve }
@@ -110,12 +110,12 @@ questions:
     skillId: g9.he-phuong-trinh.so-nghiem
     level: hard
     type: mcq
-    target: từ 0x bằng c kết luận x bằng 0
+    target: nhận biết hệ vô nghiệm khi có tham số
     text: 'Với giá trị nào của $m$ thì hệ $\begin{cases} x + my = 1 \\ 2x + 4y = 5 \end{cases}$ vô nghiệm?'
     choices: ["$m = 2$", "$m = -2$", "$m = 4$", "$m = 0$"]
     answer: A
     solution: "Nhân $(1)$ với $2$: $(4 - 2m) y = 3$; vô nghiệm khi $m = 2$."
-    distractors: { B: null, C: null, D: g9.he-phuong-trinh.err.ket-luan-x-bang-0 }
+    distractors: { B: null, C: null, D: null }
 
   - id: g9-hpt-009
     skillId: g9.he-phuong-trinh.nghiem-pt-hai-an
@@ -218,6 +218,10 @@ questions:
     solution: |
       Gọi $a$, $b$ là phần bể mỗi vòi chảy trong $1$ giờ: $a + b = \frac{1}{6}$, $2a + 3b = \frac{2}{5}$.
       $a = \frac{1}{10}$, $b = \frac{1}{15}$.
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" đúng hệ nhưng trả lời ngược hai vòi.
+    # Câu này nằm trong đề chưa chấm của học sinh demo Quốc Bảo (seed/demo-students.yaml).
+    mockVerifyMismatch: true
+    mockVerifyAnswer: "Vòi 1: $15$ giờ; vòi 2: $10$ giờ"
 
   - id: g9-hpt-019
     skillId: g9.he-phuong-trinh.lap-he
@@ -260,3 +264,75 @@ questions:
     solution: |
       Đặt $a = \frac{1}{x}$, $b = \frac{1}{y}$: $a + b = \frac{5}{6}$, $a - b = \frac{1}{6}$.
       $a = \frac{1}{2}$, $b = \frac{1}{3}$.
+
+  - id: g9-hpt-023
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: medium
+    type: mcq
+    target: sai dấu khi trừ hai phương trình
+    text: 'Nghiệm của hệ $\begin{cases} 2x + 3y = 12 \\ 2x - y = 4 \end{cases}$ là:'
+    choices: ["$(-6; 8)$", "$(0; 4)$", "$(3; 2)$", "$(2; 3)$"]
+    answer: C
+    solution: |
+      Trừ vế theo vế: $3y - (-y) = 12 - 4$ nên $4y = 8$, $y = 2$.
+      Thay vào phương trình thứ hai: $2x = 6$, $x = 3$.
+    distractors:
+      A: g9.he-phuong-trinh.err.cong-khi-can-tru
+      B: g9.he-phuong-trinh.err.tru-sai-dau
+      D: null
+
+  - id: g9-hpt-024
+    skillId: g9.he-phuong-trinh.nhan-he-so
+    level: medium
+    type: mcq
+    target: nhân một vế mà quên vế còn lại
+    text: 'Với hệ $\begin{cases} 3x + y = 5 \\ x - 2y = 4 \end{cases}$, nhân hai vế của phương trình thứ nhất với $2$ rồi cộng vế theo vế với phương trình thứ hai, ta được:'
+    choices: ["$7x = 9$", "$5x = 14$", "$7x = 14$", "$7x = 6$"]
+    answer: C
+    distractors: { A: g9.he-phuong-trinh.err.nhan-mot-ve, B: null, D: null }
+    solution: |
+      Phương trình thứ nhất thành $6x + 2y = 10$.
+      Cộng với $x - 2y = 4$ được $7x = 14$.
+
+  - id: g9-hpt-025
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: medium
+    type: mcq
+    target: sai dấu khi trừ hai phương trình
+    text: 'Với hệ $\begin{cases} 5x - 2y = 9 \\ 5x + 3y = -1 \end{cases}$, lấy phương trình thứ nhất trừ phương trình thứ hai vế theo vế, ta được:'
+    choices: ["$-5y = 10$", "$y = 10$", "$10x + y = 8$", "$-5y = 8$"]
+    answer: A
+    distractors:
+      B: g9.he-phuong-trinh.err.tru-sai-dau
+      C: g9.he-phuong-trinh.err.cong-khi-can-tru
+      D: g9.he-phuong-trinh.err.tru-sai-dau
+    solution: "Vế trái: $-2y - 3y = -5y$; vế phải: $9 - (-1) = 10$."
+
+  - id: g9-hpt-026
+    skillId: g9.he-phuong-trinh.nhan-he-so
+    level: hard
+    type: mcq
+    target: nhân một vế mà quên vế còn lại
+    text: 'Hệ $\begin{cases} 3x + 4y = 2 \\ 5x + 3y = -4 \end{cases}$ có nghiệm là:'
+    choices: ["$(2; -2)$", "$(-2; 2)$", "$(2; -1)$", '$(-\frac{6}{11}; \frac{10}{11})$']
+    answer: B
+    distractors:
+      A: null
+      C: g9.he-phuong-trinh.err.chi-thu-mot-phuong-trinh
+      D: g9.he-phuong-trinh.err.nhan-mot-ve
+    solution: |
+      Nhân phương trình thứ nhất với $3$, phương trình thứ hai với $4$: $9x + 12y = 6$ và $20x + 12y = -16$.
+      Trừ vế theo vế được $11x = -22$ nên $x = -2$, thay vào được $y = 2$.
+
+  - id: g9-hpt-027
+    skillId: g9.he-phuong-trinh.phuong-phap-cong
+    level: hard
+    type: mcq
+    target: sai dấu khi trừ hai phương trình
+    text: 'Hệ $\begin{cases} ax + y = 7 \\ ax - 2y = 1 \end{cases}$ có nghiệm $(x; y)$ với $x = 1$. Giá trị của $a$ là:'
+    choices: ["$13$", "$2$", "$8$", "$5$"]
+    answer: D
+    distractors: { A: g9.he-phuong-trinh.err.tru-sai-dau, B: null, C: null }
+    solution: |
+      Trừ vế theo vế được $3y = 6$ nên $y = 2$.
+      Thay $x = 1$, $y = 2$ vào $ax + y = 7$ được $a = 5$.

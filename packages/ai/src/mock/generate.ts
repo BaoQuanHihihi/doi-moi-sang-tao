@@ -78,6 +78,17 @@ function lineMatcher(input: GenerateExamInput, vars: TemplateVars) {
     ) && canRender(line.text, vars)
 }
 
+/** Mỗi khía cạnh chỉ giữ dòng đầu tiên (cụ thể nhất) để các ý không lặp nhau. */
+function onePerAspect(lines: readonly GenerationLine[]): GenerationLine[] {
+  const seen = new Set<string>()
+  return lines.filter((line) => {
+    if (line.aspect === undefined) return true
+    if (seen.has(line.aspect)) return false
+    seen.add(line.aspect)
+    return true
+  })
+}
+
 function toGenerated(question: MockQuestion): GeneratedQuestion {
   return {
     type: question.type,
@@ -137,7 +148,7 @@ export async function mockGenerateExam(
   const matches = lineMatcher(input, vars)
   const { titles, rationales } = deps.data.generation
   const title = rankMatching(titles, matches)[0]
-  const rationale = rankMatching(rationales, matches)
+  const rationale = onePerAspect(rankMatching(rationales, matches))
     .slice(0, RATIONALE_MAX_LINES)
     .map((line) => renderTemplate(line.text, vars))
   const output = GeneratedExamSchema.parse({

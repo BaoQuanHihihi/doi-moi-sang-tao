@@ -60,10 +60,10 @@ questions:
     level: hard
     type: mcq
     target: dùng diện tích đáy thay cho chu vi đáy
-    text: 'Lăng trụ đứng tam giác có ba cạnh đáy $5$ cm, $12$ cm, $13$ cm, diện tích đáy $30\text{ cm}^2$, chiều cao $8$ cm. Diện tích xung quanh là:'
-    choices: ['$120\text{ cm}^2$', '$240\text{ cm}^2$', '$300\text{ cm}^2$', '$780\text{ cm}^2$']
+    text: 'Lăng trụ đứng tam giác có ba cạnh đáy $9$ cm, $12$ cm, $15$ cm, diện tích đáy $54\text{ cm}^2$, chiều cao $8$ cm. Diện tích xung quanh là:'
+    choices: ['$432\text{ cm}^2$', '$288\text{ cm}^2$', '$342\text{ cm}^2$', '$396\text{ cm}^2$']
     answer: B
-    solution: 'Chu vi đáy $30$ cm nên $S_{xq} = 30 \cdot 8 = 240\text{ cm}^2$.'
+    solution: 'Chu vi đáy: $9 + 12 + 15 = 36$ (cm) nên $S_{xq} = 36 \cdot 8 = 288\text{ cm}^2$.'
     distractors:
       A: g7.hinh-khoi.err.dung-dien-tich-day
       C: null

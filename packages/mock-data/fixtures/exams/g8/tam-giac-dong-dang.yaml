@@ -33,23 +33,18 @@ questions:
     skillId: g8.tam-giac-dong-dang.truong-hop-ccc
     level: easy
     type: mcq
-    target: ghép cặp cạnh không theo thứ tự độ dài
+    target: kết luận c.c.c khi mới có hai tỉ số bằng nhau
     text: "Tam giác có ba cạnh $4$ cm, $6$ cm, $8$ cm đồng dạng với tam giác có ba cạnh:"
     choices:
       [
-        "$2$ cm, $3$ cm, $5$ cm",
+        "$3$ cm, $4$ cm, $6$ cm",
         "$5$ cm, $7$ cm, $9$ cm",
         "$8$ cm, $10$ cm, $12$ cm",
         "$6$ cm, $9$ cm, $12$ cm",
       ]
     answer: D
     solution: '$\frac{4}{6} = \frac{6}{9} = \frac{8}{12} = \frac{2}{3}$.'
-    distractors:
-      {
-        A: g8.tam-giac-dong-dang.err.ghep-cap-sai-thu-tu,
-        B: null,
-        C: g8.tam-giac-dong-dang.err.chi-hai-ti-so,
-      }
+    distractors: { A: g8.tam-giac-dong-dang.err.chi-hai-ti-so, B: null, C: null }
 
   - id: g8-tgdd-004
     skillId: g8.tam-giac-dong-dang.truong-hop-cgc
@@ -137,7 +132,7 @@ questions:
     choices: ["$10$", "$7$", "$18$", "$8$"]
     answer: D
     solution: '$\frac{6}{4} = \frac{9}{6} = \frac{3}{2}$ nên $FD = 12 : \frac{3}{2} = 8$.'
-    distractors: { A: null, B: null, C: g8.tam-giac-dong-dang.err.chi-hai-ti-so }
+    distractors: { A: null, B: null, C: null }
 
   - id: g8-tgdd-009
     skillId: g8.tam-giac-dong-dang.truong-hop-gg

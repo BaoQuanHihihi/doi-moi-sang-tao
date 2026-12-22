@@ -6,9 +6,9 @@ questions:
     skillId: g8.tu-giac.tong-goc-tu-giac
     level: easy
     type: mcq
-    target: dùng tổng 180 độ như tam giác
+    target: bỏ sót một góc khi trừ
     text: 'Tứ giác $ABCD$ có $\widehat{A} = 80^\circ$, $\widehat{B} = 90^\circ$, $\widehat{C} = 110^\circ$. Số đo $\widehat{D}$ là:'
-    choices: ['$90^\circ$', '$100^\circ$', '$80^\circ$', '$70^\circ$']
+    choices: ['$90^\circ$', '$100^\circ$', '$80^\circ$', '$170^\circ$']
     answer: C
     solution: '$360^\circ - (80^\circ + 90^\circ + 110^\circ) = 80^\circ$.'
     distractors: { A: null, B: null, D: g8.tu-giac.err.bo-sot-goc }

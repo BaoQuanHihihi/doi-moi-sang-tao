@@ -34,9 +34,6 @@ questions:
     answer: A
     solution: '$\sqrt{(x-2)^2} = |x - 2| = 2 - x$.'
     distractors: { B: g9.can-thuc.err.quen-gia-tri-tuyet-doi, C: null, D: null }
-    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" bỏ căn mà quên giá trị tuyệt đối.
-    mockVerifyMismatch: true
-    mockVerifyAnswer: B
 
   - id: g9-ct-004
     skillId: g9.can-thuc.nhan-chia-can
@@ -69,20 +66,18 @@ questions:
     choices: ['$\sqrt{3} + 1$', '$\sqrt{3} - 1$', '$2(\sqrt{3} + 1)$', '$\frac{2\sqrt{3} - 2}{4}$']
     answer: A
     solution: '$\frac{2(\sqrt{3}+1)}{3 - 1} = \sqrt{3} + 1$.'
-    distractors:
-      { B: g9.can-thuc.err.khong-dung-lien-hop, C: g9.can-thuc.err.can-nhan-can-sai, D: null }
+    distractors: { B: g9.can-thuc.err.khong-dung-lien-hop, C: null, D: null }
 
   - id: g9-ct-007
     skillId: g9.can-thuc.rut-gon
     level: hard
     type: mcq
-    target: cộng các căn không đồng dạng
+    target: cộng các số dưới dấu căn
     text: 'Giá trị của $\sqrt{8} + \sqrt{18} - \sqrt{32}$ là:'
     choices: ['$5\sqrt{2}$', '$\sqrt{-6}$', '$\sqrt{2}$', '$-\sqrt{2}$']
     answer: C
     solution: '$2\sqrt{2} + 3\sqrt{2} - 4\sqrt{2} = \sqrt{2}$.'
-    distractors:
-      { A: g9.can-thuc.err.cong-can-khong-dong-dang, B: g9.can-thuc.err.cong-so-duoi-can, D: null }
+    distractors: { A: null, B: g9.can-thuc.err.cong-so-duoi-can, D: null }
 
   - id: g9-ct-008
     skillId: g9.can-thuc.can-bac-ba

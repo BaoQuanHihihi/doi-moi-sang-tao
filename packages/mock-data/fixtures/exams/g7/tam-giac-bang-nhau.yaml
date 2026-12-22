@@ -18,10 +18,10 @@ questions:
     level: easy
     type: mcq
     target: viết sai thứ tự đỉnh tương ứng
-    text: 'Cho $\triangle ABC = \triangle MNP$. Cạnh tương ứng với cạnh $BC$ là:'
-    choices: ["$NP$", "$MP$", "$MN$", "$PM$"]
+    text: 'Cho $\triangle ABC = \triangle MNP$. Đẳng thức nào sau đây đúng?'
+    choices: ["$BC = NP$", "$BC = MP$", "$BC = MN$", "$AC = NP$"]
     answer: A
-    solution: "$B$ ứng với $N$, $C$ ứng với $P$ nên $BC$ ứng với $NP$."
+    solution: "$B$ ứng với $N$, $C$ ứng với $P$ nên $BC = NP$."
     distractors:
       B: g7.tam-giac-bang-nhau.err.suy-sai-yeu-to-tuong-ung
       C: g7.tam-giac-bang-nhau.err.suy-sai-yeu-to-tuong-ung
@@ -268,3 +268,96 @@ questions:
     solution: |
       Mỗi điều kiện ghép với $AB = DE$ và góc vuông tạo đủ một trường hợp.
       Ngoài ra $\widehat{C} = \widehat{F}$ cũng dùng được (suy ra $\widehat{B} = \widehat{E}$).
+
+  - id: g7-tgbn-021
+    skillId: g7.tam-giac-bang-nhau.cgc
+    level: easy
+    type: mcq
+    target: dùng góc không xen giữa hai cạnh
+    text: "Muốn dùng trường hợp cạnh – góc – cạnh với hai cạnh $MN$ và $NP$ của tam giác $MNP$ thì phải xét góc nào?"
+    choices:
+      ['$\widehat{NMP}$', '$\widehat{MPN}$', '$\widehat{MNP}$', "Góc nào của tam giác cũng được"]
+    answer: C
+    solution: 'Hai cạnh $MN$, $NP$ chung đỉnh $N$ nên góc xen giữa là $\widehat{MNP}$.'
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.goc-khong-xen-giua
+      B: g7.tam-giac-bang-nhau.err.goc-khong-xen-giua
+      D: g7.tam-giac-bang-nhau.err.goc-khong-xen-giua
+
+  - id: g7-tgbn-022
+    skillId: g7.tam-giac-bang-nhau.cgc
+    level: medium
+    type: essay
+    target: dùng góc không xen giữa hai cạnh
+    text: 'Cho góc nhọn $xOy$ có tia phân giác $Ot$. Lấy $A$ trên tia $Ox$, $B$ trên tia $Oy$ sao cho $OA = OB$ ($A$, $B$ khác $O$), lấy $M$ trên tia $Ot$ ($M$ khác $O$). Chứng minh $\triangle OAM = \triangle OBM$.'
+    answer: '$\triangle OAM = \triangle OBM$ (c.g.c)'
+    solution: |
+      $OA = OB$ (giả thiết), $OM$ là cạnh chung.
+      $\widehat{AOM} = \widehat{BOM}$ ($Ot$ là tia phân giác), xen giữa hai cặp cạnh trên.
+      Vậy $\triangle OAM = \triangle OBM$ (c.g.c).
+
+  - id: g7-tgbn-023
+    skillId: g7.tam-giac-bang-nhau.gcg
+    level: medium
+    type: mcq
+    target: dùng cạnh không kề hai góc ở trường hợp g.c.g
+    text: "Hai tam giác $ABC$ và $DEF$ có $BC = EF$. Cần thêm hai điều kiện nào để chúng bằng nhau theo trường hợp góc – cạnh – góc?"
+    choices:
+      - '$\widehat{A} = \widehat{D}$ và $\widehat{B} = \widehat{E}$'
+      - '$\widehat{B} = \widehat{E}$ và $\widehat{C} = \widehat{F}$'
+      - '$\widehat{B} = \widehat{E}$ và $AB = DE$'
+      - "$AB = DE$ và $AC = DF$"
+    answer: B
+    solution: 'Hai góc kề cạnh $BC$ là $\widehat{B}$, $\widehat{C}$; hai góc kề cạnh $EF$ là $\widehat{E}$, $\widehat{F}$.'
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+      C: null
+      D: null
+
+  - id: g7-tgbn-024
+    skillId: g7.tam-giac-bang-nhau.gcg
+    level: medium
+    type: essay
+    target: lấy góc bằng nhau từ hình vẽ mà không có lí do
+    text: 'Cho $\triangle ABC$ có $M$ là trung điểm của $BC$. Qua $C$ kẻ đường thẳng song song với $AB$, cắt đường thẳng $AM$ tại $D$. Chứng minh $\triangle MAB = \triangle MDC$.'
+    answer: '$\triangle MAB = \triangle MDC$ (g.c.g)'
+    solution: |
+      $MB = MC$ ($M$ là trung điểm của $BC$).
+      $\widehat{MBA} = \widehat{MCD}$ (so le trong, $AB \parallel CD$); $\widehat{AMB} = \widehat{DMC}$ (đối đỉnh).
+      Vậy $\triangle MAB = \triangle MDC$ (g.c.g).
+
+  - id: g7-tgbn-025
+    skillId: g7.tam-giac-bang-nhau.gcg
+    level: easy
+    type: mcq
+    target: dùng cạnh không kề hai góc
+    text: "Muốn dùng trường hợp góc – cạnh – góc với cạnh $MN$ của tam giác $MNP$ thì phải xét hai góc nào?"
+    choices:
+      [
+        "Góc $M$ và góc $P$",
+        "Góc $M$ và góc $N$",
+        "Góc $N$ và góc $P$",
+        "Hai góc bất kì của tam giác",
+      ]
+    answer: B
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+      C: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+      D: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+    solution: "Hai góc phải kề với cạnh $MN$, tức là góc $M$ và góc $N$."
+
+  - id: g7-tgbn-026
+    skillId: g7.tam-giac-bang-nhau.suy-ra-canh-goc
+    level: medium
+    type: mcq
+    target: suy ra hai yếu tố không tương ứng
+    text: "Tam giác $PQR$ có $PQ = PR$. Tia phân giác của góc $P$ cắt $QR$ tại $S$. Kết luận nào chắc chắn đúng?"
+    choices: ["$PQ = QS$", "$PS = QR$", '$\widehat{PQS} = \widehat{PSR}$', "$SQ = SR$"]
+    answer: D
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.suy-ra-khong-tuong-ung
+      B: null
+      C: g7.tam-giac-bang-nhau.err.suy-ra-khong-tuong-ung
+    solution: |
+      $PQ = PR$, $\widehat{QPS} = \widehat{RPS}$, $PS$ là cạnh chung nên $\triangle PQS = \triangle PRS$ (c.g.c).
+      Suy ra $SQ = SR$ (hai cạnh tương ứng).
