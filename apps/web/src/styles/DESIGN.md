@@ -10,7 +10,7 @@ Quyết định thiết kế cuối cùng của bước 10. Token nằm trong `a
 |---|---|---|
 | Nhãn vở (viền kép) | Cho biết đây là sổ của ai; chứa biểu mẫu đăng nhập | `notebook-label`: `Sidebar`, `AuthLayout` |
 | Tab giấy nối với trang | Mục đang mở | `Sidebar`, `BottomNav` |
-| Lề đỏ, ngày hoặc số thứ tự ghi ngoài lề | Danh sách theo thời gian, các bước có thứ tự | `RecentActivity`, `NotebookStory`, `ExamHistory`, `WizardStep`, `GeneratingScreen` |
+| Lề đỏ, ngày hoặc số thứ tự ghi ngoài lề | Danh sách theo thời gian, các bước có thứ tự | `RecentActivity`, `NotebookStory`, `ExamHistory`, `WizardStep`, `GeneratingScreen`, `QuestionCard`, `ReviewList` |
 | Dấu mộc | Trạng thái kỹ năng | `StatusStamp` |
 
 Điểm nhấn duy nhất là **dạ quang**. Mọi thứ quanh nó giữ yên: giấy phẳng, đường kẻ mảnh, bóng rất nhẹ.
@@ -65,6 +65,14 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 - `highlight-stroke`: nét dạ quang dưới chữ, đặt trên phần tử `inline`. Mỗi trang một lần, ở tiêu đề.
 - `on-cover`: mặt bìa; vòng focus tự đổi sang vàng.
 - `notebook-label`: nhãn vở.
+- `light-paper`: giữ bộ màu sáng cho một khối kể cả khi giao diện tối. Dùng cho tờ đề và nền của hình SVG, vì nét hình vẽ bằng mực đậm.
+- `pen-stroke`: nét bút vẽ dần khi vừa chấm một câu (`GradeMark animated`).
+
+### Trang đề và bản in (`exam-paper.css`)
+
+- `exam-paper` đặt chữ có chân, cỡ 17 px trên màn hình và 12 pt khi in. Tờ giấy rộng 210 mm, lề 2 cm, trên điện thoại thì lề co lại.
+- `@page` lo khổ A4, lề 2 cm và số trang. Khi in, trang luôn dùng `color-scheme: light`; thiếu dòng này thì in từ giao diện tối sẽ có lề đen.
+- Thành phần không thuộc tờ đề phải có `print:hidden`.
 
 ## 6. Thành phần
 
@@ -77,7 +85,9 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 | Số liệu | `Sparkline` (trang trí cạnh con số, không có trục), `charts/ProgressChart` |
 | Nhập liệu nhiều bước | `compose/WizardStep`: mỗi lúc mở một bước, bước đóng tóm tắt lựa chọn trong một dòng |
 | Công thức | `math/MathText` cho `$…$`, `$$…$$`, `**đậm**` |
-| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa |
+| Chấm bài | `GradeMark`: dấu đúng, sai, bỏ trống nét vẽ tay, luôn có nhãn chữ |
+| Kết quả | `results/ScoreSheet`: khung "Điểm, Nhận xét" như góc trên tờ bài kiểm tra |
+| Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa (`size="wide"` khi có cột xem trước); `ui/select` là ô chọn của trình duyệt viết lại theo token |
 
 Quy tắc dùng:
 

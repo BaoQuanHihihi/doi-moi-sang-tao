@@ -175,6 +175,9 @@ importers:
       '@dvs/api':
         specifier: workspace:*
         version: link:../api
+      '@dvs/curriculum':
+        specifier: workspace:*
+        version: link:../../packages/curriculum
       '@rolldown/plugin-babel':
         specifier: ^0.3.2
         version: 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))

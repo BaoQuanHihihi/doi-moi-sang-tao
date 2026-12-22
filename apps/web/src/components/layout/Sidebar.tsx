@@ -27,7 +27,7 @@ function SidebarLink({ item }: { item: (typeof NAV_ITEMS)[number] }) {
 /** Thanh bên = bìa vở, có nhãn vở ghi tên gia sư. */
 export function Sidebar({ tutor }: { tutor: Tutor }) {
   return (
-    <aside className="on-cover hidden w-62 shrink-0 lg:block">
+    <aside className="on-cover hidden w-62 shrink-0 lg:block print:hidden">
       <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto py-5 pl-3">
         <Link
           to="/"

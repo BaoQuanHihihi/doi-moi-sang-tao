@@ -1,12 +1,16 @@
 import { Link } from '@tanstack/react-router'
+import { cn } from 'cn'
 import { NAV_ITEMS } from './nav'
 
 /** Thanh điều hướng dưới cùng của điện thoại, 4 mục. */
-export function BottomNav() {
+export function BottomNav({ className }: { className?: string }) {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="on-cover fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className={cn(
+        'on-cover fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 pb-[env(safe-area-inset-bottom)] lg:hidden',
+        className,
+      )}
     >
       {NAV_ITEMS.map(({ to, shortLabel, icon: Icon }) => (
         <Link

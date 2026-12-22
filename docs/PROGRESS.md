@@ -29,7 +29,7 @@
 | 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ✅ |
 | 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ✅ |
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ✅ |
-| 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ⬜ |
+| 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ✅ |
 | 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ⬜ |
 | 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ⬜ |
 | 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ⬜ |
@@ -790,7 +790,27 @@ Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: mở đề 
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 12), commit "step-12: UI đề, chấm bài và kết quả".
 ```
 
-**Nhật ký bước 12:** _(Claude Code điền)_
+**Nhật ký bước 12** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - `/de/$id`: trang giấy A4 có công thức và hình, bật/tắt đáp án, 1/2 cột, dấu kiểm tra chéo ngoài lề từng câu (khớp, lệch kèm đáp án AI, đã cũ).
+  - Chế độ sửa: bấm câu mở ngăn sửa có xem trước sống và thanh công thức; thêm, xóa, kéo thả bằng chuột hoặc bàn phím; "Tạo hình minh họa", vẽ lại, bỏ hình cho câu hình học.
+  - In đề và in đáp án: khổ A4, lề 2 cm, có số trang, ẩn giao diện.
+  - `/de/$id/cham`: thẻ từng câu, khoanh A/B/C/D tự ra đúng sai và nguyên nhân, chip lỗi, ghi chú, phím 1/2/3/N/↓/↑, đồng hồ, nút Lưu theo R2.
+  - `/de/$id/ket-qua`: khung điểm, nhận xét, lỗi lặp lại, gợi ý, nhận xét từng câu, "Phân tích lại", "Soạn đề tiếp theo" (mở sẵn kỹ năng của câu chưa đúng).
+- File/thư mục chính: `apps/web/src/features/{exam,grading,results}/`, `apps/web/src/styles/exam-paper.css`, `apps/web/src/components/GradeMark.tsx`, `apps/web/src/components/ui/select.tsx`, `apps/web/src/lib/useErrorLabels.ts`, `packages/shared/src/schemas/responses.ts`.
+- Phiên bản thư viện mới cài: không có. `apps/web` thêm `@dvs/curriculum` ở devDependencies, chỉ dùng trong test.
+- Kiểm tra đã chạy: `pnpm test` → 60 file, 658 test ✔ · `pnpm typecheck`, `pnpm lint`, `pnpm build` ✔ · Playwright (ngoài repo, chế độ mock): kiểm tra đáp án đề của Quốc Bảo (1 cảnh báo), sửa câu, thêm, xóa, đổi thứ tự, chấm đề chưa chấm ở 1280 và 390 px, sửa kết quả chấm, phân tích lại, soạn đề tiếp ✔ · tràn ngang 0 ở 360/390 px (trang đề đo ở 390 px) và ở trang kết quả 1280 px · xem chế độ tối ở 1280 px · đề 10 câu in ra 2 trang, bản đáp án cũng 2 trang, không có công thức lỗi · đề có 2 hình in đúng · ảnh và PDF ở `docs/screenshots/step12-*`.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Mỗi câu sửa được lưu ngay khi bấm "Lưu câu hỏi", không có bản nháp chung cho cả đề.
+  - Lỗi gợi ý tải theo chủ đề rồi lọc theo kỹ năng, thay cho `?skillId=`: 8 phương án nhiễu trong dữ liệu mẫu trỏ tới lỗi của kỹ năng khác cùng chủ đề.
+  - Đủ 24 công thức của bản thử: hiện 17 công thức THCS, 7 công thức còn lại nằm sau nút "Thêm".
+  - Sửa một phương án hoặc chọn nó làm đáp án thì bỏ nguyên nhân sai gắn với phương án đó.
+  - Chạm chip lỗi thì điền luôn ghi chú nếu gia sư chưa tự gõ. Chấm "Đúng" lần đầu thì tự sang câu sau, chấm "Sai" thì ở lại.
+  - Đồng hồ chỉ chạy khi tab đang mở; chấm lại thì cộng tiếp thời gian cũ. Trên điện thoại, trang chấm ẩn thanh trên và thanh dưới.
+  - Tờ đề luôn dùng màu sáng, kể cả ở chế độ tối.
+- Lỗi đã sửa sau khi tự thử và sau rà soát (một agent): in từ chế độ tối bị lề đen; bấm trúng công thức thì không mở được ngăn sửa; ghi chú do chip điền còn sót lại khi đổi sang "Đúng"; sửa thêm trong lúc đang lưu thì mất; lưu chấm xong kéo gia sư về trang kết quả dù đã sang trang khác; phím tắt chấm nhầm câu cuối khi đang chọn độ vừa sức; báo "mọi đáp án đều khớp" dù có câu vừa sửa trong lúc AI giải; mất focus sau khi kéo hoặc xóa.
+- Tồn đọng: xem mục Vấn đề tồn đọng (câu tự luận đổi đáp án sau khi chấm, nhãn lỗi trong bản đồ kỹ năng).
+- Commit: `step-12: UI đề, chấm bài và kết quả` (xem `git log`)
 
 ---
 
@@ -896,7 +916,9 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 11] Đang điền yêu cầu soạn đề mà chuyển sang tab khác thì mất phần đã điền. Nếu gia sư thấy phiền thì lưu nháp theo học sinh.
 - [Bước 11 → bước 15] Tab Tổng quan trên điện thoại hiện "Kỹ năng hổng nhất" đầu tiên bằng CSS `order`, nhưng phím Tab và trình đọc màn hình vẫn đi từ "Phân tích gần nhất".
 - [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
-- [Bước 9 → bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
+- [Bước 9 – đã xử lý ở bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
+- [Bước 12] Sửa đáp án câu tự luận sau khi đã chấm thì chỉ có thông báo lúc lưu, không có dải nhắc ở trang đề và trang kết quả như câu trắc nghiệm. Muốn có thì API phải lưu cờ "cần chấm lại".
+- [Bước 12 → bước 13] Lịch sử trong bản đồ kỹ năng chỉ trả `note`, không trả nhãn lỗi đã gắn khi chấm. Muốn hiện nguyên nhân sai thì thêm nhãn lỗi vào API.
 - [Bước 9 → bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
 - [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.
 - [Bước 9] Công thức soạn bằng Equation của Word (OMML) không được trích ra khi tải file docx; đề có nhiều công thức nên tải lên dạng PDF hoặc ảnh.

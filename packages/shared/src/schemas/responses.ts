@@ -6,17 +6,20 @@ import { z } from 'zod'
 import { DEFAULT_ADDRESS_TERM } from '../constants'
 import { AnalysisSchema } from './analysis'
 import { GradeSchema, IdSchema, RatioSchema, TimestampSchema } from './common'
+import { CommonErrorSchema, CustomErrorSchema } from './curriculum'
 import {
   AddressTermSchema,
+  AiErrorCodeSchema,
   AiModeSchema,
   ExamKindSchema,
   FitSchema,
   GeneratedExamKindSchema,
   ResultStatusSchema,
   SkillStatusSchema,
+  VerifyStatusSchema,
 } from './enums'
 import { ExamSchema } from './exam'
-import { GradingSchema } from './grading'
+import { GradingSchema, QuestionResultSchema } from './grading'
 import { MixSchema } from './mix'
 import { StudentSummarySchema } from './student'
 
@@ -199,6 +202,51 @@ export const ExamDetailSchema = z.object({
   verification: z.object({ createdAt: TimestampSchema, current: z.boolean() }).nullable(),
 })
 export type ExamDetail = z.infer<typeof ExamDetailSchema>
+
+/** PUT /exams/:id/questions: đề sau khi lưu. */
+export const QuestionsSavedSchema = ExamDetailSchema.extend({
+  /** Đề đã chấm mà nội dung câu vừa đổi: gia sư nên mở lại màn hình chấm để xác nhận. */
+  regradeNeeded: z.boolean(),
+})
+
+/** POST /exams/:id/verify (F06) */
+export const VerifyResultSchema = z.object({
+  /** Đề chưa đổi từ lần kiểm tra trước nên máy chủ không gọi AI. */
+  skipped: z.boolean(),
+  items: z.array(
+    z.object({
+      questionId: IdSchema,
+      status: VerifyStatusSchema,
+      /** Đáp án AI tìm được, chỉ có khi lệch. */
+      aiAnswer: z.string().nullable(),
+      /** Vài bước giải của AI; không lưu nên chỉ có ngay sau khi kiểm tra. */
+      work: z.string().nullable(),
+    }),
+  ),
+})
+export type VerifyResult = z.infer<typeof VerifyResultSchema>
+
+/** POST /exams/:id/figure/:questionId (P2) */
+export const FigureResultSchema = z.object({ figureSvg: z.string() })
+
+/** PUT /exams/:id/grading (F07) */
+export const GradingOutcomeSchema = z.object({
+  results: z.array(QuestionResultSchema),
+  analysis: AnalysisSchema.nullable(),
+  /** Đã lưu kết quả chấm nhưng AI phân tích lỗi: mời bấm "Phân tích lại". */
+  analysisError: z.object({ code: AiErrorCodeSchema, message: z.string() }).nullable(),
+})
+export type GradingOutcome = z.infer<typeof GradingOutcomeSchema>
+
+/** POST /exams/:id/analyze (F08) */
+export const AnalyzeResultSchema = z.object({ analysis: AnalysisSchema })
+
+/** GET /errors (F12): lỗi chuẩn của chương trình và lỗi riêng của gia sư. */
+export const ErrorListSchema = z.object({
+  common: z.array(CommonErrorSchema),
+  custom: z.array(CustomErrorSchema),
+})
+export type ErrorList = z.infer<typeof ErrorListSchema>
 
 /** POST /uploads (F13) */
 export const UploadedFileSchema = z.object({

@@ -11,6 +11,8 @@ interface DrawerProps {
   description?: string
   /** Nút đã mở ngăn kéo; đóng lại thì trả focus về đây. */
   returnFocusRef: RefObject<HTMLElement | null>
+  /** `wide`: đủ chỗ cho biểu mẫu và bản xem trước cạnh nhau trên máy tính. */
+  size?: 'default' | 'wide'
   children: ReactNode
 }
 
@@ -24,6 +26,7 @@ export function Drawer({
   title,
   description,
   returnFocusRef,
+  size = 'default',
   children,
 }: DrawerProps) {
   return (
@@ -38,7 +41,8 @@ export function Drawer({
           }}
           {...(description ? {} : { 'aria-describedby': undefined })}
           className={cn(
-            'fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-rule bg-sheet text-ink shadow-pop duration-200 sm:max-w-[30rem]',
+            'fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-rule bg-sheet text-ink shadow-pop duration-200',
+            size === 'wide' ? 'sm:max-w-[34rem] lg:max-w-[62rem]' : 'sm:max-w-[30rem]',
             'data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right',
           )}
         >

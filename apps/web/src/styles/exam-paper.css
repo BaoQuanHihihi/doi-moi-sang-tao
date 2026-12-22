@@ -1,0 +1,57 @@
+/* Trang đề A4: trên màn hình và khi in (F05). */
+
+@layer components {
+  .exam-paper {
+    background-color: var(--sheet);
+    color: var(--ink);
+    font-family: var(--font-exam);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  /* Phông toán mặc định to hơn Source Serif; hạ xuống để công thức ngang tầm chữ. */
+  .exam-paper .katex {
+    font-size: 1.1em;
+  }
+
+  /* Công thức quá dài thì cuộn trong khung của nó, không đẩy rộng cả trang. */
+  .exam-paper .katex-display {
+    margin: 0.35em 0;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 2cm;
+
+  @bottom-center {
+    content: "Trang " counter(page) "/" counter(pages);
+    font-family: "Source Serif 4 Variable", Georgia, serif;
+    font-size: 9.5pt;
+  }
+}
+
+@media print {
+  /* Giao diện tối đổi cả màu nền khổ giấy, kể cả phần lề; khi in luôn dùng nền sáng. */
+  html,
+  html[data-theme="dark"] {
+    color-scheme: light;
+    scrollbar-gutter: auto;
+  }
+
+  html,
+  body {
+    background-color: #fff;
+  }
+
+  [data-sonner-toaster] {
+    display: none;
+  }
+
+  .exam-paper {
+    background-color: #fff;
+    color: #000;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+}

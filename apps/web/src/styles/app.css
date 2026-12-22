@@ -1,13 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./exam-paper.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
  * "Vở ô li của gia sư" – xem DESIGN.md trước khi thêm màu hoặc cỡ chữ mới.
  * Biến thô (đổi theo sáng/tối) nằm ở :root; @theme inline đưa chúng thành lớp Tailwind.
+ * `light-paper`: tờ giấy in luôn sáng, kể cả khi ứng dụng ở chế độ tối (hình SVG vẽ bằng mực đậm).
  */
-:root {
+:root,
+.light-paper {
   color-scheme: light;
 
   /* Giấy và mực */
@@ -260,6 +263,18 @@
   &:focus-visible {
     outline: 2.5px solid var(--marker);
     outline-offset: 2px;
+  }
+}
+
+/* Nét bút chấm bài chạy theo tay; phần tử `path` cần `pathLength="1"`. */
+@utility pen-stroke {
+  stroke-dasharray: 1;
+  animation: pen-stroke 180ms var(--ease-pen) both;
+}
+
+@keyframes pen-stroke {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

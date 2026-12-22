@@ -1,10 +1,11 @@
 /**
- * Truy vấn dùng ở nhiều màn hình. Khóa: ['health'], ['curriculum'], ['usage'], ['dashboard'], ['students', …], ['exams', …].
+ * Truy vấn dùng ở nhiều màn hình. Khóa: ['health'], ['curriculum'], ['usage'], ['dashboard'], ['students', …], ['exams', …], ['errors', …].
  * Mọi thứ của học sinh nằm dưới 'students', mọi thứ của đề nằm dưới 'exams', nên làm mới theo tiền tố là đủ.
  */
 import {
   CurriculumSchema,
   DashboardSchema,
+  ErrorListSchema,
   ExamDetailSchema,
   ExamListSchema,
   type GeneratedExamKind,
@@ -101,6 +102,19 @@ export const examQuery = (id: string) =>
   queryOptions({
     queryKey: ['exams', 'detail', id],
     queryFn: () => request(client.exams[':id'].$get({ param: { id } }), ExamDetailSchema),
+  })
+
+/** Kho lỗi của một chủ đề, cả lỗi chuẩn lẫn lỗi riêng của gia sư. */
+export const topicErrorsQuery = (topicId: string) =>
+  queryOptions({
+    queryKey: ['errors', 'topic', topicId],
+    queryFn: async () => {
+      const { common, custom } = await request(
+        client.errors.$get({ query: { topicId } }),
+        ErrorListSchema,
+      )
+      return [...custom, ...common]
+    },
   })
 
 /** Mục lục chương trình chỉ đổi khi phát hành bản mới. */

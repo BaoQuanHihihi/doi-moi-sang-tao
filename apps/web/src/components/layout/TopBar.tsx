@@ -1,5 +1,6 @@
 import type { Tutor } from '@dvs/shared'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { cn } from 'cn'
 import { PencilLine, Search } from 'lucide-react'
 import { AiModeBadge } from '@/components/AiModeBadge'
 import { BrandMark } from '@/components/brand/Brand'
@@ -8,10 +9,10 @@ import { AccountMenu } from './AccountMenu'
 import { StudentPicker } from './StudentPicker'
 import { ThemeToggle } from './ThemeToggle'
 
-export function TopBar({ tutor }: { tutor: Tutor }) {
+export function TopBar({ tutor, className }: { tutor: Tutor; className?: string }) {
   const navigate = useNavigate()
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper">
+    <header className={cn('sticky top-0 z-30 border-b border-rule bg-paper', className)}>
       <div className="mx-auto flex h-16 max-w-[80rem] items-center gap-1 px-3 sm:gap-2 sm:px-6 lg:px-10">
         <Link to="/" aria-label="Đề Vừa Sức, về trang Tổng quan" className="rounded-md lg:hidden">
           <BrandMark />
