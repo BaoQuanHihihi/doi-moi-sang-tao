@@ -1,6 +1,6 @@
 /** Ngân hàng câu hỏi (F11): câu trong mọi đề của gia sư, cộng kho câu mẫu với tài khoản demo. */
 import { randomUUID } from 'node:crypto'
-import { mixOfQuestions } from '@dvs/core'
+import { mixOfQuestions, searchItems } from '@dvs/core'
 import { getSkill, getTopic } from '@dvs/curriculum'
 import { loadMockData, type MockQuestion, normalizeQuestionText } from '@dvs/mock-data'
 import type { BankQuery, ComposeExam, Distractors, Grade, Level, QuestionType } from '@dvs/shared'
@@ -101,31 +101,14 @@ async function candidates(db: Db, scope: BankScope): Promise<Candidate[]> {
   return scope.includeSamples ? [...own, ...loadMockData().questions.flatMap(fromSample)] : own
 }
 
-/** Bỏ dấu và viết thường để tìm "phuong trinh" ra "Phương trình". */
-function searchable(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/đ/gi, 'd')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
-function matcher(query: BankQuery): (item: Candidate) => boolean {
-  const words = searchable(query.q ?? '')
-    .split(' ')
-    .filter(Boolean)
+function matches(query: BankQuery): (item: Candidate) => boolean {
   return (item) => {
     if (query.grade && item.grade !== query.grade) return false
     if (query.level && item.level !== query.level) return false
     if (query.type && item.type !== query.type) return false
     if (query.topicId && item.topicId !== query.topicId) return false
     if (query.skillId && item.skillId !== query.skillId) return false
-    if (query.hasFigure !== undefined && item.hasFigure !== query.hasFigure) return false
-    if (words.length === 0) return true
-    const haystack = searchable(`${item.text} ${item.skillTitle} ${item.topicTitle}`)
-    return words.every((word) => haystack.includes(word))
+    return query.hasFigure === undefined || item.hasFigure === query.hasFigure
   }
 }
 
@@ -144,7 +127,10 @@ export async function searchBank(
   scope: BankScope,
   query: BankQuery,
 ): Promise<{ items: BankItem[]; total: number }> {
-  const found = uniqueByText((await candidates(db, scope)).filter(matcher(query)))
+  const filtered = uniqueByText((await candidates(db, scope)).filter(matches(query)))
+  const found = searchItems(filtered, query.q ?? '', ({ text, skillTitle, topicTitle }) =>
+    [text, skillTitle, topicTitle].join(' '),
+  )
   const page = found.slice(query.offset, query.offset + query.limit)
   return {
     items: page.map(({ figure, ...item }) => ({ ...item, figureSvg: figure() })),

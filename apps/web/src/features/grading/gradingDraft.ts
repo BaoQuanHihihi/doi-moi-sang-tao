@@ -6,6 +6,7 @@ import {
   type Grading,
   type GradingRequest,
   type GradingRequestResult,
+  type GradingSource,
   type Question,
   type ResultStatus,
 } from '@dvs/shared'
@@ -169,12 +170,13 @@ export function toGradingRequest(
   questions: readonly Question[],
   draft: GradingDraft,
   durationSec: number,
+  source: GradingSource = 'manual',
 ): GradingRequest | null {
   if (draft.fit === null || ungradedNumbers(questions, draft).length > 0) return null
   return {
     fit: draft.fit,
     durationSec,
-    source: 'manual',
+    source,
     results: questions.map(({ id }) => toResult(id, gradeOf(draft, id))),
   }
 }

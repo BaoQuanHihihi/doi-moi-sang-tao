@@ -1,8 +1,9 @@
 /**
- * Truy vấn dùng ở nhiều màn hình. Khóa: ['health'], ['curriculum'], ['usage'], ['dashboard'], ['students', …], ['exams', …], ['errors', …].
+ * Truy vấn dùng ở nhiều màn hình. Khóa: ['health'], ['curriculum'], ['usage'], ['dashboard'], ['students', …], ['exams', …], ['errors', …], ['bank', …].
  * Mọi thứ của học sinh nằm dưới 'students', mọi thứ của đề nằm dưới 'exams', nên làm mới theo tiền tố là đủ.
  */
 import {
+  BankPageSchema,
   CurriculumSchema,
   DashboardSchema,
   ErrorListSchema,
@@ -10,7 +11,9 @@ import {
   ExamListSchema,
   type GeneratedExamKind,
   HealthSchema,
+  type Level,
   ProgressSeriesSchema,
+  type QuestionType,
   ReportListSchema,
   SkillMapSchema,
   StudentDetailSchema,
@@ -18,7 +21,7 @@ import {
   SuggestionSchema,
   UsageSchema,
 } from '@dvs/shared'
-import { type QueryClient, queryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, type QueryClient, queryOptions } from '@tanstack/react-query'
 import { client, request } from './api'
 
 /** Chế độ AI chỉ đổi khi khởi động lại máy chủ. */
@@ -127,6 +130,39 @@ export const topicErrorsQuery = (topicId: string) =>
     },
   })
 
+/** Cả kho lỗi (F12). */
+export const errorLibraryQuery = queryOptions({
+  queryKey: ['errors', 'all'],
+  queryFn: () => request(client.errors.$get({ query: {} }), ErrorListSchema),
+})
+
+/** Bộ lọc ngân hàng câu hỏi; trường vắng là không lọc. */
+export interface BankFilter {
+  q?: string
+  /** Tham số truy vấn luôn là chuỗi. */
+  grade?: string
+  level?: Level
+  type?: QuestionType
+  topicId?: string
+  skillId?: string
+}
+
+/** Ngân hàng câu hỏi (F11), tải dần từng trang khi cuộn. */
+export const bankQuery = (filter: BankFilter) =>
+  infiniteQueryOptions({
+    queryKey: ['bank', filter],
+    queryFn: ({ pageParam, signal }) =>
+      request(
+        client.bank.$get({ query: { ...filter, offset: String(pageParam) } }, { init: { signal } }),
+        BankPageSchema,
+      ),
+    initialPageParam: 0,
+    getNextPageParam: ({ total }, pages) => {
+      const loaded = pages.reduce((sum, { items }) => sum + items.length, 0)
+      return loaded < total ? loaded : undefined
+    },
+  })
+
 /** Mục lục chương trình chỉ đổi khi phát hành bản mới. */
 export const curriculumQuery = queryOptions({
   queryKey: ['curriculum'],
@@ -134,10 +170,10 @@ export const curriculumQuery = queryOptions({
   staleTime: Number.POSITIVE_INFINITY,
 })
 
-/** Học sinh hoặc đề vừa đổi: làm mới danh sách, hồ sơ, tổng quan và lượt AI. */
+/** Học sinh hoặc đề vừa đổi: làm mới danh sách, hồ sơ, tổng quan, ngân hàng câu và lượt AI. */
 export function refreshRecords(queryClient: QueryClient): Promise<unknown> {
   return Promise.all(
-    ['students', 'exams', 'dashboard', 'usage'].map((key) =>
+    ['students', 'exams', 'dashboard', 'usage', 'bank'].map((key) =>
       queryClient.invalidateQueries({ queryKey: [key] }),
     ),
   )

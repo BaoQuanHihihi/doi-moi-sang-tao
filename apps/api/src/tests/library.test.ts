@@ -205,6 +205,12 @@ describe('ngân hàng câu hỏi và ghép đề', () => {
     for (const item of filtered.items) {
       expect(item).toMatchObject({ grade: 9, level: 'easy', type: 'mcq' })
     }
+    // Tìm cả cụm: không lẫn câu chỉ có từng từ rời ("biểu thức… số hữu tỉ… thứ tự").
+    const byPhrase = await json(await demo.get('/api/bank?limit=100&q=ti%20le%20thuc'))
+    expect(byPhrase.total).toBeGreaterThan(0)
+    for (const item of byPhrase.items) {
+      expect(`${item.text} ${item.skillTitle} ${item.topicTitle}`).toMatch(/tỉ lệ thức/i)
+    }
     const skillId = 'g6.luy-thua.nhan-cung-co-so'
     const bySkill = await json(await demo.get(`/api/bank?skillId=${skillId}`))
     expect(bySkill.items.every((item: { skillId: string }) => item.skillId === skillId)).toBe(true)

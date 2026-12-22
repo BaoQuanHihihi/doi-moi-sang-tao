@@ -6,7 +6,14 @@ import { z } from 'zod'
 import { DEFAULT_ADDRESS_TERM } from '../constants'
 import { AnalysisSchema } from './analysis'
 import { PublicReportSchema } from './api'
-import { GradeSchema, IdSchema, RatioSchema, TimestampSchema } from './common'
+import {
+  GradeSchema,
+  IdSchema,
+  RatioSchema,
+  SkillIdSchema,
+  TimestampSchema,
+  TopicIdSchema,
+} from './common'
 import { CommonErrorSchema, CustomErrorSchema } from './curriculum'
 import {
   AddressTermSchema,
@@ -15,6 +22,8 @@ import {
   ExamKindSchema,
   FitSchema,
   GeneratedExamKindSchema,
+  LevelSchema,
+  QuestionTypeSchema,
   ResultStatusSchema,
   SkillStatusSchema,
   VerifyStatusSchema,
@@ -260,6 +269,40 @@ export const ErrorListSchema = z.object({
   custom: z.array(CustomErrorSchema),
 })
 export type ErrorList = z.infer<typeof ErrorListSchema>
+
+/** POST /errors: lỗi riêng vừa thêm. */
+export const CustomErrorDetailSchema = z.object({ customError: CustomErrorSchema })
+
+/** Một câu trong ngân hàng (F11), kèm thẻ tự động. */
+export const BankItemSchema = z.object({
+  id: IdSchema,
+  /** `exam` = câu từ đề của gia sư; `sample` = câu mẫu (chỉ tài khoản demo thấy). */
+  source: z.enum(['exam', 'sample']),
+  type: QuestionTypeSchema,
+  level: LevelSchema,
+  skillId: SkillIdSchema,
+  skillTitle: z.string(),
+  topicId: TopicIdSchema,
+  topicTitle: z.string(),
+  grade: GradeSchema,
+  text: z.string(),
+  choices: z.array(z.string()).nullable(),
+  answer: z.string(),
+  solution: z.string(),
+  hasFigure: z.boolean(),
+  figureSvg: z.string().nullable(),
+})
+export type BankItem = z.infer<typeof BankItemSchema>
+
+/** GET /bank: một trang câu; `total` đếm mọi câu khớp bộ lọc. */
+export const BankPageSchema = z.object({
+  items: z.array(BankItemSchema),
+  total: z.number().int().nonnegative(),
+})
+export type BankPage = z.infer<typeof BankPageSchema>
+
+/** POST /exams/compose */
+export const ExamCreatedSchema = z.object({ examId: IdSchema })
 
 /** POST /uploads (F13) */
 export const UploadedFileSchema = z.object({

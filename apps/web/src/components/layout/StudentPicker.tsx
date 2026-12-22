@@ -1,3 +1,4 @@
+import { foldText } from '@dvs/core'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { type ReactNode, useState } from 'react'
@@ -19,7 +20,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { searchText } from '@/lib/format'
 import { studentsQuery } from '@/lib/queries'
 
 interface StudentPickerProps {
@@ -31,7 +31,7 @@ interface StudentPickerProps {
 
 /** Gõ "minh an" hay "Minh Ân" đều tìm được: so sánh sau khi bỏ dấu. */
 const matches = (value: string, search: string) =>
-  searchText(value).includes(searchText(search)) ? 1 : 0
+  foldText(value).includes(foldText(search)) ? 1 : 0
 
 function StudentOptions({
   onPick,

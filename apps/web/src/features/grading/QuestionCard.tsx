@@ -27,6 +27,8 @@ import {
   setStatus,
   toggleCause,
 } from './gradingDraft'
+import { needsReview, type Suggestion } from './photoSuggestions'
+import { SuggestionNote } from './SuggestionNote'
 
 const pressedClass =
   'aria-pressed:border-ink aria-pressed:bg-marker aria-pressed:text-[#1b2a41] dark:aria-pressed:border-marker'
@@ -167,6 +169,9 @@ interface QuestionCardProps {
   question: Question
   grade: QuestionGrade
   labels: CauseLabels
+  /** Đề xuất của AI khi chấm từ ảnh. */
+  suggestion?: Suggestion | undefined
+  onConfirmSuggestion: () => void
   isCurrent: boolean
   onFocus: () => void
   onChange: (grade: QuestionGrade) => void
@@ -181,6 +186,8 @@ export function QuestionCard({
   question,
   grade,
   labels,
+  suggestion,
+  onConfirmSuggestion,
   isCurrent,
   onFocus,
   onChange,
@@ -202,7 +209,12 @@ export function QuestionCard({
         isCurrent && 'border-ink ring-1 ring-ink dark:border-marker dark:ring-marker',
       )}
     >
-      <div className="flex flex-col items-center gap-2 border-r border-margin-red pt-4">
+      <div
+        className={cn(
+          'flex flex-col items-center gap-2 border-r border-margin-red pt-4',
+          needsReview(suggestion) && 'bg-marker/25',
+        )}
+      >
         <span className="text-sm font-semibold">Câu {number}</span>
         {status && <GradeMark key={status} status={status} animated className="size-9" />}
       </div>
@@ -211,6 +223,7 @@ export function QuestionCard({
           <LevelPill level={question.level} className="float-right ml-3" />
           <QuestionSummary question={question} />
         </div>
+        {suggestion && <SuggestionNote suggestion={suggestion} onConfirm={onConfirmSuggestion} />}
         {question.type === 'mcq' && (
           // biome-ignore lint/a11y/useSemanticElements: fieldset không xếp hàng ngang được với nhãn đứng trước
           <div role="group" aria-label="Em khoanh" className="flex flex-wrap items-center gap-2">

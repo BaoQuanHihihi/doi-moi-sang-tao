@@ -25,13 +25,18 @@ export const DEFAULT_ADDRESS_TERM: AddressTerm = 'cô'
 export const EXAM_MIN_QUESTIONS = 3
 export const EXAM_MAX_QUESTIONS = 20
 
-/** Giới hạn độ dài trường nhập (F02, F07, F10). */
+/** Giới hạn độ dài trường nhập (F02, F07, F10, F12). */
 export const STUDENT_NAME_MAX = 60
 export const STUDENT_NOTE_MAX = 500
 export const RESULT_NOTE_MAX = 300
 export const PARENT_MESSAGE_MAX = 900
 export const REPORT_MESSAGE_MAX = 2000
 export const REPORT_PLAN_MAX = 800
+/** Từ khóa tìm trong ngân hàng câu hỏi (F11). */
+export const BANK_QUERY_MAX = 200
+/** Lỗi riêng của gia sư (F12): mô tả, và mỗi ô ví dụ sai, cách nhắc. */
+export const ERROR_LABEL_MAX = 160
+export const ERROR_DETAIL_MAX = 300
 
 /** Giới hạn đầu ra AI (F03, F08). */
 export const RATIONALE_MAX_ITEMS = 3
@@ -42,6 +47,8 @@ export const HISTORY_DIGEST_MAX = 4500
 export const RECENT_QUESTIONS_MAX = 30
 export const ATTACHMENTS_MAX = 5
 export const PHOTO_IMAGES_MAX = 4
+/** Đề xuất chấm ảnh có độ tin cậy dưới mức này phải được làm nổi bật để gia sư xem lại (F14). */
+export const PHOTO_CONFIDENCE_MIN = 0.6
 
 /** Giới hạn file tải lên (F13, F14). */
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024

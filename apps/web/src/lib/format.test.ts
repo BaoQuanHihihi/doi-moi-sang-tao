@@ -7,7 +7,6 @@ import {
   formatPercent,
   formatShortDate,
   initialOf,
-  searchText,
 } from './format'
 import { safeRedirect } from './redirect'
 
@@ -57,10 +56,6 @@ test('initialOf lấy chữ đầu của tên gọi', () => {
   expect(initialOf('Nguyễn Minh Ân')).toBe('Â')
   expect(initialOf('  đạt ')).toBe('Đ')
   expect(initialOf('')).toBe('?')
-})
-
-test('searchText bỏ dấu và chữ hoa', () => {
-  expect(searchText('Đỗ Minh Ân')).toBe('do minh an')
 })
 
 describe('safeRedirect', () => {

@@ -1,7 +1,14 @@
-import { type ExamDetail, FIT_LABELS, FitSchema, type ResultStatus } from '@dvs/shared'
+import {
+  type ExamDetail,
+  FIT_LABELS,
+  FitSchema,
+  type PhotoGradeItem,
+  type ResultStatus,
+} from '@dvs/shared'
 import { useBlocker, useNavigate } from '@tanstack/react-router'
 import { Camera, Check } from 'lucide-react'
 import { useId, useRef, useState } from 'react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { RadioChip, RadioGroup } from '@/components/ui/radio-group'
 import { useErrorLabels } from '@/lib/useErrorLabels'
@@ -19,8 +26,18 @@ import {
   ungradedNumbers,
   withGrade,
 } from './gradingDraft'
+import { PhotoDialog } from './PhotoDialog'
+import {
+  type Applied,
+  applySuggestions,
+  markReviewed,
+  reviewNumbers,
+  type Suggestions,
+  withoutStaleNote,
+} from './photoSuggestions'
 import { QuestionCard } from './QuestionCard'
 import { useGradingKeys } from './useGradingKeys'
+import { usePhotos } from './usePhotos'
 import { isGradingOutdated, useSaveGrading } from './useSaveGrading'
 
 const LEAVE_WARNING = 'Kết quả chấm chưa được lưu. Rời trang thì phải chấm lại. Vẫn rời đi?'
@@ -42,6 +59,18 @@ function missingNote(ungraded: readonly number[], hasFit: boolean): string | nul
   return hasFit ? null : 'Chọn đề có vừa sức không rồi lưu.'
 }
 
+/** "Đã điền 5 câu. Giữ nguyên 2 câu bạn đã chấm." */
+function appliedMessage({ filled, kept }: Applied, total: number): string {
+  const unread = total - filled - kept
+  return [
+    filled > 0 ? `AI đã điền ${filled} câu, bạn xem lại rồi lưu.` : 'AI chưa điền câu nào.',
+    kept > 0 && `Giữ nguyên ${kept} câu bạn đã chấm.`,
+    unread > 0 && `${unread} câu AI không đọc được, bạn tự chấm nhé.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
 function GradingWorkspace({ detail }: { detail: ExamDetail }) {
   const { exam, student, grading } = detail
   const { questions } = exam
@@ -56,6 +85,13 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
   // Chấm lại thì cộng tiếp vào thời gian đã chấm lần trước.
   const secondsRef = useRef(grading?.durationSec ?? 0)
   const isSaved = useRef(false)
+
+  const [suggestions, setSuggestions] = useState<Suggestions>({})
+  const [isPhotoOpen, setPhotoOpen] = useState(false)
+  const photos = usePhotos()
+  const photoButtonRef = useRef<HTMLButtonElement>(null)
+  /** Câu sẽ mở ra khi hộp thoại ảnh đóng lại. */
+  const revealAfterPhotos = useRef<number | null>(null)
 
   const labels = useErrorLabels(questions.map((question) => topicIdOf(question.skillId)))
   const save = useSaveGrading(exam.id)
@@ -82,9 +118,13 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
   const update = (index: number, change: (grade: QuestionGrade) => QuestionGrade) => {
     const question = questions[index]
     if (!question) return
+    const suggestion = suggestions[question.id]
+    const revise = (grade: QuestionGrade) => withoutStaleNote(change(grade), suggestion)
     const before = gradeOf(draft, question.id)
-    const after = change(before)
-    setDraft((state) => withGrade(state, question.id, change(gradeOf(state, question.id))))
+    const after = revise(before)
+    setDraft((state) => withGrade(state, question.id, revise(gradeOf(state, question.id))))
+    // Bấm lại đúng kết quả AI đã điền cũng là xác nhận.
+    setSuggestions((state) => markReviewed(state, question.id))
     // Vừa chấm đúng lần đầu thì sang câu sau luôn; câu sai thì ở lại để chọn nguyên nhân.
     if (before.status === null && after.status === 'correct') goTo(index + 1)
   }
@@ -96,8 +136,19 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
     goTo(index + 1)
   }
 
+  const applyPhotos = (items: PhotoGradeItem[]) => {
+    const applied = applySuggestions({ questions, initial, draft, suggestions, items, labels })
+    setDraft(applied.draft)
+    setSuggestions(applied.suggestions)
+    const [firstUnsure = 1] = reviewNumbers(questions, applied.suggestions)
+    revealAfterPhotos.current = firstUnsure - 1
+    setPhotoOpen(false)
+    if (applied.filled > 0) toast.success(appliedMessage(applied, questions.length))
+    else toast.warning(appliedMessage(applied, questions.length))
+  }
+
   useGradingKeys({
-    isEnabled: !save.isPending,
+    isEnabled: !save.isPending && !isPhotoOpen,
     onStatus: (status: ResultStatus) => {
       const question = questions[current]
       if (question) update(current, (grade) => setStatus(question, grade, status, labels))
@@ -108,8 +159,14 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
 
   const ungraded = ungradedNumbers(questions, draft)
   const missing = missingNote(ungraded, draft.fit !== null)
+  const toReview = reviewNumbers(questions, suggestions)
   const submit = () => {
-    const request = toGradingRequest(questions, draft, secondsRef.current)
+    const request = toGradingRequest(
+      questions,
+      draft,
+      secondsRef.current,
+      Object.keys(suggestions).length > 0 ? 'photo' : 'manual',
+    )
     if (!request) return
     const openResults = () => {
       isSaved.current = true
@@ -136,7 +193,12 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
             </h1>
             <p className="mt-1.5 text-sm text-pretty text-ink-soft">{exam.title}</p>
           </div>
-          <Button variant="outline" disabled title="Chưa dùng được, sẽ có ở bản sau">
+          <Button
+            ref={photoButtonRef}
+            variant="outline"
+            disabled={save.isPending}
+            onClick={() => setPhotoOpen(true)}
+          >
             <Camera aria-hidden />
             Chấm từ ảnh
           </Button>
@@ -160,6 +222,12 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
             number={index + 1}
             question={question}
             grade={gradeOf(draft, question.id)}
+            suggestion={suggestions[question.id]}
+            onConfirmSuggestion={() => {
+              setSuggestions((state) => markReviewed(state, question.id))
+              const next = toReview.find((number) => number > index + 1)
+              goTo(next ? next - 1 : index)
+            }}
             labels={labels}
             isCurrent={index === current}
             onFocus={() => setCurrent(index)}
@@ -198,7 +266,7 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
           ))}
         </RadioGroup>
       </section>
-      <footer className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-4 border-t border-rule bg-paper px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:-mb-28 sm:mx-0 sm:px-0">
+      <footer className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-4 border-t border-rule bg-paper px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:-mb-28 sm:-mx-1 sm:px-1">
         <div className="min-w-0 text-sm">
           <p className="font-semibold tabular-nums" aria-live="polite">
             Đã chấm {questions.length - ungraded.length}/{questions.length} câu
@@ -206,6 +274,15 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
               <span className="block font-normal text-ink-soft">{missing}</span>
             )}
           </p>
+          {toReview.length > 0 && (
+            <button
+              type="button"
+              onClick={() => goTo((toReview[0] ?? 1) - 1)}
+              className="min-h-9 font-semibold underline underline-offset-4 pointer-coarse:min-h-11"
+            >
+              Xem lại câu {toReview.join(', ')}
+            </button>
+          )}
           <p className="text-ink-soft">
             <GradingClock secondsRef={secondsRef} />
           </p>
@@ -215,6 +292,20 @@ function GradingWorkspace({ detail }: { detail: ExamDetail }) {
           {save.isPending ? 'Đang lưu và phân tích' : 'Lưu kết quả'}
         </Button>
       </footer>
+      <PhotoDialog
+        open={isPhotoOpen}
+        onOpenChange={setPhotoOpen}
+        examId={exam.id}
+        photos={photos}
+        onRead={applyPhotos}
+        returnFocusRef={photoButtonRef}
+        onClosed={() => {
+          const index = revealAfterPhotos.current
+          revealAfterPhotos.current = null
+          if (index !== null) goTo(index)
+          return index !== null
+        }}
+      />
     </div>
   )
 }

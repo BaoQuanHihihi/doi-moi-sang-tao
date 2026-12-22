@@ -18,6 +18,7 @@ export {
   type ReportPeriod,
   type SkillMapLike,
 } from './report-summary'
+export { foldText, searchItems } from './search'
 export { examSignature, questionSignature, type SignedQuestion } from './signature'
 export {
   attemptsFromGradedExams,

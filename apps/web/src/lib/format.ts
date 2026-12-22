@@ -69,14 +69,6 @@ export function initialOf(name: string): string {
   return first.toLocaleUpperCase('vi')
 }
 
-/** Chuẩn hóa để tìm kiếm: chữ thường, bỏ dấu ("Đỗ Ân" → "do an"). */
-export const searchText = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replaceAll('đ', 'd')
-
 /** 0.625 → "63%" */
 export const formatPercent = (ratio: number): string => `${Math.round(ratio * 100)}%`
 

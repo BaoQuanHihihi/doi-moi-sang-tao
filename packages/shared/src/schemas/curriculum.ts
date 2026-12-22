@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ERROR_DETAIL_MAX, ERROR_LABEL_MAX } from '../constants'
 import {
   ErrorIdSchema,
   GradeSchema,
@@ -55,9 +56,9 @@ export type Curriculum = z.infer<typeof CurriculumSchema>
 
 const customErrorInputShape = {
   skillId: SkillIdSchema,
-  label: z.string().trim().min(1).max(160),
-  wrongExample: z.string().trim().min(1).max(300).optional(),
-  tip: z.string().trim().min(1).max(300).optional(),
+  label: z.string().trim().min(1).max(ERROR_LABEL_MAX),
+  wrongExample: z.string().trim().min(1).max(ERROR_DETAIL_MAX).optional(),
+  tip: z.string().trim().min(1).max(ERROR_DETAIL_MAX).optional(),
 }
 
 /** Lỗi riêng gia sư tự thêm (chỉ gia sư đó thấy). */

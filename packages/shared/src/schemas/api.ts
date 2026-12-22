@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import {
   ATTACHMENTS_MAX,
+  BANK_QUERY_MAX,
   EXAM_MAX_QUESTIONS,
   EXAM_MIN_QUESTIONS,
   REPORT_MESSAGE_MAX,
@@ -116,7 +117,7 @@ export const BANK_PAGE_DEFAULT = 50
 
 /** Tham số truy vấn luôn là chuỗi nên số phải được ép kiểu. */
 export const BankQuerySchema = z.object({
-  q: z.string().trim().max(200).optional(),
+  q: z.string().trim().max(BANK_QUERY_MAX).optional(),
   grade: z.coerce.number().pipe(GradeSchema).optional(),
   level: LevelSchema.optional(),
   topicId: TopicIdSchema.optional(),

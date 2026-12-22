@@ -31,7 +31,7 @@
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ✅ |
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ✅ |
 | 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ✅ |
-| 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ⬜ |
+| 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ✅ |
 | 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ⬜ |
 | 16 | [Rà soát cuối theo đặc tả](#buoc-16) | Opus · xhigh | ⬜ |
 
@@ -868,7 +868,25 @@ Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chế độ mock: ghép đề
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 14), commit "step-14: ngân hàng câu hỏi, kho lỗi, chấm từ ảnh".
 ```
 
-**Nhật ký bước 14:** _(Claude Code điền)_
+**Nhật ký bước 14** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - `/ngan-hang`: tìm và lọc theo lớp, mức, loại, kỹ năng; danh sách cuộn ảo, tải thêm khi gần cuối. "Đề tự ghép" là tờ đề: kéo thả bằng chuột hoặc bàn phím, đổi thứ tự, bỏ câu, đặt tên, chọn học sinh, lưu rồi mở đề. Trên điện thoại là ngăn kéo dưới.
+  - `/kho-loi`: cây chủ đề → kỹ năng → lỗi kèm ví dụ sai và cách nhắc; tìm, lọc lớp; thêm, xóa lỗi riêng có nhãn "Của bạn".
+  - Chấm từ ảnh ở `/de/$id/cham`: chọn hoặc thả 1–4 ảnh, xem trước, nén ảnh trên 2 MB ngay trên máy, điền sẵn kết quả với nhãn "AI đề xuất" và độ tin cậy; dưới 60% thì tô vàng. Gia sư bấm Lưu mới ghi, `source = photo`.
+  - `searchItems` trong `@dvs/core`: tìm không dấu dùng chung cho ngân hàng (API) và kho lỗi.
+- File/thư mục chính: `apps/web/src/features/{bank,error-library,grading}/`, `apps/web/src/components/{GradeChips.tsx,skills/SkillOptions.tsx,ui/bottom-sheet.tsx,ui/search-input.tsx}`, `apps/web/src/lib/{dnd,useDebounced,useMediaQuery}.ts`, `packages/core/src/search.ts`, `apps/api/src/services/bank.ts`, `packages/shared/src/schemas/responses.ts`.
+- Phiên bản thư viện mới cài: `@dnd-kit/dom@0.5.4`, `@tanstack/react-virtual@3.15.4`.
+- Kiểm tra đã chạy: `pnpm test` → 70 file, 711 test ✔ · `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm mock:validate` ✔ · độ phủ `packages/core` 99,6% · Playwright (ngoài repo, chế độ mock, CSDL tạm), 390 và 1280 px, sáng và tối: ghép đề 5 câu cho Gia Hân, thêm lỗi riêng rồi thấy ở chip khi chấm, chấm từ ảnh (ảnh 14,8 MB nén còn khoảng 0,6 MB cho cả hai ảnh gửi đi), không tràn ngang, console sạch · 34 ảnh ở `docs/screenshots/step14-*.png`.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Bấm "Thêm" thì câu trắc nghiệm đứng trước tự luận; kéo thả thì đặt đâu cũng được.
+  - AI không ghi đè câu gia sư đã chấm trong lượt này. Câu AI không chắc được tô vàng và có liên kết "Xem lại câu …", nhưng không chặn nút Lưu.
+  - Lời AI viết cho câu đúng hoặc bỏ trống chỉ để đọc, không lưu thành ghi chú của gia sư.
+  - Ở chế độ mock, hộp thoại ghi rõ kết quả là ví dụ, không đọc từ ảnh thật.
+  - Tìm kiếm ưu tiên khớp cả cụm, không có mới khớp từng từ. Trước đó (API bước 9) gõ "tỉ lệ thức" ra cả câu về biểu thức số hữu tỉ.
+  - Xóa `components/layout/ComingSoon.tsx`: trang chờ tạm từ bước 10, không còn nơi nào dùng. Câu đọc cho trình đọc màn hình khi kéo thả ở trang sửa đề (bước 12) đổi sang tiếng Việt.
+- Lỗi đã sửa sau khi tự thử và sau rà soát (một agent): con trỏ nằm trên tờ đề thì không cuộn được trang; thêm lỗi xong trang nhảy về đầu, trên điện thoại lỗi mới bị thanh đầu trang che; focus mất khi đóng hộp thoại ảnh và khi thả câu bằng bàn phím; câu thêm trong lúc đang lưu bị mất; từ khóa quá 200 ký tự báo lỗi tải; Esc khi đang kéo đóng luôn ngăn kéo; thả ảnh trượt ra ngoài làm mất trang đang chấm; URL ảnh không được giải phóng khi rời trang giữa lúc nén (chỉ kiểm tra bằng đọc mã).
+- Tồn đọng: xem mục Vấn đề tồn đọng (chấm ảnh với AI thật, lỗi riêng trùng tên).
+- Commit: `step-14: ngân hàng câu hỏi, kho lỗi, chấm từ ảnh` (xem `git log`)
 
 ---
 
@@ -930,7 +948,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 4/13 – đã xử lý: API ở bước 9 bằng `callName`, gợi ý ở ô tên trong form học sinh ở bước 11] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
 - [Bước 9 – đã xử lý ở bước 10] Xưng hô mặc định của gia sư (F16) lưu ở `user.address_term`, sửa trong Cài đặt; `POST /students/:id/reports` không gửi `addressTerm` thì dùng giá trị này.
 - [Bước 10 – đã xử lý ở bước 11 bằng `useGenerateExam`] `readSSE` báo lỗi qua `onError`, không qua TanStack Query, nên 401 lúc soạn đề chưa tự chuyển về trang đăng nhập. Nên bọc lượt soạn trong `useMutation` và ném lại lỗi từ `onError`.
-- [Bước 10 → bước 15] Gói JS chính 554 kB (177 kB nén), Vite cảnh báo quá 500 kB. Chưa đo thời gian tải trang đầu (mục tiêu < 2 s).
+- [Bước 10 → bước 15] Gói JS chính 554 kB (177 kB nén), sau bước 14 là 567 kB (182 kB nén), Vite cảnh báo quá 500 kB. Chưa đo thời gian tải trang đầu (mục tiêu < 2 s).
 - [Bước 11] Đang điền yêu cầu soạn đề mà chuyển sang tab khác thì mất phần đã điền. Nếu gia sư thấy phiền thì lưu nháp theo học sinh.
 - [Bước 11 → bước 15] Tab Tổng quan trên điện thoại hiện "Kỹ năng hổng nhất" đầu tiên bằng CSS `order`, nhưng phím Tab và trình đọc màn hình vẫn đi từ "Phân tích gần nhất".
 - [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
@@ -940,6 +958,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 9 – đã xử lý ở bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
 - [Bước 13 → bước 15] Thẻ Open Graph riêng của `/bao-cao/:token` do JavaScript điền, nên trình đọc liên kết không chạy JavaScript (Zalo) chỉ thấy thẻ chung trong `index.html`. Khi API phục vụ bản web đã build, cần chèn thẻ theo từng báo cáo từ máy chủ; `og:image` cần tên miền thật.
 - [Bước 13] Ẩn kế hoạch rồi lưu là xóa hẳn khỏi báo cáo (giao diện có báo trước). Muốn bật lại được thì API phải lưu riêng cờ ẩn/hiện.
+- [Bước 14 → khi có key] Chấm từ ảnh mới thử ở chế độ mock. Cần thử với ảnh vở thật để biết AI đọc chữ viết tay đúng tới đâu và ngưỡng 60% có hợp lý không.
+- [Bước 14] Thêm hai lỗi riêng cùng tên trong một kỹ năng thì cả hai đều hiện ở chip gợi ý; API chưa chặn trùng.
 - [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.
 - [Bước 9] Công thức soạn bằng Equation của Word (OMML) không được trích ra khi tải file docx; đề có nhiều công thức nên tải lên dạng PDF hoặc ảnh.
 - [Bước 9] `pnpm audit --prod` báo 1 lỗ hổng mức trung bình ở esbuild, đi theo drizzle-kit.

@@ -1,7 +1,8 @@
 /** Suy ra thông tin hiển thị từ bản đồ lỗ hổng và danh sách đề (logic thuần). */
+
+import { foldText } from '@dvs/core'
 import type { ExamListItem, Grade, SkillMap, StudentSummary } from '@dvs/shared'
 import { gradeOfSkills, skillsOfGrade } from '@/features/compose/draft'
-import { searchText } from '@/lib/format'
 
 type SkillEntry = SkillMap['topics'][number]['skills'][number]
 
@@ -83,9 +84,9 @@ export function filterStudents<T extends Pick<StudentSummary, 'name' | 'grade'>>
   students: readonly T[],
   { query, grade }: { query: string; grade: number | null },
 ): T[] {
-  const needle = searchText(query.trim())
+  const needle = foldText(query.trim())
   return students.filter(
     (student) =>
-      (grade === null || student.grade === grade) && searchText(student.name).includes(needle),
+      (grade === null || student.grade === grade) && foldText(student.name).includes(needle),
   )
 }

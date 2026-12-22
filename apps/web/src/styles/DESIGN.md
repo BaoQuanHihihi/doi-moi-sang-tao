@@ -91,11 +91,27 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 - Câu chữ nói về đúng kỳ báo cáo ("Tính đến 20/12", "đề cuối kỳ"), không viết "tới nay", vì phụ huynh có thể mở lại sau nhiều tuần.
 - Không có nút cam: phụ huynh chỉ đọc.
 
+### Đề tự ghép (`features/bank`)
+
+- Tờ đề là biểu mẫu: "Họ tên" là ô chọn học sinh, tên đề gõ thẳng vào chỗ tiêu đề, dòng chấm chờ sẵn cho đủ số câu tối thiểu. Câu trong đề chỉ hiện ba dòng, đủ để nhận ra.
+- Đang kéo thì tờ đề có viền đậm, vạch dạ quang chỉ chỗ sẽ chèn. Nút "Thêm" làm được mọi việc của kéo thả; trên điện thoại chỉ dùng nút.
+- Danh sách cuộn ảo theo cửa sổ. Tờ đề chỉ chặn cuộn lan trong ngăn kéo trên điện thoại; trên máy tính mà chặn thì con trỏ nằm trên tờ đề sẽ không cuộn được trang.
+
+### Kho lỗi (`features/error-library`)
+
+- Mỗi lỗi trông như một chỗ đã chấm: bài em viết bằng bút xanh, lời nhắc bằng bút đỏ, tên kỹ năng nằm ngoài lề đỏ.
+- Lỗi riêng có nhãn "Của bạn", đứng đầu kỹ năng. Vừa thêm xong thì trang cuộn tới, dòng đó được tô vàng và nhận focus.
+
+### Đề xuất của AI khi chấm (`features/grading/SuggestionNote`)
+
+- Nhãn "AI đề xuất" kèm độ tin cậy nằm trên nút Đúng, Sai để gia sư đọc trước khi quyết. Dưới 60% thì cả khung và lề câu tô vàng, cuối trang có liên kết "Xem lại câu …"; không chặn nút Lưu.
+- Chữ của AI không dùng `font-remark`: bút đỏ chỉ dành cho lời của gia sư.
+
 ## 6. Thành phần
 
 | Nhóm | Thành phần |
 |---|---|
-| Khung | `layout/AppShell`, `Sidebar`, `BottomNav`, `TopBar`, `PageHeader`, `ComingSoon`; trang học sinh có `StudentLayout` + `StudentTabs` (tab giấy, cuộn ngang trên điện thoại) |
+| Khung | `layout/AppShell`, `Sidebar`, `BottomNav`, `TopBar`, `PageHeader`; trang học sinh có `StudentLayout` + `StudentTabs` (tab giấy, cuộn ngang trên điện thoại) |
 | Nội dung | `Sheet` (tờ giấy có tiêu đề), `StatStrip` + `StatCard`, `StudentAvatar`, `AiModeBadge` |
 | Trạng thái | `feedback/EmptyState`, `ErrorState`, `skeletons`, `ConfirmDialog` (2 bước), toast qua `toast.*` của `sonner` |
 | Kỹ năng | `skills/StatusStamp`, `LevelPill`; bản đồ có `skill-map/SkillCell`, `TopicRow`, `SkillDrawer` |
@@ -103,7 +119,9 @@ Tên màu của shadcn/ui (`primary`, `muted`, `border`…) trỏ về các toke
 | Số liệu | `Sparkline` (trang trí cạnh con số, không có trục), `charts/ProgressChart` |
 | Nhập liệu nhiều bước | `compose/WizardStep`: mỗi lúc mở một bước, bước đóng tóm tắt lựa chọn trong một dòng |
 | Công thức | `math/MathText` cho `$…$`, `$$…$$`, `**đậm**` |
-| Chấm bài | `GradeMark`: dấu đúng, sai, bỏ trống nét vẽ tay, luôn có nhãn chữ |
+| Chấm bài | `GradeMark`: dấu đúng, sai, bỏ trống nét vẽ tay, luôn có nhãn chữ; `PhotoDialog`, `SuggestionNote` cho chấm từ ảnh |
+| Lọc và tìm | `ui/search-input`, `GradeChips` (Mọi lớp, 6–9), `skills/SkillOptions` (chủ đề và kỹ năng trong một ô chọn). Tìm chữ dùng `searchItems` của `@dvs/core` |
+| Kéo thả | `lib/dnd` có câu đọc tiếng Việt cho trình đọc màn hình; `ui/bottom-sheet` là ngăn kéo dưới trên điện thoại |
 | Kết quả | `results/ScoreSheet`: khung "Điểm, Nhận xét" như góc trên tờ bài kiểm tra |
 | Cơ bản | `ui/*` (shadcn/ui đã viết lại theo token), `ui/field` nối nhãn, gợi ý, lỗi với ô nhập; `ui/drawer` là ngăn kéo bên phải cho biểu mẫu thêm, sửa (`size="wide"` khi có cột xem trước, `dismissOnOutsideClick` khi chỉ để xem); `ui/select` là ô chọn của trình duyệt viết lại theo token |
 

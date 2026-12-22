@@ -5,6 +5,7 @@ import { type ExamDetail, LEVEL_LABELS, QUESTION_TYPE_LABELS, type Question } fr
 import { cn } from 'cn'
 import { GripVertical } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { dragDropOptions } from '@/lib/dnd'
 import { type ChoiceColumns, QuestionBody } from './QuestionBody'
 import { examSections } from './questionList'
 import { VerifyMark, VerifyNote } from './VerifyMark'
@@ -106,7 +107,12 @@ function ReadingList(props: PaperProps) {
 /** Một câu ở chế độ sửa: cả khối là nút mở ngăn sửa, tay cầm bên trái để kéo. */
 function SortableQuestion(props: QuestionItemProps & { index: number; canSort: boolean }) {
   const { question, number, index, canSort, onEditQuestion } = props
-  const { ref, handleRef, isDragging } = useSortable({ id: question.id, index, disabled: !canSort })
+  const { ref, handleRef, isDragging } = useSortable({
+    id: question.id,
+    index,
+    disabled: !canSort,
+    data: { label: `câu ${number}` },
+  })
   return (
     <li
       ref={ref}
@@ -149,6 +155,7 @@ function EditingList({ canSort, onReorder, ...props }: EditingListProps) {
   const { questions } = props.detail.exam
   return (
     <DragDropProvider
+      {...dragDropOptions}
       onDragEnd={(event) => {
         if (event.canceled) return
         const ids = questions.map((question) => question.id)
