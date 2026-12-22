@@ -1,5 +1,6 @@
 /** Tài khoản demo (F01): đăng nhập một chạm và khôi phục dữ liệu mẫu. */
 import { Hono } from 'hono'
+import { withClientIp } from '../lib/clientIp'
 import { forbidden } from '../lib/errors'
 import { type AuthVariables, requireAuth } from '../middleware/auth'
 import type { Runtime } from '../runtime'
@@ -11,7 +12,8 @@ const DEMO_ONLY = 'Chỉ tài khoản dùng thử mới khôi phục được d�
 export function demoRoutes({ env, db, auth }: Pick<Runtime, 'env' | 'db' | 'auth'>) {
   return new Hono<{ Variables: AuthVariables }>()
     .post('/login', async (c) => {
-      const response = await signInDemo(auth, env.betterAuthSecret, c.req.raw.headers)
+      const { headers } = withClientIp(c.req.raw, c.env, env.trustProxy)
+      const response = await signInDemo(auth, env.betterAuthSecret, headers)
       for (const cookie of response.headers.getSetCookie()) {
         c.header('Set-Cookie', cookie, { append: true })
       }

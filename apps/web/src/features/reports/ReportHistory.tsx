@@ -40,7 +40,7 @@ export function ReportHistory({ reports, openId, onOpen }: ReportHistoryProps) {
                 onClick={() => onOpen(report.id)}
                 className={cn(
                   'grid w-full grid-cols-[4.25rem_minmax(0,1fr)] text-left outline-offset-[-3px]',
-                  isOpen ? 'bg-marker/20' : 'hover:bg-paper-deep/60',
+                  isOpen ? 'bg-marker/20 dark:bg-marker/10' : 'hover:bg-paper-deep/60',
                 )}
               >
                 <span className="border-r border-margin-red py-3.5 pr-3 text-right text-sm font-medium text-ink-soft tabular-nums">

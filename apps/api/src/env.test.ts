@@ -49,6 +49,11 @@ describe('resolveAiMode (docs/02 §3)', () => {
 })
 
 describe('parseEnv', () => {
+  test('TRUST_PROXY mặc định tắt, chỉ bật khi khai báo', () => {
+    expect(parseEnv({ ...base }).trustProxy).toBe(false)
+    expect(parseEnv({ ...base, TRUST_PROXY: 'true' }).trustProxy).toBe(true)
+  })
+
   test('dùng giá trị mặc định khi để trống', () => {
     const env = parseEnv({ ...base, PORT: '', CLAUDE_MODEL: '', WEB_ORIGIN: '' })
     expect(env.port).toBe(8787)
@@ -59,6 +64,13 @@ describe('parseEnv', () => {
     expect(env.aiRateLimitPerHour).toBe(60)
     expect(env.mockLatencyMs).toBe(1200)
     expect(env.aiForceMock).toBe(false)
+  })
+
+  test('BETTER_AUTH_URL để trống thì theo PORT, đặt rồi thì giữ nguyên', () => {
+    expect(parseEnv(base).betterAuthUrl).toBe('http://localhost:8787')
+    expect(parseEnv({ ...base, PORT: '9000' }).betterAuthUrl).toBe('http://localhost:9000')
+    const domain = { ...base, PORT: '9000', BETTER_AUTH_URL: 'https://vi-du.vn/' }
+    expect(parseEnv(domain).betterAuthUrl).toBe('https://vi-du.vn')
   })
 
   test('báo lỗi tiếng Việt, nêu rõ biến sai', () => {

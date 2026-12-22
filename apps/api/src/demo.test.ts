@@ -32,6 +32,18 @@ beforeEach(async () => {
 })
 afterAll(() => server.close())
 
+test('đăng nhập demo không lưu địa chỉ IP do người gọi tự đặt', async () => {
+  const { db } = server.runtime
+  await db.delete(schema.session)
+  const response = await server.app.request('/api/demo/login', {
+    method: 'POST',
+    headers: { origin: 'http://localhost:5173', 'x-dvs-client-ip': '1.2.3.4' },
+  })
+  expect(response.status).toBe(200)
+  const rows = await db.select().from(schema.session)
+  expect(rows.map((row) => row.ipAddress)).not.toContain('1.2.3.4')
+})
+
 const snapshot = () => Promise.all(TABLES.map((table) => server.runtime.db.select().from(table)))
 
 /** Trạng thái kỹ năng của một em, tính từ CSDL bằng đúng hàm của @dvs/core. */

@@ -1,0 +1,17 @@
+# Không đưa vào ngữ cảnh build: phụ thuộc, bản dựng, khóa bí mật, dữ liệu thật.
+**/node_modules
+**/dist
+**/.turbo
+**/*.tsbuildinfo
+.git
+.claude
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db*
+apps/api/data
+coverage
+docs
+# Giữ package.json của e2e để khớp pnpm-lock.yaml; phần còn lại không cần.
+e2e/*
+!e2e/package.json

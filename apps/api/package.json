@@ -36,12 +36,12 @@
     "hono": "^5.0.4",
     "mammoth": "^1.13.1",
     "sanitize-html": "^2.19.0",
+    "tsx": "^4.23.16",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/sanitize-html": "^2.16.2",
-    "drizzle-kit": "^0.31.11",
-    "tsx": "^4.23.16"
+    "drizzle-kit": "^0.31.11"
   }
 }

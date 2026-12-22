@@ -1,6 +1,6 @@
 import type { PublicReport } from '@dvs/shared'
-import { describe, expect, test } from 'vitest'
-import { accuracyOf, clustersOf, openGraphOf, periodText } from './describe'
+import { expect, test } from 'vitest'
+import { clustersOf, periodText } from './describe'
 
 const publicReport = (patch: Partial<PublicReport> = {}): PublicReport => ({
   displayName: 'Hân',
@@ -20,30 +20,11 @@ const publicReport = (patch: Partial<PublicReport> = {}): PublicReport => ({
   ...patch,
 })
 
-describe('accuracyOf', () => {
-  test('hướng mũi tên theo đúng hai con số đã làm tròn', () => {
-    expect(accuracyOf(publicReport())).toEqual({ start: 50, end: 88, trend: 'up' })
-    expect(accuracyOf(publicReport({ accuracyStart: 0.9 }))?.trend).toBe('down')
-    expect(accuracyOf(publicReport({ accuracyStart: 0.876 }))?.trend).toBe('flat')
-  })
-
-  test('chưa đủ hai đề thì không so sánh', () => {
-    expect(accuracyOf(publicReport({ accuracyStart: null, accuracyEnd: null }))).toBeNull()
-  })
-})
-
 test('clustersOf gộp Đã lấp với Vững, bỏ nhóm trống', () => {
   expect(clustersOf(publicReport()).map(({ key, count }) => [key, count])).toEqual([
     ['secured', 5],
     ['practicing', 4],
   ])
-})
-
-test('openGraphOf chỉ dùng tên gọi và số liệu của phiếu', () => {
-  expect(openGraphOf(publicReport())).toEqual({
-    title: 'Phiếu liên lạc môn Toán của Hân',
-    description: '3 đề đã chấm trong kỳ, tỉ lệ đúng từ 50% đến 88%. Mở để xem lời nhắn của gia sư.',
-  })
 })
 
 test('periodText chỉ ghi năm hai lần khi kỳ báo cáo vắt qua năm mới', () => {

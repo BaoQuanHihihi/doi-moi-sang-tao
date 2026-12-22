@@ -4,6 +4,7 @@ import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
 import { csrf } from 'hono/csrf'
 import { localizeAuthResponse } from './lib/authErrors'
+import { withClientIp } from './lib/clientIp'
 import { handleError, handleNotFound } from './lib/errors'
 import { demoRoutes } from './routes/demo'
 import type { RouteDeps } from './routes/deps'
@@ -47,7 +48,7 @@ export function createApp({ env, db, auth, ai, uploadsDir }: AppDeps) {
     .route('/dashboard', dashboardRoutes(deps))
     .route('/usage', usageRoutes(deps))
     .on(['GET', 'POST'], '/auth/*', async (c) =>
-      localizeAuthResponse(await auth.handler(c.req.raw)),
+      localizeAuthResponse(await auth.handler(withClientIp(c.req.raw, c.env, env.trustProxy))),
     )
     .route('/demo', demoRoutes({ env, db, auth }))
     .onError(handleError)

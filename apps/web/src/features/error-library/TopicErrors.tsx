@@ -30,7 +30,7 @@ function ErrorRow({ error, isNew, returnFocusRef, onDelete }: ErrorRowProps) {
       className={cn(
         'relative grid scroll-my-20 gap-x-8 gap-y-1.5 px-5 py-4 xl:grid-cols-2',
         error.isCustom && 'pr-14',
-        isNew && 'bg-marker/25',
+        isNew && 'bg-marker/25 dark:bg-marker/10',
       )}
     >
       <div className="min-w-0">

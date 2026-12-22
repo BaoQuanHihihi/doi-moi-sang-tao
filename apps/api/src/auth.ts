@@ -6,6 +6,7 @@ import { APIError } from 'better-auth/api'
 import type { Db } from './db/client'
 import * as schema from './db/schema'
 import type { Env } from './env'
+import { CLIENT_IP_HEADER } from './lib/clientIp'
 
 /** Better Auth nhận mọi chuỗi làm tên; kiểm tra bằng cùng schema với biểu mẫu trước khi ghi. */
 function withValidName<T extends { name?: string | undefined }>(user: T): { data: T } {
@@ -56,6 +57,7 @@ export function createAuth(
     },
     advanced: {
       defaultCookieAttributes: { httpOnly: true, sameSite: 'lax', path: '/' },
+      ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] },
       // Better Auth tự tắt kiểm tra Origin khi NODE_ENV=test; bật tường minh để test đúng như production.
       disableOriginCheck: false,
       disableCSRFCheck: false,

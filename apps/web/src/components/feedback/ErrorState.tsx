@@ -8,6 +8,8 @@ interface ErrorStateProps {
   error: unknown
   /** Ví dụ "Chưa tải được danh sách học sinh". */
   title?: string
+  /** `h1` khi khối này là toàn bộ trang (không còn tiêu đề nào khác). */
+  titleAs?: 'p' | 'h1'
   onRetry?: () => void
   retrying?: boolean
   className?: string
@@ -17,6 +19,7 @@ interface ErrorStateProps {
 export function ErrorState({
   error,
   title = 'Chưa tải được trang này',
+  titleAs: Title = 'p',
   onRetry,
   retrying,
   className,
@@ -27,7 +30,7 @@ export function ErrorState({
       className={cn('flex flex-col items-center px-6 py-10 text-center', className)}
     >
       <Illustration name="torn" />
-      <p className="mt-5 text-lg font-semibold">{title}</p>
+      <Title className="mt-5 text-lg font-semibold">{title}</Title>
       <p className="mt-1 max-w-[46ch] text-sm text-pretty text-ink-soft">{messageOf(error)}</p>
       {onRetry && (
         <Button variant="outline" className="mt-5" onClick={onRetry} pending={retrying ?? false}>

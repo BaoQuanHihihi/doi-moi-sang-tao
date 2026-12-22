@@ -12,7 +12,7 @@ interface SaveBarProps {
 /** Hiện khi có phần chưa lưu. */
 export function SaveBar({ isShared, canSave, pending, onSave, onDiscard }: SaveBarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-sm bg-marker/25 py-2 pr-2 pl-3.5">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-sm bg-marker/25 py-2 dark:bg-marker/10 pr-2 pl-3.5">
       <p className="text-sm font-medium">
         {isShared ? 'Trang phụ huynh vẫn hiện bản cũ tới khi bạn lưu.' : 'Có thay đổi chưa lưu.'}
       </p>

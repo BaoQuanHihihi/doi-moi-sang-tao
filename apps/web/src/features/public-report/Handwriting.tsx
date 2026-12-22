@@ -1,9 +1,18 @@
+import { cn } from 'cn'
 import type { ReactNode } from 'react'
 
 /** Một dòng điền sẵn trên phiếu in: nhãn in, phần điền viết tay trên dòng chấm. */
-export function FilledField({ label, children }: { label: string; children: ReactNode }) {
+export function FilledField({
+  label,
+  className,
+  children,
+}: {
+  label: string
+  className?: string
+  children: ReactNode
+}) {
   return (
-    <div className="flex items-baseline gap-2">
+    <div className={cn('flex items-baseline gap-2', className)}>
       <dt className="shrink-0 text-sm">{label}</dt>
       <dd className="min-w-0 flex-1 border-b-[1.5px] border-dotted border-rule-strong pl-1 font-remark text-lg text-pen-blue">
         {children}

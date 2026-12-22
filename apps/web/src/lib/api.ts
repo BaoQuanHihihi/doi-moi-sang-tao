@@ -26,7 +26,12 @@ export async function request<S extends z.ZodType>(
     throw isAbort(error) ? error : networkError()
   })
   if (!response.ok) throw await errorFromResponse(response)
-  const parsed = schema.safeParse(await response.json().catch(() => undefined))
+  const body = await response.json().catch((error: unknown) => {
+    // Rời trang giữa lúc đang đọc thân: là hủy, không phải dữ liệu hỏng.
+    if (isAbort(error)) throw error
+    return undefined
+  })
+  const parsed = schema.safeParse(body)
   if (!parsed.success) {
     console.error('Phản hồi API sai định dạng', parsed.error.issues)
     throw invalidResponseError()

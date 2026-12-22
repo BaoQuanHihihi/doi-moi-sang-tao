@@ -34,6 +34,16 @@ describe('request', () => {
     expect(messageOf(badGateway)).toBe(AI_ERROR_MESSAGES.network)
   })
 
+  test('bị hủy khi đang đọc thân phản hồi → giữ AbortError, không báo dữ liệu hỏng', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const aborted = new DOMException('The operation was aborted.', 'AbortError')
+    const response = { ok: true, status: 200, json: () => Promise.reject(aborted) }
+    const error = await request(Promise.resolve(response), Schema).catch((reason) => reason)
+    expect(error).toBe(aborted)
+    expect(log).not.toHaveBeenCalled()
+    log.mockRestore()
+  })
+
   test('phản hồi sai dạng → ApiError, chi tiết chỉ ghi ở console', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     const error = await failure(Promise.resolve(Response.json({ value: 'chữ' })))

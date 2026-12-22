@@ -1,6 +1,6 @@
+import { publicReportTitle } from '@dvs/core'
 import { PublicReportDetailSchema } from '@dvs/shared'
 import { createFileRoute } from '@tanstack/react-router'
-import { titleOf } from '@/features/public-report/describe'
 import {
   PublicReportError,
   PublicReportPending,
@@ -23,7 +23,7 @@ export const Route = createFileRoute('/bao-cao/$token')({
   gcTime: 0,
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? titleOf(loaderData) : 'Phiếu liên lạc | Đề Vừa Sức' },
+      { title: loaderData ? publicReportTitle(loaderData) : 'Phiếu liên lạc | Đề Vừa Sức' },
       { name: 'robots', content: 'noindex, nofollow' },
       // Mã bí mật nằm trong địa chỉ, không để lộ sang trang khác.
       { name: 'referrer', content: 'no-referrer' },

@@ -25,12 +25,13 @@ function ExamResult({ exam }: { exam: ExamListItem }) {
     <Link
       to="/de/$id/ket-qua"
       params={{ id: exam.id }}
-      aria-label={`Kết quả: đúng ${graded.correct}/${exam.questionCount} câu, ${FIT_LABELS[graded.fit].toLowerCase()}`}
+      // Tên đọc được phải mở đầu bằng chữ đang hiện (điểm và độ vừa sức).
+      aria-label={`${graded.correct}/${exam.questionCount} ${FIT_LABELS[graded.fit]}: xem kết quả`}
       className="flex min-h-11 items-baseline gap-x-3 rounded-md underline-offset-4 hover:underline sm:flex-col sm:items-end sm:gap-0"
     >
       <span className="text-xl font-bold tabular-nums">
         {graded.correct}/{exam.questionCount}
-      </span>
+      </span>{' '}
       <span className="text-sm text-ink-soft">{FIT_LABELS[graded.fit]}</span>
     </Link>
   )

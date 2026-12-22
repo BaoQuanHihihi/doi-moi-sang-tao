@@ -19,7 +19,7 @@ export function SuggestionNote({ suggestion, onConfirm }: SuggestionNoteProps) {
     <div
       className={cn(
         'rounded-sm border px-3 py-2.5 text-sm',
-        isWaiting ? 'border-marker bg-marker/25' : 'border-rule bg-paper-deep/60',
+        isWaiting ? 'border-marker bg-marker/25 dark:bg-marker/10' : 'border-rule bg-paper-deep/60',
       )}
     >
       <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5">

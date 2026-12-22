@@ -4,6 +4,7 @@
  */
 import { type AiError, isAiError } from '@dvs/ai'
 import type { AiErrorCode } from '@dvs/shared'
+import { DrizzleQueryError } from 'drizzle-orm/errors'
 import type { Context } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
@@ -56,6 +57,15 @@ const AI_STATUS: Readonly<Record<AiErrorCode, ContentfulStatusCode>> = {
   unknown: 502,
 }
 
+/**
+ * Bản an toàn để ghi log: lỗi của Drizzle mang theo giá trị truy vấn (mã chia sẻ, ghi chú học sinh…)
+ * nên chỉ giữ câu SQL và nguyên nhân.
+ */
+export function loggable(error: unknown): unknown {
+  if (!(error instanceof DrizzleQueryError)) return error
+  return `Lỗi truy vấn CSDL: ${error.query} (${error.cause?.message ?? 'không rõ nguyên nhân'})`
+}
+
 /** Ghi chi tiết kỹ thuật của lỗi AI ra log máy chủ (AiError không bao giờ chứa key). */
 export function logAiError(error: AiError): void {
   if (error.code === 'aborted' || error.code === 'rate_limited') return
@@ -78,6 +88,9 @@ export const VALIDATION_MESSAGE = 'Dữ liệu chưa hợp lệ. Kiểm tra lạ
 
 const TOO_LARGE_MESSAGE = 'Dữ liệu gửi lên quá lớn. Thử bỏ bớt hoặc dùng file nhỏ hơn.'
 
+const FOREIGN_ORIGIN_MESSAGE =
+  'Yêu cầu đến từ địa chỉ không được phép. Mở lại đúng địa chỉ của ứng dụng rồi thử lại.'
+
 /** Hàm `onError` của Hono: AppError → đúng mã; lỗi bất ngờ → 500, chi tiết chỉ ghi log. */
 export function handleError(error: Error, c: Context) {
   if (error instanceof AppError) {
@@ -95,8 +108,10 @@ export function handleError(error: Error, c: Context) {
       400,
     )
   }
+  // Middleware CSRF chặn biểu mẫu gửi từ trang khác (hoặc mở ứng dụng bằng địa chỉ chưa khai báo).
+  if (status === 403) return c.json(errorBody('forbidden', FOREIGN_ORIGIN_MESSAGE), 403)
   if (status === 413) return c.json(errorBody('too_large', TOO_LARGE_MESSAGE), 413)
-  console.error('[lỗi máy chủ]', error)
+  console.error('[lỗi máy chủ]', loggable(error))
   return c.json(errorBody('internal', 'Có lỗi không mong muốn. Bấm lại để thử lần nữa.'), 500)
 }
 

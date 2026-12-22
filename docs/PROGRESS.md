@@ -32,7 +32,7 @@
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ✅ |
 | 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ✅ |
 | 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ✅ |
-| 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ⬜ |
+| 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ✅ |
 | 16 | [Rà soát cuối theo đặc tả](#buoc-16) | Opus · xhigh | ⬜ |
 
 Ký hiệu: ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong nhưng còn tồn đọng
@@ -908,7 +908,24 @@ Bạn đang làm BƯỚC 15 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/04-sa
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 15), commit "step-15: kiểm thử e2e, hoàn thiện, production".
 ```
 
-**Nhật ký bước 15:** _(Claude Code điền)_
+**Nhật ký bước 15** – hoàn thành ngày 2026-12-22 · model: Claude Sonnet 5.6 · effort: high
+- Đã làm:
+  - Playwright (`e2e/`, tự khởi động máy chủ production với CSDL tạm và `AI_FORCE_MOCK=true`): kịch bản demo 5 phút, chấm bài 390×844, R6 trang công khai, axe trên các trang/ngăn kéo (sáng, tối, 1280 và 360 px), bản production.
+  - Sửa mọi lỗi axe serious/critical: danh sách định nghĩa ở ghi chú, nhãn không khớp chữ hiển thị (thanh công thức, lịch sử đề, logo), tương phản ở nền tối, `h1` cho trang lỗi và không tìm thấy.
+  - Production: API phục vụ `apps/web/dist` cùng cổng (SPA fallback, cache, nén, CSP, thẻ Open Graph theo từng phiếu); `TRUST_PROXY` và địa chỉ người gọi cho giới hạn đăng nhập; Dockerfile nhiều tầng + `.dockerignore` (volume `apps/api/data`).
+  - Hiệu năng: tách gói `react`, `vendor`; biểu đồ tải khi cần; preload 6 file phông Be Vietnam Pro.
+  - Lỗi thật tìm được và sửa: rời trang giữa lúc đọc phản hồi bị báo "sai định dạng"; yêu cầu bị CSRF chặn trả 500 (nay 403 tiếng Việt); web chưa đặt Zod tiếng Việt; lỗi truy vấn CSDL ghi cả giá trị (có thể gồm mã chia sẻ) ra log.
+  - README mới kèm 15 ảnh `docs/screenshots/final-*.png` (chụp lại bằng `pnpm --filter @dvs/e2e screenshots`).
+- File/thư mục chính: `e2e/`, `apps/api/src/{web.ts,index.ts,lib/clientIp.ts,lib/errors.ts}`, `packages/core/src/public-report.ts`, `apps/web/vite.config.ts`, `apps/web/src/lib/zodSetup.ts`, `Dockerfile`, `.dockerignore`, `README.md`.
+- Phiên bản thư viện quan trọng: @playwright/test@1.66.1, @axe-core/playwright@4.14.1; `tsx` chuyển sang `dependencies` của `apps/api` (bản production chạy bằng nó).
+- Kiểm tra đã chạy (sau khi xóa `node_modules`, bản build, CSDL rồi cài lại): `pnpm install` → `db:migrate && db:seed` ✔ · dev và `pnpm build && pnpm start` phản hồi đúng ✔ · `pnpm lint` ✔ · `pnpm typecheck` ✔ · `pnpm test` → 75 file, 746 test ✔ · `pnpm coverage` → `packages/core` 99,64% câu lệnh, 97,32% nhánh ✔ · `pnpm mock:validate` ✔ · `pnpm test:e2e` → 19/19 ✔. Docker: `docker build` và chạy thử (migration, đăng nhập demo, seed, phiếu công khai) ✔, trước khi review sửa thêm `.dockerignore` và mã API, chưa build lại.
+- Số liệu: gói chính từ 567 kB (182 kB nén) còn 94 kB (32 kB nén) + `react` 218 kB (68) + `vendor` 216 kB (66); `MathText` 263 kB (78) và biểu đồ 446 kB (125) chỉ tải khi cần; CSS chính 80 kB (15). Trang đăng nhập đạt ngưỡng test < 2 s (đo trên localhost).
+- Khác với kế hoạch / quyết định quan trọng:
+  - `BETTER_AUTH_URL` không còn bắt buộc, để trống = `http://localhost:PORT`.
+  - Khi thử chế độ dev, cổng 5173 đang bị dự án khác dùng nên web chạy ở cổng 5180.
+  - Một lượt review bằng agent: 1 HIGH (sau proxy mọi người chung hạn mức đăng nhập), 2 MEDIUM, 3 LOW, đã sửa hết.
+- Tồn đọng: xem mục Vấn đề tồn đọng (tài khoản demo khi công khai, trình duyệt khác Chromium, `og:image`).
+- Commit: `step-15: kiểm thử e2e, hoàn thiện, production` (xem `git log`)
 
 ---
 
@@ -948,21 +965,24 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 4/13 – đã xử lý: API ở bước 9 bằng `callName`, gợi ý ở ô tên trong form học sinh ở bước 11] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
 - [Bước 9 – đã xử lý ở bước 10] Xưng hô mặc định của gia sư (F16) lưu ở `user.address_term`, sửa trong Cài đặt; `POST /students/:id/reports` không gửi `addressTerm` thì dùng giá trị này.
 - [Bước 10 – đã xử lý ở bước 11 bằng `useGenerateExam`] `readSSE` báo lỗi qua `onError`, không qua TanStack Query, nên 401 lúc soạn đề chưa tự chuyển về trang đăng nhập. Nên bọc lượt soạn trong `useMutation` và ném lại lỗi từ `onError`.
-- [Bước 10 → bước 15] Gói JS chính 554 kB (177 kB nén), sau bước 14 là 567 kB (182 kB nén), Vite cảnh báo quá 500 kB. Chưa đo thời gian tải trang đầu (mục tiêu < 2 s).
+- [Bước 10 – đã xử lý ở bước 15] Gói JS chính quá 500 kB: đã tách, gói lớn nhất tải ở trang đầu còn 218 kB; trang đăng nhập đạt < 2 s trên localhost. Chưa đo trên mạng chậm hay máy yếu.
 - [Bước 11] Đang điền yêu cầu soạn đề mà chuyển sang tab khác thì mất phần đã điền. Nếu gia sư thấy phiền thì lưu nháp theo học sinh.
-- [Bước 11 → bước 15] Tab Tổng quan trên điện thoại hiện "Kỹ năng hổng nhất" đầu tiên bằng CSS `order`, nhưng phím Tab và trình đọc màn hình vẫn đi từ "Phân tích gần nhất".
+- [Bước 11 – đã xử lý ở bước 15] Tab Tổng quan trên điện thoại: thứ tự trong DOM nay trùng thứ tự đang thấy.
 - [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
 - [Bước 9 – đã xử lý ở bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
 - [Bước 12] Sửa đáp án câu tự luận sau khi đã chấm thì chỉ có thông báo lúc lưu, không có dải nhắc ở trang đề và trang kết quả như câu trắc nghiệm. Muốn có thì API phải lưu cờ "cần chấm lại".
 - [Bước 12 – đã xử lý ở bước 13 bằng `errorId`] Lịch sử trong bản đồ kỹ năng chỉ trả `note`, không trả nhãn lỗi đã gắn khi chấm. Muốn hiện nguyên nhân sai thì thêm nhãn lỗi vào API.
 - [Bước 9 – đã xử lý ở bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
-- [Bước 13 → bước 15] Thẻ Open Graph riêng của `/bao-cao/:token` do JavaScript điền, nên trình đọc liên kết không chạy JavaScript (Zalo) chỉ thấy thẻ chung trong `index.html`. Khi API phục vụ bản web đã build, cần chèn thẻ theo từng báo cáo từ máy chủ; `og:image` cần tên miền thật.
+- [Bước 13 – đã xử lý ở bước 15] Máy chủ chèn `og:title`/`og:description` theo từng phiếu. Còn thiếu `og:image`, cần tên miền thật.
 - [Bước 13] Ẩn kế hoạch rồi lưu là xóa hẳn khỏi báo cáo (giao diện có báo trước). Muốn bật lại được thì API phải lưu riêng cờ ẩn/hiện.
 - [Bước 14 → khi có key] Chấm từ ảnh mới thử ở chế độ mock. Cần thử với ảnh vở thật để biết AI đọc chữ viết tay đúng tới đâu và ngưỡng 60% có hợp lý không.
 - [Bước 14] Thêm hai lỗi riêng cùng tên trong một kỹ năng thì cả hai đều hiện ở chip gợi ý; API chưa chặn trùng.
 - [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.
 - [Bước 9] Công thức soạn bằng Equation của Word (OMML) không được trích ra khi tải file docx; đề có nhiều công thức nên tải lên dạng PDF hoặc ảnh.
 - [Bước 9] `pnpm audit --prod` báo 1 lỗ hổng mức trung bình ở esbuild, đi theo drizzle-kit.
+- [Bước 15 → trước khi triển khai công khai] Nút "Dùng thử" mở cho mọi người (chung một tài khoản demo, gọi được AI thật nếu có key) và `db:seed` tạo liên kết phiếu cố định `demo-gia-han`. Cần biến tắt demo hoặc chặn AI thật cho tài khoản demo.
+- [Bước 15] E2E và kiểm tra khả dụng mới chạy trên Chromium, bằng công cụ tự động; chưa thử Firefox, Safari, trình đọc màn hình thật.
+- [Bước 15] `TRUST_PROXY` chỉ tính một lớp proxy; có thêm CDN phía trước thì hạn mức đăng nhập tính theo địa chỉ của CDN.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
 ```markdown

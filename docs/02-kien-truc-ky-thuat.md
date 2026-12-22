@@ -107,7 +107,8 @@ PORT=8787
 WEB_ORIGIN=http://localhost:5173
 DATABASE_URL=file:./apps/api/data/app.db
 BETTER_AUTH_SECRET=   # chuỗi ngẫu nhiên ≥ 32 ký tự (bước 3 có lệnh sinh)
-BETTER_AUTH_URL=http://localhost:8787
+BETTER_AUTH_URL=http://localhost:8787   # để trống = http://localhost:PORT
+TRUST_PROXY=false   # true khi chỉ truy cập được qua reverse proxy có ghi X-Forwarded-For
 ```
 
 Quy tắc chọn chế độ (cài trong `apps/api/src/env.ts`, có unit test):

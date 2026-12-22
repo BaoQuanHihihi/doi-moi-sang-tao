@@ -10,6 +10,13 @@ export { formatDayMonth } from './format'
 export { historyDigest, topicLabelOf } from './history-digest'
 export { mixOfQuestions } from './mix-of-questions'
 export {
+  type Accuracy,
+  accuracyOf,
+  publicReportPreview,
+  publicReportTitle,
+  type Trend,
+} from './public-report'
+export {
   type BuildReportSummaryInput,
   buildReportSummary,
   newlyFilledSkillIds,

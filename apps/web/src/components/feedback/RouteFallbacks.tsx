@@ -20,6 +20,7 @@ export function RouteError({ error }: ErrorComponentProps) {
       <ErrorState
         error={error}
         title="Chưa mở được trang này"
+        titleAs="h1"
         onRetry={() => void router.invalidate()}
       />
     </div>
@@ -32,6 +33,7 @@ export function RouteNotFound() {
       <EmptyState
         illustration="torn"
         title="Không có trang này"
+        titleAs="h1"
         description="Địa chỉ có thể đã gõ nhầm, hoặc trang đã bị xóa."
         action={
           <Button asChild variant="outline">

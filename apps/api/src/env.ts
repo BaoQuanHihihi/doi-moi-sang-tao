@@ -53,6 +53,8 @@ const RawEnvSchema = z.object({
   CLAUDE_MODEL_FAST: text('claude-haiku-5-5'),
   GEMINI_MODEL: text('gemini-3.8-flash'),
   GEMINI_MODEL_FAST: text('gemini-3.5-flash-lite'),
+  /** `true` khi ứng dụng chỉ được truy cập qua một reverse proxy có ghi X-Forwarded-For. */
+  TRUST_PROXY: fromEnv(booleanText.default(false)),
   AI_RATE_LIMIT_PER_HOUR: fromEnv(z.coerce.number().int().min(1).default(60)),
   MOCK_LATENCY_MS: fromEnv(z.coerce.number().int().min(0).default(1200)),
   PORT: fromEnv(z.coerce.number().int().min(1).max(MAX_PORT).default(DEFAULT_PORT)),
@@ -65,7 +67,8 @@ const RawEnvSchema = z.object({
       .min(MIN_SECRET_LENGTH, `phải dài ít nhất ${MIN_SECRET_LENGTH} ký tự`)
       .optional(),
   ),
-  BETTER_AUTH_URL: fromEnv(originText.default('http://localhost:8787')),
+  /** Để trống = http://localhost:PORT (địa chỉ mở ứng dụng khi chạy production). */
+  BETTER_AUTH_URL: fromEnv(originText.optional()),
 })
 
 /** Biến môi trường đã kiểm tra và chuẩn hóa. */
@@ -80,6 +83,7 @@ export interface Env {
   geminiModel: string
   geminiModelFast: string
   aiRateLimitPerHour: number
+  trustProxy: boolean
   mockLatencyMs: number
   port: number
   webOrigin: string
@@ -145,13 +149,14 @@ export function parseEnv(
     geminiModel: raw.GEMINI_MODEL,
     geminiModelFast: raw.GEMINI_MODEL_FAST,
     aiRateLimitPerHour: raw.AI_RATE_LIMIT_PER_HOUR,
+    trustProxy: raw.TRUST_PROXY,
     mockLatencyMs: raw.MOCK_LATENCY_MS,
     port: raw.PORT,
     webOrigin: raw.WEB_ORIGIN,
     databaseUrl: resolveDatabaseUrl(raw.DATABASE_URL),
     betterAuthSecret: secret,
     betterAuthSecretGenerated: generated,
-    betterAuthUrl: raw.BETTER_AUTH_URL,
+    betterAuthUrl: raw.BETTER_AUTH_URL ?? `http://localhost:${raw.PORT}`,
   }
 }
 

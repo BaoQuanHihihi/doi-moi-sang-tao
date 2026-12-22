@@ -5,6 +5,8 @@ import { Illustration, type IllustrationName } from './illustrations'
 interface EmptyStateProps {
   illustration?: IllustrationName
   title: string
+  /** `h1` khi khối này là toàn bộ trang (không còn tiêu đề nào khác). */
+  titleAs?: 'p' | 'h1'
   description?: string
   /** Việc nên làm tiếp: thường là một nút. */
   action?: ReactNode
@@ -14,6 +16,7 @@ interface EmptyStateProps {
 export function EmptyState({
   illustration = 'sheet',
   title,
+  titleAs: Title = 'p',
   description,
   action,
   className,
@@ -21,7 +24,7 @@ export function EmptyState({
   return (
     <div className={cn('flex flex-col items-center px-6 py-10 text-center', className)}>
       <Illustration name={illustration} />
-      <p className="mt-5 text-lg font-semibold text-balance">{title}</p>
+      <Title className="mt-5 text-lg font-semibold text-balance">{title}</Title>
       {description && (
         <p className="mt-1 max-w-[46ch] text-sm text-pretty text-ink-soft">{description}</p>
       )}

@@ -1,6 +1,6 @@
+import { type Accuracy, accuracyOf, type Trend } from '@dvs/core'
 import type { PublicReport } from '@dvs/shared'
 import { cn } from 'cn'
-import { type Accuracy, accuracyOf, type Trend } from './describe'
 
 /** Mũi tên bút đỏ vẽ tay, dốc theo hướng thay đổi. */
 const ARROWS: Readonly<Record<Trend, readonly string[]>> = {

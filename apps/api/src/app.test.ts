@@ -19,6 +19,20 @@ async function json(response: Response) {
 }
 
 describe('công khai', () => {
+  test('yêu cầu bị chặn CSRF → 403 tiếng Việt, không tính là lỗi máy chủ', async () => {
+    const res = await server.app.request('/api/students', {
+      method: 'POST',
+      headers: { origin: 'http://trang-la.test', 'content-type': 'text/plain' },
+      body: 'x',
+    })
+    expect(res.status).toBe(403)
+    expect((await json(res)).error).toEqual({
+      code: 'forbidden',
+      message:
+        'Yêu cầu đến từ địa chỉ không được phép. Mở lại đúng địa chỉ của ứng dụng rồi thử lại.',
+    })
+  })
+
   test('GET /api/health trả chế độ AI (mock khi chưa có key) và không lộ key', async () => {
     const res = await server.app.request('/api/health')
     expect(res.status).toBe(200)

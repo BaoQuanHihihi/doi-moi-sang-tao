@@ -212,7 +212,7 @@ export function QuestionCard({
       <div
         className={cn(
           'flex flex-col items-center gap-2 border-r border-margin-red pt-4',
-          needsReview(suggestion) && 'bg-marker/25',
+          needsReview(suggestion) && 'bg-marker/25 dark:bg-marker/10',
         )}
       >
         <span className="text-sm font-semibold">Câu {number}</span>

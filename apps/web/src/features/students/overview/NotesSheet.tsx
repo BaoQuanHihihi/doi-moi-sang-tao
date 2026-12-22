@@ -87,10 +87,8 @@ function NoteRow({ field, value, pending, isBlocked, onSave }: NoteRowProps) {
   }
   return (
     <div ref={rowRef} className="py-3 pr-2 pl-5">
-      <div className="flex min-h-11 items-center justify-between gap-2">
-        <dt id={labelId} className="text-sm font-semibold">
-          {field.label}
-        </dt>
+      <dt className="flex min-h-11 items-center justify-between gap-2 text-sm font-semibold">
+        <span id={labelId}>{field.label}</span>
         {!isEditing && (
           <Button
             ref={editRef}
@@ -103,7 +101,7 @@ function NoteRow({ field, value, pending, isBlocked, onSave }: NoteRowProps) {
             <PencilLine aria-hidden />
           </Button>
         )}
-      </div>
+      </dt>
       <dd className="pr-3">
         {isEditing ? (
           <NoteEditor

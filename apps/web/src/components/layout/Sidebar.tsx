@@ -29,15 +29,13 @@ export function Sidebar({ tutor }: { tutor: Tutor }) {
   return (
     <aside className="on-cover hidden w-62 shrink-0 lg:block print:hidden">
       <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto py-5 pl-3">
-        <Link
-          to="/"
-          className="notebook-label mr-3 mb-7 block px-5 pt-4 pb-4.5"
-          aria-label="Đề Vừa Sức, về trang Tổng quan"
-        >
+        <Link to="/" className="notebook-label mr-3 mb-7 block px-5 pt-4 pb-4.5">
           <span className="block text-lg font-bold">Đề Vừa Sức</span>
           <span className="mt-1.5 block border-b border-dotted border-ink-soft pb-0.5 text-xs text-ink-soft">
             Sổ của <span className="font-semibold text-ink">{tutor.name}</span>
           </span>
+          {/* Tên đọc được vẫn chứa đủ chữ đang hiện trên nhãn vở. */}
+          <span className="sr-only">, về trang Tổng quan</span>
         </Link>
         <nav aria-label="Điều hướng chính" className="flex flex-1 flex-col gap-1">
           {NAV_ITEMS.map((item) => (

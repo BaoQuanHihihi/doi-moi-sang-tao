@@ -11,7 +11,8 @@ const tagOf = (name: keyof OpenGraph) =>
 /**
  * Đổi thẻ Open Graph có sẵn trong index.html theo trang đang mở, rời trang thì trả lại. Sửa tại chỗ thay vì
  * để route thêm thẻ mới, vì hai thẻ og:title thì trình đọc liên kết lấy thẻ đầu (thẻ chung).
- * Chỉ có tác dụng với trình đọc có chạy JavaScript; Zalo vẫn thấy thẻ chung cho tới khi API chèn thẻ từ máy chủ.
+ * Chỉ có tác dụng với trình đọc có chạy JavaScript; bản production còn được máy chủ chèn sẵn thẻ cho Zalo
+ * (apps/api/src/web.ts).
  */
 export function useOpenGraph({ title, description }: OpenGraph): void {
   useEffect(() => {

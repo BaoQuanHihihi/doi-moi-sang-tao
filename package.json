@@ -15,6 +15,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "test:e2e": "pnpm build && pnpm --filter @dvs/e2e test:e2e",
     "coverage": "vitest run --coverage --project @dvs/core",
     "db:generate": "pnpm --filter @dvs/api db:generate",
     "db:migrate": "pnpm --filter @dvs/api db:migrate",

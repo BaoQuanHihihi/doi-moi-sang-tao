@@ -14,7 +14,8 @@ function InsertButton({
   return (
     <button
       type="button"
-      aria-label={`Chèn ${formula.name}`}
+      // Tên đọc được gồm cả ký hiệu trên nút, để người điều khiển bằng giọng nói gọi đúng.
+      aria-label={`${formula.label} chèn ${formula.name}`}
       title={formula.name}
       className={buttonClass}
       // Giữ con trỏ trong ô đang gõ khi bấm nút bằng chuột hoặc ngón tay.
