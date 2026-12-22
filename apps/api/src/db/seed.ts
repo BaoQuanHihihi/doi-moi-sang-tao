@@ -1,7 +1,8 @@
 import { fileURLToPath } from 'node:url'
+import { DEMO_EMAIL } from '@dvs/shared'
 import { getEnv } from '../env'
 import { createRuntime } from '../runtime'
-import { DEMO_EMAIL, ensureDemoUser } from '../services/demo'
+import { ensureDemoUser } from '../services/demo'
 import { resetDemoData } from '../services/demoData'
 
 /**

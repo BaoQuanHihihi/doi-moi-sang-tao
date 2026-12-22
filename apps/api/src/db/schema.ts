@@ -5,6 +5,7 @@
  * File này chỉ import type từ @dvs/shared để drizzle-kit nạp được mà không cần biên dịch workspace.
  */
 import type {
+  AddressTerm,
   AiMode,
   ChoiceLetter,
   Distractors,
@@ -32,6 +33,8 @@ export const user = sqliteTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: integer('email_verified', { mode: 'boolean' }).notNull().default(false),
   image: text('image'),
+  /** Xưng hô mặc định trong báo cáo gửi phụ huynh (F16). */
+  addressTerm: text('address_term').$type<AddressTerm>().notNull().default('cô'),
   createdAt: timestampMs('created_at').notNull(),
   updatedAt: timestampMs('updated_at').notNull(),
 })

@@ -1,8 +1,9 @@
 /** Luồng nghiệp vụ đầy đủ ở chế độ mock: từ đăng nhập demo tới thu hồi báo cáo công khai. */
+
+import { DEMO_EMAIL } from '@dvs/shared'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 import { aiUsage, students } from '../db/schema'
-import { DEMO_EMAIL } from '../services/demo'
 import { createTestServer, type TestServer } from '../testing'
 import { generateBody, gradeAll, json, newExam, readEvents, type Session } from './helpers'
 

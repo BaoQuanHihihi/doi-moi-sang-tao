@@ -8,6 +8,13 @@
       "when": 1797838093961,
       "tag": "0000_thankful_captain_britain",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797923033302,
+      "tag": "0001_worthless_jane_foster",
+      "breakpoints": true
     }
   ]
 }

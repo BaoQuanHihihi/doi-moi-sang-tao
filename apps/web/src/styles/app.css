@@ -1,1 +1,277 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * "Vở ô li của gia sư" – xem DESIGN.md trước khi thêm màu hoặc cỡ chữ mới.
+ * Biến thô (đổi theo sáng/tối) nằm ở :root; @theme inline đưa chúng thành lớp Tailwind.
+ */
+:root {
+  color-scheme: light;
+
+  /* Giấy và mực */
+  --paper: #fbf8f1;
+  --sheet: #fffefb;
+  --paper-deep: #f1ecdf;
+  --ink: #1b2a41;
+  --ink-soft: #55617a;
+  --rule: #ddd6c6;
+  --rule-strong: #8b8878;
+
+  /* Bìa vở: luôn tối ở cả hai chế độ */
+  --cover: #1b2a41;
+  --cover-raised: #28395391;
+  --cover-ink: #f3efe4;
+  --cover-ink-soft: #b9c3d4;
+
+  /* Lưới ô li và lề đỏ */
+  --grid-minor: rgb(93 130 184 / 0.11);
+  --grid-major: rgb(93 130 184 / 0.26);
+  --margin-red: #e0565b;
+
+  /* Dạ quang và bút */
+  --highlight: #ff7a1a;
+  --marker: #ffd84d;
+  --on-highlight: #1b2a41;
+  --pen-red: #b8322a;
+  --pen-blue: #2458c6;
+
+  /* Trạng thái kỹ năng (chữ/viền đạt AA trên giấy) và nền nhạt đi kèm */
+  --gap: #a8420a;
+  --gap-wash: #ffe8d6;
+  --filling: #146a6a;
+  --filling-wash: #dcf0ee;
+  --filled: #1f6b41;
+  --filled-wash: #dff1e4;
+  --mastered: #1f6b41;
+  --on-mastered: #fffefb;
+
+  --stroke-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffd84d' d='M1 8C28 3 61 6 99 4s72-1 100 1l-1 11c-37-2-79 2-119 1S22 19 2 17Z'/%3E%3C/svg%3E");
+
+  --shadow-ink: 27 42 65;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #14171f;
+  --sheet: #1c2029;
+  --paper-deep: #252a35;
+  --ink: #e9e6dd;
+  --ink-soft: #a5acbb;
+  --rule: #333a48;
+  --rule-strong: #6b7385;
+
+  --cover: #0c0f15;
+  --cover-raised: #1c202991;
+
+  --grid-minor: rgb(133 165 214 / 0.07);
+  --grid-major: rgb(133 165 214 / 0.17);
+  --margin-red: #a8474b;
+
+  --on-highlight: #14171f;
+  --pen-red: #ff8b80;
+  --pen-blue: #8fb4ff;
+
+  --gap: #ff9a52;
+  --gap-wash: #3a2618;
+  --filling: #5cc7c7;
+  --filling-wash: #16302f;
+  --filled: #6fcf97;
+  --filled-wash: #17301f;
+  --mastered: #6fcf97;
+  --on-mastered: #14171f;
+
+  --stroke-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffd84d' fill-opacity='.34' d='M1 8C28 3 61 6 99 4s72-1 100 1l-1 11c-37-2-79 2-119 1S22 19 2 17Z'/%3E%3C/svg%3E");
+
+  --shadow-ink: 0 0 0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-cover: var(--cover);
+  --color-cover-raised: var(--cover-raised);
+  --color-cover-ink: var(--cover-ink);
+  --color-cover-ink-soft: var(--cover-ink-soft);
+  --color-margin-red: var(--margin-red);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-marker: var(--marker);
+  --color-pen-red: var(--pen-red);
+  --color-pen-blue: var(--pen-blue);
+  --color-gap: var(--gap);
+  --color-gap-wash: var(--gap-wash);
+  --color-filling: var(--filling);
+  --color-filling-wash: var(--filling-wash);
+  --color-filled: var(--filled);
+  --color-filled-wash: var(--filled-wash);
+  --color-mastered: var(--mastered);
+  --color-on-mastered: var(--on-mastered);
+
+  /* Tên màu của shadcn/ui, để thành phần thêm sau này tự khớp bảng màu. */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--sheet);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--sheet);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--highlight);
+  --color-primary-foreground: var(--on-highlight);
+  --color-secondary: var(--paper-deep);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--paper-deep);
+  --color-muted-foreground: var(--ink-soft);
+  --color-accent: var(--paper-deep);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--pen-red);
+  --color-border: var(--rule);
+  --color-input: var(--rule-strong);
+  --color-ring: var(--pen-blue);
+
+  --shadow-sheet:
+    0 1px 2px rgb(var(--shadow-ink) / 0.07), 0 6px 16px -10px rgb(var(--shadow-ink) / 0.22);
+  --shadow-pop:
+    0 2px 4px rgb(var(--shadow-ink) / 0.1), 0 18px 40px -14px rgb(var(--shadow-ink) / 0.42);
+}
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-exam: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  /* Chữ học sinh: mẫu chữ viết tiểu học Việt Nam; phông chỉ có chữ latin nên chỉ dùng cho số và phép tính. */
+  --font-pupil: "Playwrite VN", "Mali", cursive;
+  /* Lời phê bút đỏ của gia sư, đủ dấu tiếng Việt. */
+  --font-remark: "Mali", "Be Vietnam Pro", cursive;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6875rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.375rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.875rem;
+  --text-4xl: 2.875rem;
+  --text-4xl--line-height: 3.625rem;
+
+  /* Góc bo theo vai trò: tờ giấy gần như vuông, nút và ô nhập bo nhẹ, hộp thoại bo hơn. */
+  --radius-sheet: 3px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  /* Một ô li nhỏ = 8px, một ô lớn = 4 ô nhỏ = 32px. */
+  --spacing-oli: 0.5rem;
+  --spacing-cell: 2rem;
+
+  --ease-pen: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.625rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--focus, var(--pen-blue));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--marker);
+    color: #1b2a41;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Giấy vở ô li: 4 ô nhỏ thành 1 ô lớn. Chỉ dùng cho khu vực đề, bài làm và bản đồ kỹ năng. */
+@utility bg-grid-paper {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--spacing-cell) var(--spacing-cell),
+    var(--spacing-cell) var(--spacing-cell),
+    var(--spacing-oli) var(--spacing-oli),
+    var(--spacing-oli) var(--spacing-oli);
+}
+
+/* Nét bút dạ quang vẽ tay dưới chữ; đặt trên phần tử inline để nét chạy theo từng dòng. */
+@utility highlight-stroke {
+  background-image: var(--stroke-marker);
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.5em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+}
+
+/* Mặt bìa vở (thanh bên, nửa phải trang đăng nhập): vòng focus đổi sang vàng cho đủ tương phản. */
+@utility on-cover {
+  --focus: var(--marker);
+  background-color: var(--cover);
+  color: var(--cover-ink);
+}
+
+/* Nhãn vở: viền kép như nhãn dán bìa. */
+@utility notebook-label {
+  --focus: var(--pen-blue);
+  background-color: var(--sheet);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sheet);
+  outline: 1px solid var(--rule-strong);
+  outline-offset: -7px;
+
+  &:focus-visible {
+    outline: 2.5px solid var(--marker);
+    outline-offset: 2px;
+  }
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: phải thắng mọi lớp animate-* và transition-* của Tailwind */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: hết khối giảm chuyển động */

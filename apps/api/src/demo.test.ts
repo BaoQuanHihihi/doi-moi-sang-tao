@@ -4,7 +4,7 @@ import type { SkillStatus } from '@dvs/shared'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import * as schema from './db/schema'
-import { ensureDemoUser } from './services/demo'
+import { DEMO_NAME, ensureDemoUser } from './services/demo'
 import { resetDemoData } from './services/demoData'
 import { createTestServer, type TestServer } from './testing'
 
@@ -147,6 +147,15 @@ describe('resetDemoData', () => {
 })
 
 describe('POST /api/demo/reset', () => {
+  test('trả lại tên và xưng hô mặc định của tài khoản demo', async () => {
+    const guest = server.session()
+    await guest.post('/api/demo/login')
+    await guest.post('/api/auth/update-user', { name: 'Tên lạ', addressTerm: 'anh' })
+    await guest.post('/api/demo/reset')
+    const session = await (await guest.get('/api/auth/get-session')).json()
+    expect(session).toMatchObject({ user: { name: DEMO_NAME, addressTerm: 'cô' } })
+  })
+
   test('chưa đăng nhập → 401', async () => {
     expect((await server.session().post('/api/demo/reset')).status).toBe(401)
   })

@@ -1,5 +1,5 @@
 /** Số liệu và báo cáo của từng học sinh, cùng gắn dưới /api/students/:id. */
-import { GeneratedExamKindSchema, ReportCreateSchema } from '@dvs/shared'
+import { DEFAULT_ADDRESS_TERM, GeneratedExamKindSchema, ReportCreateSchema } from '@dvs/shared'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { IdParamSchema } from '../lib/params'
@@ -41,7 +41,12 @@ export function studentInsightRoutes(deps: RouteDeps) {
       validate('json', ReportCreateSchema),
       async (c) => {
         const { id } = c.req.valid('param')
-        const report = await createReport(deps, c.get('user').id, id, c.req.valid('json'))
+        const { id: tutorId, addressTerm } = c.get('user')
+        const input = {
+          addressTerm: addressTerm ?? DEFAULT_ADDRESS_TERM,
+          ...c.req.valid('json'),
+        }
+        const report = await createReport(deps, tutorId, id, input)
         return c.json({ report }, 201)
       },
     )

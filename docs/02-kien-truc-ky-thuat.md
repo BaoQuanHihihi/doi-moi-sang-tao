@@ -124,7 +124,7 @@ Server ghi log một dòng lúc khởi động: `AI mode: claude (claude-sonnet-
 
 ## 4. Mô hình dữ liệu (Drizzle, SQLite)
 
-Bảng của Better Auth (`user`, `session`, `account`, `verification`) do thư viện sinh. Bảng nghiệp vụ:
+Bảng của Better Auth (`user`, `session`, `account`, `verification`) do thư viện sinh; `user` có thêm cột `addressTerm` (xưng hô mặc định trong báo cáo, F16), sửa qua `POST /auth/update-user`. Bảng nghiệp vụ:
 
 | Bảng | Cột chính |
 |---|---|
@@ -178,7 +178,7 @@ type CommonError = { id: string; skillId: string; label: string; wrongExample: s
 | `POST /exams/compose` | Lưu đề tự ghép (F11) |
 | `GET /bank?q=&grade=&level=&topicId=&skillId=&type=&hasFigure=&limit=&offset=` | Ngân hàng câu hỏi → `{ items, total }` |
 | `POST /uploads` | Tải file đính kèm (multipart, trường `file`) → `{ fileId, name, kind, pages?, chars? }` |
-| `GET /students/:id/reports` · `POST /students/:id/reports` | Lịch sử / tạo báo cáo (F10) |
+| `GET /students/:id/reports` · `POST /students/:id/reports` | Lịch sử / tạo báo cáo (F10); không gửi `addressTerm` thì dùng xưng hô mặc định của gia sư |
 | `PATCH /reports/:id` | Sửa tin nhắn (`message`) và phần kế hoạch (`plan`, `null` = ẩn); `{share:true}` tạo token; `{revoke:true}` thu hồi |
 | `GET /public/reports/:token` | Trang báo cáo công khai (không cần đăng nhập) |
 | `GET /dashboard` | Số liệu F15 |
@@ -188,7 +188,7 @@ Schema của mọi yêu cầu nằm ở `packages/shared/src/schemas/api.ts`. L�
 
 Ghi nhiều bảng cùng lúc dùng `runBatch` (`apps/api/src/db/batch.ts`), không dùng `db.transaction`: libSQL cục bộ báo `SQLITE_BUSY` khi có yêu cầu khác ghi xen giữa transaction.
 
-Frontend gọi API bằng **Hono RPC client (`hc<AppType>`)** để có kiểu end-to-end; SSE đọc bằng `fetch` + `ReadableStream` (vì cần cookie và POST body).
+Frontend gọi API bằng **Hono RPC client (`hc<AppType>`)** để có kiểu end-to-end; SSE đọc bằng `fetch` + `ReadableStream` (vì cần cookie và POST body): `readSSE` trong `apps/web/src/lib/sse.ts`. Phản hồi được kiểm tra lại bằng schema trong `packages/shared/src/schemas/responses.ts` qua hàm `request` của `lib/api.ts`.
 
 ## 7. Lớp AI (`packages/ai`)
 

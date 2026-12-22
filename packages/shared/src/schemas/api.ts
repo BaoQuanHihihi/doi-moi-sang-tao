@@ -153,7 +153,8 @@ export const ReportCreateSchema = z
     /** Vắng → 4 tuần gần nhất. */
     periodStart: TimestampSchema.optional(),
     periodEnd: TimestampSchema.optional(),
-    addressTerm: AddressTermSchema.default('cô'),
+    /** Vắng → xưng hô mặc định trong Cài đặt của gia sư (F16). */
+    addressTerm: AddressTermSchema.optional(),
     length: z.enum(['short', 'full']).default('full'),
   })
   .refine(

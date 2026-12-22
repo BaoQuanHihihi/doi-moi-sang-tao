@@ -2,6 +2,7 @@
 import { mkdir, readdir, utimes, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createMockProvider } from '@dvs/ai'
+import { DashboardSchema } from '@dvs/shared'
 import { eq } from 'drizzle-orm'
 import { zipSync } from 'fflate'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
@@ -378,15 +379,51 @@ describe('báo cáo', () => {
   })
 })
 
+describe('xưng hô mặc định (F16)', () => {
+  test('lưu vào hồ sơ gia sư và dùng cho báo cáo khi yêu cầu không chỉ định', async () => {
+    const own = await tutor(server, 'xung-ho@example.com')
+    const term = async () => (await json(await own.get('/api/auth/get-session'))).user.addressTerm
+    expect(await term()).toBe('cô')
+    const saved = await own.post('/api/auth/update-user', { addressTerm: 'thầy' })
+    expect(saved.status).toBe(200)
+    expect(await term()).toBe('thầy')
+
+    const id = await newStudent(own, 'Em báo cáo')
+    await gradeAll(own, await newExam(own, id), 'correct')
+    const { report } = await json(await own.post(`/api/students/${id}/reports`))
+    expect(report.message).toMatch(/thầy/i)
+  })
+
+  test('từ chối tên rỗng hoặc quá dài, cả khi đăng ký lẫn khi sửa hồ sơ', async () => {
+    const own = await tutor(server, 'ten-sai@example.com')
+    for (const name of ['   ', 'a'.repeat(61)]) {
+      const updated = await own.post('/api/auth/update-user', { name })
+      expect(updated.status).toBe(400)
+      expect((await json(updated)).error.message).toContain('họ tên')
+      expect((await server.session().signUp(`moi-${name.length}@example.com`, name)).status).toBe(
+        400,
+      )
+    }
+    const { user: saved } = await json(await own.get('/api/auth/get-session'))
+    expect(saved.name).toBe('Cô Lan')
+  })
+
+  test('từ chối xưng hô ngoài danh sách', async () => {
+    const own = await tutor(server, 'xung-ho-sai@example.com')
+    const res = await own.post('/api/auth/update-user', { addressTerm: 'ông' })
+    expect(res.status).toBe(400)
+  })
+})
+
 describe('GET /api/dashboard', () => {
   test('tài khoản demo có số liệu, học sinh cần chú ý và đề chưa chấm', async () => {
     await demo.post('/api/demo/reset')
-    const body = await json(await demo.get('/api/dashboard'))
+    const body = DashboardSchema.parse(await json(await demo.get('/api/dashboard')))
     expect(body.stats.studentCount).toBe(3)
     expect(body.stats.averageGradingSec).toBeGreaterThan(0)
     expect(body.stats.skillsFilled30Days).toBeGreaterThan(0)
     expect(body.ungradedExams).toHaveLength(1)
-    expect(body.ungradedExams[0].studentId).toBe('demo-quoc-bao')
+    expect(body.ungradedExams[0]?.studentId).toBe('demo-quoc-bao')
   })
 
   test('đánh dấu em có đề quá khó và em 14 ngày chưa có đề; bỏ qua em đã lưu trữ', async () => {

@@ -2,6 +2,7 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { buildReportSummary, callName } from '@dvs/core'
 import {
+  type AddressTerm,
   type PublicReport,
   PublicReportSchema,
   type Report,
@@ -60,7 +61,7 @@ export async function createReport(
   { db, aiCalls }: { db: Db; aiCalls: AiCalls },
   tutorId: string,
   studentId: string,
-  input: ReportCreate,
+  input: ReportCreate & { addressTerm: AddressTerm },
 ): Promise<Report> {
   const student = await findStudent(db, tutorId, studentId)
   const now = Date.now()

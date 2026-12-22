@@ -1,4 +1,5 @@
 import type {
+  AddressTerm,
   AiErrorCode,
   AiMode,
   ExamKind,
@@ -8,6 +9,17 @@ import type {
   ResultStatus,
   SkillStatus,
 } from './schemas/enums'
+
+/** Email của tài khoản dùng thử (F01); web dùng để biết khi nào hiện "Khôi phục dữ liệu mẫu". */
+export const DEMO_EMAIL = 'demo@devuasuc.vn'
+
+/** Mật khẩu tối thiểu (F01) và tối đa (giới hạn mặc định của Better Auth). */
+export const PASSWORD_MIN = 8
+export const PASSWORD_MAX = 128
+export const TUTOR_NAME_MAX = 60
+
+/** Xưng hô trong báo cáo khi gia sư chưa chọn (F16). */
+export const DEFAULT_ADDRESS_TERM: AddressTerm = 'cô'
 
 /** Số câu tối thiểu và tối đa của một đề (R1). */
 export const EXAM_MIN_QUESTIONS = 3

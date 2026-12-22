@@ -27,7 +27,7 @@
 | 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ✅ |
 | 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ✅ |
 | 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ✅ |
-| 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ⬜ |
+| 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ✅ |
 | 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ⬜ |
 | 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ⬜ |
 | 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ⬜ |
@@ -696,7 +696,39 @@ Kiểm tra: pnpm typecheck, pnpm lint, pnpm build; chạy pnpm dev, mở trình 
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 10 kèm tóm tắt design system), commit "step-10: frontend nền và design system".
 ```
 
-**Nhật ký bước 10:** _(Claude Code điền)_
+**Nhật ký bước 10** – hoàn thành ngày 2026-12-22 · model: Claude Opus 5.6 · effort: high (theo kế hoạch)
+- Đã làm:
+  - Cấu hình `apps/web`: TanStack Router (theo file, tự tách mã), TanStack Query, TanStack Form + Zod, shadcn/ui cho Tailwind v4, phông tự lưu trữ.
+  - Design system "Vở ô li của gia sư" (tóm tắt bên dưới, đầy đủ ở `apps/web/src/styles/DESIGN.md`), sáng/tối, giảm chuyển động.
+  - Thành phần dùng chung: AppShell, PageHeader, Sheet, StatStrip/StatCard, EmptyState, ErrorState, khung chờ, toast, ConfirmDialog 2 bước, AiModeBadge, MathText, LevelPill, StatusStamp.
+  - `lib/api.ts` (`client` + `request` kiểm tra phản hồi bằng Zod), `lib/sse.ts` (`readSSE`), lỗi chuẩn tiếng Việt.
+  - Trang `/dang-nhap`, `/dang-ky`, `/`, `/cai-dat`; bảo vệ route, quay lại đúng trang sau khi đăng nhập; 11 trang tạm cho các bước sau.
+  - Thanh trên có ô tìm học sinh (gõ không dấu được) và nút "Soạn đề nhanh".
+  - API: thêm cột `user.address_term` cho xưng hô mặc định (F16), báo cáo dùng giá trị này khi yêu cầu không chỉ định; kiểm tra tên gia sư ở máy chủ.
+- File/thư mục chính: `apps/web/src/{routes,features,components,lib,styles}/`, `packages/shared/src/schemas/{auth,responses}.ts`, `apps/api/src/auth.ts`, `apps/api/drizzle/0001_*.sql`.
+- Phiên bản thư viện mới cài: @tanstack/react-router@1.171.0 · react-query@5.108.9 · react-form@1.33.6 · radix-ui@1.9.1 · lucide-react@1.95.0 · motion@15.0.3 · katex@0.19.1 · recharts@3.11.3 · @dnd-kit/react@0.5.4 · sonner@2.0.8 · cmdk@1.1.1 · cn@0.5.2.
+- Kiểm tra đã chạy: `pnpm test` → 47 file, 585 test ✔ · `pnpm typecheck`, `pnpm lint`, `pnpm build` ✔ · Playwright (cài ngoài repo) chạy các luồng đăng ký, đăng nhập, demo, đổi tài khoản ở tab khác, hết phiên, API lỗi/tắt, và đo tràn ngang ở 360/390/768/1024/1280/1440 px ✔ · ảnh ở `docs/screenshots/step10-*.png`.
+- **Sau khi lấy mã mới về máy khác:** chạy `pnpm install` rồi `pnpm db:migrate`; thiếu bước này đăng nhập sẽ báo lỗi 500.
+
+Tóm tắt design system:
+
+| Phần | Quyết định |
+|---|---|
+| Ý tưởng | Bìa vở mực xanh (thanh bên, nửa trang đăng nhập) + trang giấy ngà; mục đang mở là tab giấy nối với trang |
+| Màu | Giấy `#FBF8F1`, mực `#1B2A41`, cam dạ quang `#FF7A1A` chỉ làm nền (chữ mực), vàng `#FFD84D` cho nét dạ quang và mục đang chọn; chữ trạng thái dùng bản đậm hơn để đạt AA |
+| Chữ | Be Vietnam Pro (giao diện), Source Serif 4 (đề in), Playwrite VN (số, phép tính của học sinh), Mali (lời phê) |
+| Utility | `bg-grid-paper`, `highlight-stroke`, `on-cover`, `notebook-label` |
+| Chuyển động | Một đoạn duy nhất ở trang đăng nhập; còn lại chỉ phản hồi thao tác |
+
+- Khác với kế hoạch / quyết định quan trọng:
+  - Chọn TanStack Form thay React Hook Form (hợp với React Compiler), Recharts thay visx, `@dnd-kit/react` thay `@dnd-kit/core`. Recharts và dnd-kit mới cài, bước 11–14 mới dùng.
+  - Thành phần công thức tên `MathText` (tên `Math` che mất đối tượng `Math` của JavaScript), hỗ trợ thêm `**đậm**` vì kho mẫu có dùng.
+  - Token `--color-solid` trong docs/03 đổi thành `--color-mastered` vì trùng lớp `border-solid` của Tailwind.
+  - "Hoạt động gần đây" suy ra từ `GET /exams`, không thêm endpoint.
+  - Khôi phục dữ liệu demo trả lại cả tên và xưng hô của tài khoản demo.
+- Lỗi đã sửa sau rà soát (một agent): hết phiên sau 5 phút không được nhận ra; đổi tài khoản ở tab khác làm lẫn dữ liệu; lưu hồ sơ làm mất focus; nhãn vở không hiện focus; tải lại nền bị lỗi thì mất dữ liệu đang xem; `readSSE` báo nhầm lỗi lập trình thành mất mạng.
+- Tồn đọng: xem mục Vấn đề tồn đọng (401 khi soạn đề qua SSE, kích thước gói JS).
+- Commit: `step-10: frontend nền và design system` (xem `git log`)
 
 ---
 
@@ -840,7 +872,10 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 9 – đã xử lý] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
 - [Bước 9 – đã xử lý] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
 - [Bước 4/13 – phần API đã xử lý ở bước 9 bằng `callName`; còn nhãn ô tên trong form học sinh] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.
-- [Bước 9 → bước 10] Chưa có nơi lưu xưng hô mặc định của gia sư (F16). `POST /students/:id/reports` nhận `addressTerm`, không gửi thì dùng "cô".
+- [Bước 9 – đã xử lý ở bước 10] Xưng hô mặc định của gia sư (F16) lưu ở `user.address_term`, sửa trong Cài đặt; `POST /students/:id/reports` không gửi `addressTerm` thì dùng giá trị này.
+- [Bước 10 → bước 11] `readSSE` báo lỗi qua `onError`, không qua TanStack Query, nên 401 lúc soạn đề chưa tự chuyển về trang đăng nhập. Nên bọc lượt soạn trong `useMutation` và ném lại lỗi từ `onError`.
+- [Bước 10 → bước 15] Gói JS chính 554 kB (177 kB nén), Vite cảnh báo quá 500 kB. Chưa đo thời gian tải trang đầu (mục tiêu < 2 s).
+- [Bước 10] `turbo run dev` không chuyển biến môi trường đặt ở dòng lệnh (ví dụ `DATABASE_URL=… pnpm dev`) xuống API; cần đặt trong `.env`.
 - [Bước 9 → bước 12] Giao diện chấm cần xử lý `regradeNeeded` (đề đã chấm bị sửa nội dung), `analysisError` (mời bấm "Phân tích lại") và 409 `grading_changed` (tải lại đề).
 - [Bước 9 → bước 13] Trước khi chia sẻ báo cáo, giao diện cần cho gia sư xem, sửa hoặc ẩn phần `plan`, vì phần này do AI viết từ dữ liệu có ghi chú hồ sơ.
 - [Bước 9 → trước khi triển khai công khai] Giới hạn R7 tính theo tài khoản mà ai cũng đăng ký được, nên cần thêm trần lượt gọi AI cho toàn hệ thống.

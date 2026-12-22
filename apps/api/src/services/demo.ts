@@ -1,8 +1,8 @@
 /** Tài khoản demo (F01): đăng nhập một chạm, không có mật khẩu công khai. */
 import { createHmac } from 'node:crypto'
+import { DEMO_EMAIL } from '@dvs/shared'
 import type { Auth } from '../auth'
 
-export const DEMO_EMAIL = 'demo@devuasuc.vn'
 export const DEMO_NAME = 'Cô Thu Hà (demo)'
 
 /** Tài khoản demo được xem thêm kho câu mẫu và khôi phục dữ liệu. */

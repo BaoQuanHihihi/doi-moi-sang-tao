@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/app.ts"
+    },
+    "./auth": {
+      "types": "./src/auth.ts"
+    }
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "NODE_ENV=production tsx src/index.ts",
@@ -25,7 +33,7 @@
     "better-auth": "^1.7.31",
     "drizzle-orm": "^0.45.4",
     "fflate": "^0.8.4",
-    "hono": "^5.0.3",
+    "hono": "^5.0.4",
     "mammoth": "^1.13.1",
     "sanitize-html": "^2.19.0",
     "unpdf": "^3.1.0",

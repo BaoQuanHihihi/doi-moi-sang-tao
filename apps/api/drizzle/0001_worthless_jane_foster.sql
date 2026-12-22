@@ -1,0 +1,1 @@
+ALTER TABLE `user` ADD `address_term` text DEFAULT 'cô' NOT NULL;

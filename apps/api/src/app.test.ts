@@ -1,8 +1,8 @@
+import { DEMO_EMAIL } from '@dvs/shared'
 import { hc } from 'hono/client'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import type { AppType } from './app'
 import { analyses, exams, gradings, questionResults, questions, students } from './db/schema'
-import { DEMO_EMAIL } from './services/demo'
 import { createTestServer, type TestServer } from './testing'
 
 let server: TestServer
