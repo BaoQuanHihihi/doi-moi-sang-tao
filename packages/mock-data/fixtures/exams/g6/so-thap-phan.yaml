@@ -1,0 +1,199 @@
+# Số thập phân, tỉ số và tỉ số phần trăm – lớp 6.
+topicId: g6.so-thap-phan
+grade: 6
+questions:
+  - id: g6-tp-001
+    skillId: g6.so-thap-phan.phan-so-thap-phan
+    level: easy
+    type: mcq
+    target: đếm sai số chữ số ở phần thập phân
+    text: 'Phân số $\frac{47}{1000}$ viết dưới dạng số thập phân là:'
+    choices: ["$0{,}47$", "$0{,}0047$", "$4{,}7$", "$0{,}047$"]
+    answer: D
+    solution: "Mẫu có ba chữ số $0$ nên phần thập phân có ba chữ số: $0{,}047$."
+    distractors:
+      A: g6.so-thap-phan.err.sai-so-chu-so-thap-phan
+      B: g6.so-thap-phan.err.sai-so-chu-so-thap-phan
+      C: g6.so-thap-phan.err.sai-so-chu-so-thap-phan
+
+  - id: g6-tp-002
+    skillId: g6.so-thap-phan.so-sanh-so-thap-phan
+    level: easy
+    type: mcq
+    target: cho rằng số có nhiều chữ số thập phân hơn thì lớn hơn
+    text: "Số lớn nhất trong các số $3{,}08$; $3{,}8$; $3{,}108$; $3{,}0999$ là:"
+    choices: ["$3{,}0999$", "$3{,}108$", "$3{,}8$", "$3{,}08$"]
+    answer: C
+    solution: "So phần mười: $8 > 1 > 0$ nên $3{,}8$ lớn nhất."
+    distractors:
+      A: g6.so-thap-phan.err.nhieu-chu-so-hon-thi-lon-hon
+      B: g6.so-thap-phan.err.nhieu-chu-so-hon-thi-lon-hon
+      D: null
+
+  - id: g6-tp-003
+    skillId: g6.so-thap-phan.cong-tru-so-thap-phan
+    level: medium
+    type: mcq
+    target: sai dấu khi cộng hai số thập phân khác dấu
+    text: "Kết quả của $(-12{,}5) + 4{,}75$ là:"
+    choices: ["$7{,}75$", "$17{,}25$", "$-17{,}25$", "$-7{,}75$"]
+    answer: D
+    solution: "Lấy $12{,}5 - 4{,}75 = 7{,}75$, mang dấu của $-12{,}5$: $-7{,}75$."
+    distractors: { A: g6.so-thap-phan.err.sai-dau-khi-khac-dau, B: null, C: null }
+
+  - id: g6-tp-004
+    skillId: g6.so-thap-phan.ti-so
+    level: medium
+    type: mcq
+    target: lập tỉ số khi hai đại lượng chưa cùng đơn vị
+    text: "Tỉ số của $40$ cm và $2$ m là:"
+    choices: ['$\frac{1}{5}$', '$\frac{20}{1}$', '$\frac{5}{1}$', '$\frac{1}{50}$']
+    answer: A
+    solution: '$2$ m $= 200$ cm nên tỉ số là $\frac{40}{200} = \frac{1}{5}$.'
+    distractors:
+      B: g6.so-thap-phan.err.khac-don-vi
+      C: g6.so-thap-phan.err.dao-thu-tu-ti-so
+      D: null
+
+  - id: g6-tp-005
+    skillId: g6.so-thap-phan.lam-tron
+    level: hard
+    type: mcq
+    target: làm tròn nhiều lần liên tiếp
+    text: "Làm tròn số $8{,}3449$ đến hàng phần trăm, ta được:"
+    choices: ["$8{,}35$", "$8{,}30$", "$8{,}34$", "$8{,}345$"]
+    answer: C
+    solution: "Chữ số hàng phần nghìn là $4 < 5$ nên giữ nguyên chữ số hàng phần trăm: $8{,}34$."
+    distractors:
+      A: g6.so-thap-phan.err.lam-tron-day-chuyen
+      B: null
+      D: null
+
+  - id: g6-tp-006
+    skillId: g6.so-thap-phan.bai-toan-phan-tram
+    level: hard
+    type: mcq
+    target: trừ thẳng số phần trăm vào giá tiền
+    text: 'Một đôi giày giá $400\,000$ đồng được giảm $15\%$. Giá phải trả là:'
+    choices: ['$399\,985$ đồng', '$340\,000$ đồng', '$60\,000$ đồng', '$385\,000$ đồng']
+    answer: B
+    solution: 'Số tiền được giảm: $400\,000 \cdot 15\% = 60\,000$; giá mới $340\,000$ đồng.'
+    distractors:
+      A: g6.so-thap-phan.err.tru-thang-so-phan-tram
+      C: g6.so-thap-phan.err.lay-tien-giam-lam-gia-moi
+      D: null
+
+  - id: g6-tp-007
+    skillId: g6.so-thap-phan.nhan-chia-so-thap-phan
+    level: easy
+    type: essay
+    target: đặt sai dấu phẩy ở tích
+    text: 'Tính nhẩm: a) $3{,}6 \cdot 100$; b) $45 \cdot 0{,}1$; c) $7{,}2 : 10$.'
+    answer: "a) $360$; b) $4{,}5$; c) $0{,}72$"
+    solution: |
+      a) Nhân với $100$: dời dấu phẩy sang phải hai chữ số.
+      b) Nhân với $0{,}1$: dời sang trái một chữ số.
+      c) Chia cho $10$: dời sang trái một chữ số.
+
+  - id: g6-tp-008
+    skillId: g6.so-thap-phan.cong-tru-so-thap-phan
+    level: easy
+    type: essay
+    target: đặt tính lệch dấu phẩy
+    text: "Bạn Mai mua một quyển vở giá $8{,}5$ nghìn đồng và một cây bút giá $4{,}75$ nghìn đồng. Bạn đưa $20$ nghìn đồng. Hỏi được trả lại bao nhiêu nghìn đồng?"
+    answer: "$6{,}75$ nghìn đồng"
+    solution: "$20 - (8{,}5 + 4{,}75) = 20 - 13{,}25 = 6{,}75$ (nghìn đồng)."
+
+  - id: g6-tp-009
+    skillId: g6.so-thap-phan.phan-so-thap-phan
+    level: medium
+    type: essay
+    target: bỏ mất dấu âm khi đổi
+    text: "Viết $-2{,}45$ dưới dạng phân số tối giản."
+    answer: '$\frac{-49}{20}$'
+    solution: '$-2{,}45 = \frac{-245}{100} = \frac{-49}{20}$.'
+
+  - id: g6-tp-010
+    skillId: g6.so-thap-phan.so-sanh-so-thap-phan
+    level: medium
+    type: essay
+    target: so sánh hai số thập phân âm như hai số dương
+    text: "Sắp xếp các số $-1{,}2$; $-1{,}25$; $0{,}5$; $-0{,}8$ theo thứ tự giảm dần."
+    answer: "$0{,}5; -0{,}8; -1{,}2; -1{,}25$"
+    solution: |
+      Số dương lớn nhất.
+      Với số âm, phần số càng lớn thì số càng nhỏ: $-0{,}8 > -1{,}2 > -1{,}25$.
+
+  - id: g6-tp-011
+    skillId: g6.so-thap-phan.nhan-chia-so-thap-phan
+    level: medium
+    type: essay
+    target: chia cho số thập phân mà không dời dấu phẩy ở số bị chia
+    text: "Một cuộn dây dài $15{,}6$ m được cắt thành các đoạn dài $0{,}65$ m. Hỏi cắt được mấy đoạn?"
+    answer: "$24$ đoạn"
+    solution: '$15{,}6 : 0{,}65 = 1\,560 : 65 = 24$ (đoạn).'
+
+  - id: g6-tp-012
+    skillId: g6.so-thap-phan.ti-so-phan-tram
+    level: easy
+    type: mcq
+    target: quên nhân với 100 khi tính tỉ số phần trăm
+    text: "Lớp có $40$ học sinh, trong đó có $18$ bạn nữ. Tỉ số phần trăm của số bạn nữ so với cả lớp là:"
+    choices: ['$45\%$', '$0{,}45\%$', '$222{,}2\%$', '$22\%$']
+    answer: A
+    solution: '$\frac{18}{40} \cdot 100\% = 45\%$.'
+    distractors:
+      B: g6.so-thap-phan.err.quen-nhan-100
+      C: g6.so-thap-phan.err.lay-tong-chia-phan
+      D: null
+
+  - id: g6-tp-013
+    skillId: g6.so-thap-phan.ti-so-phan-tram
+    level: medium
+    type: essay
+    target: lấy tổng chia cho phần
+    text: "Trong $250$ g dung dịch nước muối có $5$ g muối. Tính tỉ số phần trăm muối trong dung dịch."
+    answer: '$2\%$'
+    solution: '$\frac{5}{250} \cdot 100\% = 2\%$.'
+
+  - id: g6-tp-014
+    skillId: g6.so-thap-phan.bai-toan-phan-tram
+    level: hard
+    type: essay
+    target: trừ thẳng số phần trăm vào giá tiền
+    text: 'Một cửa hàng giảm $20\%$ giá một chiếc ba lô, giá sau giảm là $240\,000$ đồng. Hỏi giá ban đầu của ba lô là bao nhiêu?'
+    answer: '$300\,000$ đồng'
+    solution: |
+      Giá sau giảm bằng $100\% - 20\% = 80\%$ giá ban đầu.
+      Giá ban đầu: $240\,000 : 80\% = 300\,000$ (đồng).
+
+  - id: g6-tp-015
+    skillId: g6.so-thap-phan.lam-tron
+    level: easy
+    type: essay
+    target: cắt bỏ phần sau mà không xét chữ số đầu tiên bị bỏ
+    text: 'Làm tròn các số: a) $12{,}76$ đến hàng phần mười; b) $3\,849$ đến hàng trăm.'
+    answer: 'a) $12{,}8$; b) $3\,800$'
+    solution: |
+      a) Chữ số hàng phần trăm là $6 \ge 5$ nên được $12{,}8$.
+      b) Chữ số hàng chục là $4 < 5$ nên được $3\,800$.
+
+  - id: g6-tp-016
+    skillId: g6.so-thap-phan.lam-tron
+    level: hard
+    type: essay
+    target: thay chữ số bỏ đi ở phần thập phân bằng chữ số 0
+    text: "Một khu vườn hình chữ nhật có kích thước $19{,}8$ m và $10{,}2$ m. a) Làm tròn mỗi kích thước đến hàng đơn vị rồi ước lượng diện tích. b) Tính diện tích đúng."
+    answer: 'a) khoảng $200\text{ m}^2$; b) $201{,}96\text{ m}^2$'
+    solution: |
+      a) $19{,}8 \approx 20$, $10{,}2 \approx 10$ nên diện tích khoảng $200\text{ m}^2$.
+      b) $19{,}8 \cdot 10{,}2 = 201{,}96$ (m²).
+
+  - id: g6-tp-017
+    skillId: g6.so-thap-phan.ti-so
+    level: easy
+    type: essay
+    target: đảo thứ tự hai số trong tỉ số
+    text: "Lớp 6B có $16$ bạn nam và $20$ bạn nữ. Lập tỉ số của số bạn nam và số bạn nữ, rút gọn kết quả."
+    answer: '$\frac{4}{5}$'
+    solution: 'Tỉ số của nam và nữ: $\frac{16}{20} = \frac{4}{5}$.'

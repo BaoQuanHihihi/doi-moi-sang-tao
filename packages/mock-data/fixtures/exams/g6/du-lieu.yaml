@@ -1,0 +1,165 @@
+# Thu thập, tổ chức và biểu diễn dữ liệu – lớp 6.
+topicId: g6.du-lieu
+grade: 6
+questions:
+  - id: g6-dl-001
+    skillId: g6.du-lieu.phan-loai-du-lieu
+    level: easy
+    type: mcq
+    target: nhầm dữ liệu không phải số với số liệu
+    text: "Dữ liệu nào sau đây là **số liệu** (dữ liệu là số)?"
+    choices:
+      - "Tên các bạn trong tổ"
+      - "Chiều cao (cm) của các bạn trong tổ"
+      - "Môn thể thao yêu thích"
+      - "Màu cặp sách của các bạn"
+    answer: B
+    solution: "Chiều cao được ghi bằng số nên là số liệu."
+    distractors:
+      A: g6.du-lieu.err.nham-so-lieu
+      C: g6.du-lieu.err.nham-so-lieu
+      D: g6.du-lieu.err.nham-so-lieu
+
+  - id: g6-dl-002
+    skillId: g6.du-lieu.bieu-do-tranh
+    level: easy
+    type: mcq
+    target: đếm số biểu tượng mà không nhân với giá trị mỗi biểu tượng
+    text: "Trong biểu đồ tranh, mỗi hình quả táo ứng với $10$ kg táo. Hàng của thứ Hai có $6$ hình quả táo. Thứ Hai bán được bao nhiêu ki-lô-gam táo?"
+    choices: ["$6$ kg", "$16$ kg", "$60$ kg", "$600$ kg"]
+    answer: C
+    solution: '$6 \cdot 10 = 60$ (kg).'
+    distractors: { A: g6.du-lieu.err.dem-bieu-tuong, B: null, D: null }
+
+  - id: g6-dl-003
+    skillId: g6.du-lieu.bang-thong-ke
+    level: medium
+    type: mcq
+    target: nhầm giá trị với số lần xuất hiện
+    text: |
+      Điểm kiểm tra Toán của một tổ được thống kê như sau:
+
+      | Điểm | 6 | 7 | 8 | 9 |
+      |---|---|---|---|---|
+      | Số bạn | 2 | 3 | 4 | 1 |
+
+      Số bạn được điểm $8$ là:
+    choices: ["$8$", "$4$", "$10$", "$1$"]
+    answer: B
+    solution: "Cột điểm $8$ có số bạn là $4$."
+    distractors: { A: g6.du-lieu.err.nham-gia-tri-va-so-lan, C: null, D: null }
+
+  - id: g6-dl-004
+    skillId: g6.du-lieu.bieu-do-cot
+    level: medium
+    type: mcq
+    target: đọc sai giá trị vì không xem thang chia của trục đứng
+    text: "Biểu đồ cột cho số sách quyên góp, mỗi vạch chia trên trục đứng ứng với $20$ quyển. Cột lớp 6A cao $4$ vạch rưỡi. Lớp 6A quyên góp bao nhiêu quyển?"
+    choices: ["$90$", "$80$", "$4{,}5$", "$100$"]
+    answer: A
+    solution: '$4{,}5 \cdot 20 = 90$ (quyển).'
+    distractors: { B: null, C: g6.du-lieu.err.doc-sai-thang-chia, D: null }
+
+  - id: g6-dl-005
+    skillId: g6.du-lieu.phan-tich-du-lieu
+    level: hard
+    type: mcq
+    target: đưa ra nhận xét không có căn cứ trong dữ liệu
+    text: "Số cây một trường trồng được: tháng $1$: $40$; tháng $2$: $55$; tháng $3$: $70$. Nhận xét nào có căn cứ?"
+    choices:
+      - "Tháng $4$ chắc chắn trồng được $85$ cây."
+      - "Tháng $3$ trồng được gấp đôi tháng $1$."
+      - "Học sinh thích trồng cây hơn năm ngoái."
+      - "Mỗi tháng sau trồng được nhiều hơn tháng trước $15$ cây."
+    answer: D
+    solution: "$55 - 40 = 15$ và $70 - 55 = 15$."
+    distractors:
+      A: g6.du-lieu.err.nhan-xet-khong-can-cu
+      B: null
+      C: g6.du-lieu.err.nhan-xet-khong-can-cu
+
+  - id: g6-dl-006
+    skillId: g6.du-lieu.bieu-do-cot-kep
+    level: hard
+    type: mcq
+    target: chỉ đọc một cột khi cần tổng của cả nhóm
+    text: "Biểu đồ cột kép cho biết số học sinh giỏi: lớp 6A có $12$ nam, $15$ nữ; lớp 6B có $14$ nam, $11$ nữ. Tổng số học sinh giỏi của lớp 6A nhiều hơn lớp 6B là:"
+    choices: ["$25$", "$4$", "$27$", "$2$"]
+    answer: D
+    solution: "Lớp 6A có $27$, lớp 6B có $25$, hơn nhau $2$."
+    distractors:
+      A: null
+      B: g6.du-lieu.err.chi-doc-mot-cot
+      C: null
+
+  - id: g6-dl-007
+    skillId: g6.du-lieu.phan-loai-du-lieu
+    level: easy
+    type: essay
+    target: không phát hiện giá trị vô lí
+    text: "Bạn Lan ghi cân nặng (kg) của các bạn trong tổ: $35$; $38$; $412$; $36$; $40$. Giá trị nào không hợp lí? Vì sao?"
+    answer: "$412$ không hợp lí"
+    solution: "Học sinh lớp 6 không thể nặng $412$ kg, có lẽ ghi nhầm."
+
+  - id: g6-dl-008
+    skillId: g6.du-lieu.bang-thong-ke
+    level: easy
+    type: essay
+    target: đếm sót hoặc đếm trùng khi kiểm đếm
+    text: "Màu yêu thích của $10$ bạn là: đỏ, xanh, xanh, vàng, đỏ, xanh, đỏ, xanh, vàng, xanh. Lập bảng thống kê số bạn thích mỗi màu."
+    answer: "Đỏ: $3$; xanh: $5$; vàng: $2$"
+    solution: |
+      Đếm từng màu: đỏ $3$, xanh $5$, vàng $2$.
+      Tổng $3 + 5 + 2 = 10$, khớp số bạn.
+
+  - id: g6-dl-009
+    skillId: g6.du-lieu.bieu-do-tranh
+    level: medium
+    type: essay
+    target: tính nửa biểu tượng như một biểu tượng
+    text: "Biểu đồ tranh quy ước mỗi hình ngôi sao ứng với $8$ bông hoa điểm tốt. Tổ Một có $5$ ngôi sao và một nửa ngôi sao. Tổ Hai có $4$ ngôi sao. Mỗi tổ có bao nhiêu bông hoa và tổ nào nhiều hơn?"
+    answer: "Tổ Một $44$, tổ Hai $32$; tổ Một nhiều hơn"
+    solution: |
+      Tổ Một: $5 \cdot 8 + 4 = 44$. Tổ Hai: $4 \cdot 8 = 32$.
+      Tổ Một nhiều hơn $12$ bông.
+
+  - id: g6-dl-010
+    skillId: g6.du-lieu.bieu-do-cot
+    level: medium
+    type: essay
+    target: chia trục đứng không đều khi vẽ biểu đồ
+    text: "Số bạn đi học bằng: đi bộ $10$; xe đạp $20$; xe buýt $15$. Khi vẽ biểu đồ cột, chọn mỗi vạch trên trục đứng là $5$ bạn thì cột xe buýt cao mấy vạch? Chênh lệch giữa xe đạp và đi bộ là mấy vạch?"
+    answer: "$3$ vạch; chênh lệch $2$ vạch"
+    solution: |
+      Xe buýt: $15 : 5 = 3$ vạch.
+      Xe đạp $4$ vạch, đi bộ $2$ vạch nên chênh $2$ vạch.
+
+  - id: g6-dl-011
+    skillId: g6.du-lieu.bieu-do-cot-kep
+    level: hard
+    type: essay
+    target: đọc nhầm cột của hai nhóm vì không xem chú giải
+    text: |
+      Biểu đồ cột kép (cột xanh: tuần 1, cột cam: tuần 2) cho số trang sách đọc được:
+
+      | Bạn | Tuần 1 | Tuần 2 |
+      |---|---|---|
+      | Nam | 45 | 60 |
+      | Hoa | 70 | 55 |
+
+      a) Ai đọc nhiều hơn trong cả hai tuần? b) Bạn nào đọc tăng lên và tăng bao nhiêu trang?
+    answer: "a) Hoa ($125$ trang so với $105$); b) Nam tăng $15$ trang"
+    solution: |
+      a) Nam: $45 + 60 = 105$; Hoa: $70 + 55 = 125$.
+      b) Chỉ Nam tăng: $60 - 45 = 15$ trang.
+
+  - id: g6-dl-012
+    skillId: g6.du-lieu.phan-tich-du-lieu
+    level: hard
+    type: essay
+    target: tính "nhiều hơn bao nhiêu" bằng phép cộng
+    text: 'Nhiệt độ trung bình bốn mùa ở một thành phố: xuân $23^\circ\mathrm{C}$, hạ $31^\circ\mathrm{C}$, thu $26^\circ\mathrm{C}$, đông $17^\circ\mathrm{C}$. a) Mùa nào nóng nhất, lạnh nhất? b) Mùa nóng nhất hơn mùa lạnh nhất bao nhiêu độ?'
+    answer: 'a) hạ nóng nhất, đông lạnh nhất; b) $14^\circ\mathrm{C}$'
+    solution: |
+      a) $31$ lớn nhất (hạ), $17$ nhỏ nhất (đông).
+      b) $31 - 17 = 14$ ($^\circ\mathrm{C}$).

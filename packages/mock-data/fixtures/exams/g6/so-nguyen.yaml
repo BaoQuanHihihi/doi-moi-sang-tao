@@ -1,0 +1,259 @@
+# Số nguyên – lớp 6 (chủ đề trọng tâm).
+topicId: g6.so-nguyen
+grade: 6
+questions:
+  - id: g6-sn-001
+    skillId: g6.so-nguyen.bieu-dien-so-sanh
+    level: easy
+    type: mcq
+    target: so sánh hai số âm theo phần số tự nhiên
+    text: "Trong các số $-12$; $-3$; $-25$; $-8$, số lớn nhất là:"
+    choices: ["$-25$", "$-12$", "$-3$", "$-8$"]
+    answer: C
+    solution: "Trên trục số, $-3$ nằm bên phải ba số còn lại nên lớn nhất."
+    distractors: { A: g6.so-nguyen.err.so-sanh-so-am-nhu-so-duong, B: null, D: null }
+
+  - id: g6-sn-002
+    skillId: g6.so-nguyen.cong-hai-so-nguyen
+    level: easy
+    type: mcq
+    target: cộng hai số âm ra số dương
+    text: "Kết quả của phép tính $(-17) + (-25)$ là:"
+    choices: ["$42$", "$8$", "$-8$", "$-42$"]
+    answer: D
+    solution: "Cộng $17 + 25 = 42$ rồi đặt dấu trừ: $-42$."
+    distractors: { A: g6.so-nguyen.err.hai-so-am-ra-duong, B: null, C: null }
+
+  - id: g6-sn-003
+    skillId: g6.so-nguyen.toan-thuc-te
+    level: easy
+    type: mcq
+    target: biểu diễn độ sâu dưới mực nước biển bằng số dương
+    text: "Một thợ lặn đang ở độ sâu $15$ m dưới mực nước biển. Độ cao của người đó so với mực nước biển được viết là:"
+    choices: ["$-15$ m", "$0$ m", "$15$ m", "$-1{,}5$ m"]
+    answer: A
+    solution: "Dưới mực nước biển được biểu diễn bằng số nguyên âm: $-15$ m."
+    distractors: { B: null, C: g6.so-nguyen.err.chon-sai-dau-dai-luong, D: null }
+
+  - id: g6-sn-004
+    skillId: g6.so-nguyen.tru-hai-so-nguyen
+    level: medium
+    type: mcq
+    target: không đổi dấu số trừ
+    text: "Giá trị của $(-9) - (-14)$ là:"
+    choices: ["$-23$", "$5$", "$-5$", "$23$"]
+    answer: B
+    solution: "$(-9) - (-14) = (-9) + 14 = 5$."
+    distractors:
+      A: g6.so-nguyen.err.quen-doi-dau-so-tru
+      C: g6.so-nguyen.err.lay-so-lon-tru-so-nho
+      D: null
+
+  - id: g6-sn-005
+    skillId: g6.so-nguyen.nhan-hai-so-nguyen
+    level: medium
+    type: mcq
+    target: xác định sai dấu của tích nhiều thừa số âm
+    text: "Không cần tính, hãy cho biết tích nào sau đây là số âm?"
+    choices:
+      - '$(-2) \cdot (-5) \cdot 7$'
+      - '$(-1) \cdot (-2) \cdot (-3) \cdot (-4)$'
+      - '$(-8) \cdot (-9)$'
+      - '$(-3) \cdot 4 \cdot (-6) \cdot (-1)$'
+    answer: D
+    solution: "Tích có số thừa số âm là số lẻ ($3$) thì mang dấu âm."
+    distractors:
+      A: g6.so-nguyen.err.dau-tich-nhieu-thua-so
+      B: g6.so-nguyen.err.dau-tich-nhieu-thua-so
+      C: g6.so-nguyen.err.am-nhan-am-ra-am
+
+  - id: g6-sn-006
+    skillId: g6.so-nguyen.quy-tac-dau-ngoac
+    level: medium
+    type: mcq
+    target: bỏ ngoặc có dấu trừ nhưng chỉ đổi dấu số hạng đầu
+    text: "Bỏ dấu ngoặc trong biểu thức $a - (b - c + 5)$, ta được:"
+    choices: ["$a - b - c + 5$", "$a + b - c + 5$", "$a - b + c - 5$", "$a - b + c + 5$"]
+    answer: C
+    solution: "Trước ngoặc là dấu trừ nên đổi dấu mọi số hạng trong ngoặc: $a - b + c - 5$."
+    distractors:
+      A: g6.so-nguyen.err.doi-dau-mot-so-hang
+      B: null
+      D: g6.so-nguyen.err.doi-dau-mot-so-hang
+
+  - id: g6-sn-007
+    skillId: g6.so-nguyen.chia-het-uoc-boi
+    level: hard
+    type: mcq
+    target: chỉ liệt kê các ước dương
+    text: "Có bao nhiêu số nguyên là ước của $-10$?"
+    choices: ["$8$", "$4$", "$6$", "$2$"]
+    answer: A
+    solution: 'Các ước của $-10$: $\pm 1; \pm 2; \pm 5; \pm 10$, gồm $8$ số.'
+    distractors: { B: g6.so-nguyen.err.quen-uoc-am, C: null, D: null }
+
+  - id: g6-sn-008
+    skillId: g6.so-nguyen.tinh-gia-tri-bieu-thuc
+    level: hard
+    type: mcq
+    target: thay số âm vào biểu thức mà không đặt trong ngoặc
+    text: 'Với $x = -4$, giá trị của biểu thức $x^2 - 3 \cdot x$ là:'
+    choices: ["$-4$", "$28$", "$4$", "$-28$"]
+    answer: B
+    solution: '$(-4)^2 - 3 \cdot (-4) = 16 + 12 = 28$.'
+    distractors:
+      A: g6.so-nguyen.err.thay-so-am-khong-ngoac
+      C: null
+      D: g6.so-nguyen.err.thay-so-am-khong-ngoac
+
+  - id: g6-sn-009
+    skillId: g6.so-nguyen.bieu-dien-so-sanh
+    level: easy
+    type: essay
+    target: cho rằng 0 là số nguyên dương
+    text: |
+      a) Sắp xếp các số $5$; $-7$; $0$; $-2$; $3$ theo thứ tự tăng dần.
+      b) Trong dãy trên, số nào là số nguyên dương?
+      c) Tìm số đối của $-7$ và của $3$.
+    answer: "a) $-7; -2; 0; 3; 5$; b) $3; 5$; c) $7$ và $-3$"
+    solution: |
+      a) Số âm nhỏ hơn $0$, số dương lớn hơn $0$.
+      b) $0$ không là số nguyên dương.
+      c) Số đối của $-7$ là $7$, của $3$ là $-3$.
+
+  - id: g6-sn-010
+    skillId: g6.so-nguyen.cong-hai-so-nguyen
+    level: easy
+    type: essay
+    target: lấy dấu của số đứng trước khi cộng hai số khác dấu
+    text: "Tính: a) $13 + (-28)$; b) $(-45) + 60$."
+    answer: "a) $-15$; b) $15$"
+    solution: |
+      a) $13 + (-28) = -(28 - 13) = -15$.
+      b) $(-45) + 60 = 60 - 45 = 15$.
+
+  - id: g6-sn-011
+    skillId: g6.so-nguyen.tru-hai-so-nguyen
+    level: easy
+    type: essay
+    target: lấy số lớn trừ số nhỏ khi số bị trừ nhỏ hơn
+    text: "Tính: a) $6 - 14$; b) $(-8) - 7$."
+    answer: "a) $-8$; b) $-15$"
+    solution: "a) $6 + (-14) = -8$; b) $(-8) + (-7) = -15$."
+
+  - id: g6-sn-012
+    skillId: g6.so-nguyen.nhan-hai-so-nguyen
+    level: medium
+    type: essay
+    text: 'Tính: a) $(-12) \cdot 5$; b) $(-7) \cdot (-9)$; c) $(-2) \cdot 3 \cdot (-4) \cdot (-5)$.'
+    answer: "a) $-60$; b) $63$; c) $-120$"
+    solution: |
+      a) Khác dấu nên tích âm: $-60$.
+      b) Cùng dấu nên tích dương: $63$.
+      c) Có ba thừa số âm nên tích âm: $-120$.
+
+  - id: g6-sn-013
+    skillId: g6.so-nguyen.quy-tac-dau-ngoac
+    level: medium
+    type: essay
+    target: đổi dấu cả khi trước ngoặc là dấu cộng
+    text: 'Tính hợp lí: $(2\,354 - 49) + (49 - 354) - 1\,000$.'
+    answer: '$1\,000$'
+    solution: |
+      $= 2\,354 - 49 + 49 - 354 - 1\,000$
+      $= (2\,354 - 354) + (49 - 49) - 1\,000 = 2\,000 - 1\,000 = 1\,000$.
+
+  - id: g6-sn-014
+    skillId: g6.so-nguyen.tinh-gia-tri-bieu-thuc
+    level: medium
+    type: essay
+    target: cộng trừ trước nhân chia khi có số âm
+    text: 'Tính giá trị: a) $15 + (-3) \cdot 8$; b) $(-40) : 5 - (-6) \cdot 2$.'
+    answer: "a) $-9$; b) $4$"
+    solution: |
+      a) $15 + (-24) = -9$.
+      b) $(-8) - (-12) = -8 + 12 = 4$.
+
+  - id: g6-sn-015
+    skillId: g6.so-nguyen.toan-thuc-te
+    level: medium
+    type: essay
+    target: nhiệt độ tăng nhưng lại dùng phép trừ
+    text: 'Ở Sa Pa, lúc $5$ giờ sáng nhiệt độ là $-2^\circ\mathrm{C}$. Đến trưa nhiệt độ tăng thêm $11^\circ\mathrm{C}$, đến tối lại giảm $8^\circ\mathrm{C}$. Hỏi nhiệt độ lúc tối là bao nhiêu?'
+    answer: '$1^\circ\mathrm{C}$'
+    solution: 'Nhiệt độ lúc tối: $-2 + 11 - 8 = 1$ ($^\circ\mathrm{C}$).'
+
+  - id: g6-sn-016
+    skillId: g6.so-nguyen.chia-het-uoc-boi
+    level: medium
+    type: essay
+    target: sai dấu thương khi hai số khác dấu
+    text: 'Tìm số nguyên $x$, biết: a) $(-6) \cdot x = 54$; b) $x : (-4) = -7$.'
+    answer: "a) $x = -9$; b) $x = 28$"
+    solution: |
+      a) $x = 54 : (-6) = -9$.
+      b) $x = (-7) \cdot (-4) = 28$.
+
+  - id: g6-sn-017
+    skillId: g6.so-nguyen.toan-thuc-te
+    level: hard
+    type: essay
+    target: biểu diễn số tiền lỗ bằng số dương
+    text: "Một cửa hàng nhỏ lãi $3$ triệu đồng trong tháng $1$, lỗ $5$ triệu đồng trong tháng $2$ và lỗ $2$ triệu đồng trong tháng $3$. Tính tổng lợi nhuận quý I và cho biết cửa hàng lãi hay lỗ."
+    answer: "Lỗ $4$ triệu đồng (lợi nhuận $-4$ triệu đồng)"
+    solution: "$3 + (-5) + (-2) = -4$ (triệu đồng) nên cửa hàng lỗ $4$ triệu đồng."
+
+  - id: g6-sn-018
+    skillId: g6.so-nguyen.chia-het-uoc-boi
+    level: easy
+    type: mcq
+    text: "Số nào sau đây là bội của $-7$?"
+    choices: ["$-17$", "$-21$", "$27$", "$1$"]
+    answer: B
+    solution: '$-21 = (-7) \cdot 3$ nên $-21$ là bội của $-7$.'
+    distractors: { A: null, C: null, D: null }
+
+  - id: g6-sn-019
+    skillId: g6.so-nguyen.bieu-dien-so-sanh
+    level: hard
+    type: essay
+    target: so sánh hai số âm như hai số dương
+    text: 'Tìm tất cả các số nguyên $x$ thỏa mãn $-6 < x \le 3$, rồi tính tổng các số đó.'
+    answer: '$x \in \{-5; -4; -3; -2; -1; 0; 1; 2; 3\}$; tổng bằng $-9$'
+    solution: |
+      Các số nguyên từ $-5$ đến $3$.
+      Ghép cặp đối nhau $-3; -2; -1$ với $3; 2; 1$, còn $-5 + (-4) + 0 = -9$.
+
+  - id: g6-sn-020
+    skillId: g6.so-nguyen.quy-tac-dau-ngoac
+    level: hard
+    type: essay
+    target: đổi dấu không đủ các số hạng khi tìm x có ngoặc
+    text: "Tìm số nguyên $x$, biết: $12 - (x - 7) = -5$."
+    answer: "$x = 24$"
+    solution: |
+      $12 - x + 7 = -5$ nên $19 - x = -5$.
+      Suy ra $x = 19 - (-5) = 24$.
+
+  - id: g6-sn-021
+    skillId: g6.so-nguyen.nhan-hai-so-nguyen
+    level: hard
+    type: mcq
+    target: dùng sai dấu khi nhân phân phối với số âm
+    text: 'Giá trị của $(-25) \cdot 67 + (-25) \cdot 33$ là:'
+    choices: ['$-2\,500$', "$-850$", '$-1\,642$', '$2\,500$']
+    answer: A
+    solution: '$(-25) \cdot (67 + 33) = (-25) \cdot 100 = -2\,500$.'
+    distractors: { B: null, C: null, D: g6.so-nguyen.err.am-nhan-am-ra-am }
+
+  - id: g6-sn-022
+    skillId: g6.so-nguyen.tinh-gia-tri-bieu-thuc
+    level: hard
+    type: essay
+    target: sai thứ tự phép tính khi có lũy thừa của số âm
+    text: 'Tính: $(-3)^2 \cdot 5 - [(-18) + 6 \cdot (-2)] : (-5)$.'
+    answer: "$39$"
+    solution: |
+      $(-3)^2 = 9$ nên $9 \cdot 5 = 45$.
+      $[(-18) + (-12)] : (-5) = (-30) : (-5) = 6$.
+      Kết quả: $45 - 6 = 39$.

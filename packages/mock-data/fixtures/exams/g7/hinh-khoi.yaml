@@ -1,0 +1,162 @@
+# Hình hộp chữ nhật, hình lập phương và hình lăng trụ đứng – lớp 7.
+topicId: g7.hinh-khoi
+grade: 7
+questions:
+  - id: g7-hk-001
+    skillId: g7.hinh-khoi.yeu-to-hinh-hop
+    level: easy
+    type: mcq
+    target: đếm thiếu các cạnh bị che khuất
+    text: "Hình hộp chữ nhật có bao nhiêu cạnh?"
+    choices: ["$12$", "$9$", "$8$", "$6$"]
+    answer: A
+    solution: "Hình hộp chữ nhật có $8$ đỉnh, $12$ cạnh, $6$ mặt."
+    distractors:
+      B: g7.hinh-khoi.err.dem-thieu-canh
+      C: null
+      D: null
+
+  - id: g7-hk-002
+    skillId: g7.hinh-khoi.the-tich-hinh-hop
+    level: easy
+    type: mcq
+    target: tính thể tích lập phương bằng cạnh nhân 3
+    text: "Thể tích hình lập phương cạnh $4$ cm là:"
+    choices: ['$12\text{ cm}^3$', '$64\text{ cm}^3$', '$16\text{ cm}^3$', '$96\text{ cm}^3$']
+    answer: B
+    solution: '$V = 4^3 = 64\text{ cm}^3$.'
+    distractors: { A: g7.hinh-khoi.err.lap-phuong-nhan-3, C: null, D: null }
+
+  - id: g7-hk-003
+    skillId: g7.hinh-khoi.dien-tich-hinh-hop
+    level: medium
+    type: mcq
+    target: nhân ba kích thước khi tính diện tích xung quanh
+    text: "Diện tích xung quanh hình hộp chữ nhật dài $5$ m, rộng $3$ m, cao $4$ m là:"
+    choices: ['$60\text{ m}^2$', '$94\text{ m}^2$', '$64\text{ m}^2$', '$32\text{ m}^2$']
+    answer: C
+    solution: '$S_{xq} = 2(5 + 3) \cdot 4 = 64\text{ m}^2$.'
+    distractors:
+      A: g7.hinh-khoi.err.nham-voi-the-tich
+      B: null
+      D: null
+
+  - id: g7-hk-004
+    skillId: g7.hinh-khoi.the-tich-lang-tru
+    level: medium
+    type: mcq
+    target: quên chia đôi khi tính diện tích đáy tam giác
+    text: "Lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $3$ cm, $4$ cm, chiều cao lăng trụ $10$ cm. Thể tích là:"
+    choices: ['$120\text{ cm}^3$', '$30\text{ cm}^3$', '$70\text{ cm}^3$', '$60\text{ cm}^3$']
+    answer: D
+    solution: '$S_{\text{đáy}} = \frac{3 \cdot 4}{2} = 6$; $V = 6 \cdot 10 = 60\text{ cm}^3$.'
+    distractors:
+      A: g7.hinh-khoi.err.quen-chia-doi-day-tam-giac
+      B: null
+      C: null
+
+  - id: g7-hk-005
+    skillId: g7.hinh-khoi.dien-tich-xung-quanh-lang-tru
+    level: hard
+    type: mcq
+    target: dùng diện tích đáy thay cho chu vi đáy
+    text: 'Lăng trụ đứng tam giác có ba cạnh đáy $5$ cm, $12$ cm, $13$ cm, diện tích đáy $30\text{ cm}^2$, chiều cao $8$ cm. Diện tích xung quanh là:'
+    choices: ['$120\text{ cm}^2$', '$240\text{ cm}^2$', '$300\text{ cm}^2$', '$780\text{ cm}^2$']
+    answer: B
+    solution: 'Chu vi đáy $30$ cm nên $S_{xq} = 30 \cdot 8 = 240\text{ cm}^2$.'
+    distractors:
+      A: g7.hinh-khoi.err.dung-dien-tich-day
+      C: null
+      D: null
+
+  - id: g7-hk-006
+    skillId: g7.hinh-khoi.yeu-to-lang-tru
+    level: hard
+    type: mcq
+    target: đếm sai số mặt bên
+    text: "Lăng trụ đứng có đáy là tứ giác thì có bao nhiêu mặt tất cả?"
+    choices: ["$4$", "$5$", "$6$", "$8$"]
+    answer: C
+    solution: "$4$ mặt bên và $2$ mặt đáy là $6$ mặt."
+    distractors:
+      { A: g7.hinh-khoi.err.dem-sai-mat-ben, B: g7.hinh-khoi.err.dem-sai-mat-ben, D: null }
+
+  - id: g7-hk-007
+    skillId: g7.hinh-khoi.yeu-to-hinh-hop
+    level: easy
+    type: essay
+    target: nhầm đường chéo mặt với đường chéo hình hộp
+    text: "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. a) Kể tên mặt đối diện với mặt $ABCD$. b) Đoạn $AC'$ là đường chéo gì?"
+    answer: "a) $A'B'C'D'$; b) đường chéo của hình hộp"
+    solution: |
+      a) Mặt $A'B'C'D'$.
+      b) $A$ và $C'$ không cùng thuộc một mặt nên $AC'$ là đường chéo hình hộp.
+
+  - id: g7-hk-008
+    skillId: g7.hinh-khoi.yeu-to-lang-tru
+    level: easy
+    type: essay
+    target: chọn mặt nằm dưới làm mặt đáy
+    text: "Một lều trại có dạng lăng trụ đứng tam giác đặt nằm trên một mặt chữ nhật. Mặt đáy của lăng trụ là mặt nào?"
+    answer: "Hai mặt tam giác (hai đầu lều)"
+    solution: "Hai mặt đáy là hai tam giác song song, bằng nhau; mặt tiếp đất là một mặt bên."
+
+  - id: g7-hk-009
+    skillId: g7.hinh-khoi.dien-tich-hinh-hop
+    level: medium
+    type: essay
+    target: quên hai mặt đáy
+    text: "Tính diện tích giấy cần để bọc kín (không tính mép dán) một hộp quà hình lập phương cạnh $15$ cm."
+    answer: '$1\,350\text{ cm}^2$'
+    solution: 'Có $6$ mặt vuông: $6 \cdot 15^2 = 1\,350\text{ cm}^2$.'
+
+  - id: g7-hk-010
+    skillId: g7.hinh-khoi.the-tich-hinh-hop
+    level: medium
+    type: essay
+    target: đổi đơn vị thể tích như đơn vị độ dài
+    text: "Một bể cá hình hộp chữ nhật dài $8$ dm, rộng $5$ dm, mực nước cao $4$ dm. Trong bể có bao nhiêu lít nước?"
+    answer: "$160$ lít"
+    solution: '$V = 8 \cdot 5 \cdot 4 = 160\text{ dm}^3 = 160$ lít.'
+
+  - id: g7-hk-011
+    skillId: g7.hinh-khoi.dien-tich-xung-quanh-lang-tru
+    level: medium
+    type: essay
+    target: lấy chiều cao tam giác đáy làm chiều cao lăng trụ
+    text: "Lăng trụ đứng đáy tam giác đều cạnh $6$ cm (chiều cao tam giác khoảng $5{,}2$ cm), cạnh bên $10$ cm. Tính diện tích xung quanh."
+    answer: '$180\text{ cm}^2$'
+    solution: 'Chu vi đáy $18$ cm, chiều cao lăng trụ là cạnh bên $10$ cm: $18 \cdot 10 = 180\text{ cm}^2$.'
+
+  - id: g7-hk-012
+    skillId: g7.hinh-khoi.the-tich-lang-tru
+    level: hard
+    type: essay
+    target: dùng chu vi đáy thay cho diện tích đáy
+    text: "Một máng nước dạng lăng trụ đứng đáy hình thang: đáy lớn $50$ cm, đáy nhỏ $30$ cm, cao $20$ cm, máng dài $2$ m. Máng chứa được tối đa bao nhiêu lít nước?"
+    answer: "$160$ lít"
+    solution: |
+      $S = \frac{(50 + 30) \cdot 20}{2} = 800\text{ cm}^2 = 8\text{ dm}^2$, dài $20$ dm.
+      $V = 8 \cdot 20 = 160\text{ dm}^3 = 160$ lít.
+
+  - id: g7-hk-013
+    skillId: g7.hinh-khoi.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: tính cả nắp khi bể không có nắp
+    text: "Một bể nước không nắp hình hộp chữ nhật dài $2$ m, rộng $1{,}5$ m, cao $1$ m. Cần lát gạch mặt trong đáy và thành bể. Tính diện tích cần lát."
+    answer: '$10\text{ m}^2$'
+    solution: |
+      Thành bể: $2(2 + 1{,}5) \cdot 1 = 7\text{ m}^2$; đáy: $3\text{ m}^2$.
+      Tổng $10\text{ m}^2$.
+
+  - id: g7-hk-014
+    skillId: g7.hinh-khoi.bai-toan-thuc-te
+    level: hard
+    type: essay
+    target: dùng chiều cao bể thay cho chiều cao mực nước
+    text: 'Bể hình hộp chữ nhật đáy $1{,}2$ m $\times$ $1$ m, cao $1$ m, đang chứa nước cao $0{,}6$ m. Người ta đổ thêm $240$ lít nước. Mực nước mới cao bao nhiêu? Bể có bị tràn không?'
+    answer: "$0{,}8$ m; không tràn"
+    solution: |
+      $240$ lít $= 0{,}24\text{ m}^3$; diện tích đáy $1{,}2\text{ m}^2$ nên nước dâng $0{,}2$ m.
+      Mực nước $0{,}8$ m $< 1$ m, không tràn.

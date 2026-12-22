@@ -17,27 +17,29 @@
 
 | Bước | Nội dung | Model · Effort | Trạng thái |
 |---|---|---|---|
-| 0 | Chuẩn bị máy, cài skill frontend-design | (thủ công) | ⬜ |
-| 1 | Khởi tạo monorepo và công cụ | Sonnet · high | ✅ |
-| 2 | Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi | Opus · xhigh | ✅ |
-| 3 | Logic thuần (`packages/core`) + unit test | Sonnet · high | ✅ |
-| 4 | Backend nền: env, CSDL, xác thực, học sinh | Sonnet · high | ✅ |
-| 5 | Lớp AI: Claude, Gemini, Mock + prompts | Opus · xhigh | ✅ |
-| 6 | Dữ liệu mẫu (1): câu hỏi lớp 6 và 7 | Sonnet · high | ⬜ |
-| 7 | Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG | Sonnet · high | ⬜ |
-| 8 | Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán | Opus · high | ⬜ |
-| 9 | API nghiệp vụ đầy đủ | Opus · high | ⬜ |
-| 10 | Frontend nền + design system + xác thực + tổng quan | Opus · high | ⬜ |
-| 11 | UI học sinh + soạn đề | Opus · high | ⬜ |
-| 12 | UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả | Opus · high | ⬜ |
-| 13 | UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai | Opus · high | ⬜ |
-| 14 | UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh | Opus · high | ⬜ |
-| 15 | Kiểm thử E2E, hoàn thiện, production build, README | Sonnet · high | ⬜ |
-| 16 | Rà soát cuối theo đặc tả | Opus · xhigh | ⬜ |
+| 0 | [Chuẩn bị máy, cài skill frontend-design](#buoc-0) | (thủ công) | ⬜ |
+| 1 | [Khởi tạo monorepo và công cụ](#buoc-1) | Sonnet · high | ✅ |
+| 2 | [Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi](#buoc-2) | Opus · xhigh | ✅ |
+| 3 | [Logic thuần (`packages/core`) + unit test](#buoc-3) | Sonnet · high | ✅ |
+| 4 | [Backend nền: env, CSDL, xác thực, học sinh](#buoc-4) | Sonnet · high | ✅ |
+| 5 | [Lớp AI: Claude, Gemini, Mock + prompts](#buoc-5) | Opus · xhigh | ✅ |
+| 6 | [Dữ liệu mẫu (1): câu hỏi lớp 6 và 7](#buoc-6) | Sonnet · high | ✅ |
+| 7 | [Dữ liệu mẫu (2): câu hỏi lớp 8 và 9 + hình SVG](#buoc-7) | Sonnet · high | ⬜ |
+| 8 | [Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán](#buoc-8) | Opus · high | ⬜ |
+| 9 | [API nghiệp vụ đầy đủ](#buoc-9) | Opus · high | ⬜ |
+| 10 | [Frontend nền + design system + xác thực + tổng quan](#buoc-10) | Opus · high | ⬜ |
+| 11 | [UI học sinh + soạn đề](#buoc-11) | Opus · high | ⬜ |
+| 12 | [UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả](#buoc-12) | Opus · high | ⬜ |
+| 13 | [UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai](#buoc-13) | Opus · high | ⬜ |
+| 14 | [UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh](#buoc-14) | Opus · high | ⬜ |
+| 15 | [Kiểm thử E2E, hoàn thiện, production build, README](#buoc-15) | Sonnet · high | ⬜ |
+| 16 | [Rà soát cuối theo đặc tả](#buoc-16) | Opus · xhigh | ⬜ |
 
 Ký hiệu: ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong nhưng còn tồn đọng
 
 ---
+
+<a id="buoc-0"></a>
 
 ## Bước 0 – Chuẩn bị (làm tay, không cần Claude)
 
@@ -57,6 +59,8 @@ Ký hiệu: ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong nhưng 
 **Nhật ký bước 0:** _(tự điền: ngày làm, phiên bản Node/pnpm/Claude Code)_
 
 ---
+
+<a id="buoc-1"></a>
 
 ## Bước 1 – Khởi tạo monorepo và công cụ
 **Model:** Sonnet · **Effort:** high
@@ -113,6 +117,8 @@ Khi xong:
 - Commit: `step-01: khởi tạo monorepo` (xem `git log`)
 
 ---
+
+<a id="buoc-2"></a>
 
 ## Bước 2 – Schema dùng chung + chương trình Toán 6–9, bộ kỹ năng, kho lỗi
 **Model:** Opus · **Effort:** xhigh
@@ -216,6 +222,8 @@ Khi xong: cập nhật docs/PROGRESS.md (trạng thái ✅, Nhật ký bước 2
 
 ---
 
+<a id="buoc-3"></a>
+
 ## Bước 3 – Logic thuần (`packages/core`) + unit test
 **Model:** Sonnet · **Effort:** high
 
@@ -262,6 +270,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 3), commit "st
 - Commit: `step-03: logic nghiệp vụ thuần và unit test` (xem `git log`)
 
 ---
+
+<a id="buoc-4"></a>
 
 ## Bước 4 – Backend nền: env, CSDL, xác thực, học sinh
 **Model:** Sonnet · **Effort:** high
@@ -313,6 +323,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 4), commit "st
 - Commit: `step-04: backend nền, CSDL, xác thực, học sinh` (xem `git log`)
 
 ---
+
+<a id="buoc-5"></a>
 
 ## Bước 5 – Lớp AI: Claude, Gemini, Mock + prompts
 **Model:** Opus · **Effort:** xhigh
@@ -367,6 +379,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 5, ghi rõ cá
 
 ---
 
+<a id="buoc-6"></a>
+
 ## Bước 6 – Dữ liệu mẫu (1): câu hỏi lớp 6 và lớp 7
 **Model:** Sonnet · **Effort:** high
 
@@ -387,9 +401,57 @@ Kiểm tra: pnpm mock:validate (bật kiểm tra độ phủ cho lớp 6, 7), pn
 Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 6 với bảng số câu theo chủ đề), commit "step-06: dữ liệu mẫu lớp 6–7".
 ```
 
-**Nhật ký bước 6:** _(Claude Code điền)_
+**Nhật ký bước 6** – hoàn thành ngày 2026-12-22 · model: Claude Sonnet 5.6 · effort: high
+- Đã làm:
+  - Viết câu hỏi YAML cho đủ 27 chủ đề lớp 6 và 7 (12 + 15 file trong `fixtures/exams/g6/`, `g7/`); hoàn thiện `luy-thua.yaml` từ 12 lên 20 câu.
+  - Cân lại chữ cái đáp án trắc nghiệm (ban đầu dồn vào A, B) bằng cách đổi chỗ phương án cùng `distractors`: lớp 6 A22 B23 C22 D23, lớp 7 A27 B26 C26 D26. Đã đối chiếu: nội dung đáp án đúng và cặp (phương án sai → errorId) không đổi.
+  - `pnpm mock:validate` bật `--coverage=6,7`.
+  - Sửa test cũ vốn giả định kho chỉ có 12 câu: `pick.test.ts` và `providers/mock.test.ts` dùng một kho nhỏ cố định; `validate.test.ts` kiểm lớp 6–7 đạt độ phủ, lớp 8 còn thiếu. Không nới lỏng điều kiện kiểm tra nào.
+- Tự kiểm tra: giải lại từng câu khi đã ẩn đáp án rồi đối chiếu (trắc nghiệm đối chiếu bằng script, tự luận so bằng mắt) → không câu nào sai đáp án; sửa 14 chỗ: 13 câu (ra ngoài phạm vi lớp, lời giải, diễn đạt, đơn vị, phương án nhiễu, `target` lệch nội dung, chữ tiếng Việt trong công thức làm KaTeX báo lỗi) và 1 chú thích ghi sai số. Người giải lại cũng là model đã viết câu hỏi, chưa có người hoặc model khác kiểm độc lập.
+- Số câu theo chủ đề:
+
+| Lớp | Chủ đề | Tổng | Trắc nghiệm | Tự luận | Có `target` |
+|---|---|---|---|---|---|
+| 6 | Tập hợp | 12 | 6 | 6 | 8 |
+| 6 | Số tự nhiên và các phép tính | 14 | 6 | 8 | 13 |
+| 6 | Lũy thừa với số mũ tự nhiên | 20 | 10 | 10 | 15 |
+| 6 | Tính chia hết trong tập hợp số tự nhiên | 23 | 11 | 12 | 21 |
+| 6 | Số nguyên | 22 | 10 | 12 | 20 |
+| 6 | Hình phẳng trong thực tiễn | 14 | 6 | 8 | 12 |
+| 6 | Tính đối xứng của hình phẳng | 12 | 6 | 6 | 12 |
+| 6 | Phân số | 22 | 10 | 12 | 21 |
+| 6 | Số thập phân, tỉ số và tỉ số phần trăm | 17 | 7 | 10 | 17 |
+| 6 | Điểm, đường thẳng, tia, đoạn thẳng và góc | 14 | 6 | 8 | 13 |
+| 6 | Thu thập, tổ chức và biểu diễn dữ liệu | 12 | 6 | 6 | 12 |
+| 6 | Kết quả có thể, sự kiện và xác suất thực nghiệm | 12 | 6 | 6 | 11 |
+| 7 | Số hữu tỉ | 21 | 10 | 11 | 20 |
+| 7 | Số thực | 14 | 7 | 7 | 13 |
+| 7 | Góc ở vị trí đặc biệt và tia phân giác | 12 | 6 | 6 | 11 |
+| 7 | Hai đường thẳng song song, tiên đề Euclid và định lí | 12 | 6 | 6 | 12 |
+| 7 | Tổng ba góc của tam giác và hai tam giác bằng nhau | 20 | 9 | 11 | 20 |
+| 7 | Tam giác cân, tam giác đều, đường trung trực | 12 | 6 | 6 | 11 |
+| 7 | Biểu đồ hình quạt tròn | 12 | 6 | 6 | 12 |
+| 7 | Biểu đồ đoạn thẳng | 12 | 6 | 6 | 12 |
+| 7 | Tỉ lệ thức và dãy tỉ số bằng nhau | 12 | 6 | 6 | 12 |
+| 7 | Đại lượng tỉ lệ thuận, tỉ lệ nghịch | 13 | 6 | 7 | 12 |
+| 7 | Biểu thức đại số | 20 | 10 | 10 | 18 |
+| 7 | Đa thức một biến | 20 | 9 | 11 | 20 |
+| 7 | Biến cố và xác suất | 12 | 6 | 6 | 11 |
+| 7 | Quan hệ trong tam giác, đường đồng quy | 14 | 6 | 8 | 14 |
+| 7 | Hình khối (hộp chữ nhật, lập phương, lăng trụ đứng) | 14 | 6 | 8 | 14 |
+
+- File/thư mục chính: `packages/mock-data/fixtures/exams/g6/`, `packages/mock-data/fixtures/exams/g7/`.
+- Kiểm tra đã chạy: `pnpm mock:validate` (độ phủ lớp 6, 7) ✔ không cảnh báo · `pnpm test` → 31 file, 372 test ✔ · `pnpm lint` ✔ · `pnpm typecheck` ✔ · `pnpm build` ✔ · kiểm 3211 công thức bằng KaTeX ở chế độ strict (script tạm, không đưa vào repo) → không lỗi.
+- Số liệu: 414 câu (lớp 6: 194, lớp 7: 220) · 387 câu có `target` · 4 câu `mockVerifyMismatch` (`g6-lt-006`, `g6-lt-012`, `g7-sht-011`, `g7-tgbn-003`) · 0 hình.
+- Khác với kế hoạch / quyết định quan trọng:
+  - Câu hình học của lớp 6, 7 mô tả bằng lời, chưa có hình SVG.
+  - Kho lớn hơn nên khi một chủ đề thiếu câu mới, mock mượn câu của chủ đề khác cùng lớp (đúng thứ tự ưu tiên của `pick.ts`, docs/05 §9).
+- Tồn đọng: xem mục Vấn đề tồn đọng (giới hạn `recentQuestions` ở bước 9; kiểm toán độc lập).
+- Commit: `step-06: dữ liệu mẫu lớp 6–7` (xem `git log`)
 
 ---
+
+<a id="buoc-7"></a>
 
 ## Bước 7 – Dữ liệu mẫu (2): câu hỏi lớp 8 và lớp 9 + hình SVG
 **Model:** Sonnet · **Effort:** high
@@ -410,6 +472,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 7, bảng số
 **Nhật ký bước 7:** _(Claude Code điền)_
 
 ---
+
+<a id="buoc-8"></a>
 
 ## Bước 8 – Dữ liệu mẫu (3): phân tích, báo cáo, chấm ảnh, seed demo, kiểm tra toán
 **Model:** Opus · **Effort:** high
@@ -438,6 +502,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 8, thống kê
 **Nhật ký bước 8:** _(Claude Code điền)_
 
 ---
+
+<a id="buoc-9"></a>
 
 ## Bước 9 – API nghiệp vụ đầy đủ
 **Model:** Opus · **Effort:** high
@@ -469,6 +535,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 9, danh sách 
 
 ---
 
+<a id="buoc-10"></a>
+
 ## Bước 10 – Frontend nền + design system + xác thực + tổng quan
 **Model:** Opus · **Effort:** high
 
@@ -491,6 +559,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 10 kèm tóm t
 
 ---
 
+<a id="buoc-11"></a>
+
 ## Bước 11 – UI học sinh + soạn đề
 **Model:** Opus · **Effort:** high
 
@@ -510,6 +580,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 11), commit "s
 **Nhật ký bước 11:** _(Claude Code điền)_
 
 ---
+
+<a id="buoc-12"></a>
 
 ## Bước 12 – UI đề: xem, sửa, in, kiểm tra chéo, chấm, kết quả
 **Model:** Opus · **Effort:** high
@@ -531,6 +603,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 12), commit "s
 
 ---
 
+<a id="buoc-13"></a>
+
 ## Bước 13 – UI bản đồ lỗ hổng + báo cáo phụ huynh + trang công khai
 **Model:** Opus · **Effort:** high
 
@@ -549,6 +623,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 13), commit "s
 
 ---
 
+<a id="buoc-14"></a>
+
 ## Bước 14 – UI ngân hàng câu hỏi + kho lỗi + chấm từ ảnh
 **Model:** Opus · **Effort:** high
 
@@ -566,6 +642,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 14), commit "s
 **Nhật ký bước 14:** _(Claude Code điền)_
 
 ---
+
+<a id="buoc-15"></a>
 
 ## Bước 15 – Kiểm thử E2E, hoàn thiện, production build, README
 **Model:** Sonnet · **Effort:** high
@@ -586,6 +664,8 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 15), commit "s
 **Nhật ký bước 15:** _(Claude Code điền)_
 
 ---
+
+<a id="buoc-16"></a>
 
 ## Bước 16 – Rà soát cuối theo đặc tả
 **Model:** Opus · **Effort:** xhigh
@@ -612,7 +692,10 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 5 – đã xử lý] Ràng buộc JSON Schema mà structured output không hỗ trợ: dùng schema "dây" (`packages/ai/src/wire.ts`: `items` thành mảng, `skillId`/`questionId` thành enum, bỏ `sourceId`), SDK Claude tự chuyển ràng buộc thừa vào `description`, schema cho Gemini được lọc theo tập từ khóa hỗ trợ; kết quả luôn `parse` lại bằng schema chuẩn.
 - [Bước 5 → khi có key] Chưa chạy thử với API thật (máy chưa có key). Cần chạy `pnpm ai:smoke` với `ANTHROPIC_API_KEY` và với `GEMINI_API_KEY` để xác nhận: structured output đi cùng `thinking: adaptive` (soạn kỹ), Gemini nhận được `responseJsonSchema` có `anyOf`/`enum`. `thinkingLevel` chỉ có ở Gemini 3; nếu đặt `GEMINI_MODEL` là dòng 2.5 thì "soạn kỹ" có thể bị từ chối.
 - [Bước 7] `GeneratedQuestion` chưa có trường hình. Câu mẫu có `figureId` thì API cần tra hình theo `sourceId` (hoặc thêm `figureSvg` vào kết quả mock) khi lưu đề. `drawFigure` ở mock tìm hình theo nội dung đề.
-- [Bước 6] `FOCUS_TOPIC_IDS` trong `packages/mock-data/src/validate.ts` (chủ đề cần ≥ 20 câu) đang gồm cả `g7.bieu-thuc-dai-so` và `g7.da-thuc-mot-bien`; nếu docs/05 §4 chỉ muốn một chủ đề "đa thức" thì bỏ bớt. Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề ở bước 5 là bản tạm, bước 8 bổ sung đủ số lượng (≥ 24 / ≥ 12 / ≥ 6 / ≥ 15). Biến `{buoc}` trong ví dụ docs/05 §5 chưa có trong danh sách biến.
+- [Bước 6 – đã xử lý] Cả `g7.bieu-thuc-dai-so` và `g7.da-thuc-mot-bien` trong `FOCUS_TOPIC_IDS` đều đã có 20 câu.
+- [Bước 8] Đáp án lớp 6–7 mới được chính model viết câu hỏi tự giải lại; cần kiểm toán độc lập.
+- [Bước 9] `recentQuestions` nhận tối đa `RECENT_QUESTIONS_MAX` = 30 câu; API phải cắt danh sách trước khi gọi lớp AI, nếu không đầu vào bị từ chối.
+- [Bước 8] Fixture phân tích/báo cáo/chấm ảnh/lý do soạn đề ở bước 5 là bản tạm, bước 8 bổ sung đủ số lượng (≥ 24 / ≥ 12 / ≥ 6 / ≥ 15). Biến `{buoc}` trong ví dụ docs/05 §5 chưa có trong danh sách biến.
 - [Bước 9] Khi gọi lớp AI, API cần: truyền `recentQuestions` (mới nhất trước, kèm `sourceId`) và `SolveQuestion.sourceId`; lưu `sourceId` vào `questions.sourceQuestionId`; ghi `ai_usage` từ `result.usage`, và từ `error.usage` khi lỗi; đổi `AiError.code` sang mã HTTP (rate_limited → 429, auth → 502/503, aborted → 499…). Đầu vào sai schema ở lớp AI trả `AiError('unknown', 'Dữ liệu gửi cho AI không hợp lệ.')`.
 - [Bước 9] Lệch `null`/`undefined` giữa CSDL và schema (đã xử lý với `Student` vì mọi trường nullable đều khai báo `.nullable()`): khi đọc `exams`, `questions`, `question_results`, `custom_errors`… tầng repository phải đổi `null` → `undefined` cho các trường `.optional()` (customTopic, focusText, requestText, figureSvg, verifyAiAnswer, note, chosenOption, errorId, tip, wrongExample) trước khi `parse`.
 - [Bước 4/13] `buildReportSummary` dùng `student.name` làm `displayName` (R6: chỉ tên gọi, không họ tên đầy đủ) mà không tự đoán tên gọi từ họ tên. Form học sinh nên ghi rõ ô tên là "tên gọi" (ví dụ Minh An), và API không gửi họ tên đầy đủ cho nhà cung cấp AI.

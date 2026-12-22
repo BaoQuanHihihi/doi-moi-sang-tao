@@ -1,0 +1,152 @@
+# Tam giác cân, tam giác đều và đường trung trực – lớp 7.
+topicId: g7.tam-giac-can
+grade: 7
+questions:
+  - id: g7-tgc-001
+    skillId: g7.tam-giac-can.nhan-biet-tam-giac-can
+    level: easy
+    type: mcq
+    target: suy sai cặp cạnh bằng nhau từ hai góc bằng nhau
+    text: 'Tam giác $ABC$ có $\widehat{B} = \widehat{C}$. Khẳng định nào đúng?'
+    choices: ["$AB = BC$", "Tam giác $ABC$ cân tại $B$", "$AC = BC$", "$AB = AC$"]
+    answer: D
+    solution: "Cạnh đối diện góc $B$ là $AC$, đối diện góc $C$ là $AB$ nên $AB = AC$."
+    distractors:
+      A: g7.tam-giac-can.err.nham-cap-canh-bang-nhau
+      B: null
+      C: g7.tam-giac-can.err.nham-cap-canh-bang-nhau
+
+  - id: g7-tgc-002
+    skillId: g7.tam-giac-can.tam-giac-deu
+    level: easy
+    type: mcq
+    target: nhầm số đo góc của tam giác đều
+    text: "Mỗi góc của tam giác đều bằng:"
+    choices: ['$90^\circ$', '$45^\circ$', '$60^\circ$', '$120^\circ$']
+    answer: C
+    solution: 'Ba góc bằng nhau và tổng $180^\circ$ nên mỗi góc $60^\circ$.'
+    distractors:
+      A: g7.tam-giac-can.err.sai-so-do-goc-deu
+      B: g7.tam-giac-can.err.sai-so-do-goc-deu
+      D: g7.tam-giac-can.err.sai-so-do-goc-deu
+
+  - id: g7-tgc-003
+    skillId: g7.tam-giac-can.tinh-goc-tam-giac-can
+    level: medium
+    type: mcq
+    target: quên chia đôi khi tính góc đáy
+    text: 'Tam giác $ABC$ cân tại $A$ có $\widehat{A} = 40^\circ$. Số đo $\widehat{B}$ là:'
+    choices: ['$140^\circ$', '$70^\circ$', '$100^\circ$', '$40^\circ$']
+    answer: B
+    solution: '$\widehat{B} = \frac{180^\circ - 40^\circ}{2} = 70^\circ$.'
+    distractors:
+      A: g7.tam-giac-can.err.quen-chia-doi
+      C: null
+      D: g7.tam-giac-can.err.goc-dinh-bang-goc-day
+
+  - id: g7-tgc-004
+    skillId: g7.tam-giac-can.duong-trung-truc
+    level: medium
+    type: mcq
+    target: cho rằng đường vuông góc nào cũng là trung trực
+    text: "Đường trung trực của đoạn thẳng $AB$ là đường thẳng:"
+    choices:
+      - "vuông góc với $AB$"
+      - "vuông góc với $AB$ tại trung điểm của $AB$"
+      - "đi qua trung điểm của $AB$"
+      - "song song với $AB$"
+    answer: B
+    solution: "Trung trực cần đủ hai điều: vuông góc và đi qua trung điểm."
+    distractors: { A: g7.tam-giac-can.err.vuong-goc-la-trung-truc, C: null, D: null }
+
+  - id: g7-tgc-005
+    skillId: g7.tam-giac-can.tinh-goc-tam-giac-can
+    level: hard
+    type: mcq
+    target: nhầm góc ở đỉnh với góc ở đáy
+    text: 'Một tam giác cân có một góc bằng $100^\circ$. Hai góc còn lại là:'
+    choices:
+      - '$40^\circ$ và $40^\circ$'
+      - '$100^\circ$ và $-20^\circ$'
+      - '$80^\circ$ và $0^\circ$'
+      - '$50^\circ$ và $30^\circ$'
+    answer: A
+    solution: 'Góc $100^\circ$ tù nên là góc ở đỉnh, mỗi góc đáy $40^\circ$.'
+    distractors: { B: g7.tam-giac-can.err.nham-goc-dinh-goc-day, C: null, D: null }
+
+  - id: g7-tgc-006
+    skillId: g7.tam-giac-can.duong-trung-truc
+    level: hard
+    type: mcq
+    target: không dùng chiều đảo của tính chất đường trung trực
+    text: 'Cho $MA = MB$ và $NA = NB$ ($M \neq N$, $A \neq B$). Khi đó đường thẳng $MN$ là:'
+    choices:
+      - "đường phân giác của tam giác $MAB$ tại $A$"
+      - "đường thẳng song song với $AB$"
+      - "đường trung trực của đoạn $AB$"
+      - "đường thẳng đi qua $A$"
+    answer: C
+    solution: "$M$, $N$ cách đều $A$, $B$ nên cùng nằm trên trung trực của $AB$."
+    distractors: { A: g7.tam-giac-can.err.khong-dung-chieu-dao, B: null, D: null }
+
+  - id: g7-tgc-007
+    skillId: g7.tam-giac-can.nhan-biet-tam-giac-can
+    level: easy
+    type: essay
+    target: nhầm góc ở đỉnh với góc ở đáy
+    text: "Tam giác $MNP$ có $MN = MP$. Tam giác cân tại đỉnh nào? Chỉ ra cạnh bên, cạnh đáy, góc ở đáy."
+    answer: 'Cân tại $M$; cạnh bên $MN$, $MP$; cạnh đáy $NP$; góc ở đáy $\widehat{N}$, $\widehat{P}$'
+    solution: "Hai cạnh bằng nhau chung đỉnh $M$ nên tam giác cân tại $M$."
+
+  - id: g7-tgc-008
+    skillId: g7.tam-giac-can.tam-giac-deu
+    level: easy
+    type: essay
+    target: cho rằng tam giác cân nào cũng là tam giác đều
+    text: 'Tam giác $ABC$ cân tại $A$ có $\widehat{B} = 60^\circ$. Tam giác này là tam giác gì? Vì sao?'
+    answer: "Tam giác đều"
+    solution: '$\widehat{C} = \widehat{B} = 60^\circ$ nên $\widehat{A} = 60^\circ$; ba góc bằng $60^\circ$.'
+
+  - id: g7-tgc-009
+    skillId: g7.tam-giac-can.duong-trung-truc
+    level: medium
+    type: essay
+    target: cho rằng đường vuông góc là trung trực
+    text: "Điểm $P$ nằm trên đường trung trực của đoạn $EF$, biết $PE = 5{,}5$ cm. Tính $PF$ và chu vi tam giác $PEF$ khi $EF = 7$ cm."
+    answer: "$PF = 5{,}5$ cm; chu vi $18$ cm"
+    solution: |
+      $P$ thuộc trung trực nên $PF = PE = 5{,}5$ cm.
+      Chu vi: $5{,}5 + 5{,}5 + 7 = 18$ cm.
+
+  - id: g7-tgc-010
+    skillId: g7.tam-giac-can.chung-minh-tam-giac-can
+    level: medium
+    type: essay
+    target: kết luận tam giác cân vì nhìn hình thấy cân
+    text: 'Cho $\triangle ABC$ có $M$ là trung điểm $BC$ và $AM \perp BC$. Chứng minh tam giác $ABC$ cân.'
+    answer: '$\triangle ABC$ cân tại $A$'
+    solution: |
+      $\triangle AMB$ và $\triangle AMC$ vuông tại $M$, $MB = MC$, $AM$ chung.
+      Nên hai tam giác bằng nhau, suy ra $AB = AC$.
+
+  - id: g7-tgc-011
+    skillId: g7.tam-giac-can.chung-minh-tam-giac-can
+    level: hard
+    type: essay
+    target: dùng hai đoạn bằng nhau không phải cạnh của tam giác cần chứng minh
+    text: 'Cho $\triangle ABC$ cân tại $A$. Trên cạnh $AB$ lấy $D$, trên cạnh $AC$ lấy $E$ sao cho $AD = AE$. Gọi $O$ là giao điểm của $BE$ và $CD$. Chứng minh $\triangle OBC$ cân.'
+    answer: '$\triangle OBC$ cân tại $O$'
+    solution: |
+      $\triangle ABE = \triangle ACD$ (c.g.c) nên $\widehat{ABE} = \widehat{ACD}$.
+      $\widehat{OBC} = \widehat{ABC} - \widehat{ABE} = \widehat{ACB} - \widehat{ACD} = \widehat{OCB}$.
+      Vậy $\triangle OBC$ cân tại $O$.
+
+  - id: g7-tgc-012
+    skillId: g7.tam-giac-can.tam-giac-deu
+    level: hard
+    type: essay
+    text: 'Cho tam giác đều $ABC$. Trên tia đối của tia $CB$ lấy $D$ sao cho $CD = CB$. Tính $\widehat{ADB}$.'
+    answer: '$\widehat{ADB} = 30^\circ$'
+    solution: |
+      $CA = CD$ nên $\triangle ACD$ cân tại $C$.
+      $\widehat{ACD} = 180^\circ - 60^\circ = 120^\circ$ nên $\widehat{ADB} = 30^\circ$.

@@ -1,0 +1,225 @@
+# Đa thức một biến – lớp 7 (chủ đề trọng tâm).
+topicId: g7.da-thuc-mot-bien
+grade: 7
+questions:
+  - id: g7-dt-001
+    skillId: g7.da-thuc-mot-bien.thu-gon-sap-xep
+    level: easy
+    type: mcq
+    target: gộp các hạng tử khác lũy thừa của biến
+    text: "Thu gọn $P(x) = 3x^2 + 2x + x^2 - 5x$ được:"
+    choices: ["$x^2$", "$4x^4 - 3x^2$", "$4x^2 - 3x$", "$4x^2 + 7x$"]
+    answer: C
+    solution: "$(3 + 1)x^2 + (2 - 5)x = 4x^2 - 3x$."
+    distractors:
+      A: g7.da-thuc-mot-bien.err.cong-khac-luy-thua
+      B: null
+      D: g7.da-thuc-mot-bien.err.mat-dau-khi-sap-xep
+
+  - id: g7-dt-002
+    skillId: g7.da-thuc-mot-bien.bac-va-he-so
+    level: easy
+    type: mcq
+    target: lấy hệ số của hạng tử viết đầu làm hệ số cao nhất
+    text: "Hệ số cao nhất của $Q(x) = 4 - 7x^3 + 2x$ là:"
+    choices: ["$4$", "$-7$", "$3$", "$7$"]
+    answer: B
+    solution: "Hạng tử bậc cao nhất là $-7x^3$, hệ số $-7$."
+    distractors:
+      A: g7.da-thuc-mot-bien.err.he-so-dung-dau
+      C: null
+      D: g7.da-thuc-mot-bien.err.quen-dau-he-so
+
+  - id: g7-dt-003
+    skillId: g7.da-thuc-mot-bien.kiem-tra-nghiem
+    level: medium
+    type: mcq
+    target: sai dấu khi thay số âm vào đa thức
+    text: "Số nào sau đây là nghiệm của $P(x) = x^2 + 3x + 2$?"
+    choices: ["$-1$", "$1$", "$2$", "$6$"]
+    answer: A
+    solution: "$P(-1) = 1 - 3 + 2 = 0$."
+    distractors:
+      B: g7.da-thuc-mot-bien.err.sai-dau-khi-thay-so-am
+      C: null
+      D: g7.da-thuc-mot-bien.err.nghiem-la-gia-tri
+
+  - id: g7-dt-004
+    skillId: g7.da-thuc-mot-bien.cong-tru
+    level: medium
+    type: mcq
+    target: chỉ đổi dấu hạng tử đầu của đa thức bị trừ
+    text: "$(5x^2 - 2x + 1) - (3x^2 - 4x + 2)$ bằng:"
+    choices: ["$2x^2 - 6x + 3$", "$2x^2 + 2x - 1$", "$8x^2 - 6x + 3$", "$2x^2 - 2x - 1$"]
+    answer: B
+    solution: "$5x^2 - 2x + 1 - 3x^2 + 4x - 2 = 2x^2 + 2x - 1$."
+    distractors:
+      A: g7.da-thuc-mot-bien.err.chi-doi-dau-hang-tu-dau
+      C: null
+      D: null
+
+  - id: g7-dt-005
+    skillId: g7.da-thuc-mot-bien.nhan-da-thuc
+    level: hard
+    type: mcq
+    target: bỏ sót tích của một cặp hạng tử
+    text: "$(x - 3)(x + 5)$ bằng:"
+    choices: ["$x^2 - 15$", "$x^2 - 8x - 15$", "$x^2 + 2x - 15$", "$x^2 + 8x + 15$"]
+    answer: C
+    solution: "$x^2 + 5x - 3x - 15 = x^2 + 2x - 15$."
+    distractors:
+      A: g7.da-thuc-mot-bien.err.bo-sot-tich
+      B: g7.da-thuc-mot-bien.err.sai-dau-tich
+      D: null
+
+  - id: g7-dt-006
+    skillId: g7.da-thuc-mot-bien.chia-da-thuc
+    level: hard
+    type: mcq
+    target: chia số mũ thay vì trừ số mũ
+    text: "$(12x^6 - 8x^4) : 4x^2$ bằng:"
+    choices: ["$3x^3 - 2x^2$", "$8x^4 - 4x^2$", "$3x^4 - 4x^2$", "$3x^4 - 2x^2$"]
+    answer: D
+    solution: "$12x^6 : 4x^2 = 3x^4$; $8x^4 : 4x^2 = 2x^2$."
+    distractors: { A: g7.da-thuc-mot-bien.err.chia-so-mu, B: null, C: null }
+
+  - id: g7-dt-007
+    skillId: g7.da-thuc-mot-bien.thu-gon-sap-xep
+    level: easy
+    type: essay
+    target: đánh mất dấu của hạng tử khi sắp xếp
+    text: "Thu gọn rồi sắp xếp theo lũy thừa giảm dần: $A(x) = 2x - x^3 + 4 + 3x^3 - 5x$."
+    answer: "$A(x) = 2x^3 - 3x + 4$"
+    solution: "$(-1 + 3)x^3 + (2 - 5)x + 4 = 2x^3 - 3x + 4$."
+
+  - id: g7-dt-008
+    skillId: g7.da-thuc-mot-bien.bac-va-he-so
+    level: easy
+    type: essay
+    target: tìm bậc khi chưa thu gọn đa thức
+    text: "Cho $B(x) = x^4 + 2x^2 - x^4 + 3x - 1$. Tìm bậc, hệ số cao nhất và hệ số tự do."
+    answer: "Bậc $2$, hệ số cao nhất $2$, hệ số tự do $-1$"
+    solution: "$B(x) = 2x^2 + 3x - 1$ sau khi thu gọn."
+
+  - id: g7-dt-009
+    skillId: g7.da-thuc-mot-bien.kiem-tra-nghiem
+    level: medium
+    type: essay
+    target: nhầm nghiệm với giá trị đa thức
+    text: "Cho $C(x) = 2x - 6$. Tính $C(3)$ và $C(0)$. Số nào là nghiệm của $C(x)$?"
+    answer: "$C(3) = 0$, $C(0) = -6$; nghiệm là $x = 3$"
+    solution: "Nghiệm là giá trị của $x$ làm $C(x) = 0$, tức $x = 3$."
+
+  - id: g7-dt-010
+    skillId: g7.da-thuc-mot-bien.tim-nghiem
+    level: medium
+    type: essay
+    target: bỏ sót nghiệm âm của đa thức x bình trừ a
+    text: "Tìm nghiệm của: a) $D(x) = x^2 - 16$; b) $E(x) = x(x - 5)$."
+    answer: 'a) $x = \pm 4$; b) $x = 0$ hoặc $x = 5$'
+    solution: |
+      a) $x^2 = 16$ nên $x = 4$ hoặc $x = -4$.
+      b) Tích bằng $0$ khi $x = 0$ hoặc $x - 5 = 0$.
+
+  - id: g7-dt-011
+    skillId: g7.da-thuc-mot-bien.cong-tru
+    level: medium
+    type: essay
+    target: đặt tính cột dọc lệch hạng tử khác lũy thừa
+    text: "Cho $M(x) = x^3 - 2x + 5$, $N(x) = 4x^2 + x - 3$. Tính $M(x) + N(x)$."
+    answer: "$x^3 + 4x^2 - x + 2$"
+    solution: |
+      $x^3 + 4x^2 + (-2x + x) + (5 - 3) = x^3 + 4x^2 - x + 2$.
+
+  - id: g7-dt-012
+    skillId: g7.da-thuc-mot-bien.nhan-da-thuc
+    level: easy
+    type: essay
+    target: không cộng số mũ khi nhân hai lũy thừa của biến
+    text: 'Tính: $2x^2 \cdot (3x^3 - x + 4)$.'
+    answer: "$6x^5 - 2x^3 + 8x^2$"
+    solution: "Nhân $2x^2$ với từng hạng tử, cộng số mũ của $x$."
+
+  - id: g7-dt-013
+    skillId: g7.da-thuc-mot-bien.chia-da-thuc
+    level: medium
+    type: essay
+    target: trừ sai dấu ở từng bước chia
+    text: "Thực hiện phép chia $(x^2 + 5x + 6) : (x + 2)$."
+    answer: "$x + 3$"
+    solution: |
+      $x^2 : x = x$, trừ $x^2 + 2x$ còn $3x + 6$.
+      $3x : x = 3$, trừ $3x + 6$ còn $0$. Thương là $x + 3$.
+
+  - id: g7-dt-014
+    skillId: g7.da-thuc-mot-bien.chia-da-thuc
+    level: hard
+    type: essay
+    target: không chừa chỗ cho hạng tử khuyết khi đặt phép chia
+    text: "Tìm thương và dư trong phép chia $(x^3 - 1) : (x - 2)$."
+    answer: "Thương $x^2 + 2x + 4$, dư $7$"
+    solution: |
+      Viết $x^3 + 0x^2 + 0x - 1$ rồi chia lần lượt cho $x - 2$.
+      Thương $x^2 + 2x + 4$, dư $7$.
+
+  - id: g7-dt-015
+    skillId: g7.da-thuc-mot-bien.tim-nghiem
+    level: hard
+    type: essay
+    target: cho rằng đa thức nào cũng có nghiệm
+    text: "Chứng tỏ đa thức $F(x) = 2x^2 + 3$ không có nghiệm."
+    answer: "$F(x)$ không có nghiệm"
+    solution: '$2x^2 \ge 0$ với mọi $x$ nên $F(x) \ge 3 > 0$, không bao giờ bằng $0$.'
+
+  - id: g7-dt-016
+    skillId: g7.da-thuc-mot-bien.tim-nghiem
+    level: easy
+    type: mcq
+    target: chuyển vế sai dấu khi tìm nghiệm
+    text: "Nghiệm của $G(x) = 3x + 12$ là:"
+    choices: ["$x = -4$", "$x = 4$", "$x = -9$", "$x = 15$"]
+    answer: A
+    solution: "$3x + 12 = 0$ khi $3x = -12$, $x = -4$."
+    distractors: { B: g7.da-thuc-mot-bien.err.chuyen-ve-sai-dau, C: null, D: null }
+
+  - id: g7-dt-017
+    skillId: g7.da-thuc-mot-bien.cong-tru
+    level: hard
+    type: essay
+    target: chỉ đổi dấu hạng tử đầu của đa thức bị trừ
+    text: "Tìm đa thức $H(x)$ biết $H(x) + (x^2 - 3x + 2) = 2x^2 + x - 5$."
+    answer: "$H(x) = x^2 + 4x - 7$"
+    solution: "$H(x) = 2x^2 + x - 5 - x^2 + 3x - 2 = x^2 + 4x - 7$."
+
+  - id: g7-dt-018
+    skillId: g7.da-thuc-mot-bien.nhan-da-thuc
+    level: hard
+    type: essay
+    target: sai dấu khi nhân hai hạng tử âm
+    text: "Thực hiện phép nhân: $(2x - 1)(x^2 - x + 3)$."
+    answer: "$2x^3 - 3x^2 + 7x - 3$"
+    solution: |
+      $2x^3 - 2x^2 + 6x - x^2 + x - 3$
+      $= 2x^3 - 3x^2 + 7x - 3$.
+
+  - id: g7-dt-019
+    skillId: g7.da-thuc-mot-bien.thu-gon-sap-xep
+    level: hard
+    type: mcq
+    target: gộp các hạng tử khác lũy thừa
+    text: "Sau khi thu gọn, đa thức $5x^3 - x + 2x^3 + 4x - 7x^3$ bằng:"
+    choices: ["$3x$", "$-3x$", "$14x^3 + 3x$", "$3x^4$"]
+    answer: A
+    solution: "$x^3$: $5 + 2 - 7 = 0$; $x$: $-1 + 4 = 3$."
+    distractors: { B: null, C: null, D: g7.da-thuc-mot-bien.err.cong-khac-luy-thua }
+
+  - id: g7-dt-020
+    skillId: g7.da-thuc-mot-bien.bac-va-he-so
+    level: medium
+    type: mcq
+    target: tìm bậc khi chưa thu gọn đa thức
+    text: "Bậc của đa thức $2x^5 - x^3 - 2x^5 + 8x$ là:"
+    choices: ["$5$", "$8$", "$1$", "$3$"]
+    answer: D
+    solution: "Thu gọn được $-x^3 + 8x$, bậc $3$."
+    distractors: { A: g7.da-thuc-mot-bien.err.tim-bac-khi-chua-thu-gon, B: null, C: null }

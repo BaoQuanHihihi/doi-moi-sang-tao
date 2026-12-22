@@ -1,0 +1,163 @@
+# Số thực – lớp 7.
+topicId: g7.so-thuc
+grade: 7
+questions:
+  - id: g7-st-001
+    skillId: g7.so-thuc.can-bac-hai-so-hoc
+    level: easy
+    type: mcq
+    target: cho rằng căn bậc hai số học có thể âm
+    text: '$\sqrt{81}$ bằng:'
+    choices: ["$-9$", "$40{,}5$", '$\pm 9$', "$9$"]
+    answer: D
+    solution: 'Căn bậc hai số học không âm: $\sqrt{81} = 9$ vì $9^2 = 81$.'
+    distractors:
+      A: g7.so-thuc.err.can-co-gia-tri-am
+      B: g7.so-thuc.err.chia-doi-thay-khai-can
+      C: g7.so-thuc.err.can-co-gia-tri-am
+
+  - id: g7-st-002
+    skillId: g7.so-thuc.gia-tri-tuyet-doi
+    level: easy
+    type: mcq
+    target: cho rằng giá trị tuyệt đối của số âm là số âm
+    text: "Giá trị của $|-4{,}5|$ là:"
+    choices: ["$-4{,}5$", "$0$", "$4{,}5$", "$-5$"]
+    answer: C
+    solution: "Số âm có giá trị tuyệt đối là số đối của nó: $4{,}5$."
+    distractors: { A: g7.so-thuc.err.tri-tuyet-doi-am, B: null, D: null }
+
+  - id: g7-st-003
+    skillId: g7.so-thuc.nhan-biet-so-vo-ti
+    level: medium
+    type: mcq
+    target: cho rằng mọi số có dấu căn đều là số vô tỉ
+    text: "Số nào sau đây là số vô tỉ?"
+    choices: ['$\sqrt{16}$', "$0{,}(3)$", '$\sqrt{5}$', '$\frac{22}{7}$']
+    answer: C
+    solution: '$\sqrt{5}$ viết được dưới dạng thập phân vô hạn không tuần hoàn.'
+    distractors:
+      A: g7.so-thuc.err.co-can-la-vo-ti
+      B: g7.so-thuc.err.vo-han-la-vo-ti
+      D: null
+
+  - id: g7-st-004
+    skillId: g7.so-thuc.thap-phan-vo-han-tuan-hoan
+    level: medium
+    type: mcq
+    target: lấy cả phần không lặp vào chu kì
+    text: 'Phân số $\frac{5}{6}$ viết dưới dạng số thập phân gọn là:'
+    choices: ["$0{,}(83)$", "$0{,}8(3)$", "$0{,}83$", "$0{,}(8)$"]
+    answer: B
+    solution: '$5 : 6 = 0{,}8333\ldots$, chỉ chữ số $3$ lặp lại nên viết $0{,}8(3)$.'
+    distractors:
+      A: g7.so-thuc.err.sai-chu-ki
+      C: g7.so-thuc.err.viet-thanh-huu-han
+      D: null
+
+  - id: g7-st-005
+    skillId: g7.so-thuc.so-sanh-so-thuc
+    level: hard
+    type: mcq
+    target: so sánh số dưới dấu căn với số không có căn
+    text: 'Số nào nhỏ nhất trong các số $\sqrt{10}$; $3$; $\pi$; $3{,}2$?'
+    choices: ["$3$", '$\sqrt{10}$', '$\pi$', "$3{,}2$"]
+    answer: A
+    solution: '$\sqrt{10} \approx 3{,}16$, $\pi \approx 3{,}14$ nên $3$ nhỏ nhất.'
+    distractors: { B: g7.so-thuc.err.so-so-duoi-can, C: null, D: null }
+
+  - id: g7-st-006
+    skillId: g7.so-thuc.lam-tron-theo-do-chinh-xac
+    level: hard
+    type: mcq
+    target: hiểu độ chính xác là hàng cần làm tròn
+    text: "Làm tròn số $2{,}71828$ với độ chính xác $0{,}005$ ta được:"
+    choices: ["$2{,}718$", "$2{,}7$", "$2{,}71$", "$2{,}72$"]
+    answer: D
+    solution: "Độ chính xác $0{,}005$ ứng với làm tròn đến hàng phần trăm: $2{,}72$."
+    distractors:
+      A: g7.so-thuc.err.hieu-sai-do-chinh-xac
+      B: null
+      C: g7.so-thuc.err.lam-tron-xuong-sai
+
+  - id: g7-st-007
+    skillId: g7.so-thuc.thap-phan-vo-han-tuan-hoan
+    level: easy
+    type: essay
+    target: viết số thập phân vô hạn tuần hoàn thành số hữu hạn
+    text: 'Viết $\frac{2}{9}$ và $\frac{7}{11}$ dưới dạng số thập phân, chỉ ra chu kì.'
+    answer: '$\frac{2}{9} = 0{,}(2)$, chu kì $2$; $\frac{7}{11} = 0{,}(63)$, chu kì $63$'
+    solution: |
+      $2 : 9 = 0{,}222\ldots$
+      $7 : 11 = 0{,}6363\ldots$
+
+  - id: g7-st-008
+    skillId: g7.so-thuc.can-bac-hai-so-hoc
+    level: easy
+    type: essay
+    target: chia đôi thay vì khai căn
+    text: 'Tính: $\sqrt{49} + \sqrt{0{,}25} - \sqrt{\frac{9}{16}}$.'
+    answer: "$6{,}75$"
+    solution: '$7 + 0{,}5 - \frac{3}{4} = 7{,}5 - 0{,}75 = 6{,}75$.'
+
+  - id: g7-st-009
+    skillId: g7.so-thuc.gia-tri-tuyet-doi
+    level: medium
+    type: essay
+    target: bỏ sót giá trị âm khi tìm x
+    text: "Tìm $x$, biết: a) $|x| = 7$; b) $|x| = -3$; c) $|x - 1| = 0$."
+    answer: 'a) $x = \pm 7$; b) không có $x$; c) $x = 1$'
+    solution: |
+      a) $x = 7$ hoặc $x = -7$.
+      b) Giá trị tuyệt đối không âm nên không có $x$.
+      c) $x - 1 = 0$ nên $x = 1$.
+
+  - id: g7-st-010
+    skillId: g7.so-thuc.lam-tron-theo-do-chinh-xac
+    level: medium
+    type: essay
+    target: làm tròn xuống khi chữ số bỏ đi từ 5 trở lên
+    text: 'Một mảnh vườn hình vuông cạnh $\sqrt{20}$ m. Biết $\sqrt{20} \approx 4{,}4721$. Làm tròn độ dài cạnh với độ chính xác $0{,}05$.'
+    answer: "$4{,}5$ m"
+    solution: 'Độ chính xác $0{,}05$ ứng với hàng phần mười: $4{,}4721 \approx 4{,}5$.'
+
+  - id: g7-st-011
+    skillId: g7.so-thuc.so-sanh-so-thuc
+    level: medium
+    type: essay
+    target: so sánh hai số thực âm như hai số dương
+    text: 'So sánh $-\sqrt{2}$ và $-1{,}5$.'
+    answer: '$-\sqrt{2} > -1{,}5$'
+    solution: '$\sqrt{2} \approx 1{,}414 < 1{,}5$ nên $-\sqrt{2} > -1{,}5$.'
+
+  - id: g7-st-012
+    skillId: g7.so-thuc.nhan-biet-so-vo-ti
+    level: hard
+    type: essay
+    target: cho rằng số thập phân vô hạn nào cũng vô tỉ
+    text: 'Trong các số $0{,}(12)$; $\sqrt{36}$; $\sqrt{3}$; $1{,}010010001\ldots$; $-5$, số nào là số vô tỉ, số nào là số hữu tỉ?'
+    answer: 'Vô tỉ: $\sqrt{3}$; $1{,}010010001\ldots$. Hữu tỉ: $0{,}(12)$; $\sqrt{36}$; $-5$'
+    solution: |
+      $0{,}(12)$ tuần hoàn và $\sqrt{36} = 6$ là số hữu tỉ.
+      $\sqrt{3}$ và $1{,}010010001\ldots$ (quy luật thêm chữ số $0$) không tuần hoàn nên vô tỉ.
+
+  - id: g7-st-013
+    skillId: g7.so-thuc.gia-tri-tuyet-doi
+    level: hard
+    type: essay
+    target: vẫn tìm ra x khi giá trị tuyệt đối bằng số âm
+    text: 'Tính giá trị của $P = |-2{,}5| + |\sqrt{3} - 2| + \sqrt{3}$.'
+    answer: "$4{,}5$"
+    solution: |
+      $\sqrt{3} < 2$ nên $|\sqrt{3} - 2| = 2 - \sqrt{3}$.
+      $P = 2{,}5 + 2 - \sqrt{3} + \sqrt{3} = 4{,}5$.
+
+  - id: g7-st-014
+    skillId: g7.so-thuc.thap-phan-vo-han-tuan-hoan
+    level: hard
+    type: mcq
+    text: 'Chữ số thứ $20$ sau dấu phẩy của $\frac{1}{7} = 0{,}(142857)$ là:'
+    choices: ["$2$", "$1$", "$4$", "$8$"]
+    answer: C
+    solution: 'Chu kì gồm $6$ chữ số; $20 = 6 \cdot 3 + 2$ nên đó là chữ số thứ hai, $4$.'
+    distractors: { A: null, B: null, D: null }

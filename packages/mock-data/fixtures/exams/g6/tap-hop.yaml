@@ -1,0 +1,150 @@
+# Tập hợp – lớp 6.
+topicId: g6.tap-hop
+grade: 6
+questions:
+  - id: g6-th-001
+    skillId: g6.tap-hop.ki-hieu-thuoc
+    level: easy
+    type: mcq
+    target: viết ngược kí hiệu thuộc và không thuộc
+    text: 'Cho tập hợp $A = \{2; 4; 6; 8\}$. Khẳng định nào sau đây đúng?'
+    choices: ['$5 \in A$', '$6 \in A$', '$4 \notin A$', '$\{2\} \in A$']
+    answer: B
+    solution: '$6$ là một phần tử của $A$ nên $6 \in A$.'
+    distractors:
+      { A: null, C: g6.tap-hop.err.nham-ki-hieu-thuoc, D: g6.tap-hop.err.dat-phan-tu-trong-ngoac }
+
+  - id: g6-th-002
+    skillId: g6.tap-hop.liet-ke-phan-tu
+    level: easy
+    type: mcq
+    text: "Tập hợp $M$ các số tự nhiên lớn hơn $5$ và nhỏ hơn $10$, viết bằng cách liệt kê, là:"
+    choices:
+      ['$\{5; 6; 7; 8; 9; 10\}$', '$\{6; 7; 8; 9; 10\}$', '$\{6; 7; 8; 9\}$', '$\{5; 6; 7; 8; 9\}$']
+    answer: C
+    solution: 'Không lấy $5$ và $10$ nên $M = \{6; 7; 8; 9\}$.'
+    distractors:
+      A: g6.tap-hop.err.nham-dau-mut
+      B: g6.tap-hop.err.nham-dau-mut
+      D: g6.tap-hop.err.nham-dau-mut
+
+  - id: g6-th-003
+    skillId: g6.tap-hop.tinh-chat-dac-trung
+    level: medium
+    type: mcq
+    target: thiếu điều kiện giới hạn khi nêu tính chất đặc trưng
+    text: 'Cho $P = \{0; 2; 4; 6; 8\}$. Cách viết nào chỉ ra đúng tính chất đặc trưng của $P$?'
+    choices:
+      - '$P = \{x \mid x$ là số tự nhiên chẵn$\}$'
+      - '$P = \{x \mid x$ là số tự nhiên chẵn, $x < 10\}$'
+      - '$P = \{x \mid x$ là số tự nhiên chẵn, $x < 8\}$'
+      - '$P = \{x \mid x$ là số tự nhiên, $x < 10\}$'
+    answer: B
+    solution: "$P$ gồm các số tự nhiên chẵn nhỏ hơn $10$."
+    distractors:
+      A: g6.tap-hop.err.thieu-dieu-kien-gioi-han
+      C: g6.tap-hop.err.sai-dieu-kien-chan-tren
+      D: null
+
+  - id: g6-th-004
+    skillId: g6.tap-hop.dem-phan-tu
+    level: medium
+    type: mcq
+    target: quên cộng 1 khi đếm số phần tử
+    text: 'Tập hợp $B = \{x \in \mathbb{N} \mid 12 \le x \le 47\}$ có bao nhiêu phần tử?'
+    choices: ["$35$", "$47$", "$34$", "$36$"]
+    answer: D
+    solution: "Số phần tử là $47 - 12 + 1 = 36$."
+    distractors: { A: g6.tap-hop.err.quen-cong-mot, B: null, C: null }
+
+  - id: g6-th-005
+    skillId: g6.tap-hop.dem-phan-tu
+    level: hard
+    type: mcq
+    target: đếm dãy số cách đều mà không chia cho khoảng cách
+    text: 'Số phần tử của tập hợp $C = \{10; 13; 16; \ldots; 97\}$ là:'
+    choices: ["$30$", "$88$", "$29$", "$87$"]
+    answer: A
+    solution: "Hai số liên tiếp hơn kém nhau $3$ nên số phần tử là $(97 - 10) : 3 + 1 = 30$."
+    distractors:
+      B: g6.tap-hop.err.dem-cach-deu-sai
+      C: g6.tap-hop.err.quen-cong-mot
+      D: g6.tap-hop.err.dem-cach-deu-sai
+
+  - id: g6-th-006
+    skillId: g6.tap-hop.liet-ke-phan-tu
+    level: hard
+    type: mcq
+    target: quên số 0 khi liệt kê số tự nhiên
+    text: 'Tập hợp các số tự nhiên $x$ thỏa mãn $x + 3 \le 6$ là:'
+    choices: ['$\{1; 2; 3\}$', '$\{0; 1; 2\}$', '$\{0; 1; 2; 3; 4; 5; 6\}$', '$\{0; 1; 2; 3\}$']
+    answer: D
+    solution: '$x + 3 \le 6$ khi $x \le 3$; $x$ là số tự nhiên nên $x \in \{0; 1; 2; 3\}$.'
+    distractors:
+      A: g6.tap-hop.err.nham-n-va-n-sao
+      B: g6.tap-hop.err.nham-dau-mut
+      C: null
+
+  - id: g6-th-007
+    skillId: g6.tap-hop.ki-hieu-thuoc
+    level: easy
+    type: essay
+    text: |
+      Giỏ trái cây nhà Lan được ghi thành tập hợp $T = \{$cam; xoài; ổi; mận$\}$.
+      Điền kí hiệu $\in$ hoặc $\notin$ vào chỗ trống:
+      a) cam $\ldots\ T$; b) nho $\ldots\ T$; c) ổi $\ldots\ T$.
+    answer: 'a) $\in$; b) $\notin$; c) $\in$'
+    solution: 'Cam và ổi có trong $T$ nên dùng $\in$; nho không có trong $T$ nên dùng $\notin$.'
+
+  - id: g6-th-008
+    skillId: g6.tap-hop.liet-ke-phan-tu
+    level: easy
+    type: essay
+    target: viết một phần tử nhiều lần
+    text: 'Viết tập hợp $D$ gồm các chữ số có mặt trong số $2\,025$.'
+    answer: '$D = \{0; 2; 5\}$'
+    solution: 'Số $2\,025$ có các chữ số $2; 0; 2; 5$. Mỗi phần tử chỉ viết một lần nên $D = \{0; 2; 5\}$.'
+
+  - id: g6-th-009
+    skillId: g6.tap-hop.liet-ke-phan-tu
+    level: medium
+    type: essay
+    target: nhầm tập hợp N với N*
+    text: |
+      Viết mỗi tập hợp sau bằng cách liệt kê các phần tử:
+      a) $E = \{x \in \mathbb{N} \mid x < 6\}$
+      b) $F = \{x \in \mathbb{N}^* \mid x < 6\}$
+    answer: 'a) $E = \{0; 1; 2; 3; 4; 5\}$; b) $F = \{1; 2; 3; 4; 5\}$'
+    solution: |
+      a) $\mathbb{N}$ có số $0$ nên $E = \{0; 1; 2; 3; 4; 5\}$.
+      b) $\mathbb{N}^*$ không có số $0$ nên $F = \{1; 2; 3; 4; 5\}$.
+
+  - id: g6-th-010
+    skillId: g6.tap-hop.tinh-chat-dac-trung
+    level: medium
+    type: essay
+    text: 'Viết tập hợp $Q = \{1; 3; 5; 7; 9; 11\}$ bằng cách chỉ ra tính chất đặc trưng cho các phần tử.'
+    answer: '$Q = \{x \mid x $ là số tự nhiên lẻ, $x \le 11\}$'
+    solution: "Các phần tử đều là số tự nhiên lẻ và không vượt quá $11$."
+
+  - id: g6-th-011
+    skillId: g6.tap-hop.dem-phan-tu
+    level: hard
+    type: essay
+    text: 'Một dãy ghế trong rạp chiếu phim được đánh các số lẻ liên tiếp $1; 3; 5; \ldots; 39$. Hỏi dãy đó có bao nhiêu ghế?'
+    answer: "$20$ ghế"
+    solution: "Hai số ghế liên tiếp hơn kém nhau $2$ nên số ghế là $(39 - 1) : 2 + 1 = 20$."
+
+  - id: g6-th-012
+    skillId: g6.tap-hop.tinh-chat-dac-trung
+    level: hard
+    type: essay
+    target: thiếu điều kiện giới hạn khi nêu tính chất đặc trưng
+    text: |
+      Cho $H = \{0; 5; 10; 15; \ldots; 100\}$.
+      a) Viết $H$ bằng cách chỉ ra tính chất đặc trưng.
+      b) $H$ có bao nhiêu phần tử?
+    answer: 'a) $H = \{x \in \mathbb{N} \mid x \vdots 5, x \le 100\}$; b) $21$ phần tử'
+    solution: |
+      a) Các phần tử là số tự nhiên chia hết cho $5$, không quá $100$.
+      b) Số phần tử là $(100 - 0) : 5 + 1 = 21$.

@@ -24,13 +24,27 @@ const LEVELS = ['easy', 'medium', 'hard'] as const
 const SLOT_MAX = 2
 const COMBOS = 20
 
+// Kho con cố định của chủ đề test (đúng SLOT_MAX câu mỗi loại × mức), không phụ thuộc cỡ kho mẫu.
+const SMALL_POOL = TYPES.flatMap((type) =>
+  LEVELS.flatMap((level) =>
+    data.questions
+      .filter((q) => q.topicId === TOPIC && q.type === type && q.level === level)
+      .slice(0, SLOT_MAX),
+  ),
+)
+const smallAi = createMockProvider({
+  latencyMs: 0,
+  data: { ...data, questions: SMALL_POOL },
+  now: () => NOW,
+})
+
 function fixture(id: string): MockQuestion {
   const question = data.questionById.get(id)
   if (!question) throw new Error(`Thiếu câu mẫu ${id}`)
   return question
 }
 
-/** Cơ cấu ngẫu nhiên trong sức chứa của kho mẫu (2 câu mỗi loại × mức), tổng ≥ 3. */
+/** Cơ cấu ngẫu nhiên trong sức chứa của kho con (2 câu mỗi loại × mức), tổng ≥ 3. */
 function randomMix(rng: () => number): Mix {
   for (;;) {
     const slot = () => Math.floor(rng() * (SLOT_MAX + 1))
@@ -59,14 +73,14 @@ describe('mock: soạn đề với 20 tổ hợp yêu cầu ngẫu nhiên', () =
     mix: randomMix(rng),
     kind: rng() < 0.3 ? ('diagnostic' as const) : ('practice' as const),
     studentId: `hs-${Math.floor(rng() * 1000)}`,
-    recent: [...data.questions]
+    recent: [...SMALL_POOL]
       .filter(() => rng() < 0.3)
       .map((q) => ({ sourceId: q.id, text: q.text })),
     focusText: rng() < 0.5 ? 'so sánh lũy thừa' : undefined,
   }))
 
   it.each(cases)('tổ hợp $index: đúng cơ cấu, đúng kỹ năng, không trùng câu', async (testCase) => {
-    const result = await ai.generateExam(
+    const result = await smallAi.generateExam(
       examRequest({
         studentId: testCase.studentId,
         kind: testCase.kind,
@@ -121,7 +135,7 @@ describe('mock: soạn đề', () => {
       mcq: { easy: 3, medium: 0, hard: 0 },
       essay: { easy: 0, medium: 0, hard: 0 },
     }
-    const result = await ai.generateExam(examRequest({ mix }), { deep: false })
+    const result = await smallAi.generateExam(examRequest({ mix }), { deep: false })
     expect(result.output.questions).toHaveLength(2)
     expect(result.missing).toBe(1)
   })

@@ -1,0 +1,142 @@
+# Làm quen với biến cố và xác suất của biến cố – lớp 7.
+topicId: g7.bien-co-xac-suat
+grade: 7
+questions:
+  - id: g7-bc-001
+    skillId: g7.bien-co-xac-suat.phan-loai-bien-co
+    level: easy
+    type: mcq
+    target: xếp biến cố chắc chắn vào loại ngẫu nhiên
+    text: "Gieo một con xúc xắc. Biến cố “Số chấm xuất hiện nhỏ hơn $7$” là biến cố:"
+    choices: ["ngẫu nhiên", "không thể", "khó xảy ra", "chắc chắn"]
+    answer: D
+    solution: "Mọi mặt đều ghi số từ $1$ đến $6$, nhỏ hơn $7$."
+    distractors:
+      A: g7.bien-co-xac-suat.err.chac-chan-thanh-ngau-nhien
+      B: null
+      C: null
+
+  - id: g7-bc-002
+    skillId: g7.bien-co-xac-suat.xac-suat-chac-chan-khong-the
+    level: easy
+    type: mcq
+    target: ghi xác suất biến cố chắc chắn bằng 100
+    text: "Xác suất của một biến cố chắc chắn bằng:"
+    choices: ["$100$", "$0$", "$1$", '$\frac{1}{2}$']
+    answer: C
+    solution: 'Biến cố chắc chắn có xác suất $1$ (tức $100\%$).'
+    distractors:
+      A: g7.bien-co-xac-suat.err.ghi-xac-suat-bang-100
+      B: null
+      D: null
+
+  - id: g7-bc-003
+    skillId: g7.bien-co-xac-suat.bien-co-dong-kha-nang
+    level: medium
+    type: mcq
+    target: cho rằng chỉ có xảy ra hoặc không nên xác suất 1/2
+    text: "Một hộp có $8$ thẻ đánh số từ $1$ đến $8$. Rút ngẫu nhiên một thẻ. Xác suất rút được thẻ số $5$ là:"
+    choices: ['$\frac{1}{8}$', '$\frac{5}{8}$', '$\frac{1}{2}$', '$\frac{1}{5}$']
+    answer: A
+    solution: 'Tám kết quả đồng khả năng nên xác suất là $\frac{1}{8}$.'
+    distractors:
+      B: null
+      C: g7.bien-co-xac-suat.err.hai-kha-nang-duoc-khong
+      D: null
+
+  - id: g7-bc-004
+    skillId: g7.bien-co-xac-suat.so-sanh-kha-nang
+    level: medium
+    type: mcq
+    target: cho rằng màu ít bi hơn thì dễ lấy được hơn
+    text: "Túi có $7$ bi đỏ, $3$ bi xanh, $5$ bi vàng. Lấy ngẫu nhiên một viên. Biến cố nào dễ xảy ra nhất?"
+    choices: ["Lấy được bi đỏ", "Lấy được bi xanh", "Lấy được bi vàng", "Ba biến cố như nhau"]
+    answer: A
+    solution: "Bi đỏ nhiều nhất nên khả năng lấy được cao nhất."
+    distractors:
+      B: g7.bien-co-xac-suat.err.it-hon-de-lay-hon
+      C: null
+      D: g7.bien-co-xac-suat.err.ngau-nhien-la-ngang-nhau
+
+  - id: g7-bc-005
+    skillId: g7.bien-co-xac-suat.bien-co-dong-kha-nang
+    level: hard
+    type: mcq
+    target: dùng 1/k khi các khả năng không ngang nhau
+    text: "Vòng quay chia thành ba phần: phần đỏ chiếm nửa vòng, phần xanh và phần vàng mỗi phần chiếm một phần tư. Quay một lần, xác suất kim dừng ở phần đỏ là:"
+    choices: ['$\frac{1}{3}$', '$\frac{2}{3}$', '$\frac{1}{4}$', '$\frac{1}{2}$']
+    answer: D
+    solution: 'Phần đỏ chiếm nửa vòng nên xác suất $\frac{1}{2}$.'
+    distractors:
+      A: g7.bien-co-xac-suat.err.khong-dong-kha-nang
+      B: null
+      C: null
+
+  - id: g7-bc-006
+    skillId: g7.bien-co-xac-suat.phan-loai-bien-co
+    level: hard
+    type: mcq
+    target: cho rằng biến cố khó xảy ra là biến cố không thể
+    text: "Trong một túi có $99$ bi trắng và $1$ bi đen. Biến cố “lấy được bi đen” là:"
+    choices:
+      ["biến cố không thể", "biến cố ngẫu nhiên", "biến cố chắc chắn", "biến cố không xảy ra"]
+    answer: B
+    solution: "Vẫn có $1$ bi đen nên có thể lấy được, dù ít."
+    distractors:
+      A: g7.bien-co-xac-suat.err.kho-xay-ra-la-khong-the
+      C: null
+      D: g7.bien-co-xac-suat.err.kho-xay-ra-la-khong-the
+
+  - id: g7-bc-007
+    skillId: g7.bien-co-xac-suat.phan-loai-bien-co
+    level: easy
+    type: essay
+    target: xếp biến cố chắc chắn vào loại ngẫu nhiên
+    text: "Xếp các biến cố sau vào loại chắc chắn, không thể, ngẫu nhiên: a) Ngày mai trời mưa; b) Trong $8$ người có hai người sinh cùng một thứ trong tuần; c) Số $2$ chia hết cho $5$."
+    answer: "a) ngẫu nhiên; b) chắc chắn; c) không thể"
+    solution: |
+      a) Không biết trước; b) tuần có $7$ ngày, $8$ người chắc chắn có hai người trùng; c) $2$ không chia hết cho $5$.
+
+  - id: g7-bc-008
+    skillId: g7.bien-co-xac-suat.xac-suat-chac-chan-khong-the
+    level: easy
+    type: essay
+    target: cho xác suất âm khi biến cố không thể
+    text: "Gieo xúc xắc. Tính xác suất của biến cố “xuất hiện mặt $7$ chấm” và biến cố “xuất hiện mặt có số chấm lớn hơn $0$”."
+    answer: "$0$ và $1$"
+    solution: "Mặt $7$ không thể xuất hiện; mọi mặt đều lớn hơn $0$."
+
+  - id: g7-bc-009
+    skillId: g7.bien-co-xac-suat.bien-co-dong-kha-nang
+    level: medium
+    type: essay
+    target: cho rằng chỉ có hai khả năng nên xác suất 1/2
+    text: "Bạn Thảo có $6$ chiếc bút giống nhau về hình dáng, chỉ $1$ bút còn mực. Lấy ngẫu nhiên $1$ bút, tính xác suất lấy được bút còn mực."
+    answer: '$\frac{1}{6}$'
+    solution: 'Sáu chiếc bút đồng khả năng được lấy nên xác suất là $\frac{1}{6}$.'
+
+  - id: g7-bc-010
+    skillId: g7.bien-co-xac-suat.so-sanh-kha-nang
+    level: medium
+    type: essay
+    target: cho rằng các biến cố ngẫu nhiên đều có khả năng như nhau
+    text: "Một lớp có $25$ nữ và $15$ nam. Gọi ngẫu nhiên một bạn lên bảng. Biến cố “gọi bạn nữ” hay “gọi bạn nam” dễ xảy ra hơn? Vì sao?"
+    answer: "Gọi bạn nữ dễ xảy ra hơn"
+    solution: "Số bạn nữ ($25$) nhiều hơn số bạn nam ($15$)."
+
+  - id: g7-bc-011
+    skillId: g7.bien-co-xac-suat.xac-suat-chac-chan-khong-the
+    level: hard
+    type: essay
+    text: "Trong một hộp chỉ có các thẻ ghi số chẵn từ $2$ đến $20$. Rút một thẻ. Tính xác suất của “rút được số lẻ” và “rút được số chia hết cho $2$”."
+    answer: "$0$ và $1$"
+    solution: "Không có thẻ lẻ (biến cố không thể); mọi thẻ đều chẵn (chắc chắn)."
+
+  - id: g7-bc-012
+    skillId: g7.bien-co-xac-suat.so-sanh-kha-nang
+    level: hard
+    type: essay
+    target: cho rằng màu ít bi hơn dễ lấy hơn
+    text: "Hộp A có $3$ bi đỏ trong $5$ bi, hộp B có $4$ bi đỏ trong $8$ bi. Lấy một viên từ mỗi hộp, hộp nào dễ lấy được bi đỏ hơn?"
+    answer: "Hộp A"
+    solution: 'Tỉ lệ bi đỏ: A là $\frac{3}{5} = 60\%$, B là $\frac{4}{8} = 50\%$.'

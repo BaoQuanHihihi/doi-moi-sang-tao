@@ -1,0 +1,154 @@
+# Biểu đồ đoạn thẳng – lớp 7.
+topicId: g7.bieu-do-doan-thang
+grade: 7
+questions:
+  - id: g7-doan-001
+    skillId: g7.bieu-do-doan-thang.doc-gia-tri
+    level: easy
+    type: mcq
+    target: đọc nhầm trục ngang với trục đứng
+    text: 'Biểu đồ đoạn thẳng cho nhiệt độ: $6$ giờ: $22^\circ\mathrm{C}$; $9$ giờ: $26^\circ\mathrm{C}$; $12$ giờ: $31^\circ\mathrm{C}$; $15$ giờ: $29^\circ\mathrm{C}$. Nhiệt độ cao nhất đo được vào lúc:'
+    choices: ["$31$ giờ", "$15$ giờ", "$12$ giờ", "$9$ giờ"]
+    answer: C
+    solution: 'Giá trị lớn nhất $31^\circ\mathrm{C}$ tại mốc $12$ giờ.'
+    distractors: { A: g7.bieu-do-doan-thang.err.doc-nham-truc, B: null, D: null }
+
+  - id: g7-doan-002
+    skillId: g7.bieu-do-doan-thang.chon-va-ve-bieu-do
+    level: easy
+    type: mcq
+    target: chọn biểu đồ quạt cho dữ liệu theo thời gian
+    text: "Để thể hiện sự thay đổi chiều cao của một cây qua các tháng, nên dùng:"
+    choices:
+      [
+        "Biểu đồ hình quạt tròn",
+        "Biểu đồ đoạn thẳng",
+        "Biểu đồ tranh một biểu tượng",
+        "Bảng chữ cái",
+      ]
+    answer: B
+    solution: "Dữ liệu theo thời gian phù hợp với biểu đồ đoạn thẳng."
+    distractors: { A: g7.bieu-do-doan-thang.err.chon-sai-loai-bieu-do, C: null, D: null }
+
+  - id: g7-doan-003
+    skillId: g7.bieu-do-doan-thang.xu-huong
+    level: medium
+    type: mcq
+    target: cho rằng mốc giá trị lớn nhất là chỗ tăng nhiều nhất
+    text: "Số sách bán được: T1: $40$; T2: $70$; T3: $80$; T4: $95$. Tháng nào tăng nhiều nhất so với tháng trước?"
+    choices: ["T4", "T1", "T3", "T2"]
+    answer: D
+    solution: "Mức tăng: T2 là $30$, T3 là $10$, T4 là $15$."
+    distractors: { A: g7.bieu-do-doan-thang.err.gia-tri-lon-la-tang-nhanh, B: null, C: null }
+
+  - id: g7-doan-004
+    skillId: g7.bieu-do-doan-thang.tinh-toan-tu-bieu-do
+    level: medium
+    type: mcq
+    target: lấy giá trị mới làm mức tăng
+    text: 'Giá một kg rau: tuần 1 là $16\,000$ đồng, tuần 2 là $20\,000$ đồng. Giá tăng bao nhiêu phần trăm?'
+    choices: ['$25\%$', '$20\%$', '$125\%$', '$4\%$']
+    answer: A
+    solution: '$\frac{20\,000 - 16\,000}{16\,000} \cdot 100\% = 25\%$.'
+    distractors:
+      B: g7.bieu-do-doan-thang.err.sai-goc-so-sanh
+      C: g7.bieu-do-doan-thang.err.lay-gia-tri-moi-lam-muc-tang
+      D: null
+
+  - id: g7-doan-005
+    skillId: g7.bieu-do-doan-thang.xu-huong
+    level: hard
+    type: mcq
+    target: chỉ so điểm đầu và điểm cuối để kết luận luôn tăng
+    text: "Số khách tham quan: T1: $100$; T2: $150$; T3: $120$; T4: $180$. Nhận xét nào đúng?"
+    choices:
+      - "Số khách luôn tăng qua các tháng."
+      - "Số khách luôn giảm."
+      - "Số khách tăng từ T1 đến T2, giảm ở T3 rồi tăng lại ở T4."
+      - "Số khách T3 bằng T1."
+    answer: C
+    solution: "$100 < 150 > 120 < 180$."
+    distractors: { A: g7.bieu-do-doan-thang.err.chi-xet-hai-dau, B: null, D: null }
+
+  - id: g7-doan-006
+    skillId: g7.bieu-do-doan-thang.doc-gia-tri
+    level: hard
+    type: mcq
+    target: khẳng định giá trị giữa hai mốc như số liệu đã đo
+    text: "Biểu đồ đoạn thẳng nối hai mốc: tuổi $10$ cao $140$ cm, tuổi $12$ cao $152$ cm. Điều nào chắc chắn đúng?"
+    choices:
+      - "Lúc $11$ tuổi cao đúng $146$ cm."
+      - "Lúc $14$ tuổi chắc chắn cao $164$ cm."
+      - "Số liệu cho biết chiều cao lúc $10$ tuổi là $140$ cm."
+      - "Mỗi tháng cao thêm đúng $0{,}5$ cm."
+    answer: C
+    solution: "Chỉ các mốc đã đo mới là số liệu chắc chắn."
+    distractors:
+      A: g7.bieu-do-doan-thang.err.khang-dinh-gia-tri-giua-hai-moc
+      B: null
+      D: g7.bieu-do-doan-thang.err.khang-dinh-gia-tri-giua-hai-moc
+
+  - id: g7-doan-007
+    skillId: g7.bieu-do-doan-thang.doc-gia-tri
+    level: easy
+    type: essay
+    target: đọc nhầm trục
+    text: |
+      Biểu đồ đoạn thẳng cho lượng mưa (mm):
+
+      | Tháng | 5 | 6 | 7 | 8 |
+      |---|---|---|---|---|
+      | Lượng mưa | 120 | 200 | 260 | 230 |
+
+      Tháng nào mưa ít nhất, nhiều nhất?
+    answer: "Ít nhất tháng $5$ ($120$ mm); nhiều nhất tháng $7$ ($260$ mm)"
+    solution: "So bốn giá trị trên trục đứng: $120$ nhỏ nhất, $260$ lớn nhất."
+
+  - id: g7-doan-008
+    skillId: g7.bieu-do-doan-thang.xu-huong
+    level: easy
+    type: essay
+    target: chỉ xét hai đầu
+    text: "Số trang An đọc mỗi ngày: thứ Hai $12$, thứ Ba $18$, thứ Tư $15$, thứ Năm $22$. Nêu các khoảng tăng và khoảng giảm."
+    answer: "Tăng: thứ Hai–thứ Ba, thứ Tư–thứ Năm; giảm: thứ Ba–thứ Tư"
+    solution: "$12 < 18$ (tăng), $18 > 15$ (giảm), $15 < 22$ (tăng)."
+
+  - id: g7-doan-009
+    skillId: g7.bieu-do-doan-thang.tinh-toan-tu-bieu-do
+    level: medium
+    type: essay
+    target: tính sai giá trị trung bình
+    text: "Số điện gia đình Hà dùng (kWh): tháng 6: $150$, tháng 7: $190$, tháng 8: $170$. Tính lượng điện trung bình mỗi tháng và mức tăng từ tháng 6 đến tháng 7."
+    answer: "Trung bình $170$ kWh; tăng $40$ kWh"
+    solution: "$(150 + 190 + 170) : 3 = 170$; $190 - 150 = 40$."
+
+  - id: g7-doan-010
+    skillId: g7.bieu-do-doan-thang.chon-va-ve-bieu-do
+    level: medium
+    type: essay
+    target: đặt các mốc thời gian không đúng khoảng cách
+    text: "Bạn Nga vẽ biểu đồ dân số thôn với các mốc $2000$, $2005$, $2015$, $2020$ cách đều nhau trên trục ngang. Sai ở đâu? Sửa thế nào?"
+    answer: "Khoảng cách các mốc không đúng tỉ lệ thời gian"
+    solution: |
+      Từ $2005$ đến $2015$ là $10$ năm, gấp đôi các khoảng khác.
+      Cần đặt khoảng đó dài gấp đôi trên trục ngang.
+
+  - id: g7-doan-011
+    skillId: g7.bieu-do-doan-thang.tinh-toan-tu-bieu-do
+    level: hard
+    type: essay
+    target: tính phần trăm thay đổi so với giá trị sau
+    text: "Lượng rác tái chế của trường: học kì I là $250$ kg, học kì II là $200$ kg. Tính lượng giảm và tỉ lệ phần trăm giảm."
+    answer: 'Giảm $50$ kg, giảm $20\%$'
+    solution: '$250 - 200 = 50$ kg; $\frac{50}{250} \cdot 100\% = 20\%$.'
+
+  - id: g7-doan-012
+    skillId: g7.bieu-do-doan-thang.chon-va-ve-bieu-do
+    level: hard
+    type: essay
+    target: chọn sai loại biểu đồ
+    text: "Cho hai bộ số liệu: (1) tỉ lệ các loại cây trong vườn; (2) số cây trồng thêm mỗi năm từ $2019$ đến $2023$. Mỗi bộ nên vẽ biểu đồ gì? Giải thích ngắn."
+    answer: "(1) biểu đồ hình quạt tròn; (2) biểu đồ đoạn thẳng"
+    solution: |
+      (1) là các phần của một tổng thể nên dùng quạt tròn.
+      (2) thay đổi theo thời gian nên dùng đoạn thẳng.

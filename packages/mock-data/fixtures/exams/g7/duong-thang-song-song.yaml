@@ -1,0 +1,147 @@
+# Hai đường thẳng song song, tiên đề Euclid và định lí – lớp 7.
+topicId: g7.duong-thang-song-song
+grade: 7
+questions:
+  - id: g7-ss-001
+    skillId: g7.duong-thang-song-song.dau-hieu-song-song
+    level: easy
+    type: mcq
+    target: dùng cặp góc bằng nhau bất kì để kết luận song song
+    text: 'Đường thẳng $c$ cắt hai đường thẳng $a$ và $b$. Điều kiện nào sau đây suy ra $a \parallel b$?'
+    choices:
+      - "Có một cặp góc kề bù bằng nhau."
+      - "Có một cặp góc đối đỉnh bằng nhau."
+      - "Có một cặp góc so le trong bằng nhau."
+      - "Có hai góc bất kì bằng nhau."
+    answer: C
+    solution: "Dấu hiệu nhận biết: một cặp góc so le trong (hoặc đồng vị) bằng nhau."
+    distractors: { A: null, B: null, D: g7.duong-thang-song-song.err.dung-cap-goc-bat-ki }
+
+  - id: g7-ss-002
+    skillId: g7.duong-thang-song-song.tien-de-euclid
+    level: easy
+    type: mcq
+    target: cho rằng qua một điểm kẻ được nhiều đường thẳng song song
+    text: "Qua điểm $M$ nằm ngoài đường thẳng $a$, có bao nhiêu đường thẳng song song với $a$?"
+    choices: ["Chỉ một", "Hai", "Vô số", "Không có"]
+    answer: A
+    solution: "Theo tiên đề Euclid, chỉ có một đường thẳng."
+    distractors:
+      {
+        B: g7.duong-thang-song-song.err.ve-duoc-nhieu-duong,
+        C: g7.duong-thang-song-song.err.ve-duoc-nhieu-duong,
+        D: null,
+      }
+
+  - id: g7-ss-003
+    skillId: g7.duong-thang-song-song.tinh-goc-tu-song-song
+    level: medium
+    type: mcq
+    target: cho mọi góc tại giao điểm kia đều bằng góc đã biết
+    text: 'Cho $a \parallel b$, đường thẳng $c$ cắt $a$ tại $A$, cắt $b$ tại $B$. Một góc so le trong tại $A$ bằng $55^\circ$. Góc kề bù với góc so le trong tương ứng tại $B$ bằng:'
+    choices: ['$55^\circ$', '$35^\circ$', '$110^\circ$', '$125^\circ$']
+    answer: D
+    solution: 'Góc so le trong tại $B$ bằng $55^\circ$, góc kề bù là $180^\circ - 55^\circ = 125^\circ$.'
+    distractors: { A: g7.duong-thang-song-song.err.moi-goc-deu-bang-nhau, B: null, C: null }
+
+  - id: g7-ss-004
+    skillId: g7.duong-thang-song-song.vuong-goc-song-song
+    level: medium
+    type: mcq
+    target: cho rằng hai đường cùng vuông góc với đường thứ ba thì vuông góc với nhau
+    text: 'Cho $a \perp c$ và $b \perp c$ ($a$, $b$ phân biệt). Khi đó:'
+    choices: ['$a \perp b$', '$a \parallel b$', "$a$ cắt $b$ tại một điểm", '$a \equiv b$']
+    answer: B
+    solution: "Hai đường thẳng phân biệt cùng vuông góc với đường thứ ba thì song song."
+    distractors:
+      A: g7.duong-thang-song-song.err.cung-vuong-goc-thi-vuong-goc
+      C: null
+      D: null
+
+  - id: g7-ss-005
+    skillId: g7.duong-thang-song-song.gia-thiet-ket-luan
+    level: hard
+    type: mcq
+    target: đảo giả thiết với kết luận
+    text: "Định lí: “Nếu hai góc đối đỉnh thì hai góc đó bằng nhau”. Phần **kết luận** là:"
+    choices:
+      - "Hai góc đó bằng nhau"
+      - "Hai góc đối đỉnh"
+      - "Hai góc bằng nhau thì đối đỉnh"
+      - "Hai đường thẳng cắt nhau"
+    answer: A
+    solution: "Phần sau chữ “thì” là kết luận."
+    distractors:
+      {
+        B: g7.duong-thang-song-song.err.dao-gt-kl,
+        C: g7.duong-thang-song-song.err.dao-gt-kl,
+        D: null,
+      }
+
+  - id: g7-ss-006
+    skillId: g7.duong-thang-song-song.nhan-biet-cap-goc
+    level: hard
+    type: mcq
+    target: nhầm cặp so le trong với đồng vị
+    text: |
+      Đường thẳng $c$ cắt $a$ tại $A$, cắt $b$ tại $B$. Tại $A$, gọi $A_1$ là góc nằm **trên** $a$, bên **phải** $c$; tại $B$, gọi $B_1$ là góc nằm **trên** $b$, bên **phải** $c$. Hai góc $A_1$ và $B_1$ là:
+    choices: ["So le trong", "Kề bù", "Đối đỉnh", "Đồng vị"]
+    answer: D
+    solution: "Hai góc ở cùng vị trí (trên, bên phải) tại hai giao điểm là cặp đồng vị."
+    distractors: { A: g7.duong-thang-song-song.err.nham-so-le-va-dong-vi, B: null, C: null }
+
+  - id: g7-ss-007
+    skillId: g7.duong-thang-song-song.nhan-biet-cap-goc
+    level: easy
+    type: essay
+    target: chọn góc nằm ngoài hai đường thẳng làm so le trong
+    text: "Vẽ đường thẳng $c$ cắt $a$ tại $M$, cắt $b$ tại $N$ ($a$ ở trên $b$, $c$ đứng). Hai góc so le trong phải nằm ở đâu so với $a$, $b$ và so với $c$?"
+    answer: "Nằm giữa hai đường thẳng $a$, $b$ và ở hai phía khác nhau của $c$"
+    solution: "So le trong: cả hai góc ở phần trong (giữa $a$ và $b$), khác phía đối với $c$."
+
+  - id: g7-ss-008
+    skillId: g7.duong-thang-song-song.tinh-goc-tu-song-song
+    level: easy
+    type: essay
+    target: cho các góc so le trong bằng nhau khi chưa biết song song
+    text: 'Cho $a \parallel b$, $c$ cắt $a$, $b$. Biết một góc đồng vị tại giao điểm của $c$ với $a$ bằng $78^\circ$. Tính góc đồng vị tương ứng tại giao điểm với $b$.'
+    answer: '$78^\circ$'
+    solution: 'Do $a \parallel b$ nên hai góc đồng vị bằng nhau.'
+
+  - id: g7-ss-009
+    skillId: g7.duong-thang-song-song.dau-hieu-song-song
+    level: medium
+    type: essay
+    target: dùng chính điều cần chứng minh làm lí do
+    text: 'Đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Hai góc đồng vị $\widehat{A_1} = 63^\circ$ và $\widehat{B_1} = 63^\circ$. Chứng minh $a \parallel b$.'
+    answer: '$a \parallel b$'
+    solution: '$\widehat{A_1} = \widehat{B_1} = 63^\circ$ là cặp góc đồng vị bằng nhau nên $a \parallel b$.'
+
+  - id: g7-ss-010
+    skillId: g7.duong-thang-song-song.vuong-goc-song-song
+    level: medium
+    type: essay
+    target: không suy ra được đường vuông góc với đường song song còn lại
+    text: 'Cho $a \parallel b$ và $d \perp a$. Hỏi $d$ có vuông góc với $b$ không? Vì sao?'
+    answer: '$d \perp b$'
+    solution: "Đường thẳng vuông góc với một trong hai đường song song thì vuông góc với đường còn lại."
+
+  - id: g7-ss-011
+    skillId: g7.duong-thang-song-song.tien-de-euclid
+    level: hard
+    type: essay
+    target: không dùng tiên đề để suy ra hai đường thẳng trùng nhau
+    text: 'Qua điểm $C$ nằm ngoài đường thẳng $AB$, vẽ $CD \parallel AB$ và $CE \parallel AB$. Chứng tỏ ba điểm $C$, $D$, $E$ thẳng hàng.'
+    answer: "$C$, $D$, $E$ thẳng hàng"
+    solution: "Theo tiên đề Euclid, qua $C$ chỉ có một đường song song với $AB$ nên $CD$, $CE$ trùng nhau."
+
+  - id: g7-ss-012
+    skillId: g7.duong-thang-song-song.gia-thiet-ket-luan
+    level: hard
+    type: essay
+    target: chép nguyên câu chữ, không dùng kí hiệu
+    text: "Viết giả thiết, kết luận bằng kí hiệu cho định lí: “Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc đồng vị bằng nhau.” Đặt tên đường thẳng và góc."
+    answer: 'GT: $a \parallel b$, $c$ cắt $a$ tại $A$, $b$ tại $B$, $\widehat{A_1}$ và $\widehat{B_1}$ đồng vị. KL: $\widehat{A_1} = \widehat{B_1}$'
+    solution: |
+      Phần “nếu” là giả thiết, phần “thì” là kết luận.
+      Đặt tên $a$, $b$, $c$ rồi viết lại bằng kí hiệu.

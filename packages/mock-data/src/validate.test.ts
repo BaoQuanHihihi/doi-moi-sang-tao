@@ -19,8 +19,12 @@ describe('dữ liệu mẫu hiện có', () => {
     expect(report.stats.mismatch).toBeGreaterThanOrEqual(2)
   })
 
-  it('kiểm độ phủ lớp 6 báo thiếu chủ đề (dữ liệu đủ sẽ có ở bước 6)', () => {
-    expect(validateMockData(data, { coverageGrades: [6] }).errors.length).toBeGreaterThan(0)
+  it('đạt độ phủ lớp 6 và 7', () => {
+    expect(messages(validateMockData(data, { coverageGrades: [6, 7] }))).toBe('')
+  })
+
+  it('kiểm độ phủ lớp 8 báo thiếu chủ đề (dữ liệu sẽ có ở bước 7)', () => {
+    expect(validateMockData(data, { coverageGrades: [8] }).errors.length).toBeGreaterThan(0)
   })
 
   it('nạp lại dùng cache', () => {

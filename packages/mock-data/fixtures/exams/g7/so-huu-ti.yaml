@@ -1,0 +1,254 @@
+# Số hữu tỉ – lớp 7 (chủ đề trọng tâm).
+topicId: g7.so-huu-ti
+grade: 7
+questions:
+  - id: g7-sht-001
+    skillId: g7.so-huu-ti.bieu-dien-so-sanh
+    level: easy
+    type: mcq
+    target: không nhận ra số nguyên, số thập phân cũng là số hữu tỉ
+    text: "Khẳng định nào sau đây đúng?"
+    choices:
+      - "Mọi số nguyên đều là số hữu tỉ."
+      - "$0{,}5$ không phải là số hữu tỉ."
+      - "$-3$ không phải là số hữu tỉ."
+      - "Số hữu tỉ luôn là số dương."
+    answer: A
+    solution: 'Số nguyên $a$ viết được dưới dạng $\frac{a}{1}$ nên là số hữu tỉ.'
+    distractors:
+      B: g7.so-huu-ti.err.khong-nhan-ra-so-huu-ti
+      C: g7.so-huu-ti.err.khong-nhan-ra-so-huu-ti
+      D: null
+
+  - id: g7-sht-002
+    skillId: g7.so-huu-ti.cong-tru
+    level: easy
+    type: mcq
+    target: trừ số âm mà không đổi dấu
+    text: 'Kết quả của $\frac{1}{3} - \left(-\frac{1}{2}\right)$ là:'
+    choices: ['$-\frac{1}{6}$', '$\frac{1}{5}$', '$\frac{2}{5}$', '$\frac{5}{6}$']
+    answer: D
+    solution: '$\frac{1}{3} + \frac{1}{2} = \frac{2}{6} + \frac{3}{6} = \frac{5}{6}$.'
+    distractors:
+      A: g7.so-huu-ti.err.tru-so-am-khong-doi-dau
+      B: null
+      C: null
+
+  - id: g7-sht-003
+    skillId: g7.so-huu-ti.luy-thua
+    level: medium
+    type: mcq
+    target: chỉ nâng lũy thừa tử số hoặc sai dấu lũy thừa số âm
+    text: 'Giá trị của $\left(-\frac{2}{3}\right)^3$ là:'
+    choices: ['$\frac{8}{27}$', '$-\frac{8}{27}$', '$-\frac{8}{3}$', "$-2$"]
+    answer: B
+    solution: 'Lũy thừa lẻ của số âm là số âm: $-\frac{2^3}{3^3} = -\frac{8}{27}$.'
+    distractors:
+      A: g7.so-huu-ti.err.dau-luy-thua-so-am
+      C: g7.so-huu-ti.err.luy-thua-chi-tu
+      D: null
+
+  - id: g7-sht-004
+    skillId: g7.so-huu-ti.nhan-chia
+    level: medium
+    type: mcq
+    target: chia cho hỗn số theo từng phần
+    text: 'Giá trị của $\frac{7}{4} : \left(-1\frac{3}{4}\right)$ là:'
+    choices: ["$1$", '$-\frac{49}{16}$', "$-1$", '$-\frac{3}{4}$']
+    answer: C
+    solution: '$-1\frac{3}{4} = -\frac{7}{4}$ nên $\frac{7}{4} : \left(-\frac{7}{4}\right) = -1$.'
+    distractors:
+      A: g7.so-huu-ti.err.sai-dau-tich-thuong
+      B: null
+      D: g7.so-huu-ti.err.chia-hon-so-tung-phan
+
+  - id: g7-sht-005
+    skillId: g7.so-huu-ti.quy-tac-chuyen-ve
+    level: hard
+    type: mcq
+    target: chuyển vế mà không đổi dấu
+    text: 'Số hữu tỉ $x$ thỏa mãn $\frac{3}{4} - 2x = \frac{1}{2}$ là:'
+    choices: ['$x = \frac{5}{8}$', '$x = \frac{1}{2}$', '$x = \frac{1}{8}$', '$x = -\frac{1}{8}$']
+    answer: C
+    solution: '$2x = \frac{3}{4} - \frac{1}{2} = \frac{1}{4}$ nên $x = \frac{1}{8}$.'
+    distractors:
+      A: g7.so-huu-ti.err.chuyen-ve-khong-doi-dau
+      B: g7.so-huu-ti.err.nhan-thay-vi-chia-he-so
+      D: null
+
+  - id: g7-sht-006
+    skillId: g7.so-huu-ti.toan-thuc-te
+    level: hard
+    type: mcq
+    target: cộng hai lần giảm giá liên tiếp
+    text: 'Một chiếc quạt giá $500\,000$ đồng được giảm $20\%$, sau đó giảm tiếp $10\%$ trên giá đã giảm. Giá cuối cùng là:'
+    choices: ['$360\,000$ đồng', '$350\,000$ đồng', '$140\,000$ đồng', '$450\,000$ đồng']
+    answer: A
+    solution: 'Sau lần đầu còn $400\,000$; lần sau giảm $10\%$ còn $360\,000$ đồng.'
+    distractors:
+      B: g7.so-huu-ti.err.cong-phan-tram-lien-tiep
+      C: g7.so-huu-ti.err.lay-phan-giam-lam-gia
+      D: null
+
+  - id: g7-sht-007
+    skillId: g7.so-huu-ti.bieu-dien-so-sanh
+    level: easy
+    type: essay
+    target: so sánh khi hai số chưa đưa về cùng dạng
+    text: 'So sánh hai số hữu tỉ $-0{,}75$ và $-\frac{4}{5}$.'
+    answer: '$-0{,}75 > -\frac{4}{5}$'
+    solution: '$-\frac{4}{5} = -0{,}8$ và $-0{,}75 > -0{,}8$.'
+
+  - id: g7-sht-008
+    skillId: g7.so-huu-ti.cong-tru
+    level: easy
+    type: essay
+    target: cộng thẳng số thập phân với phân số
+    text: 'Tính: a) $0{,}4 + \frac{3}{5}$; b) $-\frac{5}{7} + \frac{2}{7}$.'
+    answer: 'a) $1$; b) $-\frac{3}{7}$'
+    solution: |
+      a) $0{,}4 = \frac{2}{5}$ nên $\frac{2}{5} + \frac{3}{5} = 1$.
+      b) $\frac{-5 + 2}{7} = -\frac{3}{7}$.
+
+  - id: g7-sht-009
+    skillId: g7.so-huu-ti.luy-thua
+    level: medium
+    type: essay
+    target: cộng số mũ khi tính lũy thừa của lũy thừa
+    text: |
+      Viết kết quả dưới dạng một lũy thừa của $\frac{1}{2}$:
+      a) $\left(\frac{1}{2}\right)^3 \cdot \left(\frac{1}{2}\right)^2$
+      b) $\left[\left(\frac{1}{2}\right)^3\right]^2$
+    answer: 'a) $\left(\frac{1}{2}\right)^5$; b) $\left(\frac{1}{2}\right)^6$'
+    solution: |
+      a) Cộng số mũ: $3 + 2 = 5$.
+      b) Lũy thừa của lũy thừa thì nhân số mũ: $3 \cdot 2 = 6$.
+
+  - id: g7-sht-010
+    skillId: g7.so-huu-ti.thu-tu-phep-tinh
+    level: medium
+    type: essay
+    target: thực hiện phép trừ trước phép chia
+    text: 'Tính: $\frac{5}{6} - \frac{1}{3} : \frac{2}{5}$.'
+    answer: "$0$"
+    solution: |
+      Chia trước: $\frac{1}{3} : \frac{2}{5} = \frac{5}{6}$.
+      $\frac{5}{6} - \frac{5}{6} = 0$.
+
+  - id: g7-sht-011
+    skillId: g7.so-huu-ti.quy-tac-chuyen-ve
+    level: medium
+    type: essay
+    target: chuyển vế mà không đổi dấu
+    text: 'Tìm $x$, biết: $x + \frac{2}{5} = -\frac{1}{3}$.'
+    answer: '$x = -\frac{11}{15}$'
+    solution: '$x = -\frac{1}{3} - \frac{2}{5} = -\frac{5}{15} - \frac{6}{15} = -\frac{11}{15}$.'
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" ra 1/15 như khi chuyển vế không đổi dấu.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: '$x = \frac{1}{15}$'
+
+  - id: g7-sht-012
+    skillId: g7.so-huu-ti.toan-thuc-te
+    level: medium
+    type: essay
+    target: lấy phần được giảm làm giá phải trả
+    text: 'Cửa hàng giảm $15\%$ giá một thùng sữa $320\,000$ đồng. Mẹ đưa $300\,000$ đồng thì được trả lại bao nhiêu?'
+    answer: '$28\,000$ đồng'
+    solution: |
+      Giá sau giảm: $320\,000 \cdot (1 - 0{,}15) = 272\,000$ đồng.
+      Tiền thừa: $300\,000 - 272\,000 = 28\,000$ đồng.
+
+  - id: g7-sht-013
+    skillId: g7.so-huu-ti.thu-tu-phep-tinh
+    level: easy
+    type: essay
+    target: bỏ ngoặc có dấu trừ mà không đổi dấu
+    text: 'Tính hợp lí: $\frac{7}{9} - \left(\frac{7}{9} - \frac{3}{4}\right)$.'
+    answer: '$\frac{3}{4}$'
+    solution: 'Bỏ ngoặc đổi dấu: $\frac{7}{9} - \frac{7}{9} + \frac{3}{4} = \frac{3}{4}$.'
+
+  - id: g7-sht-014
+    skillId: g7.so-huu-ti.nhan-chia
+    level: easy
+    type: essay
+    target: sai dấu của tích và thương
+    text: 'Tính: a) $\left(-\frac{3}{4}\right) \cdot \left(-\frac{8}{9}\right)$; b) $1{,}5 : (-0{,}3)$.'
+    answer: 'a) $\frac{2}{3}$; b) $-5$'
+    solution: |
+      a) Cùng dấu nên tích dương: $\frac{24}{36} = \frac{2}{3}$.
+      b) Khác dấu nên thương âm: $-5$.
+
+  - id: g7-sht-015
+    skillId: g7.so-huu-ti.bieu-dien-so-sanh
+    level: hard
+    type: essay
+    target: so sánh các số khác dạng và có số âm
+    text: 'Sắp xếp theo thứ tự tăng dần: $-1\frac{1}{2}$; $-1{,}4$; $\frac{2}{3}$; $0{,}65$; $0$.'
+    answer: '$-1\frac{1}{2}; -1{,}4; 0; 0{,}65; \frac{2}{3}$'
+    solution: |
+      $-1\frac{1}{2} = -1{,}5 < -1{,}4 < 0$.
+      $\frac{2}{3} = 0{,}666\ldots > 0{,}65$.
+
+  - id: g7-sht-016
+    skillId: g7.so-huu-ti.cong-tru
+    level: hard
+    type: essay
+    target: trừ số âm mà không đổi dấu khi tính nhanh
+    text: 'Tính nhanh: $\frac{13}{25} - \left(-\frac{6}{19}\right) + \frac{12}{25} + \frac{13}{19}$.'
+    answer: "$2$"
+    solution: |
+      $= \left(\frac{13}{25} + \frac{12}{25}\right) + \left(\frac{6}{19} + \frac{13}{19}\right) = 1 + 1 = 2$.
+
+  - id: g7-sht-017
+    skillId: g7.so-huu-ti.luy-thua
+    level: hard
+    type: mcq
+    target: cộng số mũ khi tính lũy thừa của lũy thừa
+    text: 'So sánh $a = \left(\frac{1}{4}\right)^{6}$ và $b = \left(\frac{1}{8}\right)^{4}$.'
+    choices: ["$a > b$", "$a < b$", "$a = 2b$", "$a = b$"]
+    answer: D
+    solution: '$\frac{1}{4} = \left(\frac{1}{2}\right)^2$, $\frac{1}{8} = \left(\frac{1}{2}\right)^3$ nên $a = b = \left(\frac{1}{2}\right)^{12}$.'
+    distractors: { A: g7.so-huu-ti.err.luy-thua-cua-luy-thua, B: null, C: null }
+
+  - id: g7-sht-018
+    skillId: g7.so-huu-ti.nhan-chia
+    level: hard
+    type: essay
+    text: 'Tìm $x$, biết: $-\frac{3}{5} \cdot x = 1\frac{1}{5} : \frac{4}{3}$.'
+    answer: '$x = -\frac{3}{2}$'
+    solution: |
+      Vế phải: $\frac{6}{5} \cdot \frac{3}{4} = \frac{9}{10}$.
+      $x = \frac{9}{10} : \left(-\frac{3}{5}\right) = -\frac{3}{2}$.
+
+  - id: g7-sht-019
+    skillId: g7.so-huu-ti.quy-tac-chuyen-ve
+    level: easy
+    type: mcq
+    target: chuyển vế mà không đổi dấu
+    text: "Nếu $x - 1{,}2 = 3$ thì $x$ bằng:"
+    choices: ["$1{,}8$", "$4{,}2$", "$3{,}6$", "$-1{,}8$"]
+    answer: B
+    solution: "$x = 3 + 1{,}2 = 4{,}2$."
+    distractors: { A: g7.so-huu-ti.err.chuyen-ve-khong-doi-dau, C: null, D: null }
+
+  - id: g7-sht-020
+    skillId: g7.so-huu-ti.toan-thuc-te
+    level: medium
+    type: mcq
+    target: cộng hai lần tăng giá liên tiếp
+    text: 'Một bao gạo giá $200\,000$ đồng, tăng giá $10\%$, sau đó lại tăng thêm $10\%$ trên giá mới. Giá mới nhất là:'
+    choices: ['$240\,000$ đồng', '$242\,000$ đồng', '$220\,000$ đồng', '$244\,000$ đồng']
+    answer: B
+    solution: '$200\,000 \cdot 1{,}1 \cdot 1{,}1 = 242\,000$ đồng.'
+    distractors: { A: g7.so-huu-ti.err.cong-phan-tram-lien-tiep, C: null, D: null }
+
+  - id: g7-sht-021
+    skillId: g7.so-huu-ti.thu-tu-phep-tinh
+    level: hard
+    type: mcq
+    target: thực hiện phép trừ trước phép chia
+    text: 'Giá trị của $\left(\frac{1}{2}\right)^2 - \frac{1}{4} : \left(-\frac{1}{2}\right)$ là:'
+    choices: ['$\frac{3}{4}$', "$0$", '$-\frac{1}{4}$', '$\frac{3}{8}$']
+    answer: A
+    solution: '$\frac{1}{4} - \left(\frac{1}{4} \cdot (-2)\right) = \frac{1}{4} + \frac{1}{2} = \frac{3}{4}$.'
+    distractors: { B: g7.so-huu-ti.err.tru-truoc-chia, C: null, D: null }

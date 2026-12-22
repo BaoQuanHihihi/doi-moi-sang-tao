@@ -1,0 +1,164 @@
+# Đại lượng tỉ lệ thuận, tỉ lệ nghịch – lớp 7.
+topicId: g7.dai-luong-ti-le
+grade: 7
+questions:
+  - id: g7-dltl-001
+    skillId: g7.dai-luong-ti-le.he-so-ti-le-thuan
+    level: easy
+    type: mcq
+    target: tính hệ số tỉ lệ bằng x chia y
+    text: "Đại lượng $y$ tỉ lệ thuận với $x$, khi $x = 4$ thì $y = 12$. Hệ số tỉ lệ của $y$ đối với $x$ là:"
+    choices: ['$\frac{1}{3}$', "$3$", "$48$", "$8$"]
+    answer: B
+    solution: '$k = \frac{y}{x} = \frac{12}{4} = 3$.'
+    distractors: { A: g7.dai-luong-ti-le.err.chia-nguoc, C: null, D: null }
+
+  - id: g7-dltl-002
+    skillId: g7.dai-luong-ti-le.he-so-ti-le-nghich
+    level: easy
+    type: mcq
+    target: tìm hệ số tỉ lệ nghịch bằng thương
+    text: "$y$ tỉ lệ nghịch với $x$, khi $x = 5$ thì $y = 6$. Hệ số tỉ lệ $a$ là:"
+    choices: ['$\frac{6}{5}$', '$\frac{5}{6}$', "$30$", "$11$"]
+    answer: C
+    solution: '$a = x \cdot y = 30$.'
+    distractors:
+      A: g7.dai-luong-ti-le.err.dung-thuong-thay-tich
+      B: g7.dai-luong-ti-le.err.dung-thuong-thay-tich
+      D: null
+
+  - id: g7-dltl-003
+    skillId: g7.dai-luong-ti-le.he-so-ti-le-thuan
+    level: medium
+    type: mcq
+    target: giữ nguyên hệ số khi đổi chiều tỉ lệ thuận
+    text: "$y$ tỉ lệ thuận với $x$ theo hệ số $-4$. Khi đó $x$ tỉ lệ thuận với $y$ theo hệ số:"
+    choices: ["$-4$", '$\frac{1}{4}$', '$-\frac{1}{4}$', "$4$"]
+    answer: C
+    solution: '$y = -4x$ nên $x = -\frac{1}{4} y$.'
+    distractors:
+      A: g7.dai-luong-ti-le.err.giu-nguyen-he-so-khi-doi-chieu
+      B: null
+      D: null
+
+  - id: g7-dltl-004
+    skillId: g7.dai-luong-ti-le.toan-ti-le-thuan
+    level: medium
+    type: mcq
+    target: giải bài toán tỉ lệ thuận như tỉ lệ nghịch
+    text: 'Mua $5$ quyển vở hết $40\,000$ đồng. Mua $8$ quyển cùng loại hết:'
+    choices: ['$25\,000$ đồng', '$64\,000$ đồng', '$48\,000$ đồng', '$320\,000$ đồng']
+    answer: B
+    solution: 'Mỗi quyển $8\,000$ đồng nên $8$ quyển hết $64\,000$ đồng.'
+    distractors:
+      A: g7.dai-luong-ti-le.err.giai-nhu-ti-le-nghich
+      C: g7.dai-luong-ti-le.err.ti-le-thuc-lech
+      D: null
+
+  - id: g7-dltl-005
+    skillId: g7.dai-luong-ti-le.toan-ti-le-nghich
+    level: hard
+    type: mcq
+    target: giải bài toán tỉ lệ nghịch như tỉ lệ thuận
+    text: "$6$ công nhân làm xong một công việc trong $10$ ngày. Nếu có $15$ công nhân (năng suất như nhau) thì xong trong:"
+    choices: ["$25$ ngày", "$1$ ngày", "$9$ ngày", "$4$ ngày"]
+    answer: D
+    solution: 'Số công nhân và số ngày tỉ lệ nghịch: $15 \cdot t = 6 \cdot 10$, $t = 4$.'
+    distractors:
+      A: g7.dai-luong-ti-le.err.giai-nhu-ti-le-thuan
+      B: null
+      C: null
+
+  - id: g7-dltl-006
+    skillId: g7.dai-luong-ti-le.bang-gia-tri-ti-le-nghich
+    level: hard
+    type: mcq
+    target: cho rằng một tăng một giảm là tỉ lệ nghịch
+    text: "Bảng nào dưới đây cho hai đại lượng tỉ lệ nghịch?"
+    choices:
+      - "$x$: $1, 2, 3$ và $y$: $12, 6, 4$"
+      - "$x$: $1, 2, 3$ và $y$: $12, 10, 8$"
+      - "$x$: $2, 4, 6$ và $y$: $6, 12, 18$"
+      - "$x$: $1, 2, 4$ và $y$: $8, 6, 2$"
+    answer: A
+    solution: "Ở bảng đầu tích $xy$ luôn bằng $12$."
+    distractors:
+      B: g7.dai-luong-ti-le.err.mot-tang-mot-giam
+      C: null
+      D: g7.dai-luong-ti-le.err.mot-tang-mot-giam
+
+  - id: g7-dltl-007
+    skillId: g7.dai-luong-ti-le.bang-gia-tri-ti-le-thuan
+    level: easy
+    type: essay
+    target: điền bảng bằng cách cộng thêm một lượng cố định
+    text: |
+      $y$ tỉ lệ thuận với $x$. Điền các ô còn thiếu:
+
+      | $x$ | 2 | 5 | ? |
+      |---|---|---|---|
+      | $y$ | 7 | ? | 35 |
+    answer: "Khi $x = 5$, $y = 17{,}5$; khi $y = 35$, $x = 10$"
+    solution: '$k = 3{,}5$; $y = 3{,}5 \cdot 5 = 17{,}5$; $x = 35 : 3{,}5 = 10$.'
+
+  - id: g7-dltl-008
+    skillId: g7.dai-luong-ti-le.bang-gia-tri-ti-le-nghich
+    level: easy
+    type: essay
+    target: điền bảng tỉ lệ nghịch bằng cách trừ đều
+    text: |
+      $y$ tỉ lệ nghịch với $x$. Điền ô còn thiếu:
+
+      | $x$ | 3 | 4 | 6 |
+      |---|---|---|---|
+      | $y$ | 8 | ? | ? |
+    answer: "Khi $x = 4$, $y = 6$; khi $x = 6$, $y = 4$"
+    solution: '$a = 3 \cdot 8 = 24$; $y = 24 : 4 = 6$; $y = 24 : 6 = 4$.'
+
+  - id: g7-dltl-009
+    skillId: g7.dai-luong-ti-le.he-so-ti-le-nghich
+    level: medium
+    type: essay
+    target: lấy nghịch đảo hệ số khi đổi chiều tỉ lệ nghịch
+    text: "$y$ tỉ lệ nghịch với $x$ theo hệ số $-18$. a) Tính $y$ khi $x = 3$. b) $x$ tỉ lệ nghịch với $y$ theo hệ số nào?"
+    answer: "a) $y = -6$; b) $-18$"
+    solution: |
+      a) $y = \frac{-18}{3} = -6$.
+      b) $xy = -18$ nên $x = \frac{-18}{y}$, hệ số $-18$.
+
+  - id: g7-dltl-010
+    skillId: g7.dai-luong-ti-le.toan-ti-le-thuan
+    level: medium
+    type: essay
+    target: lập tỉ lệ thức lệch thứ tự đại lượng
+    text: "Cứ $100$ kg thóc xay được $65$ kg gạo. Muốn có $390$ kg gạo cần bao nhiêu ki-lô-gam thóc?"
+    answer: "$600$ kg thóc"
+    solution: '$\frac{x}{100} = \frac{390}{65} = 6$ nên $x = 600$ kg.'
+
+  - id: g7-dltl-011
+    skillId: g7.dai-luong-ti-le.toan-ti-le-nghich
+    level: hard
+    type: essay
+    target: không kiểm tra kết quả có hợp lí
+    text: "Một ô tô đi từ A đến B với vận tốc $60$ km/h hết $4$ giờ. Nếu đi với vận tốc $80$ km/h thì hết bao lâu? Đến sớm hơn bao nhiêu?"
+    answer: "$3$ giờ; sớm hơn $1$ giờ"
+    solution: |
+      Quãng đường không đổi nên vận tốc và thời gian tỉ lệ nghịch: $80t = 60 \cdot 4$.
+      $t = 3$ giờ, sớm hơn $1$ giờ.
+
+  - id: g7-dltl-012
+    skillId: g7.dai-luong-ti-le.bang-gia-tri-ti-le-thuan
+    level: hard
+    type: essay
+    target: cho rằng hai đại lượng cùng tăng là tỉ lệ thuận
+    text: "Bảng cân nặng của một bé: tuổi $2$: $12$ kg; tuổi $4$: $16$ kg; tuổi $6$: $20$ kg. Cân nặng có tỉ lệ thuận với tuổi không? Giải thích."
+    answer: "Không tỉ lệ thuận"
+    solution: '$\frac{12}{2} = 6$, $\frac{16}{4} = 4$, thương không bằng nhau nên không tỉ lệ thuận.'
+
+  - id: g7-dltl-013
+    skillId: g7.dai-luong-ti-le.toan-ti-le-nghich
+    level: easy
+    type: essay
+    text: "Một đoàn $12$ người ăn số gạo dự trữ trong $20$ ngày. Nếu đoàn chỉ còn $10$ người thì số gạo đó đủ ăn bao nhiêu ngày (mức ăn như nhau)?"
+    answer: "$24$ ngày"
+    solution: '$10 \cdot t = 12 \cdot 20$ nên $t = 24$ ngày.'

@@ -1,0 +1,292 @@
+# Tính chia hết trong tập hợp số tự nhiên – lớp 6 (chủ đề trọng tâm).
+topicId: g6.tinh-chia-het
+grade: 6
+questions:
+  - id: g6-ch-001
+    skillId: g6.tinh-chia-het.dau-hieu-2-5
+    level: easy
+    type: mcq
+    target: xét chữ số đầu thay vì chữ số tận cùng
+    text: "Số nào sau đây chia hết cho cả $2$ và $5$?"
+    choices: ["$205$", "$532$", "$730$", '$2\,055$']
+    answer: C
+    solution: "Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là $0$, đó là $730$."
+    distractors:
+      A: g6.tinh-chia-het.err.xet-chu-so-dau
+      B: null
+      D: g6.tinh-chia-het.err.xet-chu-so-dau
+
+  - id: g6-ch-002
+    skillId: g6.tinh-chia-het.so-nguyen-to
+    level: easy
+    type: mcq
+    target: cho rằng 1 là số nguyên tố hoặc mọi số lẻ đều nguyên tố
+    text: "Trong các số sau, số nào là số nguyên tố?"
+    choices: ["$1$", "$2$", "$9$", "$15$"]
+    answer: B
+    solution: "$2$ lớn hơn $1$ và chỉ có hai ước là $1$, $2$."
+    distractors:
+      A: g6.tinh-chia-het.err.cho-1-la-so-nguyen-to
+      C: g6.tinh-chia-het.err.so-le-la-so-nguyen-to
+      D: g6.tinh-chia-het.err.so-le-la-so-nguyen-to
+
+  - id: g6-ch-003
+    skillId: g6.tinh-chia-het.uoc-va-boi
+    level: easy
+    type: mcq
+    target: quên ước 1 hoặc chính số đó
+    text: "Tập hợp các ước của $12$ là:"
+    choices:
+      - '$\{1; 2; 3; 4; 6; 12\}$'
+      - '$\{2; 3; 4; 6\}$'
+      - '$\{0; 12; 24; 36\}$'
+      - '$\{1; 2; 3; 4; 6\}$'
+    answer: A
+    solution: "$12$ chia hết cho $1; 2; 3; 4; 6; 12$."
+    distractors:
+      B: g6.tinh-chia-het.err.quen-uoc-1-va-chinh-no
+      C: g6.tinh-chia-het.err.nham-uoc-va-boi
+      D: g6.tinh-chia-het.err.quen-uoc-1-va-chinh-no
+
+  - id: g6-ch-004
+    skillId: g6.tinh-chia-het.tinh-chat-chia-het
+    level: medium
+    type: mcq
+    target: kết luận vội khi có hai số hạng không chia hết
+    text: "Tổng nào sau đây chia hết cho $6$?"
+    choices: ["$42 + 15$", "$36 + 40$", "$60 + 13$", "$25 + 17$"]
+    answer: D
+    solution: '$25 + 17 = 42 = 6 \cdot 7$, dù mỗi số hạng đều không chia hết cho $6$.'
+    distractors:
+      A: null
+      B: null
+      C: null
+
+  - id: g6-ch-005
+    skillId: g6.tinh-chia-het.dau-hieu-3-9
+    level: medium
+    type: mcq
+    target: cho rằng chia hết cho 3 thì chia hết cho 9
+    text: "Số nào sau đây chia hết cho $3$ nhưng không chia hết cho $9$?"
+    choices: ['$2\,439$', '$5\,112$', '$1\,455$', '$4\,113$']
+    answer: C
+    solution: 'Tổng các chữ số của $1\,455$ là $15$, chia hết cho $3$ nhưng không chia hết cho $9$.'
+    distractors:
+      A: g6.tinh-chia-het.err.chia-het-3-suy-ra-9
+      B: g6.tinh-chia-het.err.chia-het-3-suy-ra-9
+      D: g6.tinh-chia-het.err.chia-het-3-suy-ra-9
+
+  - id: g6-ch-006
+    skillId: g6.tinh-chia-het.ucln
+    level: medium
+    type: mcq
+    target: lấy thừa số chung với số mũ lớn nhất khi tìm ƯCLN
+    text: 'Cho $a = 2^3 \cdot 3 \cdot 5$ và $b = 2^2 \cdot 3^2$. ƯCLN$(a, b)$ bằng:'
+    choices:
+      ['$2^3 \cdot 3^2 \cdot 5$', '$2^2 \cdot 3$', '$2^3 \cdot 3^2$', '$2^2 \cdot 3 \cdot 5$']
+    answer: B
+    solution: 'Lấy thừa số nguyên tố chung với số mũ nhỏ nhất: $2^2 \cdot 3 = 12$.'
+    distractors:
+      A: g6.tinh-chia-het.err.ucln-lay-so-mu-lon-nhat
+      C: g6.tinh-chia-het.err.ucln-lay-so-mu-lon-nhat
+      D: g6.tinh-chia-het.err.ucln-lay-thua-so-rieng
+
+  - id: g6-ch-007
+    skillId: g6.tinh-chia-het.bcnn
+    level: hard
+    type: mcq
+    target: lấy tích hai số làm BCNN
+    text: "BCNN$(24, 36)$ bằng:"
+    choices: ["$72$", "$12$", "$144$", "$864$"]
+    answer: A
+    solution: '$24 = 2^3 \cdot 3$, $36 = 2^2 \cdot 3^2$ nên BCNN $= 2^3 \cdot 3^2 = 72$.'
+    distractors:
+      B: g6.tinh-chia-het.err.bcnn-lay-so-mu-nho-nhat
+      C: null
+      D: g6.tinh-chia-het.err.bcnn-bang-tich
+
+  - id: g6-ch-008
+    skillId: g6.tinh-chia-het.dau-hieu-3-9
+    level: hard
+    type: mcq
+    target: tìm chữ số còn thiếu nhưng bỏ sót đáp án
+    text: 'Tập hợp các chữ số $x$ để số $\overline{27x}$ chia hết cho $3$ là:'
+    choices: ['$\{0; 5\}$', '$\{3; 6; 9\}$', '$\{0; 9\}$', '$\{0; 3; 6; 9\}$']
+    answer: D
+    solution: '$2 + 7 + x = 9 + x$ chia hết cho $3$ khi $x \in \{0; 3; 6; 9\}$.'
+    distractors:
+      A: g6.tinh-chia-het.err.xet-chu-so-tan-cung
+      B: g6.tinh-chia-het.err.bo-sot-chu-so
+      C: null
+
+  - id: g6-ch-009
+    skillId: g6.tinh-chia-het.phan-tich-thua-so
+    level: hard
+    type: mcq
+    target: dừng lại khi vẫn còn thừa số là hợp số
+    text: "Phân tích $360$ ra thừa số nguyên tố, kết quả đúng là:"
+    choices:
+      [
+        '$2^3 \cdot 3^2 \cdot 5$',
+        '$2^2 \cdot 9 \cdot 10$',
+        '$2^2 \cdot 3^2 \cdot 5$',
+        '$8 \cdot 45$',
+      ]
+    answer: A
+    solution: '$360 = 8 \cdot 45 = 2^3 \cdot 3^2 \cdot 5$.'
+    distractors:
+      B: g6.tinh-chia-het.err.con-hop-so
+      C: g6.tinh-chia-het.err.dem-sai-so-mu
+      D: g6.tinh-chia-het.err.con-hop-so
+
+  - id: g6-ch-010
+    skillId: g6.tinh-chia-het.uoc-va-boi
+    level: medium
+    type: mcq
+    target: quên số 0 khi liệt kê bội
+    text: "Tập hợp các bội của $8$ mà nhỏ hơn $30$ là:"
+    choices: ['$\{8; 16; 24\}$', '$\{1; 2; 4; 8\}$', '$\{0; 8; 16; 24\}$', '$\{0; 8; 16; 24; 32\}$']
+    answer: C
+    solution: "Nhân $8$ lần lượt với $0; 1; 2; 3$ được $0; 8; 16; 24$."
+    distractors:
+      A: g6.tinh-chia-het.err.quen-boi-0
+      B: g6.tinh-chia-het.err.nham-uoc-va-boi
+      D: null
+
+  - id: g6-ch-011
+    skillId: g6.tinh-chia-het.dau-hieu-2-5
+    level: easy
+    type: essay
+    target: quên chữ số tận cùng 0
+    text: 'Cho các số $135$; $240$; $408$; $1\,000$; $553$. Số nào chia hết cho $2$? Số nào chia hết cho $5$?'
+    answer: 'Chia hết cho $2$: $240; 408; 1\,000$. Chia hết cho $5$: $135; 240; 1\,000$'
+    solution: |
+      Chia hết cho $2$ khi tận cùng là $0, 2, 4, 6, 8$: $240; 408; 1\,000$.
+      Chia hết cho $5$ khi tận cùng là $0$ hoặc $5$: $135; 240; 1\,000$.
+
+  - id: g6-ch-012
+    skillId: g6.tinh-chia-het.so-nguyen-to
+    level: easy
+    type: essay
+    text: "Trong các số $7$; $21$; $29$; $39$, số nào là số nguyên tố, số nào là hợp số? Giải thích ngắn gọn."
+    answer: "Số nguyên tố: $7; 29$. Hợp số: $21; 39$"
+    solution: |
+      $7$ và $29$ chỉ có ước $1$ và chính nó.
+      $21 = 3 \cdot 7$, $39 = 3 \cdot 13$ có nhiều hơn hai ước.
+
+  - id: g6-ch-013
+    skillId: g6.tinh-chia-het.tinh-chat-chia-het
+    level: easy
+    type: essay
+    target: suy ngược từ tổng chia hết ra từng số hạng
+    text: "Không tính tổng, hãy cho biết $56 + 77 + 140$ có chia hết cho $7$ không. Vì sao?"
+    answer: "Có chia hết cho $7$"
+    solution: '$56 \vdots 7$, $77 \vdots 7$, $140 \vdots 7$ nên tổng chia hết cho $7$.'
+
+  - id: g6-ch-014
+    skillId: g6.tinh-chia-het.phan-tich-thua-so
+    level: medium
+    type: essay
+    target: đếm sai số mũ khi phân tích ra thừa số nguyên tố
+    text: "Phân tích các số $84$ và $200$ ra thừa số nguyên tố."
+    answer: '$84 = 2^2 \cdot 3 \cdot 7$; $200 = 2^3 \cdot 5^2$'
+    solution: |
+      $84 = 4 \cdot 21 = 2^2 \cdot 3 \cdot 7$.
+      $200 = 8 \cdot 25 = 2^3 \cdot 5^2$.
+
+  - id: g6-ch-015
+    skillId: g6.tinh-chia-het.ucln
+    level: medium
+    type: essay
+    target: dùng BCNN cho bài toán chia đều nhiều phần nhất
+    text: "Cô giáo có $48$ quyển vở và $60$ cây bút, muốn chia đều vào các phần quà. Hỏi chia được nhiều nhất bao nhiêu phần quà? Mỗi phần có mấy quyển vở, mấy cây bút?"
+    answer: "$12$ phần; mỗi phần $4$ quyển vở và $5$ cây bút"
+    solution: |
+      Số phần quà nhiều nhất là ƯCLN$(48, 60) = 2^2 \cdot 3 = 12$.
+      Mỗi phần: $48 : 12 = 4$ quyển vở, $60 : 12 = 5$ cây bút.
+
+  - id: g6-ch-016
+    skillId: g6.tinh-chia-het.bcnn
+    level: medium
+    type: essay
+    target: lấy thừa số chung với số mũ nhỏ nhất khi tìm BCNN
+    text: "Đèn thứ nhất cứ $8$ giây nháy một lần, đèn thứ hai cứ $12$ giây nháy một lần. Hai đèn vừa nháy cùng lúc, hỏi sau ít nhất bao lâu chúng lại nháy cùng lúc?"
+    answer: "$24$ giây"
+    solution: '$8 = 2^3$, $12 = 2^2 \cdot 3$ nên BCNN$(8, 12) = 2^3 \cdot 3 = 24$ (giây).'
+
+  - id: g6-ch-017
+    skillId: g6.tinh-chia-het.tinh-chat-chia-het
+    level: hard
+    type: essay
+    target: kết luận sai khi trong tổng có chữ x
+    text: "Cho $A = 15 + 25 + x$ với $x$ là số tự nhiên. Tìm điều kiện của $x$ để: a) $A$ chia hết cho $5$; b) $A$ không chia hết cho $5$."
+    answer: "a) $x$ chia hết cho $5$; b) $x$ không chia hết cho $5$"
+    solution: |
+      $15 \vdots 5$ và $25 \vdots 5$ nên tính chia hết của $A$ cho $5$ phụ thuộc vào $x$.
+      a) $x \vdots 5$; b) $x$ không chia hết cho $5$.
+
+  - id: g6-ch-018
+    skillId: g6.tinh-chia-het.dau-hieu-3-9
+    level: hard
+    type: essay
+    target: xét chữ số tận cùng khi tìm số chia hết cho 9
+    text: 'Tìm các chữ số $a$, $b$ sao cho $\overline{4a5b}$ chia hết cho cả $2$, $5$ và $9$.'
+    answer: "$a = 0$ và $b = 0$, hoặc $a = 9$ và $b = 0$"
+    solution: |
+      Chia hết cho $2$ và $5$ nên $b = 0$.
+      $4 + a + 5 + 0 = 9 + a$ chia hết cho $9$ nên $a = 0$ hoặc $a = 9$.
+
+  - id: g6-ch-019
+    skillId: g6.tinh-chia-het.bcnn
+    level: hard
+    type: essay
+    text: "Số học sinh khối $6$ của một trường khi xếp hàng $10$, hàng $12$ hay hàng $15$ đều vừa đủ. Biết số học sinh trong khoảng từ $200$ đến $250$. Tính số học sinh khối $6$."
+    answer: "$240$ học sinh"
+    solution: |
+      Số học sinh là bội chung của $10, 12, 15$; BCNN $= 2^2 \cdot 3 \cdot 5 = 60$.
+      Bội của $60$ trong khoảng $200$ đến $250$ là $240$.
+
+  - id: g6-ch-020
+    skillId: g6.tinh-chia-het.uoc-va-boi
+    level: medium
+    type: essay
+    target: nhầm ước với bội
+    text: "Tìm số tự nhiên $x$, biết $x$ là ước của $36$ và $x > 7$."
+    answer: '$x \in \{9; 12; 18; 36\}$'
+    solution: |
+      Ước của $36$: $1; 2; 3; 4; 6; 9; 12; 18; 36$.
+      Lấy các ước lớn hơn $7$: $9; 12; 18; 36$.
+
+  - id: g6-ch-021
+    skillId: g6.tinh-chia-het.phan-tich-thua-so
+    level: easy
+    type: essay
+    target: viết tích còn thừa số là hợp số
+    text: 'Hoàn thành chỗ trống: $90 = 2 \cdot \ldots^2 \cdot \ldots$ (các thừa số đều là số nguyên tố).'
+    answer: '$90 = 2 \cdot 3^2 \cdot 5$'
+    solution: '$90 = 2 \cdot 45 = 2 \cdot 9 \cdot 5 = 2 \cdot 3^2 \cdot 5$.'
+
+  - id: g6-ch-022
+    skillId: g6.tinh-chia-het.so-nguyen-to
+    level: hard
+    type: essay
+    target: cho rằng 2 là hợp số vì là số chẵn
+    text: "Tìm số nguyên tố $p$ sao cho $p + 3$ cũng là số nguyên tố."
+    answer: "$p = 2$"
+    solution: |
+      Nếu $p > 2$ thì $p$ lẻ, $p + 3$ là số chẵn lớn hơn $2$ nên là hợp số.
+      Vậy $p = 2$, khi đó $p + 3 = 5$ là số nguyên tố.
+
+  - id: g6-ch-023
+    skillId: g6.tinh-chia-het.ucln
+    level: hard
+    type: mcq
+    target: dùng BCNN cho bài toán chia nhiều phần nhất
+    text: "Mảnh đất hình chữ nhật dài $56$ m, rộng $40$ m được chia thành các ô vuông bằng nhau, không thừa đất. Độ dài lớn nhất của cạnh ô vuông (tính bằng mét) là:"
+    choices: ["$4$ m", "$8$ m", "$280$ m", "$16$ m"]
+    answer: B
+    solution: "Cạnh ô vuông lớn nhất là ƯCLN$(56, 40) = 8$ (m)."
+    distractors:
+      A: null
+      C: g6.tinh-chia-het.err.dung-bcnn-cho-bai-chia-deu
+      D: g6.tinh-chia-het.err.ucln-lay-so-mu-lon-nhat

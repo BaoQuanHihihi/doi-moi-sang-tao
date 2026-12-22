@@ -1,0 +1,267 @@
+# Tổng ba góc của tam giác và hai tam giác bằng nhau – lớp 7 (chủ đề trọng tâm).
+topicId: g7.tam-giac-bang-nhau
+grade: 7
+questions:
+  - id: g7-tgbn-001
+    skillId: g7.tam-giac-bang-nhau.tong-ba-goc
+    level: easy
+    type: mcq
+    target: nhầm tổng ba góc tam giác là 360 độ
+    text: 'Tam giác $ABC$ có $\widehat{A} = 70^\circ$, $\widehat{B} = 45^\circ$. Số đo $\widehat{C}$ là:'
+    choices: ['$245^\circ$', '$25^\circ$', '$115^\circ$', '$65^\circ$']
+    answer: D
+    solution: '$\widehat{C} = 180^\circ - 70^\circ - 45^\circ = 65^\circ$.'
+    distractors: { A: g7.tam-giac-bang-nhau.err.tong-ba-goc-360, B: null, C: null }
+
+  - id: g7-tgbn-002
+    skillId: g7.tam-giac-bang-nhau.ki-hieu-bang-nhau
+    level: easy
+    type: mcq
+    target: viết sai thứ tự đỉnh tương ứng
+    text: 'Cho $\triangle ABC = \triangle MNP$. Cạnh tương ứng với cạnh $BC$ là:'
+    choices: ["$NP$", "$MP$", "$MN$", "$PM$"]
+    answer: A
+    solution: "$B$ ứng với $N$, $C$ ứng với $P$ nên $BC$ ứng với $NP$."
+    distractors:
+      B: g7.tam-giac-bang-nhau.err.suy-sai-yeu-to-tuong-ung
+      C: g7.tam-giac-bang-nhau.err.suy-sai-yeu-to-tuong-ung
+      D: g7.tam-giac-bang-nhau.err.suy-sai-yeu-to-tuong-ung
+
+  - id: g7-tgbn-003
+    skillId: g7.tam-giac-bang-nhau.cgc
+    level: medium
+    type: mcq
+    target: dùng góc không xen giữa hai cạnh
+    text: "Hai tam giác $ABC$ và $DEF$ có $AB = DE$, $BC = EF$. Cần thêm điều kiện nào để hai tam giác bằng nhau theo trường hợp cạnh – góc – cạnh?"
+    choices:
+      [
+        '$\widehat{A} = \widehat{D}$',
+        '$\widehat{B} = \widehat{E}$',
+        '$\widehat{C} = \widehat{F}$',
+        "$AC = DF$",
+      ]
+    answer: B
+    solution: "Góc xen giữa hai cạnh $AB$, $BC$ là góc $B$."
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.goc-khong-xen-giua
+      C: g7.tam-giac-bang-nhau.err.goc-khong-xen-giua
+      D: null
+    # Demo cảnh báo kiểm tra chéo (F06): mock "giải" chọn góc A, lỗi góc không xen giữa.
+    mockVerifyMismatch: true
+    mockVerifyAnswer: A
+
+  - id: g7-tgbn-004
+    skillId: g7.tam-giac-bang-nhau.tam-giac-vuong
+    level: medium
+    type: mcq
+    target: nhầm cạnh huyền với cạnh góc vuông
+    text: 'Hai tam giác vuông $ABC$ (vuông tại $A$) và $DEF$ (vuông tại $D$) có $BC = EF$, $\widehat{B} = \widehat{E}$. Hai tam giác bằng nhau theo trường hợp:'
+    choices:
+      - "Hai cạnh góc vuông"
+      - "Cạnh huyền – góc nhọn"
+      - "Cạnh góc vuông – góc nhọn kề"
+      - "Cạnh huyền – cạnh góc vuông"
+    answer: B
+    solution: '$BC$, $EF$ là cạnh huyền, $\widehat{B} = \widehat{E}$ là góc nhọn.'
+    distractors:
+      A: null
+      C: g7.tam-giac-bang-nhau.err.nham-canh-huyen
+      D: null
+
+  - id: g7-tgbn-005
+    skillId: g7.tam-giac-bang-nhau.tong-ba-goc
+    level: hard
+    type: mcq
+    target: quên góc vuông khi tính góc nhọn
+    text: 'Tam giác $ABC$ vuông tại $A$, $\widehat{B} = 2\widehat{C}$. Số đo $\widehat{C}$ là:'
+    choices: ['$60^\circ$', '$45^\circ$', '$30^\circ$', '$90^\circ$']
+    answer: C
+    solution: '$\widehat{B} + \widehat{C} = 90^\circ$ nên $3\widehat{C} = 90^\circ$, $\widehat{C} = 30^\circ$.'
+    distractors: { A: g7.tam-giac-bang-nhau.err.quen-goc-vuong, B: null, D: null }
+
+  - id: g7-tgbn-006
+    skillId: g7.tam-giac-bang-nhau.gcg
+    level: hard
+    type: mcq
+    target: dùng cạnh không kề hai góc ở trường hợp g.c.g
+    text: 'Cho $\widehat{A} = \widehat{M}$, $\widehat{B} = \widehat{N}$. Để $\triangle ABC = \triangle MNP$ theo trường hợp góc – cạnh – góc, cần thêm:'
+    choices: ["$AC = MP$", "$AB = MN$", "$BC = NP$", '$\widehat{C} = \widehat{P}$']
+    answer: B
+    solution: "Cạnh kề hai góc $A$, $B$ là $AB$."
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+      C: g7.tam-giac-bang-nhau.err.canh-khong-ke-hai-goc
+      D: null
+
+  - id: g7-tgbn-007
+    skillId: g7.tam-giac-bang-nhau.ccc
+    level: easy
+    type: essay
+    target: quên chỉ ra cạnh chung
+    text: 'Cho tứ giác $ABCD$ có $AB = AD$ và $CB = CD$. Chứng minh $\triangle ABC = \triangle ADC$.'
+    answer: '$\triangle ABC = \triangle ADC$ (c.c.c)'
+    solution: |
+      $AB = AD$, $CB = CD$, $AC$ là cạnh chung.
+      Vậy $\triangle ABC = \triangle ADC$ (c.c.c).
+
+  - id: g7-tgbn-008
+    skillId: g7.tam-giac-bang-nhau.ki-hieu-bang-nhau
+    level: easy
+    type: essay
+    target: viết sai thứ tự đỉnh tương ứng
+    text: "Hai tam giác $ABC$ và $MNP$ có $AB = NP$, $BC = PM$, $CA = MN$. Viết đúng kí hiệu hai tam giác bằng nhau."
+    answer: '$\triangle ABC = \triangle NPM$'
+    solution: "Đỉnh $A$ (nằm trên $AB$ và $CA$) ứng với $N$; $B$ ứng với $P$; $C$ ứng với $M$."
+
+  - id: g7-tgbn-009
+    skillId: g7.tam-giac-bang-nhau.cgc
+    level: medium
+    type: essay
+    target: kết luận khi chưa chỉ ra đủ ba yếu tố
+    text: 'Hai đoạn thẳng $AB$, $CD$ cắt nhau tại trung điểm $O$ của mỗi đoạn. Chứng minh $\triangle AOC = \triangle BOD$.'
+    answer: '$\triangle AOC = \triangle BOD$ (c.g.c)'
+    solution: |
+      $OA = OB$, $OC = OD$ (vì $O$ là trung điểm).
+      $\widehat{AOC} = \widehat{BOD}$ (đối đỉnh). Vậy hai tam giác bằng nhau (c.g.c).
+
+  - id: g7-tgbn-010
+    skillId: g7.tam-giac-bang-nhau.suy-ra-canh-goc
+    level: medium
+    type: essay
+    target: chọn cặp tam giác không chứa yếu tố cần chứng minh
+    text: 'Cho $\triangle ABC$ có $AB = AC$, $M$ là trung điểm $BC$. Chứng minh $\widehat{B} = \widehat{C}$.'
+    answer: '$\widehat{B} = \widehat{C}$'
+    solution: |
+      $\triangle ABM$ và $\triangle ACM$ có $AB = AC$, $BM = CM$, $AM$ chung.
+      Nên $\triangle ABM = \triangle ACM$ (c.c.c), suy ra $\widehat{B} = \widehat{C}$.
+
+  - id: g7-tgbn-011
+    skillId: g7.tam-giac-bang-nhau.bo-sung-dieu-kien
+    level: medium
+    type: essay
+    target: bổ sung điều kiện của trường hợp khác
+    text: 'Cho $\triangle ABC$ và $\triangle DEF$ có $AB = DE$, $\widehat{A} = \widehat{D}$. Bổ sung một điều kiện để hai tam giác bằng nhau theo: a) c.g.c; b) g.c.g.'
+    answer: 'a) $AC = DF$; b) $\widehat{B} = \widehat{E}$'
+    solution: |
+      a) Cạnh còn lại kề góc $A$: $AC = DF$.
+      b) Góc kề cạnh $AB$ còn lại: $\widehat{B} = \widehat{E}$.
+
+  - id: g7-tgbn-012
+    skillId: g7.tam-giac-bang-nhau.gcg
+    level: hard
+    type: essay
+    target: lấy góc bằng nhau từ hình vẽ mà không có lí do
+    text: 'Cho $AB \parallel CD$ và $AB = CD$. Hai đường thẳng $AD$, $BC$ cắt nhau tại $O$ ($A$, $D$ nằm hai phía của $O$). Chứng minh $OA = OD$.'
+    answer: "$OA = OD$"
+    solution: |
+      $\widehat{OAB} = \widehat{ODC}$, $\widehat{OBA} = \widehat{OCD}$ (so le trong), $AB = CD$.
+      $\triangle OAB = \triangle ODC$ (g.c.g) nên $OA = OD$.
+
+  - id: g7-tgbn-013
+    skillId: g7.tam-giac-bang-nhau.tam-giac-vuong
+    level: hard
+    type: essay
+    target: dùng trường hợp cạnh huyền – cạnh góc vuông khi không phải tam giác vuông
+    text: 'Cho $\triangle ABC$ cân tại $A$ ($AB = AC$), kẻ $AH \perp BC$ tại $H$. Chứng minh $H$ là trung điểm của $BC$.'
+    answer: "$HB = HC$"
+    solution: |
+      $\triangle AHB$, $\triangle AHC$ vuông tại $H$, có $AB = AC$, $AH$ chung.
+      Vậy bằng nhau (cạnh huyền – cạnh góc vuông), suy ra $HB = HC$.
+
+  - id: g7-tgbn-014
+    skillId: g7.tam-giac-bang-nhau.tong-ba-goc
+    level: medium
+    type: essay
+    target: nhầm tổng ba góc tam giác
+    text: 'Một mái nhà hình tam giác cân có góc ở đỉnh là $110^\circ$, hai góc ở đáy bằng nhau. Tính mỗi góc ở đáy.'
+    answer: '$35^\circ$'
+    solution: 'Tổng ba góc bằng $180^\circ$ nên mỗi góc đáy: $(180^\circ - 110^\circ) : 2 = 35^\circ$.'
+
+  - id: g7-tgbn-015
+    skillId: g7.tam-giac-bang-nhau.suy-ra-canh-goc
+    level: hard
+    type: mcq
+    target: suy ra hai yếu tố không tương ứng
+    text: 'Cho $\triangle ABD = \triangle CBD$ (đỉnh tương ứng $A \leftrightarrow C$). Kết luận nào chắc chắn đúng?'
+    choices:
+      [
+        '$BD$ là tia phân giác của $\widehat{ABC}$',
+        "$AB = BD$",
+        "$AD = BD$",
+        '$\widehat{A} = \widehat{CBD}$',
+      ]
+    answer: A
+    solution: '$\widehat{ABD} = \widehat{CBD}$ nên $BD$ là tia phân giác của $\widehat{ABC}$.'
+    distractors:
+      B: g7.tam-giac-bang-nhau.err.suy-ra-khong-tuong-ung
+      C: g7.tam-giac-bang-nhau.err.suy-ra-khong-tuong-ung
+      D: g7.tam-giac-bang-nhau.err.suy-ra-khong-tuong-ung
+
+  - id: g7-tgbn-016
+    skillId: g7.tam-giac-bang-nhau.ccc
+    level: medium
+    type: mcq
+    target: dùng một cặp góc thay cho một cặp cạnh
+    text: 'Bộ điều kiện nào dưới đây đủ để kết luận $\triangle ABC = \triangle MNP$ theo trường hợp cạnh – cạnh – cạnh?'
+    choices:
+      - '$AB = MN$, $BC = NP$, $\widehat{B} = \widehat{N}$'
+      - "$AB = MN$, $CA = PM$"
+      - '$\widehat{A} = \widehat{M}$, $\widehat{B} = \widehat{N}$, $\widehat{C} = \widehat{P}$'
+      - "$AB = MN$, $BC = NP$, $CA = PM$"
+    answer: D
+    solution: "Trường hợp c.c.c cần ba cặp cạnh tương ứng bằng nhau."
+    distractors:
+      A: g7.tam-giac-bang-nhau.err.ccc-dung-goc
+      B: g7.tam-giac-bang-nhau.err.thieu-yeu-to
+      C: null
+
+  - id: g7-tgbn-017
+    skillId: g7.tam-giac-bang-nhau.bo-sung-dieu-kien
+    level: easy
+    type: mcq
+    target: bổ sung góc không xen giữa
+    text: 'Cho $AB = MN$ và $AC = MP$. Để $\triangle ABC = \triangle MNP$ (c.g.c) cần thêm:'
+    choices:
+      [
+        '$\widehat{A} = \widehat{M}$',
+        '$\widehat{C} = \widehat{P}$',
+        '$\widehat{B} = \widehat{N}$',
+        "$BC = NP$",
+      ]
+    answer: A
+    solution: 'Góc xen giữa $AB$ và $AC$ là $\widehat{A}$.'
+    distractors:
+      B: g7.tam-giac-bang-nhau.err.chon-goc-khong-xen-giua
+      C: g7.tam-giac-bang-nhau.err.chon-goc-khong-xen-giua
+      D: g7.tam-giac-bang-nhau.err.chon-sai-truong-hop
+
+  - id: g7-tgbn-018
+    skillId: g7.tam-giac-bang-nhau.tam-giac-vuong
+    level: easy
+    type: essay
+    target: nhầm cạnh huyền với cạnh góc vuông
+    text: "Hai tam giác vuông tại $A$ và tại $D$ có $AB = DE$, $AC = DF$. Chúng bằng nhau theo trường hợp nào? Viết kí hiệu."
+    answer: '$\triangle ABC = \triangle DEF$ (hai cạnh góc vuông)'
+    solution: '$AB$, $AC$ là hai cạnh góc vuông, bằng $DE$, $DF$ nên $\triangle ABC = \triangle DEF$.'
+
+  - id: g7-tgbn-019
+    skillId: g7.tam-giac-bang-nhau.ccc
+    level: hard
+    type: essay
+    target: quên cạnh chung khi chứng minh
+    text: 'Cho đoạn thẳng $AB$. Lấy hai điểm $C$, $D$ ở hai phía của đường thẳng $AB$ sao cho $AC = BD$, $BC = AD$. Chứng minh $\widehat{CAB} = \widehat{DBA}$.'
+    answer: '$\widehat{CAB} = \widehat{DBA}$'
+    solution: |
+      $\triangle CAB$ và $\triangle DBA$ có $AC = BD$, $BC = AD$, $AB$ chung.
+      Nên $\triangle CAB = \triangle DBA$ (c.c.c), suy ra $\widehat{CAB} = \widehat{DBA}$.
+
+  - id: g7-tgbn-020
+    skillId: g7.tam-giac-bang-nhau.bo-sung-dieu-kien
+    level: hard
+    type: essay
+    target: chọn sai trường hợp
+    text: 'Cho $\triangle ABC$ và $\triangle DEF$ vuông tại $A$ và $D$ với $AB = DE$. Nêu ba cách bổ sung một điều kiện để hai tam giác bằng nhau, ghi rõ trường hợp.'
+    answer: '$AC = DF$ (hai cạnh góc vuông); $\widehat{B} = \widehat{E}$ (cạnh góc vuông – góc nhọn kề); $BC = EF$ (cạnh huyền – cạnh góc vuông)'
+    solution: |
+      Mỗi điều kiện ghép với $AB = DE$ và góc vuông tạo đủ một trường hợp.
+      Ngoài ra $\widehat{C} = \widehat{F}$ cũng dùng được (suy ra $\widehat{B} = \widehat{E}$).

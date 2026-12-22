@@ -1,0 +1,146 @@
+# Tỉ lệ thức và dãy tỉ số bằng nhau – lớp 7.
+topicId: g7.ti-le-thuc
+grade: 7
+questions:
+  - id: g7-tlt-001
+    skillId: g7.ti-le-thuc.nhan-biet-ti-le-thuc
+    level: easy
+    type: mcq
+    target: so sánh hiệu giữa mẫu và tử
+    text: "Cặp tỉ số nào lập thành một tỉ lệ thức?"
+    choices:
+      - '$\frac{2}{3}$ và $\frac{4}{5}$'
+      - '$\frac{1}{2}$ và $\frac{2}{3}$'
+      - '$\frac{3}{4}$ và $\frac{5}{6}$'
+      - '$\frac{6}{9}$ và $\frac{10}{15}$'
+    answer: D
+    solution: '$\frac{6}{9} = \frac{2}{3} = \frac{10}{15}$.'
+    distractors:
+      A: g7.ti-le-thuc.err.so-sanh-hieu-tu-mau
+      B: g7.ti-le-thuc.err.so-sanh-hieu-tu-mau
+      C: g7.ti-le-thuc.err.so-sanh-hieu-tu-mau
+
+  - id: g7-tlt-002
+    skillId: g7.ti-le-thuc.tim-so-hang-chua-biet
+    level: easy
+    type: mcq
+    target: nhân nhầm cặp số khi dùng tích chéo
+    text: 'Cho $\frac{x}{8} = \frac{3}{4}$. Giá trị của $x$ là:'
+    choices: ['$\frac{3}{2}$', '$\frac{32}{3}$', "$6$", "$24$"]
+    answer: C
+    solution: '$4x = 8 \cdot 3 = 24$ nên $x = 6$.'
+    distractors: { A: g7.ti-le-thuc.err.nhan-sai-cap, B: g7.ti-le-thuc.err.nhan-sai-cap, D: null }
+
+  - id: g7-tlt-003
+    skillId: g7.ti-le-thuc.day-ti-so-bang-nhau
+    level: medium
+    type: mcq
+    target: cộng tử nhưng nhân các mẫu
+    text: 'Biết $\frac{x}{3} = \frac{y}{5}$ và $x + y = 32$. Khi đó:'
+    choices: ["$x = 20$, $y = 12$", "$x = 12$, $y = 20$", "$x = 4$, $y = 28$", "$x = 3$, $y = 5$"]
+    answer: B
+    solution: '$\frac{x}{3} = \frac{y}{5} = \frac{32}{8} = 4$ nên $x = 12$, $y = 20$.'
+    distractors: { A: null, C: null, D: g7.ti-le-thuc.err.quen-nhan-lai }
+
+  - id: g7-tlt-004
+    skillId: g7.ti-le-thuc.lap-ti-le-thuc
+    level: medium
+    type: mcq
+    target: đặt hai thừa số của cùng một tích vào một tỉ số
+    text: 'Từ đẳng thức $4 \cdot 15 = 6 \cdot 10$, tỉ lệ thức nào đúng?'
+    choices:
+      [
+        '$\frac{4}{6} = \frac{10}{15}$',
+        '$\frac{4}{15} = \frac{6}{10}$',
+        '$\frac{4}{10} = \frac{15}{6}$',
+        '$\frac{15}{6} = \frac{4}{10}$',
+      ]
+    answer: A
+    solution: '$4 \cdot 15 = 6 \cdot 10$ nên $\frac{4}{6} = \frac{10}{15}$.'
+    distractors:
+      B: g7.ti-le-thuc.err.ghep-cung-mot-tich
+      C: g7.ti-le-thuc.err.ghep-cung-mot-tich
+      D: g7.ti-le-thuc.err.ghep-cung-mot-tich
+
+  - id: g7-tlt-005
+    skillId: g7.ti-le-thuc.chia-theo-ti-le
+    level: hard
+    type: mcq
+    target: lập tỉ số ngược hoặc chia đều
+    text: 'Chia $180\,000$ đồng cho ba bạn An, Bình, Chi theo tỉ lệ $2 : 3 : 4$. Số tiền Chi nhận được là:'
+    choices: ['$60\,000$ đồng', '$40\,000$ đồng', '$45\,000$ đồng', '$80\,000$ đồng']
+    answer: D
+    solution: 'Mỗi phần $180\,000 : 9 = 20\,000$; Chi được $4 \cdot 20\,000 = 80\,000$.'
+    distractors:
+      A: g7.ti-le-thuc.err.chia-deu
+      B: null
+      C: g7.ti-le-thuc.err.lap-ti-so-nguoc
+
+  - id: g7-tlt-006
+    skillId: g7.ti-le-thuc.tim-so-hang-chua-biet
+    level: hard
+    type: mcq
+    target: đánh mất dấu âm khi tìm x
+    text: 'Số $x$ thỏa mãn $\frac{-2{,}5}{x} = \frac{5}{8}$ là:'
+    choices: ["$x = -4$", "$x = 4$", "$x = -16$", "$x = -1{,}5625$"]
+    answer: A
+    solution: '$5x = -2{,}5 \cdot 8 = -20$ nên $x = -4$.'
+    distractors: { B: g7.ti-le-thuc.err.mat-dau-am, C: null, D: g7.ti-le-thuc.err.nhan-sai-cap }
+
+  - id: g7-tlt-007
+    skillId: g7.ti-le-thuc.nhan-biet-ti-le-thuc
+    level: easy
+    type: essay
+    target: không rút gọn tỉ số có số thập phân
+    text: 'Hai tỉ số $1{,}5 : 6$ và $\frac{1}{4}$ có lập thành tỉ lệ thức không?'
+    answer: 'Có, $1{,}5 : 6 = \frac{1}{4}$'
+    solution: '$1{,}5 : 6 = \frac{15}{60} = \frac{1}{4}$.'
+
+  - id: g7-tlt-008
+    skillId: g7.ti-le-thuc.lap-ti-le-thuc
+    level: easy
+    type: essay
+    target: chỉ lập được vài tỉ lệ thức
+    text: 'Lập tất cả các tỉ lệ thức có được từ đẳng thức $3 \cdot 8 = 4 \cdot 6$.'
+    answer: '$\frac{3}{4} = \frac{6}{8}$; $\frac{3}{6} = \frac{4}{8}$; $\frac{8}{4} = \frac{6}{3}$; $\frac{8}{6} = \frac{4}{3}$'
+    solution: "Đổi chỗ trung tỉ hoặc ngoại tỉ được đủ bốn tỉ lệ thức."
+
+  - id: g7-tlt-009
+    skillId: g7.ti-le-thuc.tim-so-hang-chua-biet
+    level: medium
+    type: essay
+    target: nhân sai cặp khi dùng tích chéo
+    text: 'Tìm $x$, biết $\frac{x - 1}{6} = \frac{5}{2}$.'
+    answer: "$x = 16$"
+    solution: "$2(x - 1) = 30$ nên $x - 1 = 15$, $x = 16$."
+
+  - id: g7-tlt-010
+    skillId: g7.ti-le-thuc.day-ti-so-bang-nhau
+    level: medium
+    type: essay
+    target: lấy hiệu các mẫu ngược thứ tự
+    text: 'Tìm $x$, $y$ biết $\frac{x}{7} = \frac{y}{4}$ và $x - y = 12$.'
+    answer: "$x = 28$, $y = 16$"
+    solution: '$\frac{x}{7} = \frac{y}{4} = \frac{x - y}{3} = 4$ nên $x = 28$, $y = 16$.'
+
+  - id: g7-tlt-011
+    skillId: g7.ti-le-thuc.chia-theo-ti-le
+    level: hard
+    type: essay
+    target: chia đều tổng cho số phần
+    text: "Ba lớp 7A, 7B, 7C trồng được $120$ cây, số cây tỉ lệ với $3$, $4$, $5$. Tính số cây mỗi lớp."
+    answer: "7A: $30$, 7B: $40$, 7C: $50$ cây"
+    solution: |
+      $\frac{a}{3} = \frac{b}{4} = \frac{c}{5} = \frac{120}{12} = 10$.
+      Vậy $a = 30$, $b = 40$, $c = 50$.
+
+  - id: g7-tlt-012
+    skillId: g7.ti-le-thuc.day-ti-so-bang-nhau
+    level: hard
+    type: essay
+    target: quên nhân lại để ra x, y
+    text: "Một mảnh vườn hình chữ nhật có chu vi $80$ m, chiều dài và chiều rộng tỉ lệ với $5$ và $3$. Tính diện tích vườn."
+    answer: '$375\text{ m}^2$'
+    solution: |
+      Nửa chu vi $40$ m; $\frac{d}{5} = \frac{r}{3} = \frac{40}{8} = 5$.
+      $d = 25$ m, $r = 15$ m; diện tích $375\text{ m}^2$.

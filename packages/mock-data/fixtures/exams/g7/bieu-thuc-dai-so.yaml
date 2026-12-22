@@ -1,0 +1,233 @@
+# Biểu thức đại số – lớp 7 (chủ đề trọng tâm).
+topicId: g7.bieu-thuc-dai-so
+grade: 7
+questions:
+  - id: g7-btds-001
+    skillId: g7.bieu-thuc-dai-so.viet-bieu-thuc
+    level: easy
+    type: mcq
+    target: nhầm bình phương của tổng với tổng bình phương
+    text: "Biểu thức biểu thị **bình phương của tổng** hai số $a$ và $b$ là:"
+    choices: ["$a^2 + b^2$", "$2(a + b)$", "$(a + b)^2$", "$a + b^2$"]
+    answer: C
+    solution: "Tính tổng $a + b$ trước rồi bình phương."
+    distractors:
+      { A: g7.bieu-thuc-dai-so.err.binh-phuong-tong-va-tong-binh-phuong, B: null, D: null }
+
+  - id: g7-btds-002
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: easy
+    type: mcq
+    target: hiểu tích hệ số với biến là ghép chữ số
+    text: "Giá trị của $5x$ tại $x = 3$ là:"
+    choices: ["$53$", "$15$", "$8$", "$125$"]
+    answer: B
+    solution: '$5 \cdot 3 = 15$.'
+    distractors: { A: g7.bieu-thuc-dai-so.err.ghep-chu-so, C: null, D: null }
+
+  - id: g7-btds-003
+    skillId: g7.bieu-thuc-dai-so.thu-gon-bieu-thuc
+    level: medium
+    type: mcq
+    target: quên đổi dấu khi phá ngoặc có dấu trừ
+    text: "Thu gọn $3x - (2x - 5)$ được:"
+    choices: ["$x - 5$", "$x$", "$5x - 5$", "$x + 5$"]
+    answer: D
+    solution: "$3x - 2x + 5 = x + 5$."
+    distractors:
+      A: g7.bieu-thuc-dai-so.err.dau-tru-truoc-ngoac
+      B: null
+      C: null
+
+  - id: g7-btds-004
+    skillId: g7.bieu-thuc-dai-so.bieu-thuc-thuc-te
+    level: medium
+    type: mcq
+    target: quên nhân 2 trong chu vi
+    text: "Hình chữ nhật có chiều rộng $x$ m, chiều dài hơn chiều rộng $3$ m. Biểu thức chu vi là:"
+    choices: ["$2(2x + 3)$", "$2x + 3$", "$x(x + 3)$", "$2(x + 3x)$"]
+    answer: A
+    solution: "Chiều dài $x + 3$; chu vi $2(x + x + 3) = 2(2x + 3)$."
+    distractors:
+      B: g7.bieu-thuc-dai-so.err.chu-vi-thieu-nhan-2
+      C: null
+      D: g7.bieu-thuc-dai-so.err.hon-thanh-gap
+
+  - id: g7-btds-005
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: hard
+    type: mcq
+    target: thay số âm mà không đặt trong ngoặc
+    text: "Giá trị của $2x^2 - x + 1$ tại $x = -2$ là:"
+    choices: ["$-5$", "$19$", "$11$", "$7$"]
+    answer: C
+    solution: '$2 \cdot 4 - (-2) + 1 = 8 + 2 + 1 = 11$.'
+    distractors:
+      A: g7.bieu-thuc-dai-so.err.thay-so-am-khong-ngoac
+      B: g7.bieu-thuc-dai-so.err.binh-phuong-ca-he-so
+      D: null
+
+  - id: g7-btds-006
+    skillId: g7.bieu-thuc-dai-so.thu-gon-bieu-thuc
+    level: hard
+    type: mcq
+    target: cộng các số hạng chứa biến khác nhau
+    text: "Thu gọn $4(x + 2y) - 2(x - y)$ được:"
+    choices: ["$2x + 6y$", "$2x + 10y$", "$12xy$", "$2x + 7y$"]
+    answer: B
+    solution: "$4x + 8y - 2x + 2y = 2x + 10y$."
+    distractors:
+      A: g7.bieu-thuc-dai-so.err.dau-tru-truoc-ngoac
+      C: g7.bieu-thuc-dai-so.err.cong-khac-bien
+      D: g7.bieu-thuc-dai-so.err.nhan-phan-phoi-thieu
+
+  - id: g7-btds-007
+    skillId: g7.bieu-thuc-dai-so.viet-bieu-thuc
+    level: easy
+    type: essay
+    target: thiếu ngoặc khi nhân với một tổng
+    text: "Viết biểu thức: a) tổng của $x$ và $y$ nhân với $5$; b) hiệu của bình phương số $a$ và $7$."
+    answer: "a) $5(x + y)$; b) $a^2 - 7$"
+    solution: |
+      a) Đặt tổng trong ngoặc: $5(x + y)$.
+      b) $a^2 - 7$.
+
+  - id: g7-btds-008
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: easy
+    type: essay
+    text: "Tính giá trị của biểu thức $A = 3a - 2b$ tại $a = 4$, $b = -1$."
+    answer: "$14$"
+    solution: '$A = 3 \cdot 4 - 2 \cdot (-1) = 12 + 2 = 14$.'
+
+  - id: g7-btds-009
+    skillId: g7.bieu-thuc-dai-so.bieu-thuc-thuc-te
+    level: medium
+    type: essay
+    target: hiểu "hơn" thành "gấp"
+    text: 'Một quyển vở giá $x$ đồng, một cây bút đắt hơn một quyển vở $2\,000$ đồng. a) Viết biểu thức số tiền mua $5$ quyển vở và $3$ cây bút. b) Tính khi $x = 7\,000$.'
+    answer: 'a) $5x + 3(x + 2\,000)$; b) $62\,000$ đồng'
+    solution: |
+      a) Bút giá $x + 2\,000$ nên tổng $5x + 3(x + 2\,000)$.
+      b) $35\,000 + 27\,000 = 62\,000$ đồng.
+
+  - id: g7-btds-010
+    skillId: g7.bieu-thuc-dai-so.thu-gon-bieu-thuc
+    level: medium
+    type: essay
+    target: chỉ nhân với số hạng đầu trong ngoặc
+    text: "Thu gọn: a) $-3(2x - 4) + x$; b) $5a + 2b - 3a - 7b$."
+    answer: "a) $-5x + 12$; b) $2a - 5b$"
+    solution: |
+      a) $-6x + 12 + x = -5x + 12$.
+      b) $(5a - 3a) + (2b - 7b) = 2a - 5b$.
+
+  - id: g7-btds-011
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: hard
+    type: essay
+    target: bình phương cả hệ số
+    text: 'Cho $B = 3x^2 - 2xy + y$. Tính $B$ tại $x = -1$, $y = \frac{1}{2}$.'
+    answer: '$\frac{9}{2}$'
+    solution: |
+      $3 \cdot (-1)^2 - 2 \cdot (-1) \cdot \frac{1}{2} + \frac{1}{2} = 3 + 1 + \frac{1}{2} = \frac{9}{2}$.
+
+  - id: g7-btds-012
+    skillId: g7.bieu-thuc-dai-so.bieu-thuc-thuc-te
+    level: hard
+    type: essay
+    target: lập sai biểu thức diện tích phần còn lại
+    text: "Sân trường hình chữ nhật dài $a$ m, rộng $b$ m. Ở giữa có bồn hoa hình vuông cạnh $c$ m. a) Viết biểu thức diện tích phần còn lại. b) Tính khi $a = 30$, $b = 20$, $c = 4$."
+    answer: 'a) $ab - c^2$; b) $584\text{ m}^2$'
+    solution: |
+      a) Diện tích sân trừ diện tích bồn hoa: $ab - c^2$.
+      b) $600 - 16 = 584$.
+
+  - id: g7-btds-013
+    skillId: g7.bieu-thuc-dai-so.viet-bieu-thuc
+    level: medium
+    type: mcq
+    target: thiếu ngoặc khi nhân với một tổng
+    text: "Biểu thức “tích của $3$ với hiệu của $m$ và $2$” là:"
+    choices: ["$3m - 2$", "$(3m)^2$", "$3 + m - 2$", "$3(m - 2)$"]
+    answer: D
+    solution: "Hiệu $m - 2$ phải đặt trong ngoặc trước khi nhân với $3$."
+    distractors: { A: g7.bieu-thuc-dai-so.err.thieu-ngoac, B: null, C: null }
+
+  - id: g7-btds-014
+    skillId: g7.bieu-thuc-dai-so.viet-bieu-thuc
+    level: hard
+    type: essay
+    target: nhầm bình phương của tổng với tổng bình phương
+    text: "Viết biểu thức “tổng bình phương của hai số $x$ và $y$” và “bình phương của tổng hai số đó”, rồi tính cả hai với $x = 3$, $y = 4$."
+    answer: "$x^2 + y^2 = 25$; $(x + y)^2 = 49$"
+    solution: |
+      $3^2 + 4^2 = 25$; $(3 + 4)^2 = 49$.
+
+  - id: g7-btds-015
+    skillId: g7.bieu-thuc-dai-so.bieu-thuc-thuc-te
+    level: easy
+    type: mcq
+    target: hiểu "hơn" thành "gấp"
+    text: "Năm nay Lan $n$ tuổi, chị hơn Lan $4$ tuổi. Tuổi chị là:"
+    choices: ["$n + 4$", "$4n$", "$n - 4$", "$n : 4$"]
+    answer: A
+    solution: "“Hơn $4$ tuổi” nghĩa là cộng thêm $4$."
+    distractors: { B: g7.bieu-thuc-dai-so.err.hon-thanh-gap, C: null, D: null }
+
+  - id: g7-btds-016
+    skillId: g7.bieu-thuc-dai-so.viet-bieu-thuc
+    level: medium
+    type: essay
+    text: "Một ô tô đi $t$ giờ với vận tốc $55$ km/h, sau đó đi tiếp $2$ giờ với vận tốc $v$ km/h. Viết biểu thức quãng đường đã đi."
+    answer: "$55t + 2v$ (km)"
+    solution: "Quãng đường chặng đầu $55t$, chặng sau $2v$."
+
+  - id: g7-btds-017
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: medium
+    type: mcq
+    target: bình phương cả hệ số
+    text: "Giá trị của $4x^2$ tại $x = 3$ là:"
+    choices: ["$144$", "$24$", "$36$", "$49$"]
+    answer: C
+    solution: '$4 \cdot 3^2 = 4 \cdot 9 = 36$.'
+    distractors:
+      A: g7.bieu-thuc-dai-so.err.binh-phuong-ca-he-so
+      B: null
+      D: g7.bieu-thuc-dai-so.err.ghep-chu-so
+
+  - id: g7-btds-018
+    skillId: g7.bieu-thuc-dai-so.thu-gon-bieu-thuc
+    level: easy
+    type: essay
+    target: cộng các số hạng chứa biến khác nhau
+    text: 'Điền vào chỗ trống: $2x + 3y + 5x - y = \ldots x + \ldots y$.'
+    answer: "$7x + 2y$"
+    solution: "Gộp theo từng biến: $2x + 5x = 7x$; $3y - y = 2y$."
+
+  - id: g7-btds-019
+    skillId: g7.bieu-thuc-dai-so.bieu-thuc-thuc-te
+    level: hard
+    type: mcq
+    target: thiếu dấu ngoặc khi nhân với một hiệu
+    text: 'Gia đình dùng $x$ kWh điện. $50$ kWh đầu giá $1\,800$ đồng/kWh, phần còn lại giá $2\,000$ đồng/kWh ($x > 50$). Biểu thức tiền điện là:'
+    choices:
+      - '$2\,000x - 1\,800 \cdot 50$'
+      - '$1\,800x + 2\,000x$'
+      - '$1\,800 \cdot 50 + 2\,000x$'
+      - '$1\,800 \cdot 50 + 2\,000(x - 50)$'
+    answer: D
+    solution: '$50$ kWh đầu tính giá $1\,800$, còn $x - 50$ kWh tính giá $2\,000$.'
+    distractors: { A: null, B: null, C: g7.bieu-thuc-dai-so.err.thieu-ngoac }
+
+  - id: g7-btds-020
+    skillId: g7.bieu-thuc-dai-so.tinh-gia-tri
+    level: medium
+    type: essay
+    target: thay số âm mà không đặt trong ngoặc
+    text: 'Tính giá trị của $C = x^2 - 4x$ tại $x = -3$ và tại $x = \frac{1}{2}$.'
+    answer: '$21$ và $-\frac{7}{4}$'
+    solution: |
+      $x = -3$: $9 + 12 = 21$.
+      $x = \frac{1}{2}$: $\frac{1}{4} - 2 = -\frac{7}{4}$.

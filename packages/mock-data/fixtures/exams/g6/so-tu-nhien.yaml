@@ -1,0 +1,175 @@
+# Số tự nhiên và các phép tính – lớp 6.
+topicId: g6.so-tu-nhien
+grade: 6
+questions:
+  - id: g6-stn-001
+    skillId: g6.so-tu-nhien.gia-tri-chu-so
+    level: easy
+    type: mcq
+    target: trả lời chữ số thay vì giá trị của chữ số
+    text: 'Trong số $57\,368$, giá trị của chữ số $7$ là:'
+    choices: ["$7$", "$700$", '$7\,000$', '$70\,000$']
+    answer: C
+    solution: 'Chữ số $7$ đứng ở hàng nghìn nên có giá trị $7 \cdot 1\,000 = 7\,000$.'
+    distractors: { A: g6.so-tu-nhien.err.nham-chu-so-va-gia-tri, B: null, D: null }
+
+  - id: g6-stn-002
+    skillId: g6.so-tu-nhien.so-la-ma
+    level: easy
+    type: mcq
+    target: cộng thay vì trừ khi kí tự nhỏ đứng trước
+    text: "Số La Mã XIV biểu diễn số nào?"
+    choices: ["$16$", "$14$", "$15$", "$9$"]
+    answer: B
+    solution: "XIV gồm X $= 10$ và IV $= 4$ nên bằng $14$."
+    distractors: { A: g6.so-tu-nhien.err.cong-thay-vi-tru, C: null, D: null }
+
+  - id: g6-stn-003
+    skillId: g6.so-tu-nhien.thu-tu-thuc-hien
+    level: medium
+    type: mcq
+    target: tính từ trái sang phải mà không ưu tiên nhân chia
+    text: 'Giá trị của biểu thức $24 - 4 \cdot 3 + 2$ là:'
+    choices: ["$62$", "$10$", "$100$", "$14$"]
+    answer: D
+    solution: "Nhân trước: $24 - 12 + 2$, rồi tính từ trái sang phải được $14$."
+    distractors:
+      A: g6.so-tu-nhien.err.cong-truoc-nhan
+      B: null
+      C: g6.so-tu-nhien.err.cong-truoc-nhan
+
+  - id: g6-stn-004
+    skillId: g6.so-tu-nhien.chia-co-du
+    level: medium
+    type: mcq
+    target: số dư lớn hơn hoặc bằng số chia
+    text: 'Chia $38$ cho $5$. Cách viết nào đúng dạng $a = b \cdot q + r$ với $q$ là thương, $r$ là số dư?'
+    choices:
+      [
+        '$38 = 5 \cdot 6 + 8$',
+        '$38 = 5 \cdot 5 + 13$',
+        '$38 = 5 \cdot 8 - 2$',
+        '$38 = 5 \cdot 7 + 3$',
+      ]
+    answer: D
+    solution: '$38 : 5$ được $7$ dư $3$ và $0 \le 3 < 5$.'
+    distractors:
+      A: g6.so-tu-nhien.err.du-lon-hon-so-chia
+      B: g6.so-tu-nhien.err.du-lon-hon-so-chia
+      C: null
+
+  - id: g6-stn-005
+    skillId: g6.so-tu-nhien.tim-x
+    level: hard
+    type: mcq
+    target: gỡ phép nhân và phép trừ sai thứ tự khi tìm x
+    text: 'Số tự nhiên $x$ thỏa mãn $120 - 3 \cdot (x + 5) = 75$ là:'
+    choices: ["$x = 10$", "$x = 130$", "$x = 60$", "$x = 20$"]
+    answer: A
+    solution: '$3 \cdot (x + 5) = 120 - 75 = 45$, nên $x + 5 = 15$, suy ra $x = 10$.'
+    distractors:
+      B: g6.so-tu-nhien.err.go-sai-phep-chia
+      C: g6.so-tu-nhien.err.nham-thanh-phan
+      D: null
+
+  - id: g6-stn-006
+    skillId: g6.so-tu-nhien.tinh-nhanh
+    level: hard
+    type: mcq
+    target: nhân phân phối chỉ vào một số hạng
+    text: 'Bạn Nam tính nhẩm $48 \cdot 99$ bằng cách viết $99 = 100 - 1$. Kết quả đúng là:'
+    choices: ['$4\,799$', '$4\,848$', '$4\,752$', '$4\,800$']
+    answer: C
+    solution: '$48 \cdot 99 = 48 \cdot 100 - 48 \cdot 1 = 4\,800 - 48 = 4\,752$.'
+    distractors: { A: g6.so-tu-nhien.err.phan-phoi-thieu, B: null, D: null }
+
+  - id: g6-stn-007
+    skillId: g6.so-tu-nhien.tinh-nhanh
+    level: easy
+    type: essay
+    text: 'Tính nhanh: a) $86 + 357 + 14$; b) $25 \cdot 17 \cdot 4$.'
+    answer: 'a) $457$; b) $1\,700$'
+    solution: |
+      a) $(86 + 14) + 357 = 100 + 357 = 457$.
+      b) $(25 \cdot 4) \cdot 17 = 100 \cdot 17 = 1\,700$.
+
+  - id: g6-stn-008
+    skillId: g6.so-tu-nhien.so-la-ma
+    level: easy
+    type: essay
+    target: viết một kí tự La Mã lặp quá ba lần
+    text: |
+      a) Viết các số $19$ và $24$ bằng chữ số La Mã.
+      b) Số La Mã XXVII biểu diễn số nào?
+    answer: "a) XIX và XXIV; b) $27$"
+    solution: |
+      a) $19 = 10 + 9$ viết là XIX; $24 = 20 + 4$ viết là XXIV.
+      b) XXVII $= 10 + 10 + 5 + 1 + 1 = 27$.
+
+  - id: g6-stn-009
+    skillId: g6.so-tu-nhien.bai-toan-thuc-te
+    level: easy
+    type: essay
+    target: lấy thương mà không xét phần dư
+    text: "Cô Hoa chia đều $100$ cái kẹo cho $32$ học sinh, mỗi em được nhiều nhất có thể. Hỏi mỗi em được mấy cái và còn thừa mấy cái?"
+    answer: "Mỗi em $3$ cái, thừa $4$ cái"
+    solution: '$100 = 32 \cdot 3 + 4$ nên mỗi em được $3$ cái kẹo, còn thừa $4$ cái.'
+
+  - id: g6-stn-010
+    skillId: g6.so-tu-nhien.gia-tri-chu-so
+    level: medium
+    type: essay
+    target: viết số có hai chữ số thành tổng các chữ số
+    text: |
+      a) Viết số $50\,208$ thành tổng giá trị các chữ số của nó.
+      b) Tìm số có hai chữ số $\overline{ab}$, biết $a = 2b$ và $a + b = 9$.
+    answer: 'a) $50\,000 + 200 + 8$; b) $63$'
+    solution: |
+      a) $50\,208 = 5 \cdot 10\,000 + 2 \cdot 100 + 8$.
+      b) $a + b = 3b = 9$ nên $b = 3$, $a = 6$; số cần tìm là $63$.
+
+  - id: g6-stn-011
+    skillId: g6.so-tu-nhien.thu-tu-thuc-hien
+    level: medium
+    type: essay
+    target: làm phép nhân trước phép chia đứng trước nó
+    text: |
+      Thực hiện phép tính:
+      a) $96 : 8 \cdot 2$
+      b) $200 - \{50 + [48 : (14 - 2 \cdot 3)]\}$
+    answer: "a) $24$; b) $144$"
+    solution: |
+      a) Từ trái sang phải: $96 : 8 \cdot 2 = 12 \cdot 2 = 24$.
+      b) $14 - 6 = 8$; $48 : 8 = 6$; $200 - (50 + 6) = 144$.
+
+  - id: g6-stn-012
+    skillId: g6.so-tu-nhien.tim-x
+    level: medium
+    type: essay
+    target: nhầm cách tìm số trừ với cách tìm số bị trừ
+    text: "Tìm số tự nhiên $x$, biết: a) $95 - x = 38$; b) $x : 6 - 12 = 8$."
+    answer: "a) $x = 57$; b) $x = 120$"
+    solution: |
+      a) $x$ là số trừ: $x = 95 - 38 = 57$.
+      b) $x : 6 = 8 + 12 = 20$ nên $x = 20 \cdot 6 = 120$.
+
+  - id: g6-stn-013
+    skillId: g6.so-tu-nhien.bai-toan-thuc-te
+    level: hard
+    type: essay
+    target: không thêm một xe cho số người còn dư
+    text: 'Trường thuê xe $45$ chỗ chở $215$ học sinh và $4$ giáo viên đi tham quan. Giá mỗi xe là $2\,500\,000$ đồng. Hỏi cần ít nhất bao nhiêu xe và hết bao nhiêu tiền thuê?'
+    answer: '$5$ xe; $12\,500\,000$ đồng'
+    solution: |
+      Tổng số người: $215 + 4 = 219 = 45 \cdot 4 + 39$.
+      Còn $39$ người nên cần thêm $1$ xe, tổng cộng $5$ xe.
+      Tiền thuê: $5 \cdot 2\,500\,000 = 12\,500\,000$ (đồng).
+
+  - id: g6-stn-014
+    skillId: g6.so-tu-nhien.chia-co-du
+    level: hard
+    type: essay
+    target: quên cộng số dư khi tìm số bị chia
+    text: "Một phép chia có số chia là $12$, thương là $25$ và số dư là số lớn nhất có thể. Tìm số bị chia."
+    answer: "$311$"
+    solution: 'Số dư lớn nhất là $11$. Số bị chia: $12 \cdot 25 + 11 = 311$.'

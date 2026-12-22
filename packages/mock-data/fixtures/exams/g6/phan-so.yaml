@@ -1,0 +1,263 @@
+# Phân số – lớp 6 (chủ đề trọng tâm).
+topicId: g6.phan-so
+grade: 6
+questions:
+  - id: g6-ps-001
+    skillId: g6.phan-so.phan-so-bang-nhau
+    level: easy
+    type: mcq
+    target: rút gọn chưa đến phân số tối giản
+    text: 'Phân số tối giản của $\frac{24}{36}$ là:'
+    choices: ['$\frac{12}{18}$', '$\frac{2}{3}$', '$\frac{6}{9}$', '$\frac{3}{2}$']
+    answer: B
+    solution: '$\frac{24}{36} = \frac{24 : 12}{36 : 12} = \frac{2}{3}$.'
+    distractors:
+      A: g6.phan-so.err.rut-gon-chua-toi-gian
+      C: g6.phan-so.err.rut-gon-chua-toi-gian
+      D: null
+
+  - id: g6-ps-002
+    skillId: g6.phan-so.so-sanh-phan-so
+    level: easy
+    type: mcq
+    target: so sánh tử số khi mẫu còn âm
+    text: 'So sánh $\frac{3}{-7}$ và $\frac{-2}{7}$, kết quả nào đúng?'
+    choices:
+      - '$\frac{3}{-7} < \frac{-2}{7}$'
+      - '$\frac{3}{-7} > \frac{-2}{7}$'
+      - '$\frac{3}{-7} = \frac{-2}{7}$'
+      - "Không so sánh được vì mẫu khác dấu"
+    answer: A
+    solution: '$\frac{3}{-7} = \frac{-3}{7}$ và $-3 < -2$ nên $\frac{3}{-7} < \frac{-2}{7}$.'
+    distractors: { B: g6.phan-so.err.so-sanh-khi-mau-am, C: null, D: null }
+
+  - id: g6-ps-003
+    skillId: g6.phan-so.cong-tru-phan-so
+    level: medium
+    type: mcq
+    target: cộng tử với tử, mẫu với mẫu
+    text: 'Kết quả của phép tính $\frac{2}{3} + \frac{1}{4}$ là:'
+    choices: ['$\frac{3}{7}$', '$\frac{3}{12}$', '$\frac{1}{6}$', '$\frac{11}{12}$']
+    answer: D
+    solution: '$\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$.'
+    distractors:
+      A: g6.phan-so.err.cong-tu-cong-mau
+      B: g6.phan-so.err.quy-dong-quen-nhan-tu
+      C: null
+
+  - id: g6-ps-004
+    skillId: g6.phan-so.nhan-chia-phan-so
+    level: medium
+    type: mcq
+    target: quên đảo ngược phân số chia
+    text: 'Giá trị của $\frac{5}{6} : \frac{10}{9}$ là:'
+    choices: ['$\frac{25}{27}$', '$\frac{4}{3}$', '$\frac{3}{4}$', '$\frac{15}{16}$']
+    answer: C
+    solution: '$\frac{5}{6} \cdot \frac{9}{10} = \frac{45}{60} = \frac{3}{4}$.'
+    distractors: { A: g6.phan-so.err.chia-khong-nghich-dao, B: null, D: null }
+
+  - id: g6-ps-005
+    skillId: g6.phan-so.tim-so-biet-gia-tri-phan-so
+    level: hard
+    type: mcq
+    target: nhân thay vì chia khi tìm số biết giá trị phân số của nó
+    text: 'Đoạn đường còn lại sau khi đã đi $\frac{3}{5}$ quãng đường là $24$ km. Quãng đường dài bao nhiêu ki-lô-mét?'
+    choices: ["$40$ km", "$60$ km", "$9{,}6$ km", "$14{,}4$ km"]
+    answer: B
+    solution: 'Phần còn lại là $1 - \frac{3}{5} = \frac{2}{5}$, nên quãng đường là $24 : \frac{2}{5} = 60$ km.'
+    distractors:
+      A: g6.phan-so.err.nham-phan-con-lai
+      C: g6.phan-so.err.nhan-thay-vi-chia
+      D: g6.phan-so.err.nhan-thay-vi-chia
+
+  - id: g6-ps-006
+    skillId: g6.phan-so.tinh-gia-tri-bieu-thuc
+    level: hard
+    type: mcq
+    target: cộng trước rồi mới nhân
+    text: 'Giá trị của biểu thức $\frac{1}{2} + \frac{1}{2} \cdot \frac{4}{5}$ là:'
+    choices: ['$\frac{4}{5}$', '$\frac{3}{5}$', '$\frac{2}{5}$', '$\frac{9}{10}$']
+    answer: D
+    solution: 'Nhân trước: $\frac{1}{2} \cdot \frac{4}{5} = \frac{2}{5}$, rồi $\frac{1}{2} + \frac{2}{5} = \frac{9}{10}$.'
+    distractors:
+      A: g6.phan-so.err.cong-truoc-nhan
+      B: null
+      C: null
+
+  - id: g6-ps-007
+    skillId: g6.phan-so.hon-so
+    level: easy
+    type: mcq
+    target: hiểu hỗn số là tích của phần nguyên và phân số
+    text: 'Hỗn số $3\frac{2}{5}$ viết dưới dạng phân số là:'
+    choices: ['$\frac{6}{5}$', '$\frac{5}{5}$', '$\frac{13}{5}$', '$\frac{17}{5}$']
+    answer: D
+    solution: '$3\frac{2}{5} = \frac{3 \cdot 5 + 2}{5} = \frac{17}{5}$.'
+    distractors:
+      A: g6.phan-so.err.hieu-hon-so-la-tich
+      B: g6.phan-so.err.cong-phan-nguyen-vao-tu
+      C: null
+
+  - id: g6-ps-008
+    skillId: g6.phan-so.gia-tri-phan-so-cua-so
+    level: medium
+    type: mcq
+    target: nhân với mẫu rồi chia cho tử
+    text: '$\frac{3}{4}$ của $60$ quyển sách là bao nhiêu quyển?'
+    choices: ["$80$", "$45$", "$15$", "$20$"]
+    answer: B
+    solution: '$60 \cdot \frac{3}{4} = 45$ (quyển).'
+    distractors:
+      A: g6.phan-so.err.nhan-mau-chia-tu
+      C: null
+      D: null
+
+  - id: g6-ps-009
+    skillId: g6.phan-so.phan-so-bang-nhau
+    level: easy
+    type: essay
+    target: nhân chéo sai khi tìm số chưa biết
+    text: 'Điền số thích hợp vào chỗ trống: a) $\frac{3}{5} = \frac{\ldots}{20}$; b) $\frac{-4}{7} = \frac{12}{\ldots}$.'
+    answer: "a) $12$; b) $-21$"
+    solution: |
+      a) Nhân cả tử và mẫu với $4$: $\frac{3}{5} = \frac{12}{20}$.
+      b) Nhân cả tử và mẫu với $-3$: $\frac{-4}{7} = \frac{12}{-21}$.
+
+  - id: g6-ps-010
+    skillId: g6.phan-so.nhan-chia-phan-so
+    level: easy
+    type: essay
+    target: nhân số nguyên với cả tử và mẫu
+    text: 'Tính: a) $\frac{-3}{8} \cdot 4$; b) $\frac{5}{9} \cdot \frac{3}{10}$.'
+    answer: 'a) $\frac{-3}{2}$; b) $\frac{1}{6}$'
+    solution: |
+      a) $\frac{-3 \cdot 4}{8} = \frac{-12}{8} = \frac{-3}{2}$.
+      b) $\frac{5 \cdot 3}{9 \cdot 10} = \frac{15}{90} = \frac{1}{6}$.
+
+  - id: g6-ps-011
+    skillId: g6.phan-so.cong-tru-phan-so
+    level: easy
+    type: essay
+    target: trừ phân số âm mà không đổi dấu
+    text: 'Tính: a) $\frac{7}{12} - \frac{5}{12}$; b) $\frac{1}{5} - \frac{-3}{10}$.'
+    answer: 'a) $\frac{1}{6}$; b) $\frac{1}{2}$'
+    solution: |
+      a) $\frac{2}{12} = \frac{1}{6}$.
+      b) $\frac{1}{5} + \frac{3}{10} = \frac{2 + 3}{10} = \frac{1}{2}$.
+
+  - id: g6-ps-012
+    skillId: g6.phan-so.so-sanh-phan-so
+    level: medium
+    type: essay
+    target: so sánh tử với tử khi khác mẫu
+    text: 'Sắp xếp các phân số $\frac{2}{3}$; $\frac{5}{8}$; $\frac{7}{12}$ theo thứ tự tăng dần.'
+    answer: '$\frac{7}{12}; \frac{5}{8}; \frac{2}{3}$'
+    solution: |
+      Quy đồng mẫu $24$: $\frac{2}{3} = \frac{16}{24}$, $\frac{5}{8} = \frac{15}{24}$, $\frac{7}{12} = \frac{14}{24}$.
+      Vậy $\frac{7}{12} < \frac{5}{8} < \frac{2}{3}$.
+
+  - id: g6-ps-013
+    skillId: g6.phan-so.tinh-gia-tri-bieu-thuc
+    level: medium
+    type: essay
+    target: đặt thừa số chung nhưng biến tổng còn lại thành tích
+    text: 'Tính nhanh: $\frac{-5}{7} \cdot \frac{4}{9} + \frac{-5}{7} \cdot \frac{5}{9} + 1\frac{5}{7}$.'
+    answer: "$1$"
+    solution: |
+      $\frac{-5}{7} \cdot \left(\frac{4}{9} + \frac{5}{9}\right) = \frac{-5}{7}$.
+      $\frac{-5}{7} + \frac{12}{7} = \frac{7}{7} = 1$.
+
+  - id: g6-ps-014
+    skillId: g6.phan-so.hon-so
+    level: medium
+    type: essay
+    text: 'Viết $\frac{47}{6}$ dưới dạng hỗn số, rồi tính $\frac{47}{6} - 7\frac{1}{3}$.'
+    answer: '$7\frac{5}{6}$; hiệu bằng $\frac{1}{2}$'
+    solution: |
+      $47 = 6 \cdot 7 + 5$ nên $\frac{47}{6} = 7\frac{5}{6}$.
+      $7\frac{5}{6} - 7\frac{1}{3} = \frac{5}{6} - \frac{2}{6} = \frac{1}{2}$.
+
+  - id: g6-ps-015
+    skillId: g6.phan-so.gia-tri-phan-so-cua-so
+    level: easy
+    type: essay
+    target: chia cho phân số thay vì nhân
+    text: 'Tổ của Hà có $40$ cái bánh chưng, đã biếu $\frac{3}{8}$ số bánh. Hỏi đã biếu bao nhiêu cái?'
+    answer: "$15$ cái"
+    solution: '$40 \cdot \frac{3}{8} = 15$ (cái).'
+
+  - id: g6-ps-016
+    skillId: g6.phan-so.tim-so-biet-gia-tri-phan-so
+    level: medium
+    type: essay
+    target: nhân với phân số thay vì chia
+    text: 'Biết $\frac{4}{7}$ số học sinh lớp 6A là $24$ em. Lớp 6A có bao nhiêu học sinh?'
+    answer: "$42$ học sinh"
+    solution: 'Số học sinh: $24 : \frac{4}{7} = 24 \cdot \frac{7}{4} = 42$.'
+
+  - id: g6-ps-017
+    skillId: g6.phan-so.phan-so-bang-nhau
+    level: hard
+    type: essay
+    target: gạch các số hạng giống nhau ở tử và mẫu
+    text: 'Rút gọn phân số $\frac{2 \cdot 7 + 2 \cdot 3}{4 \cdot 5}$ đến tối giản.'
+    answer: "$1$"
+    solution: |
+      Tử: $2 \cdot (7 + 3) = 20$; mẫu: $4 \cdot 5 = 20$.
+      Phân số bằng $\frac{20}{20} = 1$.
+
+  - id: g6-ps-018
+    skillId: g6.phan-so.tinh-gia-tri-bieu-thuc
+    level: hard
+    type: essay
+    target: sai thứ tự phép tính với phân số
+    text: 'Tìm $x$, biết: $\frac{2}{3} x + \frac{1}{4} = \frac{5}{12}$.'
+    answer: '$x = \frac{1}{4}$'
+    solution: |
+      $\frac{2}{3} x = \frac{5}{12} - \frac{3}{12} = \frac{1}{6}$.
+      $x = \frac{1}{6} : \frac{2}{3} = \frac{1}{4}$.
+
+  - id: g6-ps-019
+    skillId: g6.phan-so.so-sanh-phan-so
+    level: hard
+    type: mcq
+    target: so sánh hai phân số âm như hai phân số dương
+    text: 'Số nào sau đây lớn hơn $\frac{-3}{4}$?'
+    choices: ['$\frac{-7}{8}$', '$\frac{-5}{6}$', '$\frac{-2}{3}$', "$-1$"]
+    answer: C
+    solution: '$\frac{-2}{3} = \frac{-8}{12} > \frac{-9}{12} = \frac{-3}{4}$.'
+    distractors:
+      A: g6.phan-so.err.so-sanh-phan-so-am
+      B: g6.phan-so.err.so-sanh-phan-so-am
+      D: null
+
+  - id: g6-ps-020
+    skillId: g6.phan-so.cong-tru-phan-so
+    level: hard
+    type: essay
+    target: quy đồng mẫu nhưng quên nhân tử số
+    text: 'Một bể nước, vòi thứ nhất chảy trong một giờ được $\frac{1}{4}$ bể, vòi thứ hai được $\frac{1}{6}$ bể. Cả hai vòi cùng chảy trong một giờ được bao nhiêu phần bể? Còn lại bao nhiêu phần bể chưa có nước (bể ban đầu cạn)?'
+    answer: '$\frac{5}{12}$ bể; còn $\frac{7}{12}$ bể'
+    solution: |
+      Sau một giờ được $\frac{1}{4} + \frac{1}{6} = \frac{3}{12} + \frac{2}{12} = \frac{5}{12}$ bể.
+      Phần còn trống: $1 - \frac{5}{12} = \frac{7}{12}$ bể.
+
+  - id: g6-ps-021
+    skillId: g6.phan-so.gia-tri-phan-so-cua-so
+    level: hard
+    type: mcq
+    target: lấy phân số của phần còn lại mà tính trên số ban đầu
+    text: 'Bác Sáu có $90$ kg xoài. Buổi sáng bán $\frac{2}{5}$ số xoài, buổi chiều bán $\frac{1}{3}$ số xoài còn lại. Còn lại bao nhiêu ki-lô-gam?'
+    choices: ["$36$ kg", "$24$ kg", "$18$ kg", "$54$ kg"]
+    answer: A
+    solution: "Sáng bán $36$ kg, còn $54$ kg; chiều bán $18$ kg, còn $36$ kg."
+    distractors: { B: null, C: null, D: null }
+
+  - id: g6-ps-022
+    skillId: g6.phan-so.nhan-chia-phan-so
+    level: medium
+    type: essay
+    target: quy đồng mẫu khi nhân
+    text: 'Tính diện tích một tấm bìa hình chữ nhật có chiều dài $\frac{9}{10}$ m và chiều rộng $\frac{5}{6}$ m.'
+    answer: '$\frac{3}{4}\text{ m}^2$'
+    solution: '$\frac{9}{10} \cdot \frac{5}{6} = \frac{45}{60} = \frac{3}{4}$ (m²).'

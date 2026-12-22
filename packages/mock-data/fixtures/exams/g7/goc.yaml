@@ -1,0 +1,143 @@
+# Góc ở vị trí đặc biệt và tia phân giác – lớp 7.
+topicId: g7.goc
+grade: 7
+questions:
+  - id: g7-goc-001
+    skillId: g7.goc.hai-goc-ke-bu
+    level: easy
+    type: mcq
+    target: lấy tổng hai góc kề bù bằng 90 độ
+    text: 'Hai góc $xOy$ và $yOz$ kề bù, biết $\widehat{xOy} = 65^\circ$. Số đo $\widehat{yOz}$ là:'
+    choices: ['$25^\circ$', '$115^\circ$', '$65^\circ$', '$295^\circ$']
+    answer: B
+    solution: 'Hai góc kề bù có tổng $180^\circ$ nên $\widehat{yOz} = 115^\circ$.'
+    distractors: { A: g7.goc.err.ke-bu-tong-90, C: null, D: null }
+
+  - id: g7-goc-002
+    skillId: g7.goc.hai-goc-doi-dinh
+    level: easy
+    type: mcq
+    target: cho rằng hai góc bằng nhau thì đối đỉnh
+    text: "Khẳng định nào sau đây đúng?"
+    choices:
+      - "Hai góc kề nhau thì đối đỉnh."
+      - "Hai góc bằng nhau thì đối đỉnh."
+      - "Hai góc đối đỉnh thì bằng nhau."
+      - 'Hai góc đối đỉnh có tổng bằng $90^\circ$.'
+    answer: C
+    solution: "Tính chất: hai góc đối đỉnh thì bằng nhau (chiều ngược lại không đúng)."
+    distractors:
+      A: g7.goc.err.nham-cap-ke-la-doi-dinh
+      B: g7.goc.err.bang-nhau-la-doi-dinh
+      D: null
+
+  - id: g7-goc-003
+    skillId: g7.goc.tia-phan-giac
+    level: medium
+    type: mcq
+    target: nhân đôi thay vì chia đôi
+    text: '$Ot$ là tia phân giác của $\widehat{xOy} = 84^\circ$. Số đo $\widehat{xOt}$ là:'
+    choices: ['$42^\circ$', '$168^\circ$', '$96^\circ$', '$84^\circ$']
+    answer: A
+    solution: '$\widehat{xOt} = \frac{84^\circ}{2} = 42^\circ$.'
+    distractors: { B: g7.goc.err.nhan-doi-thay-chia-doi, C: null, D: null }
+
+  - id: g7-goc-004
+    skillId: g7.goc.ket-hop-tinh-goc
+    level: medium
+    type: mcq
+    target: lập sai quan hệ tổng giữa hai góc kề nhau
+    text: 'Hai đường thẳng $xx''$ và $yy''$ cắt nhau tại $O$ sao cho $\widehat{xOy} = 50^\circ$. Số đo $\widehat{x''Oy}$ là:'
+    choices: ['$50^\circ$', '$40^\circ$', '$130^\circ$', '$310^\circ$']
+    answer: C
+    solution: '$\widehat{x''Oy}$ kề bù với $\widehat{xOy}$ nên bằng $130^\circ$.'
+    distractors: { A: g7.goc.err.lap-sai-quan-he-goc, B: g7.goc.err.lap-sai-quan-he-goc, D: null }
+
+  - id: g7-goc-005
+    skillId: g7.goc.tia-phan-giac
+    level: hard
+    type: mcq
+    target: cho rằng tia nằm giữa hai cạnh là tia phân giác
+    text: 'Điều kiện nào đủ để tia $Oz$ là tia phân giác của $\widehat{xOy}$?'
+    choices:
+      - "Tia $Oz$ nằm giữa hai tia $Ox$ và $Oy$."
+      - 'Tia $Oz$ nằm giữa $Ox$, $Oy$ và $\widehat{xOz} = \widehat{zOy}$.'
+      - '$\widehat{xOz} = \widehat{zOy}$.'
+      - '$\widehat{xOz} + \widehat{zOy} = \widehat{xOy}$.'
+    answer: B
+    solution: "Tia phân giác vừa nằm giữa hai cạnh, vừa chia góc thành hai góc bằng nhau."
+    distractors:
+      { A: g7.goc.err.nam-giua-la-phan-giac, C: null, D: g7.goc.err.nam-giua-la-phan-giac }
+
+  - id: g7-goc-006
+    skillId: g7.goc.hai-goc-ke-bu
+    level: hard
+    type: mcq
+    target: cho rằng hai góc có chung cạnh là kề bù
+    text: 'Hai góc kề bù có số đo lần lượt là $(3x + 10)^\circ$ và $(2x + 20)^\circ$. Giá trị của $x$ là:'
+    choices: ["$12$", "$18$", "$36$", "$30$"]
+    answer: D
+    solution: "$3x + 10 + 2x + 20 = 180$ nên $5x = 150$, $x = 30$."
+    distractors: { A: g7.goc.err.ke-bu-tong-90, B: null, C: null }
+
+  - id: g7-goc-007
+    skillId: g7.goc.hai-goc-doi-dinh
+    level: easy
+    type: essay
+    target: chọn nhầm cặp góc kề nhau là đối đỉnh
+    text: "Hai đường thẳng $mn$ và $pq$ cắt nhau tại $I$. Kể tên hai cặp góc đối đỉnh."
+    answer: '$\widehat{mIp}$ và $\widehat{nIq}$; $\widehat{mIq}$ và $\widehat{nIp}$'
+    solution: "Mỗi cạnh của góc này là tia đối của một cạnh góc kia."
+
+  - id: g7-goc-008
+    skillId: g7.goc.hai-goc-ke-bu
+    level: easy
+    type: essay
+    text: 'Điểm $O$ nằm trên đường thẳng $AB$. Tia $OC$ không thuộc đường thẳng đó, biết $\widehat{AOC} = 118^\circ$. Tính $\widehat{BOC}$.'
+    answer: '$\widehat{BOC} = 62^\circ$'
+    solution: '$\widehat{AOC}$ và $\widehat{BOC}$ kề bù nên $\widehat{BOC} = 180^\circ - 118^\circ = 62^\circ$.'
+
+  - id: g7-goc-009
+    skillId: g7.goc.ket-hop-tinh-goc
+    level: medium
+    type: essay
+    target: tính đúng số đo nhưng không nêu lí do
+    text: 'Hai đường thẳng $aa''$ và $bb''$ cắt nhau tại $O$, $\widehat{aOb} = 72^\circ$. Tính các góc còn lại, nêu rõ lí do từng góc.'
+    answer: '$\widehat{a''Ob''} = 72^\circ$; $\widehat{a''Ob} = \widehat{aOb''} = 108^\circ$'
+    solution: |
+      $\widehat{a'Ob'} = \widehat{aOb} = 72^\circ$ (đối đỉnh).
+      $\widehat{a'Ob} = 180^\circ - 72^\circ = 108^\circ$ (kề bù).
+      $\widehat{aOb'} = 108^\circ$ (đối đỉnh).
+
+  - id: g7-goc-010
+    skillId: g7.goc.tia-phan-giac
+    level: medium
+    type: essay
+    target: nhân đôi thay vì chia đôi
+    text: '$\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy} = 100^\circ$. $Ot$ là tia phân giác của $\widehat{yOz}$. Tính $\widehat{yOt}$ và $\widehat{xOt}$.'
+    answer: '$\widehat{yOt} = 40^\circ$; $\widehat{xOt} = 140^\circ$'
+    solution: |
+      $\widehat{yOz} = 180^\circ - 100^\circ = 80^\circ$ nên $\widehat{yOt} = 40^\circ$.
+      $\widehat{xOt} = 100^\circ + 40^\circ = 140^\circ$.
+
+  - id: g7-goc-011
+    skillId: g7.goc.ket-hop-tinh-goc
+    level: hard
+    type: essay
+    target: lập sai quan hệ tổng giữa hai góc kề nhau
+    text: 'Cho $\widehat{xOy}$ kề bù với $\widehat{yOz}$, $Om$ và $On$ lần lượt là tia phân giác của hai góc đó. Chứng tỏ $\widehat{mOn} = 90^\circ$.'
+    answer: '$\widehat{mOn} = 90^\circ$'
+    solution: |
+      $\widehat{mOy} = \frac{1}{2}\widehat{xOy}$, $\widehat{yOn} = \frac{1}{2}\widehat{yOz}$.
+      $Oy$ nằm giữa $Om$, $On$ nên $\widehat{mOn} = \frac{1}{2} \cdot 180^\circ = 90^\circ$.
+
+  - id: g7-goc-012
+    skillId: g7.goc.hai-goc-doi-dinh
+    level: hard
+    type: essay
+    target: chọn nhầm cặp góc kề nhau là đối đỉnh
+    text: 'Hai đường thẳng cắt nhau tại $O$ tạo thành bốn góc. Biết tổng hai góc đối đỉnh trong đó là $140^\circ$. Tính cả bốn góc.'
+    answer: '$70^\circ; 110^\circ; 70^\circ; 110^\circ$'
+    solution: |
+      Hai góc đối đỉnh bằng nhau nên mỗi góc $70^\circ$.
+      Hai góc còn lại kề bù với $70^\circ$ nên mỗi góc $110^\circ$.

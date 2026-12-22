@@ -1,0 +1,163 @@
+# Kết quả có thể, sự kiện và xác suất thực nghiệm – lớp 6.
+topicId: g6.xac-suat-thuc-nghiem
+grade: 6
+questions:
+  - id: g6-xs-001
+    skillId: g6.xac-suat-thuc-nghiem.liet-ke-ket-qua
+    level: easy
+    type: mcq
+    target: liệt kê thiếu kết quả
+    text: "Gieo một con xúc xắc một lần. Tập hợp các kết quả có thể của số chấm xuất hiện là:"
+    choices:
+      - '$\{1; 6\}$'
+      - '$\{1; 2; 3; 4; 5\}$'
+      - '$\{0; 1; 2; 3; 4; 5; 6\}$'
+      - '$\{1; 2; 3; 4; 5; 6\}$'
+    answer: D
+    solution: "Xúc xắc có sáu mặt ghi từ $1$ đến $6$ chấm."
+    distractors:
+      A: g6.xac-suat-thuc-nghiem.err.liet-ke-thieu
+      B: g6.xac-suat-thuc-nghiem.err.liet-ke-thieu
+      C: null
+
+  - id: g6-xs-002
+    skillId: g6.xac-suat-thuc-nghiem.su-kien-xay-ra
+    level: easy
+    type: mcq
+    target: kiểm tra sai điều kiện của sự kiện
+    text: "Gieo xúc xắc được mặt $4$ chấm. Sự kiện nào sau đây **đã xảy ra**?"
+    choices:
+      ["Số chấm là số lẻ", "Số chấm là số chẵn", "Số chấm lớn hơn $4$", "Số chấm nhỏ hơn $3$"]
+    answer: B
+    solution: "$4$ là số chẵn."
+    distractors:
+      A: g6.xac-suat-thuc-nghiem.err.kiem-tra-sai-dieu-kien
+      C: g6.xac-suat-thuc-nghiem.err.kiem-tra-sai-dieu-kien
+      D: null
+
+  - id: g6-xs-003
+    skillId: g6.xac-suat-thuc-nghiem.tinh-xac-suat-thuc-nghiem
+    level: medium
+    type: mcq
+    target: chia ngược tổng số lần cho số lần xảy ra
+    text: "Tung đồng xu $50$ lần, có $28$ lần xuất hiện mặt ngửa. Xác suất thực nghiệm của sự kiện xuất hiện mặt ngửa là:"
+    choices: ['$\frac{14}{25}$', '$\frac{1}{2}$', '$\frac{25}{14}$', '$\frac{11}{25}$']
+    answer: A
+    solution: '$\frac{28}{50} = \frac{14}{25}$.'
+    distractors:
+      B: g6.xac-suat-thuc-nghiem.err.dung-ket-qua-ly-thuyet
+      C: g6.xac-suat-thuc-nghiem.err.chia-nguoc
+      D: null
+
+  - id: g6-xs-004
+    skillId: g6.xac-suat-thuc-nghiem.xac-suat-tu-bang
+    level: medium
+    type: mcq
+    target: chỉ lấy một kết quả khi sự kiện gồm nhiều kết quả
+    text: |
+      Quay một vòng quay $40$ lần:
+
+      | Màu | Đỏ | Xanh | Vàng |
+      |---|---|---|---|
+      | Số lần | 18 | 12 | 10 |
+
+      Xác suất thực nghiệm của sự kiện “kim chỉ vào màu đỏ hoặc vàng” là:
+    choices: ['$\frac{9}{20}$', '$\frac{2}{3}$', '$\frac{7}{10}$', '$\frac{1}{4}$']
+    answer: C
+    solution: '$\frac{18 + 10}{40} = \frac{28}{40} = \frac{7}{10}$.'
+    distractors:
+      A: g6.xac-suat-thuc-nghiem.err.chi-lay-mot-ket-qua
+      B: g6.xac-suat-thuc-nghiem.err.mau-la-so-loai
+      D: g6.xac-suat-thuc-nghiem.err.chi-lay-mot-ket-qua
+
+  - id: g6-xs-005
+    skillId: g6.xac-suat-thuc-nghiem.su-kien-xay-ra
+    level: hard
+    type: mcq
+    target: cho rằng sự kiện có thể xảy ra là luôn xảy ra
+    text: "Hộp có $3$ bi đỏ và $2$ bi xanh. Lấy ra cùng lúc $3$ viên. Sự kiện nào **chắc chắn** xảy ra?"
+    choices:
+      - "Có ít nhất $1$ viên bi xanh"
+      - "Có ít nhất $1$ viên bi đỏ"
+      - "Cả ba viên đều đỏ"
+      - "Có đúng $2$ viên bi đỏ"
+    answer: B
+    solution: "Chỉ có $2$ bi xanh nên trong $3$ viên lấy ra luôn có ít nhất $1$ viên đỏ."
+    distractors:
+      A: g6.xac-suat-thuc-nghiem.err.co-the-la-chac-chan
+      C: g6.xac-suat-thuc-nghiem.err.co-the-la-chac-chan
+      D: g6.xac-suat-thuc-nghiem.err.co-the-la-chac-chan
+
+  - id: g6-xs-006
+    skillId: g6.xac-suat-thuc-nghiem.tinh-xac-suat-thuc-nghiem
+    level: hard
+    type: mcq
+    target: chia ngược số lần
+    text: 'Gieo xúc xắc $60$ lần, sự kiện “mặt chẵn” xảy ra với xác suất thực nghiệm $\frac{3}{5}$. Số lần gieo được mặt lẻ là:'
+    choices: ["$36$", "$30$", "$100$", "$24$"]
+    answer: D
+    solution: 'Mặt chẵn: $60 \cdot \frac{3}{5} = 36$ lần, mặt lẻ $60 - 36 = 24$ lần.'
+    distractors:
+      A: null
+      B: g6.xac-suat-thuc-nghiem.err.dung-ket-qua-ly-thuyet
+      C: g6.xac-suat-thuc-nghiem.err.chia-nguoc
+
+  - id: g6-xs-007
+    skillId: g6.xac-suat-thuc-nghiem.liet-ke-ket-qua
+    level: easy
+    type: essay
+    target: liệt kê sự kiện thay cho từng kết quả
+    text: "Một hộp có $4$ thẻ ghi các số $2$; $5$; $7$; $8$. Rút ngẫu nhiên một thẻ. Liệt kê các kết quả có thể."
+    answer: "Thẻ số $2$, $5$, $7$, $8$"
+    solution: "Mỗi thẻ là một kết quả: $2; 5; 7; 8$."
+
+  - id: g6-xs-008
+    skillId: g6.xac-suat-thuc-nghiem.tinh-xac-suat-thuc-nghiem
+    level: easy
+    type: essay
+    target: dùng con số lí thuyết thay cho số liệu thực nghiệm
+    text: "Bạn Tú bắn bóng rổ $20$ lần, vào rổ $13$ lần. Tính xác suất thực nghiệm của sự kiện “ném trượt”."
+    answer: '$\frac{7}{20}$'
+    solution: 'Số lần ném trượt là $20 - 13 = 7$, xác suất $\frac{7}{20}$.'
+
+  - id: g6-xs-009
+    skillId: g6.xac-suat-thuc-nghiem.su-kien-xay-ra
+    level: medium
+    type: essay
+    target: xác định sai sự kiện không thể xảy ra
+    text: "Hộp có $5$ quả bóng ghi số từ $1$ đến $5$. Lấy một quả. Nêu một sự kiện chắc chắn và một sự kiện không thể xảy ra."
+    answer: "Ví dụ: chắc chắn: số ghi nhỏ hơn $6$; không thể: số ghi lớn hơn $5$"
+    solution: "Mọi số từ $1$ đến $5$ đều nhỏ hơn $6$; không quả nào ghi số lớn hơn $5$."
+
+  - id: g6-xs-010
+    skillId: g6.xac-suat-thuc-nghiem.xac-suat-tu-bang
+    level: medium
+    type: essay
+    target: lấy số loại kết quả làm mẫu
+    text: |
+      Lớp 6C gieo một con xúc xắc $30$ lần:
+
+      | Số chấm | 1 | 2 | 3 | 4 | 5 | 6 |
+      |---|---|---|---|---|---|---|
+      | Số lần | 4 | 6 | 5 | 7 | 3 | 5 |
+
+      Tính xác suất thực nghiệm của sự kiện “số chấm lớn hơn $3$”.
+    answer: '$\frac{1}{2}$'
+    solution: 'Số lần số chấm $4, 5, 6$: $7 + 3 + 5 = 15$; xác suất $\frac{15}{30} = \frac{1}{2}$.'
+
+  - id: g6-xs-011
+    skillId: g6.xac-suat-thuc-nghiem.liet-ke-ket-qua
+    level: hard
+    type: essay
+    text: "Tung đồng thời một đồng xu (sấp S hoặc ngửa N) và rút một thẻ ghi số $1$, $2$ hoặc $3$. Liệt kê tất cả các kết quả có thể."
+    answer: "$(S; 1), (S; 2), (S; 3), (N; 1), (N; 2), (N; 3)$"
+    solution: 'Mỗi mặt đồng xu ghép với ba thẻ, có $2 \cdot 3 = 6$ kết quả.'
+
+  - id: g6-xs-012
+    skillId: g6.xac-suat-thuc-nghiem.xac-suat-tu-bang
+    level: hard
+    type: essay
+    target: chỉ lấy một kết quả khi sự kiện gồm nhiều kết quả
+    text: "Một bạn lấy bóng trong hộp $25$ lần (mỗi lần xong trả lại): được bóng trắng $11$ lần, đen $9$ lần, đỏ $5$ lần. Tính xác suất thực nghiệm của sự kiện “không lấy được bóng đen” và nêu cách tính."
+    answer: '$\frac{16}{25}$'
+    solution: 'Số lần lấy được trắng hoặc đỏ: $11 + 5 = 16$; xác suất $\frac{16}{25}$.'

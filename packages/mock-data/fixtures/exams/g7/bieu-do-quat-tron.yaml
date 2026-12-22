@@ -1,0 +1,157 @@
+# Thu thập, phân loại dữ liệu và biểu đồ hình quạt tròn – lớp 7.
+topicId: g7.bieu-do-quat-tron
+grade: 7
+questions:
+  - id: g7-quat-001
+    skillId: g7.bieu-do-quat-tron.phan-loai-du-lieu
+    level: easy
+    type: mcq
+    target: nhầm dữ liệu định tính với định lượng
+    text: "Dữ liệu nào sau đây là dữ liệu **định lượng**?"
+    choices:
+      - "Xếp loại học lực của các bạn"
+      - "Nơi ở của các bạn trong lớp"
+      - "Môn học yêu thích"
+      - "Số anh chị em trong gia đình"
+    answer: D
+    solution: "Số anh chị em là số đếm được nên là dữ liệu định lượng."
+    distractors:
+      A: g7.bieu-do-quat-tron.err.nham-dinh-tinh-dinh-luong
+      B: g7.bieu-do-quat-tron.err.nham-dinh-tinh-dinh-luong
+      C: g7.bieu-do-quat-tron.err.nham-dinh-tinh-dinh-luong
+
+  - id: g7-quat-002
+    skillId: g7.bieu-do-quat-tron.doc-bieu-do-quat
+    level: easy
+    type: mcq
+    target: không dùng tổng 100 phần trăm
+    text: 'Biểu đồ quạt tròn về phương tiện đến trường: xe đạp $45\%$, đi bộ $25\%$, xe máy $20\%$, còn lại là xe buýt. Tỉ lệ đi xe buýt là:'
+    choices: ['$90\%$', '$10\%$', '$20\%$', '$30\%$']
+    answer: B
+    solution: '$100\% - 45\% - 25\% - 20\% = 10\%$.'
+    distractors: { A: g7.bieu-do-quat-tron.err.khong-dung-tong-100, C: null, D: null }
+
+  - id: g7-quat-003
+    skillId: g7.bieu-do-quat-tron.tinh-so-luong
+    level: medium
+    type: mcq
+    target: lấy số phần trăm làm số lượng
+    text: 'Một trường khảo sát $400$ học sinh, biểu đồ quạt cho biết $35\%$ thích bóng đá. Số học sinh thích bóng đá là:'
+    choices: ["$140$", "$35$", "$114$", '$1\,143$']
+    answer: A
+    solution: '$400 \cdot 35\% = 140$ học sinh.'
+    distractors:
+      B: g7.bieu-do-quat-tron.err.lay-phan-tram-lam-so-luong
+      C: null
+      D: g7.bieu-do-quat-tron.err.chia-cho-phan-tram
+
+  - id: g7-quat-004
+    skillId: g7.bieu-do-quat-tron.lap-bang-ti-le
+    level: medium
+    type: mcq
+    target: dùng biểu đồ quạt cho dữ liệu thay đổi theo thời gian
+    text: "Dữ liệu nào **phù hợp** để biểu diễn bằng biểu đồ hình quạt tròn?"
+    choices:
+      - "Tỉ lệ các khoản chi của một gia đình trong tháng"
+      - "Nhiệt độ từng giờ trong một ngày"
+      - "Chiều cao của một em bé qua từng năm"
+      - "Số xe qua cầu mỗi ngày trong tuần"
+    answer: A
+    solution: "Các khoản chi là các phần của một tổng thể."
+    distractors:
+      B: g7.bieu-do-quat-tron.err.quat-cho-du-lieu-thoi-gian
+      C: g7.bieu-do-quat-tron.err.quat-cho-du-lieu-thoi-gian
+      D: g7.bieu-do-quat-tron.err.quat-cho-du-lieu-thoi-gian
+
+  - id: g7-quat-005
+    skillId: g7.bieu-do-quat-tron.phan-loai-du-lieu
+    level: hard
+    type: mcq
+    target: không nhận ra mẫu khảo sát thiếu tính đại diện
+    text: "Muốn biết môn thể thao được học sinh toàn trường thích nhất, cách chọn mẫu nào hợp lí nhất?"
+    choices:
+      - "Hỏi các bạn trong đội bóng đá của trường"
+      - "Hỏi $5$ bạn ngồi cạnh mình"
+      - "Chỉ hỏi các bạn nữ lớp 7A"
+      - "Hỏi ngẫu nhiên một số học sinh ở tất cả các khối"
+    answer: D
+    solution: "Mẫu ngẫu nhiên ở mọi khối đại diện cho toàn trường."
+    distractors:
+      A: g7.bieu-do-quat-tron.err.mau-khong-dai-dien
+      B: g7.bieu-do-quat-tron.err.mau-khong-dai-dien
+      C: g7.bieu-do-quat-tron.err.mau-khong-dai-dien
+
+  - id: g7-quat-006
+    skillId: g7.bieu-do-quat-tron.tinh-so-luong
+    level: hard
+    type: mcq
+    target: chia tổng số cho tỉ lệ phần trăm
+    text: 'Theo biểu đồ quạt, $20\%$ sách trong thư viện là truyện tranh, tương ứng $160$ quyển. Thư viện có tất cả bao nhiêu quyển?'
+    choices: ["$32$", "$800$", "$200$", '$3\,200$']
+    answer: B
+    solution: '$160 : 20\% = 800$ quyển.'
+    distractors: { A: g7.bieu-do-quat-tron.err.lay-phan-tram-lam-so-luong, C: null, D: null }
+
+  - id: g7-quat-007
+    skillId: g7.bieu-do-quat-tron.doc-bieu-do-quat
+    level: easy
+    type: essay
+    target: đọc nhầm chú giải
+    text: |
+      Biểu đồ quạt tròn thời gian dùng điện thoại của bạn Vy, chú giải:
+
+      | Màu | Hoạt động | Tỉ lệ |
+      |---|---|---|
+      | Xanh | Học | 40% |
+      | Đỏ | Xem video | 35% |
+      | Vàng | Nhắn tin | 25% |
+
+      a) Hoạt động nào nhiều nhất? b) Phần màu đỏ chiếm bao nhiêu?
+    answer: 'a) học; b) $35\%$'
+    solution: '$40\%$ lớn nhất là học; màu đỏ là xem video, chiếm $35\%$.'
+
+  - id: g7-quat-008
+    skillId: g7.bieu-do-quat-tron.phan-loai-du-lieu
+    level: easy
+    type: essay
+    target: nhầm dữ liệu định tính với định lượng
+    text: "Phân loại dữ liệu sau thành định tính hay định lượng: a) cân nặng của các bạn; b) màu áo đồng phục; c) điểm kiểm tra."
+    answer: "a) định lượng; b) định tính; c) định lượng"
+    solution: "Cân nặng và điểm là số (định lượng); màu áo là tính chất (định tính)."
+
+  - id: g7-quat-009
+    skillId: g7.bieu-do-quat-tron.lap-bang-ti-le
+    level: medium
+    type: essay
+    target: chia cho một thành phần khác thay vì chia cho tổng
+    text: "Lớp 7A có $40$ học sinh đăng kí câu lạc bộ: $18$ bạn đọc sách, $14$ bạn thể thao, $8$ bạn âm nhạc. Tính tỉ lệ phần trăm mỗi câu lạc bộ."
+    answer: '$45\%$; $35\%$; $20\%$'
+    solution: |
+      $\frac{18}{40} = 45\%$, $\frac{14}{40} = 35\%$, $\frac{8}{40} = 20\%$.
+
+  - id: g7-quat-010
+    skillId: g7.bieu-do-quat-tron.tinh-so-luong
+    level: medium
+    type: essay
+    target: lấy số phần trăm làm số lượng
+    text: 'Gia đình bác Năm thu nhập $15$ triệu đồng mỗi tháng. Biểu đồ quạt: ăn uống $40\%$, học tập $25\%$, tiết kiệm $20\%$, khác $15\%$. Tính số tiền mỗi khoản.'
+    answer: "Ăn uống $6$ triệu; học tập $3{,}75$ triệu; tiết kiệm $3$ triệu; khác $2{,}25$ triệu"
+    solution: '$15 \cdot 40\% = 6$; $15 \cdot 25\% = 3{,}75$; $15 \cdot 20\% = 3$; $15 \cdot 15\% = 2{,}25$ (triệu).'
+
+  - id: g7-quat-011
+    skillId: g7.bieu-do-quat-tron.doc-bieu-do-quat
+    level: hard
+    type: essay
+    target: không dùng tổng 100 phần trăm để tìm phần còn thiếu
+    text: 'Biểu đồ quạt về loại nước uống: nước lọc gấp đôi nước ép, nước ép chiếm $18\%$, sữa chiếm $30\%$, còn lại là nước ngọt. Nước ngọt chiếm bao nhiêu phần trăm?'
+    answer: '$16\%$'
+    solution: 'Nước lọc $36\%$; nước ngọt $100\% - 36\% - 18\% - 30\% = 16\%$.'
+
+  - id: g7-quat-012
+    skillId: g7.bieu-do-quat-tron.lap-bang-ti-le
+    level: hard
+    type: essay
+    target: dùng biểu đồ quạt khi các phần không hợp thành một tổng thể
+    text: "Bạn Đức khảo sát $50$ bạn, mỗi bạn được chọn nhiều môn yêu thích: Toán $30$ lượt, Văn $25$ lượt, Anh $20$ lượt. Có nên vẽ biểu đồ hình quạt tròn cho dữ liệu này không? Vì sao?"
+    answer: "Không nên"
+    solution: 'Tổng $75$ lượt vượt quá $50$ bạn do chọn nhiều môn, các phần không hợp thành một tổng thể $100\%$ số bạn.'

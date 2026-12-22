@@ -1,0 +1,169 @@
+# Hình phẳng trong thực tiễn – lớp 6.
+topicId: g6.hinh-phang
+grade: 6
+questions:
+  - id: g6-hp-001
+    skillId: g6.hinh-phang.nhan-biet-hinh-deu
+    level: easy
+    type: mcq
+    target: cho rằng tứ giác có bốn cạnh bằng nhau là hình vuông
+    text: "Khẳng định nào sau đây đúng?"
+    choices:
+      - 'Tam giác đều có ba góc bằng nhau, mỗi góc bằng $90^\circ$.'
+      - "Lục giác đều có tám cạnh bằng nhau."
+      - "Tứ giác nào có bốn cạnh bằng nhau cũng là hình vuông."
+      - "Hình vuông có bốn cạnh bằng nhau và bốn góc vuông."
+    answer: D
+    solution: 'Hình vuông có bốn cạnh bằng nhau và bốn góc bằng $90^\circ$.'
+    distractors: { A: null, B: null, C: g6.hinh-phang.err.bon-canh-bang-la-hinh-vuong }
+
+  - id: g6-hp-002
+    skillId: g6.hinh-phang.chu-vi
+    level: easy
+    type: mcq
+    target: chỉ cộng chiều dài với chiều rộng khi tính chu vi
+    text: "Một hình chữ nhật có chiều dài $12$ cm, chiều rộng $7$ cm. Chu vi của hình đó là:"
+    choices: ["$19$ cm", "$84$ cm", "$26$ cm", "$38$ cm"]
+    answer: D
+    solution: 'Chu vi: $(12 + 7) \cdot 2 = 38$ (cm).'
+    distractors:
+      A: g6.hinh-phang.err.chi-cong-hai-canh
+      B: g6.hinh-phang.err.nham-chu-vi-dien-tich
+      C: null
+
+  - id: g6-hp-003
+    skillId: g6.hinh-phang.nhan-biet-tu-giac
+    level: medium
+    type: mcq
+    target: cho rằng hai đường chéo của hình chữ nhật vuông góc
+    text: "Trong hình chữ nhật, hai đường chéo luôn:"
+    choices: ["bằng nhau", "vuông góc với nhau", "vuông góc và bằng nhau", "song song với nhau"]
+    answer: A
+    solution: "Hình chữ nhật có hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường."
+    distractors:
+      B: g6.hinh-phang.err.cheo-hcn-vuong-goc
+      C: g6.hinh-phang.err.cheo-hcn-vuong-goc
+      D: null
+
+  - id: g6-hp-004
+    skillId: g6.hinh-phang.dien-tich-hbh-hinh-thoi
+    level: medium
+    type: mcq
+    target: quên chia đôi khi tính diện tích hình thoi
+    text: "Hình thoi có độ dài hai đường chéo là $16$ cm và $9$ cm. Diện tích hình thoi đó là:"
+    choices: ['$144\text{ cm}^2$', '$72\text{ cm}^2$', '$50\text{ cm}^2$', '$25\text{ cm}^2$']
+    answer: B
+    solution: '$S = 16 \cdot 9 : 2 = 72$ (cm²).'
+    distractors: { A: g6.hinh-phang.err.thoi-quen-chia-doi, C: null, D: null }
+
+  - id: g6-hp-005
+    skillId: g6.hinh-phang.dien-tich-hinh-thang
+    level: hard
+    type: mcq
+    target: nhân hai đáy thay vì cộng hai đáy
+    text: 'Một hình thang có đáy lớn $18$ m, đáy nhỏ $10$ m, diện tích $112\text{ m}^2$. Chiều cao của hình thang là:'
+    choices: ["$4$ m", "$14$ m", "$8$ m", "$16$ m"]
+    answer: C
+    solution: '$h = 2 \cdot 112 : (18 + 10) = 8$ (m).'
+    distractors:
+      A: g6.hinh-phang.err.quen-chia-hai
+      B: null
+      D: null
+
+  - id: g6-hp-006
+    skillId: g6.hinh-phang.bai-toan-thuc-te
+    level: hard
+    type: mcq
+    target: không đổi về cùng đơn vị trước khi tính
+    text: "Nền phòng hình chữ nhật dài $6$ m, rộng $4$ m được lát bằng gạch vuông cạnh $40$ cm. Số viên gạch cần dùng (bỏ qua mạch vữa) là:"
+    choices: ["$60$", "$600$", "$150$", "$15$"]
+    answer: C
+    solution: 'Diện tích nền $240\,000\text{ cm}^2$, mỗi viên $1\,600\text{ cm}^2$, cần $150$ viên.'
+    distractors:
+      A: g6.hinh-phang.err.doi-don-vi-dien-tich
+      B: g6.hinh-phang.err.doi-don-vi-dien-tich
+      D: null
+
+  - id: g6-hp-007
+    skillId: g6.hinh-phang.nhan-biet-hinh-deu
+    level: easy
+    type: essay
+    target: cho rằng mọi đường chéo của lục giác đều bằng nhau
+    text: |
+      Cho lục giác đều $ABCDEF$ có $AB = 5$ cm.
+      a) Cạnh $CD$ dài bao nhiêu?
+      b) Ba đường chéo chính $AD$, $BE$, $CF$ dài bao nhiêu? Biết mỗi đường chéo chính dài gấp đôi cạnh.
+    answer: "a) $CD = 5$ cm; b) $AD = BE = CF = 10$ cm"
+    solution: |
+      a) Lục giác đều có các cạnh bằng nhau nên $CD = AB = 5$ cm.
+      b) Mỗi đường chéo chính bằng $2 \cdot 5 = 10$ cm.
+
+  - id: g6-hp-008
+    skillId: g6.hinh-phang.chu-vi
+    level: easy
+    type: essay
+    text: "Một khung ảnh hình vuông cạnh $25$ cm. Bạn An dán dây ruy băng quanh mép khung. Cần bao nhiêu xăng-ti-mét dây?"
+    answer: "$100$ cm"
+    solution: 'Chu vi khung ảnh: $25 \cdot 4 = 100$ (cm).'
+
+  - id: g6-hp-009
+    skillId: g6.hinh-phang.nhan-biet-tu-giac
+    level: medium
+    type: essay
+    target: nhầm cạnh bên với đáy của hình thang cân
+    text: "Hình thang cân $ABCD$ có đáy $AB = 6$ cm, $CD = 12$ cm, cạnh bên $AD = 5$ cm. a) Cạnh $BC$ dài bao nhiêu? b) Hai đường chéo $AC$ và $BD$ có quan hệ gì về độ dài? c) Tính chu vi hình thang."
+    answer: "a) $BC = 5$ cm; b) $AC = BD$; c) $28$ cm"
+    solution: |
+      a) Hai cạnh bên bằng nhau nên $BC = AD = 5$ cm.
+      b) Hai đường chéo của hình thang cân bằng nhau.
+      c) $6 + 12 + 5 + 5 = 28$ (cm).
+
+  - id: g6-hp-010
+    skillId: g6.hinh-phang.dien-tich-hbh-hinh-thoi
+    level: medium
+    type: essay
+    target: nhân hai cạnh kề thay vì cạnh đáy với chiều cao
+    text: "Một mảnh đất hình bình hành có cạnh đáy $20$ m, cạnh bên $13$ m, chiều cao ứng với cạnh đáy là $12$ m. Tính diện tích mảnh đất."
+    answer: '$240\text{ m}^2$'
+    solution: 'Diện tích bằng cạnh đáy nhân chiều cao tương ứng: $20 \cdot 12 = 240\text{ m}^2$.'
+
+  - id: g6-hp-011
+    skillId: g6.hinh-phang.dien-tich-hinh-thang
+    level: hard
+    type: essay
+    target: quên chia cho 2 khi tính diện tích hình thang
+    text: 'Thửa ruộng hình thang có đáy bé $30$ m, đáy lớn gấp rưỡi đáy bé, chiều cao $20$ m. Cứ $100\text{ m}^2$ thu được $60$ kg thóc. Hỏi cả thửa thu được bao nhiêu ki-lô-gam thóc?'
+    answer: "$450$ kg"
+    solution: |
+      Đáy lớn: $30 \cdot 3 : 2 = 45$ (m).
+      Diện tích: $(30 + 45) \cdot 20 : 2 = 750\text{ m}^2$.
+      Số thóc: $750 : 100 \cdot 60 = 450$ (kg).
+
+  - id: g6-hp-012
+    skillId: g6.hinh-phang.bai-toan-thuc-te
+    level: medium
+    type: essay
+    target: nhầm chu vi với diện tích trong bài rào vườn
+    text: 'Vườn rau hình chữ nhật dài $15$ m, rộng $8$ m. Bác Tư rào quanh vườn, chừa một cửa rộng $2$ m. Giá mỗi mét hàng rào là $50\,000$ đồng. Tính số tiền làm hàng rào.'
+    answer: '$2\,200\,000$ đồng'
+    solution: |
+      Chu vi vườn: $(15 + 8) \cdot 2 = 46$ (m).
+      Chiều dài hàng rào: $46 - 2 = 44$ (m).
+      Số tiền: $44 \cdot 50\,000 = 2\,200\,000$ (đồng).
+
+  - id: g6-hp-013
+    skillId: g6.hinh-phang.bai-toan-thuc-te
+    level: easy
+    type: essay
+    text: "Một tấm thảm hình vuông cạnh $3$ m. Tính diện tích tấm thảm."
+    answer: '$9\text{ m}^2$'
+    solution: 'Diện tích hình vuông: $3 \cdot 3 = 9\text{ m}^2$.'
+
+  - id: g6-hp-014
+    skillId: g6.hinh-phang.dien-tich-hbh-hinh-thoi
+    level: hard
+    type: essay
+    target: quên chia đôi khi tìm đường chéo từ diện tích hình thoi
+    text: 'Một miếng bìa hình thoi có diện tích $96\text{ cm}^2$, một đường chéo dài $12$ cm. Tính độ dài đường chéo còn lại.'
+    answer: "$16$ cm"
+    solution: 'Tích hai đường chéo bằng $2 \cdot 96 = 192$, nên đường chéo còn lại là $192 : 12 = 16$ (cm).'

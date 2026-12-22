@@ -43,16 +43,18 @@ describe('pickQuestions', () => {
   })
 
   it('tránh câu đã giao; hết câu mới thì lấy câu giao lâu nhất', () => {
-    const easyMcq = questions.filter((q) => q.type === 'mcq' && q.level === 'easy')
-    const [newer, older] = easyMcq
+    const [newer, older] = questions.filter(
+      (q) => q.topicId === 'g6.luy-thua' && q.type === 'mcq' && q.level === 'easy',
+    )
     if (!newer || !older) throw new Error('Thiếu câu mẫu')
+    const pool = [newer, older]
     const avoid = pickQuestions(
-      questions,
+      pool,
       request({ recent: [{ sourceId: newer.id, text: newer.text }] }),
     )
     expect(avoid.questions[0]?.id).toBe(older.id)
     const reuse = pickQuestions(
-      questions,
+      pool,
       request({
         recent: [{ sourceId: newer.id, text: newer.text }, { text: older.text }],
       }),
@@ -62,7 +64,10 @@ describe('pickQuestions', () => {
 
   it('kho không đủ → báo thiếu, không lặp câu', () => {
     const mix: Mix = { ...none, essay: { easy: 5, medium: 0, hard: 0 } }
-    const result = pickQuestions(questions, request({ mix }))
+    const pool = questions
+      .filter((q) => q.topicId === 'g6.luy-thua' && q.type === 'essay' && q.level === 'easy')
+      .slice(0, 2)
+    const result = pickQuestions(pool, request({ mix }))
     expect(result.questions).toHaveLength(2)
     expect(result.missing.essay.easy).toBe(3)
   })

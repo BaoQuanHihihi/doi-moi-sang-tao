@@ -1,0 +1,164 @@
+# Điểm, đường thẳng, tia, đoạn thẳng và góc – lớp 6.
+topicId: g6.hinh-hoc-co-ban
+grade: 6
+questions:
+  - id: g6-hh-001
+    skillId: g6.hinh-hoc-co-ban.diem-duong-thang
+    level: easy
+    type: mcq
+    target: cho rằng ba điểm bất kì luôn thẳng hàng
+    text: "Khẳng định nào sau đây đúng?"
+    choices:
+      - "Qua hai điểm phân biệt chỉ có một đường thẳng."
+      - "Ba điểm bất kì luôn thẳng hàng."
+      - "Qua một điểm chỉ kẻ được một đường thẳng."
+      - "Hai đường thẳng luôn cắt nhau tại một điểm."
+    answer: A
+    solution: "Qua hai điểm phân biệt có một và chỉ một đường thẳng."
+    distractors: { B: g6.hinh-hoc-co-ban.err.ba-diem-luon-thang-hang, C: null, D: null }
+
+  - id: g6-hh-002
+    skillId: g6.hinh-hoc-co-ban.trung-diem
+    level: easy
+    type: mcq
+    target: nhân đôi thay vì chia đôi khi tính từ trung điểm
+    text: "$M$ là trung điểm của đoạn thẳng $AB = 14$ cm. Độ dài đoạn $MA$ là:"
+    choices: ["$28$ cm", "$7$ cm", "$14$ cm", "$12$ cm"]
+    answer: B
+    solution: '$MA = \frac{AB}{2} = 7$ cm.'
+    distractors: { A: g6.hinh-hoc-co-ban.err.nhan-doi-thay-chia-doi, C: null, D: null }
+
+  - id: g6-hh-003
+    skillId: g6.hinh-hoc-co-ban.tia
+    level: medium
+    type: mcq
+    target: viết tên tia không bắt đầu bằng gốc
+    text: "Trên đường thẳng $xy$ lấy điểm $O$. Hai tia đối nhau là:"
+    choices:
+      - "Tia $xO$ và tia $yO$"
+      - "Tia $Ox$ và tia $Ox$"
+      - "Tia $Ox$ và tia $Oy$"
+      - "Tia $Ox$ và tia $xy$"
+    answer: C
+    solution: "Hai tia đối nhau có chung gốc $O$ và tạo thành đường thẳng $xy$."
+    distractors:
+      {
+        A: g6.hinh-hoc-co-ban.err.ten-tia-sai-goc,
+        B: null,
+        D: g6.hinh-hoc-co-ban.err.tia-doi-khac-goc,
+      }
+
+  - id: g6-hh-004
+    skillId: g6.hinh-hoc-co-ban.so-do-goc
+    level: medium
+    type: mcq
+    target: nhầm góc bẹt với góc tù
+    text: 'Góc có số đo $110^\circ$ là:'
+    choices: ["Góc nhọn", "Góc vuông", "Góc tù", "Góc bẹt"]
+    answer: C
+    solution: '$90^\circ < 110^\circ < 180^\circ$ nên đó là góc tù.'
+    distractors: { A: null, B: null, D: g6.hinh-hoc-co-ban.err.nham-goc-tu-goc-bet }
+
+  - id: g6-hh-005
+    skillId: g6.hinh-hoc-co-ban.do-dai-doan-thang
+    level: hard
+    type: mcq
+    target: cộng đoạn thẳng khi chưa biết điểm nào nằm giữa
+    text: "Trên tia $Ox$ lấy hai điểm $A$, $B$ sao cho $OA = 3$ cm, $OB = 8$ cm. Độ dài $AB$ là:"
+    choices: ["$11$ cm", "$5$ cm", "$24$ cm", "$2{,}5$ cm"]
+    answer: B
+    solution: "$OA < OB$ nên $A$ nằm giữa $O$ và $B$, do đó $AB = 8 - 3 = 5$ cm."
+    distractors:
+      A: g6.hinh-hoc-co-ban.err.khong-xet-diem-nam-giua
+      C: null
+      D: null
+
+  - id: g6-hh-006
+    skillId: g6.hinh-hoc-co-ban.goc
+    level: hard
+    type: mcq
+    target: bỏ sót góc khi đếm
+    text: 'Vẽ ba tia chung gốc $Ox$, $Oy$, $Oz$ sao cho $Oy$ nằm giữa $Ox$ và $Oz$, góc $xOz$ nhỏ hơn góc bẹt. Có bao nhiêu góc được tạo thành (không tính góc $0^\circ$)?'
+    choices: ["$3$", "$2$", "$4$", "$6$"]
+    answer: A
+    solution: "Đó là các góc $xOy$, $yOz$, $xOz$."
+    distractors: { B: g6.hinh-hoc-co-ban.err.dem-sot-goc, C: null, D: null }
+
+  - id: g6-hh-007
+    skillId: g6.hinh-hoc-co-ban.goc
+    level: easy
+    type: essay
+    target: viết tên góc mà chữ chỉ đỉnh không đứng giữa
+    text: "Hai tia $BA$ và $BC$ tạo thành một góc. Hãy viết tên góc đó, chỉ ra đỉnh và hai cạnh."
+    answer: '$\widehat{ABC}$; đỉnh $B$; hai cạnh $BA$, $BC$'
+    solution: 'Đỉnh là gốc chung $B$, viết ở giữa: $\widehat{ABC}$ hay $\widehat{CBA}$.'
+
+  - id: g6-hh-008
+    skillId: g6.hinh-hoc-co-ban.diem-duong-thang
+    level: easy
+    type: essay
+    text: 'Cho đường thẳng $d$, điểm $M$ thuộc $d$ và điểm $N$ không thuộc $d$. Dùng kí hiệu $\in$, $\notin$ để viết hai quan hệ đó.'
+    answer: '$M \in d$; $N \notin d$'
+    solution: 'Điểm nằm trên đường thẳng dùng $\in$, không nằm trên dùng $\notin$.'
+
+  - id: g6-hh-009
+    skillId: g6.hinh-hoc-co-ban.do-dai-doan-thang
+    level: medium
+    type: essay
+    target: cộng độ dài thay vì trừ
+    text: "Điểm $C$ nằm giữa hai điểm $D$ và $E$. Biết $DE = 12$ cm, $DC = 4{,}5$ cm. Tính $CE$."
+    answer: "$CE = 7{,}5$ cm"
+    solution: "$C$ nằm giữa $D$, $E$ nên $DC + CE = DE$, do đó $CE = 12 - 4{,}5 = 7{,}5$ cm."
+
+  - id: g6-hh-010
+    skillId: g6.hinh-hoc-co-ban.so-do-goc
+    level: medium
+    type: essay
+    target: đọc nhầm vòng số trên thước đo góc
+    text: 'Bạn Hải đo góc nhọn $xOy$ bằng thước đo góc, đọc được hai số trên hai vòng là $50^\circ$ và $130^\circ$. Số đo đúng là bao nhiêu? Vì sao?'
+    answer: '$50^\circ$ vì $xOy$ là góc nhọn'
+    solution: 'Góc nhọn nhỏ hơn $90^\circ$ nên chọn $50^\circ$; $130^\circ$ là số ở vòng kia.'
+
+  - id: g6-hh-011
+    skillId: g6.hinh-hoc-co-ban.trung-diem
+    level: hard
+    type: essay
+    target: chỉ cần hai đoạn bằng nhau đã kết luận trung điểm
+    text: "Trên tia $Ax$ lấy $B$ và $C$ sao cho $AB = 4$ cm, $AC = 8$ cm. $B$ có là trung điểm của $AC$ không? Giải thích."
+    answer: "Có, vì $B$ nằm giữa $A$, $C$ và $AB = BC = 4$ cm"
+    solution: |
+      $AB < AC$ nên $B$ nằm giữa $A$ và $C$.
+      $BC = 8 - 4 = 4 = AB$ nên $B$ là trung điểm của $AC$.
+
+  - id: g6-hh-012
+    skillId: g6.hinh-hoc-co-ban.diem-duong-thang
+    level: hard
+    type: essay
+    target: đếm mỗi đường thẳng hai lần
+    text: "Cho $5$ điểm trong đó không có ba điểm nào thẳng hàng. Vẽ các đường thẳng đi qua từng cặp điểm. Vẽ được bao nhiêu đường thẳng?"
+    answer: "$10$ đường thẳng"
+    solution: |
+      Mỗi điểm nối với $4$ điểm còn lại, được $5 \cdot 4 = 20$ lượt.
+      Mỗi đường thẳng được đếm hai lần nên có $20 : 2 = 10$ đường.
+
+  - id: g6-hh-013
+    skillId: g6.hinh-hoc-co-ban.tia
+    level: easy
+    type: essay
+    target: cho rằng hai tia nằm trên một đường thẳng là hai tia đối nhau
+    text: "Trên đường thẳng $xy$ lấy ba điểm theo thứ tự $A$, $B$, $C$. a) Kể hai tia đối nhau gốc $B$. b) Tia $AB$ và tia $AC$ có trùng nhau không?"
+    answer: "a) tia $BA$ và tia $BC$; b) có trùng nhau"
+    solution: |
+      a) $B$ nằm giữa $A$ và $C$ nên hai tia $BA$, $BC$ đối nhau.
+      b) Hai tia $AB$, $AC$ cùng gốc $A$ và cùng nằm về phía của $B$, $C$ nên trùng nhau.
+
+  - id: g6-hh-014
+    skillId: g6.hinh-hoc-co-ban.so-do-goc
+    level: hard
+    type: essay
+    target: so sánh góc theo độ dài cạnh
+    text: 'Cho $\widehat{A} = 75^\circ$, $\widehat{B} = 105^\circ$, $\widehat{C} = 90^\circ$. a) Sắp xếp theo thứ tự tăng dần. b) Góc nào là góc nhọn, góc nào là góc tù?'
+    answer: 'a) $\widehat{A} < \widehat{C} < \widehat{B}$; b) $\widehat{A}$ nhọn, $\widehat{B}$ tù'
+    solution: |
+      a) $75^\circ < 90^\circ < 105^\circ$.
+      b) $\widehat{A} < 90^\circ$ là góc nhọn, $\widehat{B} > 90^\circ$ là góc tù.

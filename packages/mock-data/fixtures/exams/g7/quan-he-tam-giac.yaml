@@ -1,0 +1,171 @@
+# Quan hệ giữa các yếu tố trong tam giác và các đường đồng quy – lớp 7.
+topicId: g7.quan-he-tam-giac
+grade: 7
+questions:
+  - id: g7-qh-001
+    skillId: g7.quan-he-tam-giac.goc-canh-doi-dien
+    level: easy
+    type: mcq
+    target: ghép cạnh với góc kề thay vì góc đối diện
+    text: "Tam giác $ABC$ có $AB = 5$, $BC = 7$, $CA = 6$. Góc lớn nhất là:"
+    choices: ['$\widehat{A}$', '$\widehat{B}$', '$\widehat{C}$', "Ba góc bằng nhau"]
+    answer: A
+    solution: "Cạnh lớn nhất $BC$ đối diện góc $A$."
+    distractors:
+      B: g7.quan-he-tam-giac.err.goc-ke-thay-goc-doi
+      C: g7.quan-he-tam-giac.err.goc-ke-thay-goc-doi
+      D: null
+
+  - id: g7-qh-002
+    skillId: g7.quan-he-tam-giac.bat-dang-thuc-tam-giac
+    level: easy
+    type: mcq
+    target: chấp nhận trường hợp tổng hai cạnh bằng cạnh thứ ba
+    text: "Bộ ba độ dài nào là ba cạnh của một tam giác?"
+    choices: ["$2; 3; 5$", "$3; 4; 8$", "$1; 2; 4$", "$4; 5; 6$"]
+    answer: D
+    solution: "$4 + 5 > 6$ (hai cạnh nhỏ lớn hơn cạnh lớn nhất)."
+    distractors:
+      A: g7.quan-he-tam-giac.err.chap-nhan-dau-bang
+      B: g7.quan-he-tam-giac.err.kiem-tra-sai-cap
+      C: g7.quan-he-tam-giac.err.kiem-tra-sai-cap
+
+  - id: g7-qh-003
+    skillId: g7.quan-he-tam-giac.trong-tam
+    level: medium
+    type: mcq
+    target: đảo tỉ lệ đoạn từ đỉnh đến trọng tâm
+    text: "$AM$ là trung tuyến, $G$ là trọng tâm tam giác $ABC$, $AM = 12$ cm. Độ dài $AG$ là:"
+    choices: ["$4$ cm", "$6$ cm", "$8$ cm", "$9$ cm"]
+    answer: C
+    solution: '$AG = \frac{2}{3} AM = 8$ cm.'
+    distractors:
+      A: g7.quan-he-tam-giac.err.dao-ti-le
+      B: g7.quan-he-tam-giac.err.trong-tam-la-trung-diem
+      D: null
+
+  - id: g7-qh-004
+    skillId: g7.quan-he-tam-giac.vuong-goc-va-xien
+    level: medium
+    type: mcq
+    target: cho cạnh góc vuông là cạnh lớn nhất
+    text: "Trong tam giác $ABC$ vuông tại $B$, cạnh lớn nhất là:"
+    choices: ["$AC$", "$BC$", "$AB$", "Không xác định được"]
+    answer: A
+    solution: "Cạnh huyền $AC$ đối diện góc vuông, là cạnh lớn nhất."
+    distractors:
+      B: g7.quan-he-tam-giac.err.canh-goc-vuong-lon-nhat
+      C: g7.quan-he-tam-giac.err.canh-goc-vuong-lon-nhat
+      D: null
+
+  - id: g7-qh-005
+    skillId: g7.quan-he-tam-giac.giao-diem-trung-truc
+    level: hard
+    type: mcq
+    target: nhầm giao điểm trung trực cách đều ba cạnh
+    text: "Giao điểm $O$ ba đường trung trực của tam giác $ABC$ có tính chất:"
+    choices: ["Cách đều ba cạnh", "Cách đều ba đỉnh", "Là trọng tâm", "Luôn nằm trên một cạnh"]
+    answer: B
+    solution: "$OA = OB = OC$."
+    distractors:
+      A: g7.quan-he-tam-giac.err.cach-deu-ba-canh
+      C: null
+      D: null
+
+  - id: g7-qh-006
+    skillId: g7.quan-he-tam-giac.truc-tam
+    level: hard
+    type: mcq
+    target: cho rằng trực tâm luôn nằm trong tam giác
+    text: "Khẳng định nào đúng về trực tâm của một tam giác?"
+    choices:
+      - "Trực tâm luôn nằm trong tam giác."
+      - "Với tam giác tù, trực tâm nằm trong tam giác."
+      - "Trực tâm là giao điểm ba đường trung tuyến."
+      - "Với tam giác vuông, trực tâm là đỉnh góc vuông."
+    answer: D
+    solution: "Trong tam giác vuông, hai cạnh góc vuông là hai đường cao cắt nhau tại đỉnh vuông."
+    distractors:
+      A: g7.quan-he-tam-giac.err.truc-tam-luon-trong
+      B: g7.quan-he-tam-giac.err.truc-tam-luon-trong
+      C: g7.quan-he-tam-giac.err.nham-duong-cao-trung-tuyen
+
+  - id: g7-qh-007
+    skillId: g7.quan-he-tam-giac.goc-canh-doi-dien
+    level: easy
+    type: essay
+    target: đảo chiều quan hệ góc cạnh
+    text: 'Tam giác $DEF$ có $\widehat{D} = 80^\circ$, $\widehat{E} = 60^\circ$. So sánh ba cạnh của tam giác.'
+    answer: "$EF > DF > DE$"
+    solution: |
+      $\widehat{F} = 40^\circ$ nên $\widehat{D} > \widehat{E} > \widehat{F}$.
+      Cạnh đối diện tương ứng: $EF > DF > DE$.
+
+  - id: g7-qh-008
+    skillId: g7.quan-he-tam-giac.vuong-goc-va-xien
+    level: easy
+    type: essay
+    target: cho rằng đường vuông góc dài hơn đường xiên
+    text: 'Từ điểm $M$ ngoài đường thẳng $d$, kẻ $MH \perp d$ ($H \in d$) và đoạn $MK$ với $K \in d$, $K \neq H$. So sánh $MH$ và $MK$.'
+    answer: "$MH < MK$"
+    solution: "Đường vuông góc ngắn hơn mọi đường xiên nên $MH < MK$."
+
+  - id: g7-qh-009
+    skillId: g7.quan-he-tam-giac.bat-dang-thuc-tam-giac
+    level: medium
+    type: essay
+    target: quên điều kiện cạnh thứ ba lớn hơn hiệu
+    text: "Tam giác cân có hai cạnh $3$ cm và $8$ cm. Tính chu vi tam giác."
+    answer: "$19$ cm"
+    solution: |
+      Cạnh thứ ba là $3$ hoặc $8$; $3 + 3 < 8$ nên loại $3$.
+      Ba cạnh $8, 8, 3$, chu vi $19$ cm.
+
+  - id: g7-qh-010
+    skillId: g7.quan-he-tam-giac.trong-tam
+    level: medium
+    type: essay
+    target: cho trọng tâm là trung điểm trung tuyến
+    text: "$G$ là trọng tâm tam giác $MNP$, $NI$ là đường trung tuyến, $GI = 3$ cm. Tính $NG$ và $NI$."
+    answer: "$NG = 6$ cm, $NI = 9$ cm"
+    solution: "$NG = 2 GI = 6$ cm; $NI = NG + GI = 9$ cm."
+
+  - id: g7-qh-011
+    skillId: g7.quan-he-tam-giac.giao-diem-phan-giac
+    level: medium
+    type: essay
+    target: cho giao điểm phân giác cách đều ba đỉnh
+    text: 'Gọi $I$ là giao điểm ba đường phân giác của tam giác $ABC$, $ID \perp BC$, $ID = 4$ cm. Khoảng cách từ $I$ đến $AB$ và $AC$ bằng bao nhiêu?'
+    answer: "Đều bằng $4$ cm"
+    solution: "$I$ cách đều ba cạnh nên khoảng cách đến $AB$, $AC$ cũng bằng $4$ cm."
+
+  - id: g7-qh-012
+    skillId: g7.quan-he-tam-giac.giao-diem-phan-giac
+    level: hard
+    type: essay
+    target: lấy đoạn không vuông góc làm khoảng cách
+    text: 'Điểm $M$ nằm trên tia phân giác của góc $xOy$. Bạn Hùng lấy $A \in Ox$ tùy ý và nói “khoảng cách từ $M$ đến $Ox$ là $MA$”. Sai ở đâu? Cần dựng thế nào?'
+    answer: 'Phải lấy $MA \perp Ox$ tại $A$'
+    solution: "Khoảng cách từ điểm đến đường thẳng là độ dài đoạn vuông góc, không phải đoạn bất kì."
+
+  - id: g7-qh-013
+    skillId: g7.quan-he-tam-giac.giao-diem-trung-truc
+    level: hard
+    type: essay
+    target: cho đường trung trực đi qua đỉnh đối diện
+    text: "Ba bạn ở ba điểm $A$, $B$, $C$ không thẳng hàng muốn đặt một cột cờ cách đều ba bạn. Đặt ở đâu? Giải thích."
+    answer: "Tại giao điểm ba đường trung trực của tam giác $ABC$"
+    solution: |
+      Điểm cách đều $A$, $B$ nằm trên trung trực của $AB$; tương tự với $BC$.
+      Giao điểm ba trung trực cách đều ba đỉnh.
+
+  - id: g7-qh-014
+    skillId: g7.quan-he-tam-giac.truc-tam
+    level: hard
+    type: essay
+    target: nhầm đường cao với trung tuyến
+    text: 'Tam giác $ABC$ có hai đường cao $BD$, $CE$ cắt nhau tại $H$. Chứng tỏ $AH \perp BC$.'
+    answer: '$AH \perp BC$'
+    solution: |
+      $H$ là giao của hai đường cao nên là trực tâm.
+      Ba đường cao đồng quy nên $AH$ là đường cao thứ ba, $AH \perp BC$.

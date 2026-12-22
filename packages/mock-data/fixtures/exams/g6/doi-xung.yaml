@@ -1,0 +1,155 @@
+# Tính đối xứng của hình phẳng – lớp 6.
+topicId: g6.doi-xung
+grade: 6
+questions:
+  - id: g6-dx-001
+    skillId: g6.doi-xung.nhan-biet-truc-doi-xung
+    level: easy
+    type: mcq
+    target: cho rằng hình bình hành có trục đối xứng
+    text: "Trong các hình sau (ở dạng tổng quát), hình nào **không** có trục đối xứng?"
+    choices: ["Hình thang cân", "Hình chữ nhật", "Hình bình hành", "Hình thoi"]
+    answer: C
+    solution: "Gấp hình bình hành (không phải hình thoi, chữ nhật) theo mọi đường thẳng đều không trùng khít."
+    distractors: { A: null, B: null, D: null }
+
+  - id: g6-dx-002
+    skillId: g6.doi-xung.dem-so-truc
+    level: easy
+    type: mcq
+    target: bỏ sót hai đường chéo khi đếm trục đối xứng của hình vuông
+    text: "Số trục đối xứng của hình vuông là:"
+    choices: ["$4$", "$2$", "$1$", "$8$"]
+    answer: A
+    solution: "Hình vuông có hai đường chéo và hai đường nối trung điểm các cạnh đối diện."
+    distractors:
+      B: g6.doi-xung.err.hinh-vuong-hai-truc
+      C: null
+      D: null
+
+  - id: g6-dx-003
+    skillId: g6.doi-xung.nhan-biet-tam-doi-xung
+    level: medium
+    type: mcq
+    target: cho rằng tam giác đều có tâm đối xứng
+    text: "Hình nào sau đây có tâm đối xứng?"
+    choices: ["Tam giác đều", "Hình thang cân", "Trái tim", "Hình bình hành"]
+    answer: D
+    solution: "Quay hình bình hành nửa vòng quanh giao điểm hai đường chéo thì hình trùng với chính nó."
+    distractors:
+      A: g6.doi-xung.err.tam-giac-deu-co-tam
+      B: g6.doi-xung.err.nham-truc-voi-tam
+      C: g6.doi-xung.err.nham-truc-voi-tam
+
+  - id: g6-dx-004
+    skillId: g6.doi-xung.hinh-trong-thuc-te
+    level: medium
+    type: mcq
+    target: cho rằng chữ N có trục đối xứng
+    text: "Trong các chữ cái in hoa sau, chữ nào có cả trục đối xứng và tâm đối xứng?"
+    choices: ["H", "N", "T", "A"]
+    answer: A
+    solution: "Chữ H có hai trục đối xứng và quay nửa vòng vẫn trùng với chính nó."
+    distractors:
+      B: g6.doi-xung.err.chu-n-co-truc
+      C: null
+      D: null
+
+  - id: g6-dx-005
+    skillId: g6.doi-xung.dem-so-truc
+    level: hard
+    type: mcq
+    target: chỉ đếm trục đi qua đỉnh
+    text: "Lục giác đều có bao nhiêu trục đối xứng?"
+    choices: ["$3$", "$12$", "$6$", "$2$"]
+    answer: C
+    solution: "Có $3$ trục qua hai đỉnh đối diện và $3$ trục qua trung điểm hai cạnh đối diện."
+    distractors:
+      A: g6.doi-xung.err.chi-dem-truc-qua-dinh
+      B: null
+      D: null
+
+  - id: g6-dx-006
+    skillId: g6.doi-xung.ve-hinh-doi-xung
+    level: hard
+    type: mcq
+    target: đếm số ô từ mép hình thay vì từ trục
+    text: |
+      Trên lưới ô vuông, đường thẳng dọc $d$ là trục đối xứng của một hình. Ở bên trái $d$ có điểm $A$ cách $d$ $5$ ô và điểm $B$ cách $d$ $2$ ô, hai điểm cùng nằm trên một hàng. Gọi $A'$, $B'$ là hai điểm đối xứng với $A$, $B$ qua $d$. Khoảng cách giữa $A$ và $B'$ là:
+    choices: ["$3$ ô", "$10$ ô", "$4$ ô", "$7$ ô"]
+    answer: D
+    solution: "$B'$ ở bên phải $d$, cách $d$ $2$ ô, còn $A$ ở bên trái cách $5$ ô nên $AB' = 5 + 2 = 7$ ô."
+    distractors:
+      A: g6.doi-xung.err.chep-thay-vi-lat
+      B: null
+      C: g6.doi-xung.err.dem-o-tu-mep-hinh
+
+  - id: g6-dx-007
+    skillId: g6.doi-xung.nhan-biet-truc-doi-xung
+    level: easy
+    type: essay
+    target: cho rằng đường chéo hình chữ nhật là trục đối xứng
+    text: "Bạn Bình gấp một tờ giấy hình chữ nhật (không vuông) theo một đường chéo. Hai nửa có trùng khít lên nhau không? Đường chéo có là trục đối xứng của hình chữ nhật không?"
+    answer: "Không trùng khít; đường chéo không là trục đối xứng"
+    solution: |
+      Gấp theo đường chéo, hai nửa tam giác không đè khít lên nhau.
+      Vì vậy đường chéo không phải trục đối xứng của hình chữ nhật.
+
+  - id: g6-dx-008
+    skillId: g6.doi-xung.hinh-trong-thuc-te
+    level: easy
+    type: essay
+    target: cho rằng một hình chỉ có thể có trục hoặc tâm đối xứng
+    text: "Trong các chữ cái in hoa M, O, S, E, chữ nào có trục đối xứng, chữ nào có tâm đối xứng?"
+    answer: "Có trục đối xứng: M, O, E. Có tâm đối xứng: O, S"
+    solution: |
+      M có trục dọc, E có trục ngang, O có nhiều trục.
+      O và S quay nửa vòng thì trùng với chính nó.
+
+  - id: g6-dx-009
+    skillId: g6.doi-xung.nhan-biet-tam-doi-xung
+    level: medium
+    type: essay
+    target: cho rằng hình có trục đối xứng thì có tâm đối xứng
+    text: "Cho các hình: hình chữ nhật, tam giác đều, hình tròn, hình thang cân. Hình nào có tâm đối xứng? Chỉ rõ tâm đó."
+    answer: "Hình chữ nhật (giao điểm hai đường chéo) và hình tròn (tâm đường tròn)"
+    solution: |
+      Quay nửa vòng quanh giao điểm hai đường chéo, hình chữ nhật trùng với chính nó.
+      Hình tròn có tâm đối xứng là tâm của nó. Hai hình còn lại chỉ có trục đối xứng.
+
+  - id: g6-dx-010
+    skillId: g6.doi-xung.dem-so-truc
+    level: medium
+    type: essay
+    target: bỏ sót trục đối xứng khi đếm
+    text: "Cho biết số trục đối xứng của mỗi hình: a) tam giác đều; b) hình thoi (không là hình vuông); c) hình tròn."
+    answer: "a) $3$; b) $2$; c) vô số"
+    solution: |
+      a) Mỗi trục đi qua một đỉnh và trung điểm cạnh đối diện.
+      b) Hai trục là hai đường chéo.
+      c) Mọi đường thẳng đi qua tâm đều là trục đối xứng.
+
+  - id: g6-dx-011
+    skillId: g6.doi-xung.ve-hinh-doi-xung
+    level: hard
+    type: essay
+    target: chép nguyên nửa hình thay vì lật qua trục
+    text: |
+      Trên lưới ô vuông, cho đường thẳng ngang $d$ làm trục đối xứng. Phía trên $d$ có tam giác với các đỉnh $M$ (cách $d$ $4$ ô), $N$ và $P$ (cùng cách $d$ $1$ ô).
+      a) Ảnh $M'$, $N'$, $P'$ nằm phía nào, cách $d$ bao nhiêu ô?
+      b) Trong hình mới, đỉnh nào của tam giác $M'N'P'$ nằm thấp nhất?
+    answer: "a) Phía dưới $d$: $M'$ cách $4$ ô, $N'$ và $P'$ cách $1$ ô; b) đỉnh $M'$"
+    solution: |
+      Đối xứng qua $d$ giữ nguyên khoảng cách đến trục và lật xuống phía dưới.
+      $M'$ cách $d$ xa nhất nên nằm thấp nhất.
+
+  - id: g6-dx-012
+    skillId: g6.doi-xung.hinh-trong-thuc-te
+    level: hard
+    type: essay
+    target: chỉ xét trục mà quên tâm đối xứng
+    text: "Bạn Chi muốn thiết kế một viên gạch hoa hình vuông có đúng $4$ trục đối xứng. Viên gạch đó có tâm đối xứng không? Nêu vị trí tâm và giải thích ngắn."
+    answer: "Có, tâm là giao điểm hai đường chéo của hình vuông"
+    solution: |
+      Hình vuông với đủ $4$ trục đối xứng giữ nguyên khi quay nửa vòng quanh giao điểm hai đường chéo.
+      Vậy giao điểm đó là tâm đối xứng.
