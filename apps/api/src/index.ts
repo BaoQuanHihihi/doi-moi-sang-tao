@@ -42,7 +42,7 @@ console.log(formatAiModeLog(env))
 const server = serve({ fetch: buildFetch(), port: env.port }, (info) => {
   console.log(
     env.nodeEnv === 'production'
-      ? `Đề Vừa Sức đang chạy tại http://localhost:${info.port}`
+      ? `Lumath đang chạy tại http://localhost:${info.port}`
       : `API đang chạy tại http://localhost:${info.port}`,
   )
 })

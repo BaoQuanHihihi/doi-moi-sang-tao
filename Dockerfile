@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Đề Vừa Sức: một container phục vụ cả web lẫn API trên cổng 8787. Cách chạy ở README.md.
+# Lumath: một container phục vụ cả web lẫn API trên cổng 8787. Cách chạy ở README.md.
 
 FROM node:24-slim AS base
 WORKDIR /app

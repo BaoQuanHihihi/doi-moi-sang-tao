@@ -7,7 +7,7 @@ export interface RouterContext {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: () => ({ meta: [{ title: 'Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Lumath' }] }),
   component: () => (
     <>
       <HeadContent />

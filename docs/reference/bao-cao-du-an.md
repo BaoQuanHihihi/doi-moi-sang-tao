@@ -8,7 +8,7 @@
 
 **BÁO CÁO DỰ ÁN**
 
-**ĐỀ VỪA SỨC**
+**Lumath**
 
 **Trợ lý cá nhân hóa việc dạy kèm Toán cho gia sư**
 
@@ -103,11 +103,11 @@
 
 # **TÓM TẮT DỰ ÁN**
 
-**Tên dự án:** ĐỀ VỪA SỨC – Trợ lý cá nhân hóa việc dạy kèm Toán cho gia sư.
+**Tên dự án:** Lumath – Trợ lý cá nhân hóa việc dạy kèm Toán cho gia sư.
 
 **Khẩu hiệu:** *Mỗi buổi dạy kèm là một bước tiến có bằng chứng.*
 
-**Dự án làm gì?** Đề Vừa Sức là ứng dụng web giúp gia sư dạy kèm Toán THCS (lớp 6–9) **nắm được lỗ hổng kiến thức của từng học sinh**, **soạn đề luyện đúng chỗ hổng và vừa sức** em đó, đồng thời **chứng minh sự tiến bộ của học sinh với phụ huynh** bằng dữ liệu cụ thể. Sau mỗi buổi học, gia sư chấm nhanh từng câu (đúng/sai/bỏ trống, ghi nguyên nhân sai). Hệ thống lưu thành hồ sơ lỗ hổng của từng em, dùng trí tuệ nhân tạo (AI) phân tích lỗi lặp lại và soạn đề kế tiếp nhắm đúng kỹ năng còn yếu, với độ khó được điều chỉnh theo quy tắc minh bạch.
+**Dự án làm gì?** Lumath là ứng dụng web giúp gia sư dạy kèm Toán THCS (lớp 6–9) **nắm được lỗ hổng kiến thức của từng học sinh**, **soạn đề luyện đúng chỗ hổng và vừa sức** em đó, đồng thời **chứng minh sự tiến bộ của học sinh với phụ huynh** bằng dữ liệu cụ thể. Sau mỗi buổi học, gia sư chấm nhanh từng câu (đúng/sai/bỏ trống, ghi nguyên nhân sai). Hệ thống lưu thành hồ sơ lỗ hổng của từng em, dùng trí tuệ nhân tạo (AI) phân tích lỗi lặp lại và soạn đề kế tiếp nhắm đúng kỹ năng còn yếu, với độ khó được điều chỉnh theo quy tắc minh bạch.
 
 **Đặc điểm chính:**
 
@@ -123,7 +123,7 @@
 
 **Giá trị mang lại:** gia sư **giữ được học viên lâu hơn** nhờ có bằng chứng tiến bộ để trao đổi với phụ huynh, **tiết kiệm thời gian** soạn bài riêng cho từng em, và dạy **có trọng tâm** hơn; học sinh được luyện đúng chỗ yếu, ít nản hơn; phụ huynh biết tiền học thêm đang mang lại kết quả gì.
 
-**Thông qua dự án, nhóm đã triển khai mô hình kinh doanh** theo hướng khởi nghiệp tinh gọn: xây dựng MVP chạy được (ứng dụng web Đề Vừa Sức), mô tả đầy đủ 9 cấu phần của mô hình Canvas (Chương 4), ước tính thị trường (Chương 3) và điểm hòa vốn (khoảng 190 gia sư trả phí mỗi tháng), cùng kế hoạch kiểm chứng với gia sư thật (Chương 6).
+**Thông qua dự án, nhóm đã triển khai mô hình kinh doanh** theo hướng khởi nghiệp tinh gọn: xây dựng MVP chạy được (ứng dụng web Lumath), mô tả đầy đủ 9 cấu phần của mô hình Canvas (Chương 4), ước tính thị trường (Chương 3) và điểm hòa vốn (khoảng 190 gia sư trả phí mỗi tháng), cùng kế hoạch kiểm chứng với gia sư thật (Chương 6).
 
 # **MÔ TẢ THỰC TRẠNG (VẤN ĐỀ)**
 
@@ -216,7 +216,7 @@ Bên cạnh dữ liệu thứ cấp, nhóm thực hiện **phỏng vấn khách 
 
 ## **Ý tưởng cốt lõi: sản phẩm, dịch vụ là gì?**
 
-**Đề Vừa Sức** là ứng dụng web dành cho gia sư dạy kèm Toán THCS, biến mỗi buổi dạy kèm thành dữ liệu: gia sư biết em nào hổng kỹ năng nào, đề sau nhắm đúng chỗ đó, và phụ huynh thấy được tiến bộ bằng bằng chứng. Các chức năng chính của bản MVP hiện tại gồm:
+**Lumath** là ứng dụng web dành cho gia sư dạy kèm Toán THCS, biến mỗi buổi dạy kèm thành dữ liệu: gia sư biết em nào hổng kỹ năng nào, đề sau nhắm đúng chỗ đó, và phụ huynh thấy được tiến bộ bằng bằng chứng. Các chức năng chính của bản MVP hiện tại gồm:
 
 - **Hồ sơ từng học sinh:** lớp, mức học, lỗi hay mắc, thái độ học, mục tiêu và thời hạn.
 
@@ -242,7 +242,7 @@ Các tính năng định hướng phát triển tiếp theo: **báo cáo tiến 
 
 
 
-***Hình 2.1.** Vòng lặp dữ liệu học tập của Đề Vừa Sức*
+***Hình 2.1.** Vòng lặp dữ liệu học tập của Lumath*
 
 Cụ thể, mỗi lần soạn đề hệ thống chạy 5 bước:
 
@@ -274,9 +274,9 @@ Sự khác biệt so với các sản phẩm hiện có trên thị trường đ
 
 ## **Lợi ích mang lại**
 
-Bảng 2.1 tóm tắt lợi ích của Đề Vừa Sức đối với từng nhóm liên quan theo ba khía cạnh nhanh hơn, rẻ hơn và thuận tiện hơn.
+Bảng 2.1 tóm tắt lợi ích của Lumath đối với từng nhóm liên quan theo ba khía cạnh nhanh hơn, rẻ hơn và thuận tiện hơn.
 
-***Bảng 2.1.** Lợi ích của Đề Vừa Sức đối với từng nhóm liên quan*
+***Bảng 2.1.** Lợi ích của Lumath đối với từng nhóm liên quan*
 
 | **Đối tượng**    | **Nhanh hơn**                                                                          | **Rẻ hơn / hiệu quả hơn**                                                                    | **Thuận tiện hơn**                                             |
 |------------------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------|
@@ -314,11 +314,11 @@ Bảng 2.1 tóm tắt lợi ích của Đề Vừa Sức đối với từng nh�
 
 ## **Phân tích đối thủ cạnh tranh**
 
-Đối thủ lớn nhất của dự án không phải một ứng dụng cụ thể mà là **thói quen và công cụ miễn phí** của gia sư. Bảng 3.2 so sánh Đề Vừa Sức với các lựa chọn hiện có.
+Đối thủ lớn nhất của dự án không phải một ứng dụng cụ thể mà là **thói quen và công cụ miễn phí** của gia sư. Bảng 3.2 so sánh Lumath với các lựa chọn hiện có.
 
-***Bảng 3.2.** So sánh Đề Vừa Sức với các lựa chọn hiện có*
+***Bảng 3.2.** So sánh Lumath với các lựa chọn hiện có*
 
-| **Tiêu chí**                      | **Sổ tay / Google Sheets** | **ChatGPT, Gemini**      | **Azota**                    | **Đề Vừa Sức**                         |
+| **Tiêu chí**                      | **Sổ tay / Google Sheets** | **ChatGPT, Gemini**      | **Azota**                    | **Lumath**                         |
 |-----------------------------------|----------------------------|--------------------------|------------------------------|----------------------------------------|
 | Đối tượng chính                   | Mọi người                  | Mọi người                | Trường học, lớp đông         | Gia sư dạy 1–1, nhóm nhỏ               |
 | Lưu lịch sử học theo từng em      | Tự ghi, rời rạc            | Không có cấu trúc        | Theo điểm số, theo câu       | Theo kỹ năng và nguyên nhân sai        |
@@ -327,7 +327,7 @@ Bảng 2.1 tóm tắt lợi ích của Đề Vừa Sức đối với từng nh�
 | Báo cáo cho phụ huynh             | Tự viết                    | Không                    | Theo dõi điểm (Azota Parent) | Theo kỹ năng đã khắc phục (định hướng) |
 | Chi phí với gia sư                | Miễn phí                   | Miễn phí hoặc trả phí    | Có gói miễn phí              | Freemium, 99.000 đ/tháng               |
 
-Azota là nền tảng mạnh, được hơn 9.000 trường học và sở giáo dục sử dụng, có kiểm tra online/offline, OCR và AI chống gian lận \[16\]; ứng dụng hỗ trợ giao bài, tạo đề, rút đề từ ma trận, chấm phiếu trắc nghiệm, chấm bài từ ảnh scan và quản lý điểm \[17\]. Đề Vừa Sức không cạnh tranh trực diện ở mảng trường học mà tập trung vào **phân tích theo từng học sinh, theo kỹ năng và qua thời gian** – nhu cầu đặc thù của dạy kèm 1–1.
+Azota là nền tảng mạnh, được hơn 9.000 trường học và sở giáo dục sử dụng, có kiểm tra online/offline, OCR và AI chống gian lận \[16\]; ứng dụng hỗ trợ giao bài, tạo đề, rút đề từ ma trận, chấm phiếu trắc nghiệm, chấm bài từ ảnh scan và quản lý điểm \[17\]. Lumath không cạnh tranh trực diện ở mảng trường học mà tập trung vào **phân tích theo từng học sinh, theo kỹ năng và qua thời gian** – nhu cầu đặc thù của dạy kèm 1–1.
 
 **Lợi thế cạnh tranh bền vững** (theo tiêu chí VRIN \[8\]): (1) bộ kỹ năng và lỗi thường gặp theo chương trình Toán 6–9 – tài sản trí tuệ của nhóm; (2) dữ liệu chấm bài có ghi nguyên nhân sai, càng dùng càng chính xác và khó sao chép; (3) chi phí chuyển đổi: khi gia sư đã có hồ sơ của nhiều học sinh trên hệ thống, họ khó chuyển sang công cụ khác.
 
@@ -356,7 +356,7 @@ Nhóm ước tính quy mô thị trường theo phương pháp từ dưới lên
 
 Mô hình kinh doanh của dự án được mô tả theo khung Business Model Canvas gồm 9 cấu phần \[18\], tổng hợp trong Bảng 4.1.
 
-***Bảng 4.1.** Mô hình kinh doanh Canvas của dự án Đề Vừa Sức*
+***Bảng 4.1.** Mô hình kinh doanh Canvas của dự án Lumath*
 
 <table>
 <colgroup>
@@ -604,7 +604,7 @@ Theo phương pháp khởi nghiệp tinh gọn \[22\], MVP được dùng để 
 
 ## **Mô tả MVP hiện có**
 
-Nhóm đã xây dựng một **MVP độ trung thực cao**: ứng dụng web Đề Vừa Sức chạy được, có dữ liệu mẫu của ba học sinh (lớp 6, 7 và 9) để trình diễn. Ở giai đoạn MVP, ứng dụng chạy trên hạ tầng artifact của Claude: phần AI dùng mô hình Claude của người xem và dữ liệu được lưu theo từng tài khoản, nên nhóm **không tốn chi phí máy chủ và API**. Khi có khách hàng trả tiền, nhóm sẽ chuyển sang máy chủ riêng gọi Claude API (hoặc Gemini API \[23\]) thông qua một lớp trung gian, không phải viết lại giao diện. Các hình từ Hình 6.1 đến Hình 6.3 minh họa các màn hình chính của MVP.
+Nhóm đã xây dựng một **MVP độ trung thực cao**: ứng dụng web Lumath chạy được, có dữ liệu mẫu của ba học sinh (lớp 6, 7 và 9) để trình diễn. Ở giai đoạn MVP, ứng dụng chạy trên hạ tầng artifact của Claude: phần AI dùng mô hình Claude của người xem và dữ liệu được lưu theo từng tài khoản, nên nhóm **không tốn chi phí máy chủ và API**. Khi có khách hàng trả tiền, nhóm sẽ chuyển sang máy chủ riêng gọi Claude API (hoặc Gemini API \[23\]) thông qua một lớp trung gian, không phải viết lại giao diện. Các hình từ Hình 6.1 đến Hình 6.3 minh họa các màn hình chính của MVP.
 
 
 

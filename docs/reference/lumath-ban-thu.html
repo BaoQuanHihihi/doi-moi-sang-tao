@@ -5,7 +5,7 @@
 </style>
 <style>
 /* ==========================================================================
-   Đề Vừa Sức — hệ thống giao diện
+   Lumath — hệ thống giao diện
    Ý tưởng: bàn làm việc của giáo viên. Nền giấy ấm, mực xanh lục đậm,
    một vệt bút dạ vàng làm điểm nhấn. Chữ tiêu đề có chân (Newsreader),
    chữ giao diện không chân (Be Vietnam Pro, thiết kế cho tiếng Việt).
@@ -303,7 +303,7 @@ textarea.in.tall{min-height:124px}
 </style>
 
 <div class="top"><div class="top-in">
-  <div class="brand"><b>Đề Vừa Sức</b><span>Soạn đề Toán theo từng học sinh · bản thử</span></div>
+  <div class="brand"><b>Lumath</b><span>Soạn đề Toán theo từng học sinh · bản thử</span></div>
   <span class="save" id="savechip">Đang kết nối…</span>
 </div></div>
 <div class="wrap"><main id="app" aria-live="polite"></main></div>
@@ -479,8 +479,8 @@ const Store={
     }
     this.mode='local'; this._loadLocal();
   },
-  _loadLocal(){ try{ const j=JSON.parse(localStorage.getItem('devuasuc:v1')||'null'); if(j){this.students=j.students||[]; this.exams=j.exams||[];} }catch(e){} },
-  _saveLocal(){ try{ localStorage.setItem('devuasuc:v1',JSON.stringify({students:this.students,exams:this.exams})); }catch(e){} },
+  _loadLocal(){ try{ const j=JSON.parse(localStorage.getItem('lumath:v1')||'null'); if(j){this.students=j.students||[]; this.exams=j.exams||[];} }catch(e){} },
+  _saveLocal(){ try{ localStorage.setItem('lumath:v1',JSON.stringify({students:this.students,exams:this.exams})); }catch(e){} },
   async _write(kind,obj){
     if(this.mode==='db'&&this._base){
       try{ await this._base.collection(kind).doc(obj.id).set(clone(obj)); this.saveState='ok'; }
@@ -1439,7 +1439,7 @@ function bind(){
 function saveDraft(){
   try{
     const mk={}; Object.keys(S.mk).forEach(id=>{ const c=Object.assign({},S.mk[id]); delete c.files; mk[id]=c; });
-    localStorage.setItem('devuasuc:draft',JSON.stringify({mk,bank:S.bank,pv:S.pv}));
+    localStorage.setItem('lumath:draft',JSON.stringify({mk,bank:S.bank,pv:S.pv}));
   }catch(e){}
 }
 async function autosave(){
@@ -1450,7 +1450,7 @@ async function autosave(){
 }
 
 async function boot(){
-  try{ S.draft=JSON.parse(localStorage.getItem('devuasuc:draft')||'{}')||{}; if(S.draft.bank) S.bank=Object.assign(S.bank,S.draft.bank); if(S.draft.pv) S.pv=Object.assign(S.pv,S.draft.pv); }catch(e){ S.draft={}; }
+  try{ S.draft=JSON.parse(localStorage.getItem('lumath:draft')||'{}')||{}; if(S.draft.bank) S.bank=Object.assign(S.bank,S.draft.bank); if(S.draft.pv) S.pv=Object.assign(S.pv,S.draft.pv); }catch(e){ S.draft={}; }
   bind(); render(); S.ready=true;
   window.addEventListener('resize',fitSheets); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitSheets);
   setInterval(autosave,10000);

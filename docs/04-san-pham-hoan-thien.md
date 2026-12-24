@@ -32,7 +32,7 @@ Bản production: `pnpm build && pnpm start` → mở `http://localhost:8787`.
 
 ## 5. Cây thư mục khi hoàn thành (rút gọn)
 ```
-de-vua-suc/
+lumath/
 ├── CLAUDE.md  README.md  .env.example  package.json  pnpm-workspace.yaml  turbo.json  biome.json
 ├── .claude/skills/frontend-design/SKILL.md
 ├── docs/ (01..05, PROGRESS.md, reference/)

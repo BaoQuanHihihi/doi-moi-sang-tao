@@ -36,7 +36,7 @@ Nguyên tắc: **cài bản ổn định mới nhất tại thời điểm làm*
 ## 2. Cấu trúc monorepo
 
 ```
-de-vua-suc/
+lumath/
 ├── CLAUDE.md
 ├── .claude/skills/frontend-design/SKILL.md   # skill thiết kế (bước 0)
 ├── .env.example                               # mẫu biến môi trường

@@ -11,7 +11,7 @@ export function Slip({ footnote, children }: { footnote?: string; children: Reac
       <footer className="mx-auto mt-6 mb-2 flex max-w-[46rem] items-start gap-3 px-2 text-sm text-pretty text-ink-soft">
         <BrandMark className="size-6 shrink-0" />
         <p>
-          <span className="font-semibold text-ink">Đề Vừa Sức</span>, sổ theo dõi của gia sư Toán.
+          <span className="font-semibold text-ink">Lumath</span>, sổ theo dõi của gia sư Toán.
           {footnote && ` ${footnote}`}
         </p>
       </footer>

@@ -60,7 +60,7 @@ export function AuthLayout({ title, footer, redirectTo, children }: AuthLayoutPr
         <div className="mb-6 flex items-center justify-between lg:absolute lg:inset-x-6 lg:top-5 lg:mb-0">
           <span className="flex items-center gap-2.5 text-lg font-bold">
             <BrandMark className="rounded-md ring-1 ring-cover-ink-soft/40" />
-            Đề Vừa Sức
+            Lumath
           </span>
           <ThemeToggle className="text-cover-ink hover:bg-cover-raised" />
         </div>

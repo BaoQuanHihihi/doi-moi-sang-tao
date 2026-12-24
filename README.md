@@ -1,4 +1,4 @@
-# Đề Vừa Sức
+# Lumath
 
 Ứng dụng web giúp **gia sư dạy kèm Toán THCS (lớp 6–9)** nắm lỗ hổng kiến thức của từng học sinh, soạn đề luyện **vừa sức, nhắm đúng lỗ hổng** bằng AI, chấm nhanh, theo dõi **bản đồ lỗ hổng kỹ năng** và gửi **báo cáo tiến bộ cho phụ huynh**.
 
@@ -94,13 +94,13 @@ Có tên miền thì đặt `BETTER_AUTH_URL` và `WEB_ORIGIN` cùng là `https:
 
 ```bash
 # .env cần có BETTER_AUTH_SECRET
-docker build -t de-vua-suc .
-docker run -d --name de-vua-suc -p 8787:8787 --env-file .env \
-  -v de-vua-suc-data:/app/apps/api/data de-vua-suc
-docker exec de-vua-suc node --import tsx src/db/seed.ts   # tùy chọn: dữ liệu demo
+docker build -t lumath .
+docker run -d --name lumath -p 8787:8787 --env-file .env \
+  -v lumath-data:/app/apps/api/data lumath
+docker exec lumath node --import tsx src/db/seed.ts   # tùy chọn: dữ liệu demo
 ```
 
-CSDL SQLite và ảnh tải lên nằm trong volume `de-vua-suc-data` (`/app/apps/api/data`), còn nguyên khi tạo lại container. Container tự chạy migration lúc khởi động. Sao lưu: dừng container rồi chép toàn bộ volume. Đổi cổng bên ngoài thì đặt `BETTER_AUTH_URL` theo địa chỉ mới.
+CSDL SQLite và ảnh tải lên nằm trong volume `lumath-data` (`/app/apps/api/data`), còn nguyên khi tạo lại container. Container tự chạy migration lúc khởi động. Sao lưu: dừng container rồi chép toàn bộ volume. Đổi cổng bên ngoài thì đặt `BETTER_AUTH_URL` theo địa chỉ mới.
 
 ### CSDL rời trên Turso
 

@@ -7,7 +7,7 @@ const SearchSchema = z.object({ skills: z.string().optional().catch(undefined) }
 
 export const Route = createFileRoute('/_app/hoc-sinh/$id/soan-de')({
   validateSearch: SearchSchema,
-  head: () => ({ meta: [{ title: 'Soạn đề | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Soạn đề | Lumath' }] }),
   component: ComposeRoute,
 })
 

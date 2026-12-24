@@ -3,7 +3,7 @@ import { AuthLayout } from '@/features/auth/AuthLayout'
 import { SignUpForm } from '@/features/auth/SignUpForm'
 
 export const Route = createFileRoute('/_guest/dang-ky')({
-  head: () => ({ meta: [{ title: 'Tạo tài khoản | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Tạo tài khoản | Lumath' }] }),
   component: SignUpPage,
 })
 

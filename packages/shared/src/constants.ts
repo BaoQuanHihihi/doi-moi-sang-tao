@@ -11,7 +11,7 @@ import type {
 } from './schemas/enums'
 
 /** Email của tài khoản dùng thử (F01); web dùng để biết khi nào hiện "Khôi phục dữ liệu mẫu". */
-export const DEMO_EMAIL = 'demo@devuasuc.vn'
+export const DEMO_EMAIL = 'demo@lumath.vn'
 
 /** Mật khẩu tối thiểu (F01) và tối đa (giới hạn mặc định của Better Auth). */
 export const PASSWORD_MIN = 8

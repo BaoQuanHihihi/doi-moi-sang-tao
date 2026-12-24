@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { GradingPage } from '@/features/grading/GradingPage'
 
 export const Route = createFileRoute('/_app/de/$id/cham')({
-  head: () => ({ meta: [{ title: 'Chấm bài | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Chấm bài | Lumath' }] }),
   component: GradingRoute,
 })
 

@@ -1,7 +1,7 @@
-# 01 – Đặc tả sản phẩm "Đề Vừa Sức"
+# 01 – Đặc tả sản phẩm "Lumath"
 
 > Phiên bản đặc tả: 1.0 · Phạm vi: bản web hoàn chỉnh cho đồ án học phần CH2021 (Đổi mới sáng tạo và Khởi nghiệp).
-> Nguồn: báo cáo dự án (`docs/reference/bao-cao-du-an.md`) và bản thử HTML (`docs/reference/de-vua-suc-ban-thu.html`).
+> Nguồn: báo cáo dự án (`docs/reference/bao-cao-du-an.md`) và bản thử HTML (`docs/reference/lumath-ban-thu.html`).
 
 ## 1. Tầm nhìn và vấn đề
 
@@ -55,7 +55,7 @@ Ngoài phạm vi: thanh toán thật, ứng dụng di động gốc, tài khoả
 
 ### F01 – Tài khoản
 - Đăng ký bằng họ tên, email, mật khẩu (≥ 8 ký tự). Đăng nhập, đăng xuất, phiên lưu bằng cookie httpOnly.
-- Nút **"Dùng thử với dữ liệu mẫu"** ở trang đăng nhập: đăng nhập vào tài khoản `demo@devuasuc.vn` (được tạo bởi `pnpm db:seed`). Dữ liệu demo có thể đặt lại bằng nút "Khôi phục dữ liệu mẫu" trong Cài đặt.
+- Nút **"Dùng thử với dữ liệu mẫu"** ở trang đăng nhập: đăng nhập vào tài khoản `demo@lumath.vn` (được tạo bởi `pnpm db:seed`). Dữ liệu demo có thể đặt lại bằng nút "Khôi phục dữ liệu mẫu" trong Cài đặt.
 - **Tiêu chí chấp nhận:** người chưa đăng nhập bị chuyển về `/dang-nhap` khi vào trang cần đăng nhập; trang báo cáo phụ huynh `/bao-cao/:token` không cần đăng nhập.
 
 ### F02 – Hồ sơ học sinh

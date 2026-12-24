@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { SkillMapPage } from '@/features/skill-map/SkillMapPage'
 
 export const Route = createFileRoute('/_app/hoc-sinh/$id/ban-do')({
-  head: () => ({ meta: [{ title: 'Bản đồ lỗ hổng | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Bản đồ lỗ hổng | Lumath' }] }),
   component: SkillMapRoute,
 })
 

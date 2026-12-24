@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ExamHistory } from '@/features/students/ExamHistory'
 
 export const Route = createFileRoute('/_app/hoc-sinh/$id/lich-su')({
-  head: () => ({ meta: [{ title: 'Lịch sử đề | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Lịch sử đề | Lumath' }] }),
   component: HistoryRoute,
 })
 

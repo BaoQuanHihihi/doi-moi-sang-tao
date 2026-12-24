@@ -30,7 +30,7 @@ export function Sidebar({ tutor }: { tutor: Tutor }) {
     <aside className="on-cover hidden w-62 shrink-0 lg:block print:hidden">
       <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto py-5 pl-3">
         <Link to="/" className="notebook-label mr-3 mb-7 block px-5 pt-4 pb-4.5">
-          <span className="block text-lg font-bold">Đề Vừa Sức</span>
+          <span className="block text-lg font-bold">Lumath</span>
           <span className="mt-1.5 block border-b border-dotted border-ink-soft pb-0.5 text-xs text-ink-soft">
             Sổ của <span className="font-semibold text-ink">{tutor.name}</span>
           </span>

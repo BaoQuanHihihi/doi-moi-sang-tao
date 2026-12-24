@@ -14,7 +14,7 @@ export function TopBar({ tutor, className }: { tutor: Tutor; className?: string 
   return (
     <header className={cn('sticky top-0 z-30 border-b border-rule bg-paper', className)}>
       <div className="mx-auto flex h-16 max-w-[80rem] items-center gap-1 px-3 sm:gap-2 sm:px-6 lg:px-10">
-        <Link to="/" aria-label="Đề Vừa Sức, về trang Tổng quan" className="rounded-md lg:hidden">
+        <Link to="/" aria-label="Lumath, về trang Tổng quan" className="rounded-md lg:hidden">
           <BrandMark />
         </Link>
         <StudentPicker

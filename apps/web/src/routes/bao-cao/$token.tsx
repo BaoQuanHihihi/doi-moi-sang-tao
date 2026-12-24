@@ -23,7 +23,7 @@ export const Route = createFileRoute('/bao-cao/$token')({
   gcTime: 0,
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? publicReportTitle(loaderData) : 'Phiếu liên lạc | Đề Vừa Sức' },
+      { title: loaderData ? publicReportTitle(loaderData) : 'Phiếu liên lạc | Lumath' },
       { name: 'robots', content: 'noindex, nofollow' },
       // Mã bí mật nằm trong địa chỉ, không để lộ sang trang khác.
       { name: 'referrer', content: 'no-referrer' },

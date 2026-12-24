@@ -66,7 +66,7 @@ Ký hiệu: ⬜ chưa làm · 🟨 đang làm · ✅ xong · ⚠️ xong nhưng 
 **Model:** Sonnet · **Effort:** high
 
 ```text
-Bạn đang làm BƯỚC 1 trong docs/PROGRESS.md của dự án "Đề Vừa Sức".
+Bạn đang làm BƯỚC 1 trong docs/PROGRESS.md của dự án "Lumath".
 Trước tiên hãy đọc CLAUDE.md, docs/02-kien-truc-ky-thuat.md (§1, §2, §3, §9) và lướt docs/01-dac-ta-san-pham.md.
 
 Mục tiêu: dựng khung monorepo chạy được, chưa có tính năng.
@@ -76,7 +76,7 @@ Yêu cầu:
 2. Tạo các package rỗng nhưng build/typecheck được, mỗi package có package.json, tsconfig.json kế thừa base, src/index.ts:
    - packages/shared, packages/curriculum, packages/core, packages/ai, packages/mock-data (tên @dvs/<tên>, dùng "exports" trỏ thẳng tới src/index.ts cho dev; dùng workspace:* khi phụ thuộc lẫn nhau).
    - apps/api: Hono (cài bản mới nhất; nếu là Hono v5 thì dùng adapter Node tương ứng theo tài liệu v5, nếu v4 dùng @hono/node-server), tsx cho dev, route GET /api/health trả {ok:true}. Cổng từ env PORT (mặc định 8787).
-   - apps/web: React 19 + Vite (bản mới nhất) + @vitejs/plugin-react + React Compiler (babel-plugin-react-compiler, theo hướng dẫn chính thức hiện hành), Tailwind CSS v4 qua @tailwindcss/vite với app.css chỉ gồm `@import "tailwindcss";`, trang tạm hiển thị "Đề Vừa Sức" và kết quả gọi /api/health. Vite proxy /api → http://localhost:8787.
+   - apps/web: React 19 + Vite (bản mới nhất) + @vitejs/plugin-react + React Compiler (babel-plugin-react-compiler, theo hướng dẫn chính thức hiện hành), Tailwind CSS v4 qua @tailwindcss/vite với app.css chỉ gồm `@import "tailwindcss";`, trang tạm hiển thị "Lumath" và kết quả gọi /api/health. Vite proxy /api → http://localhost:8787.
 3. Script gốc: dev, build, start, typecheck, lint (biome check), format, test (vitest ở các package có test). `pnpm dev` phải chạy song song api và web.
 4. Tạo .env.example đúng nội dung docs/02 §3 (giá trị trống cho key) và README.md ngắn (cách chạy, trỏ tới docs/).
 5. Cài Vitest ở gốc (workspace/projects) để các package sau chỉ cần thêm file *.test.ts.
@@ -95,7 +95,7 @@ Khi xong:
   - Dựng monorepo pnpm + Turborepo; `git init` (nhánh `main`) vì thư mục chưa phải repo.
   - 5 package rỗng `@dvs/shared|curriculum|core|ai|mock-data` (`exports` trỏ thẳng `src/index.ts`, phụ thuộc lẫn nhau bằng `workspace:*`).
   - `apps/api`: Hono v5 + `@hono/node-server` v2, `GET /api/health` → `{ ok: true }`, cổng từ `PORT` (mặc định 8787), có 1 test Vitest.
-  - `apps/web`: React 19 + Vite 8 + React Compiler (Babel preset) + Tailwind v4; trang tạm "Đề Vừa Sức" gọi `/api/health`; Vite proxy `/api` → `http://localhost:8787`.
+  - `apps/web`: React 19 + Vite 8 + React Compiler (Babel preset) + Tailwind v4; trang tạm "Lumath" gọi `/api/health`; Vite proxy `/api` → `http://localhost:8787`.
   - Vitest ở gốc với `test.projects: ['apps/*', 'packages/*']` — package sau chỉ cần thêm `*.test.ts`.
   - `.env.example` theo docs/02 §3 và `README.md` ngắn.
 - File/thư mục chính: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts`, `.gitignore`, `.editorconfig`, `.nvmrc`, `.env.example`, `README.md`, `apps/api/src/{app,index}.ts`, `apps/web/{vite.config.ts,src/App.tsx,src/styles/app.css}`, `packages/*/`.
@@ -124,7 +124,7 @@ Khi xong:
 **Model:** Opus · **Effort:** xhigh
 
 ```text
-Bạn đang làm BƯỚC 2 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (toàn bộ), docs/02-kien-truc-ky-thuat.md (§4, §5, §7), docs/05-du-lieu-mau.md (§3), và trong docs/reference/de-vua-suc-ban-thu.html hãy đọc các hằng CURR (mục lục chủ đề theo lớp) và TOPICS (dạng bài + lỗi thường gặp có "cách nhắc").
+Bạn đang làm BƯỚC 2 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (toàn bộ), docs/02-kien-truc-ky-thuat.md (§4, §5, §7), docs/05-du-lieu-mau.md (§3), và trong docs/reference/lumath-ban-thu.html hãy đọc các hằng CURR (mục lục chủ đề theo lớp) và TOPICS (dạng bài + lỗi thường gặp có "cách nhắc").
 
 Phần A – packages/shared (Zod 4):
 Định nghĩa và export schema + type (kèm JSDoc tiếng Việt ngắn) cho:
@@ -228,7 +228,7 @@ Khi xong: cập nhật docs/PROGRESS.md (trạng thái ✅, Nhật ký bước 2
 **Model:** Sonnet · **Effort:** high
 
 ```text
-Bạn đang làm BƯỚC 3 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (F03 bước 3, F04, F06, F09, F10, §5), docs/02 §8, và các hàm suggest, splitMix, historyDigest, normAns, stats trong docs/reference/de-vua-suc-ban-thu.html.
+Bạn đang làm BƯỚC 3 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01-dac-ta-san-pham.md (F03 bước 3, F04, F06, F09, F10, §5), docs/02 §8, và các hàm suggest, splitMix, historyDigest, normAns, stats trong docs/reference/lumath-ban-thu.html.
 
 Viết trong packages/core các hàm thuần (không I/O), dùng type từ @dvs/shared, mỗi hàm có test Vitest đầy đủ nhánh:
 1. suggestMix({ kind, gradedExams }) → { mix, shift, reasons[] } đúng quy tắc F04 (bảng shift −2..+2, mặc định đầu vào 3/4/3, tách mcq = round(n/2), hai đề liên tiếp cùng đánh giá → tăng một bậc, kẹp [−2,2], lý do tiếng Việt kèm ngày dd/MM, thêm "Phân tích gần nhất: …" nếu có patterns).
@@ -287,7 +287,7 @@ Yêu cầu trong apps/api:
    - GET /api/health → { ok, ai: { mode, model, fastModel } } (đọc từ env, chưa cần gọi AI).
    - GET /api/curriculum (từ @dvs/curriculum, có Cache-Control).
    - CRUD /api/students và /api/students/:id đúng F02 (lọc theo tutorId; danh sách kèm examCount, lastAccuracy, needsAttention dùng @dvs/core – hiện chưa có đề thì trả giá trị rỗng hợp lý; xóa 2 bước làm ở UI, API chỉ cần DELETE; có PATCH archived).
-   - POST /api/demo/login: đăng nhập tài khoản demo@devuasuc.vn (tạo nếu chưa có) và đặt cookie phiên.
+   - POST /api/demo/login: đăng nhập tài khoản demo@lumath.vn (tạo nếu chưa có) và đặt cookie phiên.
 5. Xử lý lỗi thống nhất: mọi lỗi trả { error: { code, message } } với message tiếng Việt; lỗi validation trả 400 kèm chi tiết trường.
 6. Export type AppType từ src/app.ts để web dùng hc<AppType>.
 7. Script db:seed tạm thời chỉ tạo tài khoản demo (bước 8 sẽ nạp dữ liệu đầy đủ).
@@ -330,7 +330,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ + Nhật ký bước 4), commit "st
 **Model:** Opus · **Effort:** xhigh
 
 ```text
-Bạn đang làm BƯỚC 5 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F03, F06, F08, F10, F13, F14, §5 R7–R8, §6), docs/02 §3 và §7, docs/05 (toàn bộ), và các hàm buildPrompt, buildAnalysisPrompt, generate, verify, analyze, sampleErrorText trong docs/reference/de-vua-suc-ban-thu.html.
+Bạn đang làm BƯỚC 5 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/01 (F03, F06, F08, F10, F13, F14, §5 R7–R8, §6), docs/02 §3 và §7, docs/05 (toàn bộ), và các hàm buildPrompt, buildAnalysisPrompt, generate, verify, analyze, sampleErrorText trong docs/reference/lumath-ban-thu.html.
 
 Mục tiêu: hoàn thiện packages/ai với interface AiProvider (docs/02 §7) và 3 provider. Dữ liệu mock thật sẽ được tạo ở bước 6–8; ở bước này tạo khung packages/mock-data và một file mẫu nhỏ để chạy test.
 
@@ -683,7 +683,7 @@ Endpoint đã xong (tiền tố `/api`):
 
 ```text
 Bạn đang làm BƯỚC 10 trong docs/PROGRESS.md. Đọc CLAUDE.md, docs/03-thiet-ke-giao-dien.md (toàn bộ), docs/01 (F01, F15, F16, §7), docs/02 §1–§2, §6. 
-Dùng skill frontend-design trong .claude/skills/frontend-design cho toàn bộ phần giao diện của bước này. KHÔNG sao chép giao diện của docs/reference/de-vua-suc-ban-thu.html.
+Dùng skill frontend-design trong .claude/skills/frontend-design cho toàn bộ phần giao diện của bước này. KHÔNG sao chép giao diện của docs/reference/lumath-ban-thu.html.
 
 1. Cài và cấu hình trong apps/web: TanStack Router (định tuyến theo file, plugin Vite), TanStack Query, shadcn/ui (khởi tạo cho Tailwind v4, chỉ thêm thành phần cần dùng), lucide-react, motion, KaTeX, Recharts (hoặc visx), dnd-kit, thư viện form (TanStack Form hoặc React Hook Form + Zod). Font Be Vietnam Pro và Source Serif 4 (tự host qua @fontsource hoặc fontsource-variable, không gọi CDN lúc chạy).
 2. Design system "Vở ô li của gia sư" trong src/styles/app.css bằng @theme (màu, font, bán kính, bóng, khoảng cách, lưới ô li dạng utility `bg-grid-paper`, dải dạ quang `highlight-stroke`), chế độ tối theo data-theme + nút chuyển, prefers-reduced-motion. Tùy biến lại các thành phần shadcn theo token. Ghi quyết định thiết kế cuối cùng vào src/styles/DESIGN.md.

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ExamPage } from '@/features/exam/ExamPage'
 
 export const Route = createFileRoute('/_app/de/$id/')({
-  head: () => ({ meta: [{ title: 'Xem đề | Đề Vừa Sức' }] }),
+  head: () => ({ meta: [{ title: 'Xem đề | Lumath' }] }),
   component: ExamRoute,
 })
 

@@ -11,7 +11,7 @@ import { createWebApp, joinApiAndWeb, type LinkPreview } from './web'
 const INDEX_HTML = `<!doctype html>
 <html lang="vi">
   <head>
-    <meta property="og:title" content="Đề Vừa Sức" />
+    <meta property="og:title" content="Lumath" />
     <meta property="og:description" content="Sổ theo dõi của gia sư." />
   </head>
   <body><div id="root"></div><script>document.title = 'x'</script></body>
@@ -157,7 +157,7 @@ describe('/bao-cao/:token', () => {
     async (token) => {
       const response = await serve(`/bao-cao/${token}`)
       expect(response.status).toBe(200)
-      expect(await response.text()).toContain('<meta property="og:title" content="Đề Vừa Sức" />')
+      expect(await response.text()).toContain('<meta property="og:title" content="Lumath" />')
       expect(response.headers.get('cache-control')).toBe('no-store')
     },
   )

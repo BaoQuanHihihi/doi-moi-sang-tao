@@ -10,7 +10,7 @@ export const isDemoUser = (user: { email: string }): boolean => user.email === D
 
 /** Mật khẩu của tài khoản demo suy ra từ BETTER_AUTH_SECRET nên không ai biết ngoài máy chủ. */
 function demoPassword(secret: string): string {
-  return createHmac('sha256', secret).update('de-vua-suc:demo-account').digest('base64url')
+  return createHmac('sha256', secret).update('lumath:demo-account').digest('base64url')
 }
 
 /** Tìm tài khoản demo, tạo nếu chưa có. Trả về mã người dùng. */

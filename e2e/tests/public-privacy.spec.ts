@@ -92,7 +92,7 @@ test('trang công khai không lộ dữ liệu, thu hồi là hết xem', async 
   expect(created.token.length).toBeGreaterThanOrEqual(24)
   const forbidden = [
     ...Object.values(SECRET),
-    'demo@devuasuc.vn',
+    'demo@lumath.vn',
     'Cô Thu Hà',
     created.studentId,
     created.examId,
