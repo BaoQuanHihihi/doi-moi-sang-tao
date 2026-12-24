@@ -121,6 +121,27 @@ describe('resolveDatabaseUrl', () => {
   })
 })
 
+describe('CSDL từ xa (Turso)', () => {
+  const TURSO_URL = 'libsql://abc.turso.io'
+
+  test('đọc DATABASE_AUTH_TOKEN, bỏ khoảng trắng thừa', () => {
+    const env = parseEnv({ ...base, DATABASE_URL: TURSO_URL, DATABASE_AUTH_TOKEN: ' tok ' })
+    expect(env.databaseUrl).toBe(TURSO_URL)
+    expect(env.databaseAuthToken).toBe('tok')
+  })
+
+  test('thiếu token → báo lỗi ngay, nêu tên biến', () => {
+    expect(() => parseEnv({ ...base, DATABASE_URL: TURSO_URL })).toThrow(/DATABASE_AUTH_TOKEN/)
+    expect(() =>
+      parseEnv({ ...base, DATABASE_URL: 'https://abc.turso.io', DATABASE_AUTH_TOKEN: ' ' }),
+    ).toThrow(/DATABASE_AUTH_TOKEN/)
+  })
+
+  test('file cục bộ không cần token', () => {
+    expect(parseEnv(base).databaseAuthToken).toBeUndefined()
+  })
+})
+
 describe('describeAi và formatAiModeLog', () => {
   test('claude: có tên model, log không chứa key', () => {
     const env = parseEnv({ ...base, ANTHROPIC_API_KEY: 'sk-ant-bi-mat-123' })

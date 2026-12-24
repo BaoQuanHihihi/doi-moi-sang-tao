@@ -26,7 +26,7 @@ function uploadsDirFor(databaseUrl: string): string {
 
 /** `overrides.ai` để test thay lớp AI. */
 export function createRuntime(env: Env, overrides: { ai?: AiProvider } = {}): Runtime {
-  const { db, client } = createDb(env.databaseUrl)
+  const { db, client } = createDb(env.databaseUrl, env.databaseAuthToken)
   return {
     env,
     db,

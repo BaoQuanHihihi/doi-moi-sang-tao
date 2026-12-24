@@ -24,10 +24,10 @@ function ensureDataDir(url: string): void {
   if (path) mkdirSync(dirname(path), { recursive: true })
 }
 
-/** Mở kết nối libSQL theo `DATABASE_URL` và bật khóa ngoại (để xóa dây chuyền hoạt động). */
-export function createDb(url: string) {
+/** Mở kết nối libSQL theo `DATABASE_URL` (file cục bộ, hoặc Turso kèm `authToken`) và bật khóa ngoại (để xóa dây chuyền hoạt động). */
+export function createDb(url: string, authToken?: string) {
   ensureDataDir(url)
-  const client = createClient({ url, timeout: BUSY_TIMEOUT_MS })
+  const client = createClient({ url, authToken, timeout: BUSY_TIMEOUT_MS })
   const db = drizzle(client, { schema })
   return { db, client }
 }

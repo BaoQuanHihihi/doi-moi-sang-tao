@@ -14,7 +14,7 @@ export async function runMigrations(db: Db): Promise<void> {
 /** Chạy trực tiếp: `pnpm db:migrate`. */
 async function main(): Promise<void> {
   const env = getEnv()
-  const { db, client } = createDb(env.databaseUrl)
+  const { db, client } = createDb(env.databaseUrl, env.databaseAuthToken)
   try {
     await runMigrations(db)
     console.log('Đã áp dụng migration cho CSDL.')

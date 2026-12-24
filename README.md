@@ -102,6 +102,25 @@ docker exec de-vua-suc node --import tsx src/db/seed.ts   # tùy chọn: dữ li
 
 CSDL SQLite và ảnh tải lên nằm trong volume `de-vua-suc-data` (`/app/apps/api/data`), còn nguyên khi tạo lại container. Container tự chạy migration lúc khởi động. Sao lưu: dừng container rồi chép toàn bộ volume. Đổi cổng bên ngoài thì đặt `BETTER_AUTH_URL` theo địa chỉ mới.
 
+### CSDL rời trên Turso
+
+Dùng khi máy chủ không có ổ đĩa bền. Tạo database trên [Turso](https://turso.tech), lấy địa chỉ và token (quyền đọc và ghi), rồi tạo file `.env.turso` ở gốc repo (git đã bỏ qua file này):
+
+```bash
+DATABASE_URL=libsql://ten-db.turso.io
+DATABASE_AUTH_TOKEN=...
+```
+
+Tạo bảng và nạp dữ liệu demo lên Turso:
+
+```bash
+cd apps/api
+node --env-file=../../.env.turso --import tsx src/db/migrate.ts
+node --env-file=../../.env.turso --import tsx src/db/seed.ts   # tùy chọn: dữ liệu demo
+```
+
+Trên máy chủ, đặt hai biến trên cùng `BETTER_AUTH_SECRET`. Không tạo `.env` trỏ tới Turso thì `pnpm dev` ở máy vẫn dùng file `app.db`. Ảnh tải lên vẫn nằm trên ổ đĩa của máy chủ, không vào Turso.
+
 ## Biến môi trường hay dùng
 
 Đầy đủ kèm chú thích ở [.env.example](.env.example).
@@ -111,7 +130,8 @@ CSDL SQLite và ảnh tải lên nằm trong volume `de-vua-suc-data` (`/app/app
 | `BETTER_AUTH_SECRET` | Khóa ký phiên, ≥ 32 ký tự; bắt buộc ở production | dev tự sinh tạm |
 | `PORT` | Cổng của máy chủ | `8787` |
 | `TRUST_PROXY` | Đọc địa chỉ người dùng từ proxy đứng trước (xem phần production) | `false` |
-| `DATABASE_URL` | File SQLite | `file:./apps/api/data/app.db` |
+| `DATABASE_URL` | File SQLite, hoặc địa chỉ `libsql://…` của Turso | `file:./apps/api/data/app.db` |
+| `DATABASE_AUTH_TOKEN` | Token của Turso; bắt buộc khi `DATABASE_URL` là CSDL từ xa | trống |
 | `AI_RATE_LIMIT_PER_HOUR` | Số lượt gọi AI mỗi tài khoản một giờ | `60` |
 | `MOCK_LATENCY_MS` | Độ trễ giả lập ở chế độ dữ liệu mẫu | `1200` |
 

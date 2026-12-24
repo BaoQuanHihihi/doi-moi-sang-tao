@@ -983,6 +983,7 @@ Khi xong: cập nhật docs/PROGRESS.md (✅ bước 16, Nhật ký, đổi các
 - [Bước 15 → trước khi triển khai công khai] Nút "Dùng thử" mở cho mọi người (chung một tài khoản demo, gọi được AI thật nếu có key) và `db:seed` tạo liên kết phiếu cố định `demo-gia-han`. Cần biến tắt demo hoặc chặn AI thật cho tài khoản demo.
 - [Bước 15] E2E và kiểm tra khả dụng mới chạy trên Chromium, bằng công cụ tự động; chưa thử Firefox, Safari, trình đọc màn hình thật.
 - [Bước 15] `TRUST_PROXY` chỉ tính một lớp proxy; có thêm CDN phía trước thì hạn mức đăng nhập tính theo địa chỉ của CDN.
+- [Sau bước 15] Đã thêm `DATABASE_AUTH_TOKEN` để dùng CSDL rời trên Turso (hướng dẫn ở README). Đã chạy migration, seed và thử xóa dây chuyền trên database Turso thật ✔; chưa thử toàn bộ ứng dụng với Turso. Ảnh tải lên vẫn nằm trên ổ đĩa máy chủ.
 
 ## MẪU NHẬT KÝ (Claude Code dùng mẫu này cho mỗi bước)
 ```markdown

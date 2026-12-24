@@ -60,6 +60,8 @@ const RawEnvSchema = z.object({
   PORT: fromEnv(z.coerce.number().int().min(1).max(MAX_PORT).default(DEFAULT_PORT)),
   WEB_ORIGIN: fromEnv(originText.default('http://localhost:5173')),
   DATABASE_URL: text('file:./apps/api/data/app.db'),
+  /** Token của CSDL libSQL từ xa (Turso); file cục bộ không cần. */
+  DATABASE_AUTH_TOKEN: fromEnv(z.string().trim().optional()),
   BETTER_AUTH_SECRET: fromEnv(
     z
       .string()
@@ -89,6 +91,7 @@ export interface Env {
   webOrigin: string
   /** Địa chỉ libSQL đã đổi đường dẫn tương đối của `file:` thành tuyệt đối (theo gốc repo). */
   databaseUrl: string
+  databaseAuthToken: string | undefined
   betterAuthSecret: string
   /** `true` khi thiếu BETTER_AUTH_SECRET nên đã sinh tạm (chỉ ở dev/test). */
   betterAuthSecretGenerated: boolean
@@ -112,6 +115,9 @@ export function resolveDatabaseUrl(url: string, root: string = REPO_ROOT): strin
   return `${prefix}${isAbsolute(path) ? path : resolve(root, path)}`
 }
 
+/** CSDL qua mạng có mã hóa (Turso) luôn đòi token; `http:` là máy chủ libSQL chạy thử tại chỗ. */
+const needsAuthToken = (url: string): boolean => /^(libsql|https|wss):/i.test(url)
+
 /** Kiểm tra bảng biến thô (thường là `process.env`) và trả về `Env` chuẩn hóa. */
 export function parseEnv(
   source: Record<string, string | undefined>,
@@ -125,6 +131,12 @@ export function parseEnv(
     throw new EnvError(`Cấu hình .env không hợp lệ:\n${lines.join('\n')}`)
   }
   const raw = parsed.data
+
+  if (needsAuthToken(raw.DATABASE_URL) && raw.DATABASE_AUTH_TOKEN === undefined) {
+    throw new EnvError(
+      'Thiếu DATABASE_AUTH_TOKEN. DATABASE_URL đang trỏ tới CSDL từ xa (Turso) nên cần token truy cập.',
+    )
+  }
 
   let secret = raw.BETTER_AUTH_SECRET
   let generated = false
@@ -154,6 +166,7 @@ export function parseEnv(
     port: raw.PORT,
     webOrigin: raw.WEB_ORIGIN,
     databaseUrl: resolveDatabaseUrl(raw.DATABASE_URL),
+    databaseAuthToken: raw.DATABASE_AUTH_TOKEN,
     betterAuthSecret: secret,
     betterAuthSecretGenerated: generated,
     betterAuthUrl: raw.BETTER_AUTH_URL ?? `http://localhost:${raw.PORT}`,
