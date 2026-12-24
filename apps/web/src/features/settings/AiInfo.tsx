@@ -19,7 +19,10 @@ function UsageValue() {
   const { data, isPending } = useQuery(usageQuery)
   if (isPending) return <Skeleton className="h-5 w-24" />
   // Số lượt chỉ để tham khảo: không tải được thì nói vậy, không chặn cả mục.
-  return data ? `${data.used}/${data.limit} lượt` : 'Chưa tải được'
+  if (!data) return 'Chưa tải được'
+  return data.limit === null
+    ? `${data.used} lượt (không giới hạn)`
+    : `${data.used}/${data.limit} lượt`
 }
 
 /** Thông tin chế độ AI, chỉ đọc (F16). */

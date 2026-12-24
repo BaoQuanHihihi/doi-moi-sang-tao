@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs'
 import { isAbsolute, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { resolveAiMode } from '@dvs/ai/mode'
-import type { AiMode } from '@dvs/shared'
+import { type AiMode, DEMO_EMAIL } from '@dvs/shared'
 import { z } from 'zod'
 
 /** Thư mục gốc của repo (apps/api/src → lên 3 cấp). */
@@ -43,6 +43,23 @@ const originText = z
 
 const text = (fallback: string) => fromEnv(z.string().trim().min(1).default(fallback))
 
+/** Danh sách email cách nhau bằng dấu phẩy. Tài khoản demo ai cũng vào được nên không được miễn giới hạn. */
+const unlimitedEmails = z
+  .string()
+  .transform((value) =>
+    value
+      .split(',')
+      .map((email) => email.trim().toLowerCase())
+      .filter((email) => email !== ''),
+  )
+  .pipe(
+    z.array(
+      z
+        .email('phải là danh sách email cách nhau bằng dấu phẩy')
+        .refine((email) => email !== DEMO_EMAIL, 'không được chứa tài khoản demo dùng chung'),
+    ),
+  )
+
 const RawEnvSchema = z.object({
   NODE_ENV: fromEnv(z.enum(['development', 'production', 'test']).default('development')),
   ANTHROPIC_API_KEY: fromEnv(z.string().trim().optional()),
@@ -56,6 +73,8 @@ const RawEnvSchema = z.object({
   /** `true` khi ứng dụng chỉ được truy cập qua một reverse proxy có ghi X-Forwarded-For. */
   TRUST_PROXY: fromEnv(booleanText.default(false)),
   AI_RATE_LIMIT_PER_HOUR: fromEnv(z.coerce.number().int().min(1).default(60)),
+  /** Tài khoản không bị giới hạn lượt AI, ví dụ của nhóm phát triển. */
+  AI_UNLIMITED_EMAILS: fromEnv(unlimitedEmails.default([])),
   MOCK_LATENCY_MS: fromEnv(z.coerce.number().int().min(0).default(1200)),
   PORT: fromEnv(z.coerce.number().int().min(1).max(MAX_PORT).default(DEFAULT_PORT)),
   WEB_ORIGIN: fromEnv(originText.default('http://localhost:5173')),
@@ -85,6 +104,8 @@ export interface Env {
   geminiModel: string
   geminiModelFast: string
   aiRateLimitPerHour: number
+  /** Email (chữ thường) không bị giới hạn lượt AI. */
+  aiUnlimitedEmails: readonly string[]
   trustProxy: boolean
   mockLatencyMs: number
   port: number
@@ -161,6 +182,7 @@ export function parseEnv(
     geminiModel: raw.GEMINI_MODEL,
     geminiModelFast: raw.GEMINI_MODEL_FAST,
     aiRateLimitPerHour: raw.AI_RATE_LIMIT_PER_HOUR,
+    aiUnlimitedEmails: raw.AI_UNLIMITED_EMAILS,
     trustProxy: raw.TRUST_PROXY,
     mockLatencyMs: raw.MOCK_LATENCY_MS,
     port: raw.PORT,

@@ -3,16 +3,17 @@ import { randomUUID } from 'node:crypto'
 import { AiError, type AiProvider, type AiResult, isAiError, type TokenUsage } from '@dvs/ai'
 import { and, eq, gt } from 'drizzle-orm'
 import type { Db } from '../db/client'
-import { aiUsage } from '../db/schema'
+import { aiUsage, user } from '../db/schema'
 
 const HOUR_MS = 60 * 60 * 1000
 
 export type AiCallKind = 'generate' | 'verify' | 'analyze' | 'report' | 'photo-grade' | 'figure'
 
 export interface UsageSnapshot {
-  limit: number
+  /** `null` = tài khoản không bị giới hạn. */
+  limit: number | null
   used: number
-  remaining: number
+  remaining: number | null
   /** Lúc lượt cũ nhất trong giờ qua hết hiệu lực; `null` nếu chưa dùng lượt nào. */
   resetAt: number | null
   inputTokens: number
@@ -30,7 +31,19 @@ export interface AiCalls {
   usage(tutorId: string): Promise<UsageSnapshot>
 }
 
-export function createAiCalls(db: Db, provider: AiProvider, limit: number): AiCalls {
+export function createAiCalls(
+  db: Db,
+  provider: AiProvider,
+  limit: number,
+  unlimitedEmails: readonly string[] = [],
+): AiCalls {
+  /** Giới hạn của một gia sư; `null` nếu email nằm trong danh sách không giới hạn. */
+  async function limitOf(tutorId: string): Promise<number | null> {
+    if (unlimitedEmails.length === 0) return limit
+    const [row] = await db.select({ email: user.email }).from(user).where(eq(user.id, tutorId))
+    return row && unlimitedEmails.includes(row.email.toLowerCase()) ? null : limit
+  }
+
   /** Lượt đang chạy của từng gia sư: chưa có trong CSDL nhưng phải tính, nếu không gọi song song sẽ lách được giới hạn. */
   const running = new Map<string, number>()
   const adjust = (tutorId: string, delta: number) => {
@@ -63,8 +76,11 @@ export function createAiCalls(db: Db, provider: AiProvider, limit: number): AiCa
     async run(tutorId, kind, task) {
       adjust(tutorId, 1)
       try {
-        const used = (await lastHour(tutorId)).length
-        if (used + (running.get(tutorId) ?? 0) > limit) throw new AiError('rate_limited')
+        const max = await limitOf(tutorId)
+        if (max !== null) {
+          const used = (await lastHour(tutorId)).length
+          if (used + (running.get(tutorId) ?? 0) > max) throw new AiError('rate_limited')
+        }
         try {
           const result = await task(provider)
           await record(tutorId, kind, result.usage.model, result.usage)
@@ -81,13 +97,13 @@ export function createAiCalls(db: Db, provider: AiProvider, limit: number): AiCa
       }
     },
     async usage(tutorId) {
-      const rows = await lastHour(tutorId)
+      const [rows, max] = await Promise.all([lastHour(tutorId), limitOf(tutorId)])
       const sum = (pick: (row: (typeof rows)[number]) => number) =>
         rows.reduce((total, row) => total + pick(row), 0)
       return {
-        limit,
+        limit: max,
         used: rows.length,
-        remaining: Math.max(0, limit - rows.length),
+        remaining: max === null ? null : Math.max(0, max - rows.length),
         resetAt: rows.length > 0 ? Math.min(...rows.map((row) => row.createdAt)) + HOUR_MS : null,
         inputTokens: sum((row) => row.inputTokens),
         outputTokens: sum((row) => row.outputTokens),

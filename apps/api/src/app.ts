@@ -26,7 +26,7 @@ const BODY_MAX_BYTES = PHOTO_IMAGES_MAX * IMAGE_MAX_BYTES + MULTIPART_OVERHEAD_B
 /** Tạo ứng dụng Hono; mọi route nằm dưới tiền tố /api. Phụ thuộc được truyền vào để test thay thế được. */
 export function createApp({ env, db, auth, ai, uploadsDir }: AppDeps) {
   const allowedOrigins = [...new Set([env.webOrigin, env.betterAuthUrl])]
-  const aiCalls = createAiCalls(db, ai, env.aiRateLimitPerHour)
+  const aiCalls = createAiCalls(db, ai, env.aiRateLimitPerHour, env.aiUnlimitedEmails)
   const deps: RouteDeps = { env, db, auth, ai, uploadsDir, aiCalls }
 
   return new Hono()

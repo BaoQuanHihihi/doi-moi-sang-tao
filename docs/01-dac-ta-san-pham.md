@@ -184,7 +184,7 @@ Lấy từ bản thử, giữ nguyên ý nghĩa:
 | R4 | Sửa kết quả chấm → chạy lại phân tích và tính lại bản đồ lỗ hổng. |
 | R5 | Gia sư chỉ thấy dữ liệu của mình (lọc theo `tutorId` ở mọi truy vấn). |
 | R6 | Trang báo cáo công khai không lộ email, ghi chú hồ sơ, hay họ tên đầy đủ (chỉ tên gọi). |
-| R7 | Giới hạn mặc định mỗi tài khoản: 60 lượt gọi AI/giờ (có thể chỉnh qua env); vượt → thông báo thân thiện. |
+| R7 | Giới hạn mặc định mỗi tài khoản: 60 lượt gọi AI/giờ (có thể chỉnh qua env); email trong `AI_UNLIMITED_EMAILS` không bị giới hạn; vượt → thông báo thân thiện. |
 | R8 | Mọi phản hồi AI phải qua kiểm tra schema; sai schema → thử lại 1 lần với lời nhắc sửa định dạng; vẫn sai → báo lỗi. |
 
 ## 6. Thông báo lỗi chuẩn (tiếng Việt)

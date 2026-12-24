@@ -122,9 +122,10 @@ export type Dashboard = z.infer<typeof DashboardSchema>
 
 /** GET /usage: lượt AI trong giờ qua (R7). */
 export const UsageSchema = z.object({
-  limit: z.number().int().nonnegative(),
+  /** `null` = tài khoản không bị giới hạn. */
+  limit: z.number().int().nonnegative().nullable(),
   used: z.number().int().nonnegative(),
-  remaining: z.number().int().nonnegative(),
+  remaining: z.number().int().nonnegative().nullable(),
   /** Lúc lượt cũ nhất hết tính; `null` nếu chưa dùng lượt nào. */
   resetAt: TimestampSchema.nullable(),
 })

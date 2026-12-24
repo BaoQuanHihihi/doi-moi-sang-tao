@@ -133,6 +133,7 @@ Trên máy chủ, đặt hai biến trên cùng `BETTER_AUTH_SECRET`. Không t�
 | `DATABASE_URL` | File SQLite, hoặc địa chỉ `libsql://…` của Turso | `file:./apps/api/data/app.db` |
 | `DATABASE_AUTH_TOKEN` | Token của Turso; bắt buộc khi `DATABASE_URL` là CSDL từ xa | trống |
 | `AI_RATE_LIMIT_PER_HOUR` | Số lượt gọi AI mỗi tài khoản một giờ | `60` |
+| `AI_UNLIMITED_EMAILS` | Email không bị giới hạn lượt AI, cách nhau bằng dấu phẩy; đăng ký tài khoản trước khi điền | trống |
 | `MOCK_LATENCY_MS` | Độ trễ giả lập ở chế độ dữ liệu mẫu | `1200` |
 
 ## Lệnh

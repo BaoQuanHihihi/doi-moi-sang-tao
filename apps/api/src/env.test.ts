@@ -1,3 +1,4 @@
+import { DEMO_EMAIL } from '@dvs/shared'
 import { describe, expect, test } from 'vitest'
 import {
   describeAi,
@@ -118,6 +119,25 @@ describe('resolveDatabaseUrl', () => {
     expect(resolveDatabaseUrl('file:/tmp/a.db', '/repo')).toBe('file:/tmp/a.db')
     expect(resolveDatabaseUrl('libsql://abc.turso.io', '/repo')).toBe('libsql://abc.turso.io')
     expect(resolveDatabaseUrl('file::memory:', '/repo')).toBe('file::memory:')
+  })
+})
+
+describe('AI_UNLIMITED_EMAILS', () => {
+  const emailsOf = (value: string) =>
+    parseEnv({ ...base, AI_UNLIMITED_EMAILS: value }).aiUnlimitedEmails
+
+  test('tách theo dấu phẩy, bỏ khoảng trắng, về chữ thường; để trống = không có ai', () => {
+    expect(emailsOf(' Lan@Example.com, binh@example.com ,')).toEqual([
+      'lan@example.com',
+      'binh@example.com',
+    ])
+    expect(emailsOf('')).toEqual([])
+    expect(parseEnv(base).aiUnlimitedEmails).toEqual([])
+  })
+
+  test('email sai hoặc tài khoản demo dùng chung → báo lỗi, nêu tên biến', () => {
+    expect(() => emailsOf('khong-phai-email')).toThrow(/AI_UNLIMITED_EMAILS/)
+    expect(() => emailsOf(DEMO_EMAIL)).toThrow(/AI_UNLIMITED_EMAILS/)
   })
 })
 
